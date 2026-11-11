@@ -1,0 +1,529 @@
+{
+  "version": "annotation-discussion-v0.2",
+  "observed_data": false,
+  "accepted_gold_count": 0,
+  "case_count": 20,
+  "cases": [
+    {
+      "case_id": "B2-E01",
+      "name_zh": "关键词不是叙事",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "这篇文章介绍半导体行业有哪些上市公司。",
+      "body_hash": "0fa3db49e98edfa67a5ec65ade408f2bfb2c3d3843278a73c15f80b775409d34",
+      "illustrative_span": {
+        "quote": "这篇文章介绍半导体行业有哪些上市公司。",
+        "start": 0,
+        "end": 19
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT"
+      ],
+      "expected_design": {
+        "narrative": "none",
+        "direction": "not_applicable",
+        "quality": "complete"
+      },
+      "interpretation_zh": "行业相关且无原因—结果解释；保留在文档分母。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E02",
+      "name_zh": "独立事实",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "某半导体公司本季度收入同比增长10%。",
+      "body_hash": "a128634c82a455f5f62a64e19b89afd12d3dae60decc146bdc369572af4641fc",
+      "illustrative_span": {
+        "quote": "某半导体公司本季度收入同比增长10%。",
+        "start": 0,
+        "end": 19
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT",
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "narrative": "none",
+        "variable": "revenue",
+        "direction": "up",
+        "time": "past",
+        "quality": "complete"
+      },
+      "interpretation_zh": "事实和收入方向可记录，不补AI需求原因；不是未来预测。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E03",
+      "name_zh": "体验不自动成为预测",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "$芯片ETF华夏(SZ159995)$ 今天跌得让我很失望。",
+      "body_hash": "993159c5bacd0cd9656fa668c32b05bf0d7804a1797c81ec67ca7fe543ff3abd",
+      "illustrative_span": {
+        "quote": "$芯片ETF华夏(SZ159995)$ 今天跌得让我很失望。",
+        "start": 0,
+        "end": 30
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "narrative": "none",
+        "emotion": "disappointment",
+        "future_expectation": "not_stated",
+        "quality": "complete"
+      },
+      "interpretation_zh": "失望不等于预期未来继续下跌；观察价格变化与未来预测分开。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E04",
+      "name_zh": "未来因果解释",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "由于AI服务器订单增加，这家芯片公司预计下季度收入增长。",
+      "body_hash": "ed916982bf75b9f09adbe84ae38f2cf615d66b6a71d209454c4a47c9e13cae42",
+      "illustrative_span": {
+        "quote": "由于AI服务器订单增加，这家芯片公司预计下季度收入增长。",
+        "start": 0,
+        "end": 28
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT",
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "statement_mode": "affirmed",
+        "forecast_speaker": "公司",
+        "author_stance": "unknown_pending_clause_scope",
+        "variable": "revenue",
+        "direction": "up",
+        "horizon": "next_quarter",
+        "relation_sign": "unspecified_pending_normalization"
+      },
+      "interpretation_zh": "有可定位解释与未来变量方向；公司预测不自动等于媒体作者认可，分句确定归属；期限为下季度，需真实发布日期才能规范化。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E05",
+      "name_zh": "成本方向与好坏不同",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "半导体原料价格越高，毛利率越低。",
+      "body_hash": "cc0acc562e0d5bba482494eeb898e5a7033ae6b5c927aa8235edfd455ac81db2",
+      "illustrative_span": {
+        "quote": "半导体原料价格越高，毛利率越低。",
+        "start": 0,
+        "end": 16
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR",
+        "B2-G-REP"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "cause_variable": "input_price",
+        "effect_variable": "margin",
+        "relation_sign": "negative",
+        "financial_target": "not_automatically_ETF_return"
+      },
+      "interpretation_zh": "成本变量向上与毛利率向下分别标；比较式支持局部负向关系，不等于ETF必跌。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E06",
+      "name_zh": "相关但抵消",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "需求改善与成本上升对这家芯片公司的盈利影响大致抵消。",
+      "body_hash": "7cd2f3487c8d0623fc3f04feb7ccfff2da6df062d5b5200249b29b68dab6d341",
+      "illustrative_span": {
+        "quote": "需求改善与成本上升对这家芯片公司的盈利影响大致抵消。",
+        "start": 0,
+        "end": 26
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "variable": "profit",
+        "direction": "neutral",
+        "neutral_reason": "offsetting",
+        "quality": "complete",
+        "driver": "pending_definition"
+      },
+      "interpretation_zh": "文本完整且盈利方向抵消，可为Neutral候选；不得当API失败。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E07",
+      "name_zh": "原文明确不确定",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "目前无法判断库存调整最终会提高还是压低半导体行业利润。",
+      "body_hash": "9a829d7c76b860d52618dfd422cc7291a1ad2c0b6fc1a27ee222cbea674a2434",
+      "illustrative_span": {
+        "quote": "目前无法判断库存调整最终会提高还是压低半导体行业利润。",
+        "start": 0,
+        "end": 27
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "variable": "profit",
+        "direction": "neutral_candidate",
+        "neutral_reason": "text_ambiguous",
+        "quality": "complete"
+      },
+      "interpretation_zh": "文本本身表达经济效果难判，与模型没有回答不同。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E08",
+      "name_zh": "API没有输出",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": null,
+      "body_hash": null,
+      "illustrative_span": null,
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "pipeline_state": "api_failure",
+        "quality": "failed",
+        "narrative": "unknown",
+        "direction": "undetermined",
+        "metric": "partial_or_NA"
+      },
+      "interpretation_zh": "失败与无叙事/无方向不同；不能补Neutral、NONE或0。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E09",
+      "name_zh": "引用不匹配",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "半导体设备订单增长推动收入增加。",
+      "body_hash": "c92d27a1623e62248c7c2714ca5bc229db6f22ff11e7e5cc353baf019ce2bda6",
+      "illustrative_span": {
+        "quote": "半导体设备订单增长推动收入增加。",
+        "start": 0,
+        "end": 16
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT"
+      ],
+      "expected_design": {
+        "pipeline_state": "quote_validation_failed",
+        "quality": "partial",
+        "metric": "not_eligible",
+        "deliberately_invalid_quote": "半导体设备订单下降推动收入减少。"
+      },
+      "interpretation_zh": "模拟输出引用与正文不一致时拒绝，不靠结构合法性接受因果标签。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E10",
+      "name_zh": "引述后反驳",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "甲称半导体扩产会改善盈利，但本文作者明确反对这个判断。",
+      "body_hash": "c27f50dc69083ef1a41febd36c584853efe7f7f4fb1b1ed6ac19b2bcabfcc09e",
+      "illustrative_span": {
+        "quote": "甲称半导体扩产会改善盈利，但本文作者明确反对这个判断。",
+        "start": 0,
+        "end": 27
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-G-REP"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "speaker": "甲",
+        "attribution": "quoted_other",
+        "speaker_statement_mode": "affirmed",
+        "author_stance": "rejects",
+        "reported_view": "candidate_include",
+        "author_endorsed_view": "exclude"
+      },
+      "interpretation_zh": "被引述者肯定主张与作者拒斥分开；reported与author-endorsed视图不同。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E11",
+      "name_zh": "条件性关系",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "如果明年AI服务器订单增加，这家芯片公司的收入可能增长。",
+      "body_hash": "5905be992acccaf9ef4982893c6b38fdfd16e8dc57b453d19b4762e8b86d51d3",
+      "illustrative_span": {
+        "quote": "如果明年AI服务器订单增加，这家芯片公司的收入可能增长。",
+        "start": 0,
+        "end": 28
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT",
+        "B2-G-REP"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "statement_mode": "conditional",
+        "horizon": "next_year",
+        "affirmed_G": "exclude"
+      },
+      "interpretation_zh": "有条件解释，未声称条件已发生；不进入肯定事实/已实现视图。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E12",
+      "name_zh": "否认原因",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "这家半导体公司收入增长并不是因为AI需求增加。",
+      "body_hash": "167e890c2017f9f57588496eb51195152e60811d4ea7d8e29a7da61df0f51e17",
+      "illustrative_span": {
+        "quote": "这家半导体公司收入增长并不是因为AI需求增加。",
+        "start": 0,
+        "end": 23
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT",
+        "B2-G-REP"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "statement_mode": "negated",
+        "attention": "candidate_include",
+        "affirmed_G": "exclude"
+      },
+      "interpretation_zh": "否认的关系可受关注，不能进入肯定边频率。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E13",
+      "name_zh": "共现不是关系",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "半导体订单增长；同一季度公司毛利率下降。",
+      "body_hash": "1d69df866981be44cfeb9456de562374c4ad5f5c8c1daab94e887165c6fe1886",
+      "illustrative_span": {
+        "quote": "半导体订单增长；同一季度公司毛利率下降。",
+        "start": 0,
+        "end": 20
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT"
+      ],
+      "expected_design": {
+        "narrative": "none_for_this_pair",
+        "causal_edge": "not_supported",
+        "variable_directions": {
+          "orders": "up",
+          "margin": "down"
+        }
+      },
+      "interpretation_zh": "两个方向都可观察，但没有把订单增长说成毛利下降的原因。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E14",
+      "name_zh": "预测未给期限",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "我预计这家芯片公司的盈利会改善。",
+      "body_hash": "2a82de10ec2723b4c6e446acb809f79325b3154d90f8182fdad577df5823f5fa",
+      "illustrative_span": {
+        "quote": "我预计这家芯片公司的盈利会改善。",
+        "start": 0,
+        "end": 16
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "narrative": "none",
+        "future_expectation": "up",
+        "horizon": "unspecified",
+        "prediction_contract": "not_resolvable_as_written"
+      },
+      "interpretation_zh": "保存盈利向上预期，不补为5日或下季度，未给原因。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E15",
+      "name_zh": "重复边",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "半导体需求增长推动收入增长。公司再次表示收入增长来自需求增长。",
+      "body_hash": "fc44e277c51ab8ca7bc5f878a41df6c0fe8b85cd8554f68082222f06bc4dae4f",
+      "illustrative_span": {
+        "quote": "半导体需求增长推动收入增长。公司再次表示收入增长来自需求增长。",
+        "start": 0,
+        "end": 31
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-G-REP"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "same_edge_occurrences": 2,
+        "doc_edge_incidence": 1
+      },
+      "interpretation_zh": "一篇对相同规范化边最多计一次，不能以重复句数加权。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E16",
+      "name_zh": "目标和期限不一致",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "过去的产能扩张压低利润，但公司预计明年产能优化会提高利润。",
+      "body_hash": "609f8804571d1e10bd1907691e45499fa8412a6f0c669111fc162d44e719ed21",
+      "illustrative_span": {
+        "quote": "过去的产能扩张压低利润，但公司预计明年产能优化会提高利润。",
+        "start": 0,
+        "end": 29
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR",
+        "B2-G-REP"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "comparison_horizons": [
+          "past",
+          "next_year"
+        ],
+        "collapse_to_one_direction": "forbidden_without_rule"
+      },
+      "interpretation_zh": "区分时态与条件，不让两个方向抵消成无信息。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E17",
+      "name_zh": "多个公司",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "半导体公司甲受订单增长带动利润改善，公司乙因原料涨价利润下降。",
+      "body_hash": "923c3b1f979c9ec5b068d35a2b5e7e5bbe1d35a416092738b637b22eaf8112bc",
+      "illustrative_span": {
+        "quote": "半导体公司甲受订单增长带动利润改善，公司乙因原料涨价利润下降。",
+        "start": 0,
+        "end": 31
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT",
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "objects": [
+          "甲",
+          "乙"
+        ],
+        "profit_directions": [
+          "up",
+          "down"
+        ],
+        "ETF_weight_mapping": "not_inferred"
+      },
+      "interpretation_zh": "分别标对象、原因与方向，不给全文一刀切利好；也不自动映射ETF权重。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E18",
+      "name_zh": "语言隐含关系",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "半导体晶圆供应吃紧，客户只好推迟生产。",
+      "body_hash": "2d85c93d880a43f952b4d687928d9e933da06f63232dfed3a5efe04b25d2611c",
+      "illustrative_span": {
+        "quote": "半导体晶圆供应吃紧，客户只好推迟生产。",
+        "start": 0,
+        "end": 19
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-CMN-UNIT"
+      ],
+      "expected_design": {
+        "narrative": "candidate",
+        "support_type": "linguistically_implied",
+        "added_profit_edge": "forbidden"
+      },
+      "interpretation_zh": "可提出语言隐含关系候选，保存整句和推断范围；不能补原文没有的盈利结果。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E19",
+      "name_zh": "明确不变",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "这家半导体公司预计投入成本保持不变。",
+      "body_hash": "53d94c7a6b0b6980e0f2c591bf8ca9a3f861dec825a04d110a2dffb0622e2516",
+      "illustrative_span": {
+        "quote": "这家半导体公司预计投入成本保持不变。",
+        "start": 0,
+        "end": 18
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-S-DIR"
+      ],
+      "expected_design": {
+        "variable": "input_cost",
+        "direction": "unchanged",
+        "quality": "complete",
+        "S_mapping": "pending_local_zero_rule"
+      },
+      "interpretation_zh": "unchanged是本地扩展理由，保留与模糊方向的区别；零分映射待审。",
+      "human_review_status": "waiting-review"
+    },
+    {
+      "case_id": "B2-E20",
+      "name_zh": "不相关但含否定关键词",
+      "material_kind": "synthetic_rule_discussion_not_observed_data",
+      "is_gold": false,
+      "text": "我只讨论一只新能源ETF，未涉及半导体投资。",
+      "body_hash": "4c8cdf1748874bbe673388c0f27a5c6c808b75b71b786a0bd6e368b058e220e8",
+      "illustrative_span": {
+        "quote": "我只讨论一只新能源ETF，未涉及半导体投资。",
+        "start": 0,
+        "end": 22
+      },
+      "claim_class": "OUR INFERENCE",
+      "source_claim_ids": [
+        "B2-A-PANEL",
+        "B2-CMN-UNIT"
+      ],
+      "expected_design": {
+        "target_relevance": "unrelated",
+        "eligible_ETF_denominator": "exclude",
+        "quality": "complete"
+      },
+      "interpretation_zh": "不能因为出现半导体一词就纳入相关文档分母。",
+      "human_review_status": "waiting-review"
+    }
+  ]
+}

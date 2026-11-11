@@ -1,0 +1,88 @@
+{
+  "reviewed_at": "2026-10-12T09:59:29.989055+08:00",
+  "formal_main_pdfs": [
+    {
+      "source_key": "BybeeEtAl2024_VOR",
+      "original_path": "C:\\Users\\duoran\\Downloads\\The Journal of Finance - 2024 - BYBEE - Business News and Business Cycles.pdf",
+      "path": "work/literature/user_supplied_20261012/BybeeEtAl2024_VOR.pdf",
+      "received_at": "2026-10-12T09:53:00.395307+08:00",
+      "access_mode": "user_provided_read_only",
+      "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "pages": 44,
+      "bytes": 4118123,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "Business News and Business Cycles",
+        "author": "",
+        "subject": "The Journal of Finance 2024.79:3105-3147",
+        "keywords": "",
+        "creator": "LaTeX with hyperref package",
+        "producer": "Acrobat Distiller 10.0.0 (Windows); modified using iText 4.2.0 by 1T3XT",
+        "creationDate": "D:20240906141514+05'30'",
+        "modDate": "D:20261011183513-07'00'",
+        "trapped": "",
+        "encryption": null
+      }
+    },
+    {
+      "source_key": "AndreEtAl2026_VOR",
+      "original_path": "C:\\Users\\duoran\\Desktop\\rdag014.pdf",
+      "path": "work/literature/user_supplied_20261012/AndreEtAl2026_VOR.pdf",
+      "received_at": "2026-10-12T09:53:01.778354+08:00",
+      "access_mode": "user_provided_read_only",
+      "sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "pages": 40,
+      "bytes": 1396949,
+      "pdf_metadata": {
+        "format": "PDF 1.7",
+        "title": "Narratives about the Macroeconomy",
+        "author": "Peter Andre, Ingar Haaland, Christopher Roth, Mirko Wiederholt, Johannes Wohlfart",
+        "subject": "10.1093/restud/rdag014; Review of Economic Studies (2026), 00, 0-0 Abstract: We study narratives about the macroeconomy\\textemdash the stories people tell to explain macroeconomic phenomena\\textemdash in the context of a historic surge in inflation. In our empirical analysis, we field surveys with more than 10,000 U.S. households and 100 academic experts, measure economic narratives in open-ended questions, and represent them as directed acyclic graphs. Households' narratives are strongly heterogeneous, coarser than experts' narratives, focus more on the supply than the demand side, and often feature politically charged explanations. Moreover, narratives shape how households form inflation expectations and interpret new information, which we demonstrate in a series of experiments. Informed by these findings, our theoretical analysis incorporates narratives into an otherwise conventional New Keynesian model and demonstrates their importance for aggregate outcomes through their effect on agents' expectations. ",
+        "keywords": "Narratives, Expectation formation, Causal reasoning, Inflation, Aggregate consequences",
+        "creator": "LaTeX with hyperref",
+        "producer": "灤晔敘㬠浯摩晩敤⁵獩湧⁩呥硴卨慲瀮䱇偌瘲⹃潲攠㌮㜮㐮",
+        "creationDate": "D:20260401212801+05'30'",
+        "modDate": "D:20261012013622+00'00'",
+        "trapped": "False",
+        "encryption": null
+      }
+    }
+  ],
+  "checked_claims": [
+    "VOR-A-SAMPLE",
+    "VOR-A-ATTENTION",
+    "VOR-A-ONLINE",
+    "VOR-A-OOS",
+    "VOR-G-REPRESENTATION",
+    "VOR-G-CODING",
+    "VOR-G-FREQUENCY",
+    "VOR-G-DISTANCE",
+    "VOR-G-RETEST"
+  ],
+  "source_level": "A_for_checked_passages_only",
+  "visual_checks": [
+    {
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "pdf_page": 15,
+      "item": "Jaccard fraction and set cardinalities"
+    },
+    {
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "pdf_page": 16,
+      "item": "Figure4 k14 and within-cluster frequency legend"
+    },
+    {
+      "source_version_id": "BybeeEtAl2024_VOR2024",
+      "pdf_page": 10,
+      "item": "oLDA cutoff and footnotes"
+    }
+  ],
+  "not_yet_verified": [
+    "Bybee formal IA.3",
+    "Andre formal Appendix E linkage/robustness details",
+    "standardization replication code"
+  ],
+  "human_accepted": false,
+  "goal_complete": false,
+  "production_schema_modified": false
+}

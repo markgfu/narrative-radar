@@ -1,0 +1,49 @@
+{
+  "kind": "synthetic_constant_payoff_perpetuity_not_ETF_forecast",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "DR-PV",
+    "DR-TARGET"
+  ],
+  "assumptions": [
+    "constant end-of-period payoffs forever",
+    "fixed constant positive required discount rate",
+    "no payoffgrowth",
+    "illustrative price identity not actual return path or risk estimate"
+  ],
+  "baseline": {
+    "payoff_per_period": 100,
+    "required_rate": 0.1,
+    "price": 1000
+  },
+  "examples": [
+    {
+      "case": "payoff_up_only",
+      "payoff_per_period": 110.0,
+      "required_rate": 0.1,
+      "price": 1100.0,
+      "price_change_from_base": 0.1,
+      "exact_price": "1100"
+    },
+    {
+      "case": "required_rate_up_only",
+      "payoff_per_period": 100.0,
+      "required_rate": 0.12,
+      "price": 833.3333333333334,
+      "price_change_from_base": -0.16666666666666666,
+      "exact_price": "2500/3"
+    },
+    {
+      "case": "payoff_and_required_rate_up",
+      "payoff_per_period": 110.0,
+      "required_rate": 0.12,
+      "price": 916.6666666666666,
+      "price_change_from_base": -0.08333333333333333,
+      "exact_price": "2750/3"
+    }
+  ],
+  "real_asset_data": false,
+  "real_forecasts": false,
+  "used_for_accuracy": false,
+  "interpretation": "A favorable payoff change can coexist with a lower current price if the required rate rises enough; this does not forecast market prices or identify objective news channels."
+}

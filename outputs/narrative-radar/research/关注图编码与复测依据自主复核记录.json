@@ -1,0 +1,42 @@
+{
+  "batch": 42,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "human_review_claimed": false,
+  "user_instruction": "自己判断",
+  "accepted_scoped_claim_ids": [
+    "B2-A-TERM",
+    "B2-A-PANEL",
+    "B2-G-REP",
+    "B2-G-FREQ",
+    "VOR-G-CODING",
+    "VOR-G-RETEST"
+  ],
+  "actual_reread_pages_by_version": {
+    "BybeeEtAl2024_NBER2021": [
+      9,
+      10,
+      11
+    ],
+    "AndreEtAl2026_author20250317": [
+      6,
+      10,
+      13,
+      18,
+      80,
+      81
+    ],
+    "AndreEtAl2026_VOR20260218": [
+      8,
+      10,
+      12
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch42/Bybee2021_p10.png",
+    "work/literature/goal_batch42/Andre2025_p80.png",
+    "work/literature/goal_batch42/Andre2026_p12.png"
+  ],
+  "new_contract": "outputs/narrative-radar/research/原版本关注与图编码复测契约_v0.2候选.json",
+  "formal_supplement_replication_verified": false
+}

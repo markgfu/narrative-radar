@@ -1,0 +1,5 @@
+# Local workbench: official Harness runtime plus saved-article/daily intake HTML parsing.
+# Keep the larger market-data environment separate.
+-r harness/requirements.lock
+beautifulsoup4==4.15.0
+soupsieve==3.0.3

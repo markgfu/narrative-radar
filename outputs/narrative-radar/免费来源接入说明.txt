@@ -1,0 +1,63 @@
+免费公开来源接入与中文项目评估
+更新：2026-10-21
+
+已实现
+在现有叙事详情的概览/原文页加入折叠的“免费公开来源 · 采集原文”。配色、主导航和其他板块不变。
+Reddit / Arctic Shift：指定子论坛最新10篇，首篇最多5条评论。
+Hacker News：最新3篇，每篇最多读取首条回复，最多7次GET。
+V2EX：官方v1最新主题前10篇。
+Polymarket：未关闭市场列表前10项，单列背景，不进入文本立场与情绪统计。
+RSSHub：公开实例GitHub issue订阅前10条，支持owner/repo参数。现有新闻/公众号RSS入口继续保留；没有把试验GitHub订阅说成新闻全文来源。
+所有新适配器无第三方依赖、无密钥、无付费调用；仅手动操作，没有定时器。
+
+使用
+重启项目后打开叙事追踪中的个人观察，展开“免费公开来源 · 采集原文”。
+选择来源并点击“采集并匹配本条叙事”。保存原文后按当前观察关键词扫描；正文可在本轮回执中查看，匹配材料也进入原有证据和情绪复核流程。
+英文原文需要在观察定义中加入相应英文词，中文词不会自动翻译。平台最新前缀样本不保证包含所研究的主题。
+Polymarket只有市场背景，不启动文本扫描；本轮无文字时不会生成情绪值。
+“查看已存采集记录”只读取本机记录，不触发采集。页面加载/刷新不自动采集。
+
+PowerShell启动（先在原服务窗口按Ctrl+C正常停止，然后在项目目录运行）：
+Set-Location -LiteralPath 'C:\Users\duoran\Documents\ChatGPT\叙事金融\outputs\narrative-radar'
+& '.\.venv-harness\Scripts\python.exe' radar_server.py --port 8792 --no-startup-jobs
+
+只做接口诊断（不关联任何真实叙事，不进入叙事扫描）：
+& '.\.venv-harness\Scripts\python.exe' public_sources_cli.py all
+& '.\.venv-harness\Scripts\python.exe' public_sources_cli.py reddit --parameter stocks
+& '.\.venv-harness\Scripts\python.exe' public_sources_cli.py history
+
+真实试连结果与限制
+第一轮本机urllib分别读取Reddit、HN、Polymarket、V2EX、RSSHub：五项均URLError / PermissionError，在连接阶段停止，无HTTP状态。
+第二轮使用已集成适配器和统一CLI：五项均DNS gaierror，未收到HTTP响应，0正文/0市场数据。旧回执将其归为transport_error并保留error_type=gaierror；后续代码区分dns_error，不修改旧回执。
+五个统一试连回执以watch_id=__probe__写入独立来源存储，不冒充真实主题采集，也不替换旧研究语料。
+X：现有.venv-x/twscrape 0.20.1和本地配置的格式检查通过；仅输出会话字段是否存在，不输出值。probe命令未返回完成回执，被主动中断，未证实当前登录态或采集成功。旧历史成功记录不算本次验收。
+因此当前已完成软件接入和离线契约验收，真实联网可用性仍待正常网络环境复测。没有使用代理切换、备用镜像或其他客户端绕过连接限制。
+本轮没有重启用户既有服务，也没有把浏览器地址栏当作新版本页面已经加载的证明。
+
+数据与操作边界
+原响应、标准化正文和回执保存在.private-social/narrative-tracking/public-sources.sqlite；原响应和已完成回执通过SQL触发器禁止改写/删除。
+扫描时重放解析并校验原响应哈希、正文与元数据。发表时间与本项目可得时间分开；归档获取不代表历史上已被本项目看到。
+正文、标题、RSS摘要分别标记；未知互动数保留null。点赞、预测市场价格、标题和关键词命中不自动成为情绪。
+请求仅允许固定公开HTTPS主机；检查DNS公网地址并固定连接IP，保留TLS主机校验，无重定向、账号轮换或自动重试。响应2MB、单轮最多7次请求及读取时限。拒绝访问/登录要求/限流留下暂停记录。
+重复请求编号复用原回执；并发采集只允许一轮。若服务在采集中被强制终止，保留running请求供核对，不静默重复采集。
+访客可读取其隔离工作区的已存记录和正文，不能调用采集接口或使用本人的会话。
+样本仍需独立语义复核；未启用正式A/S/G、模型推断、交易或自动研究资格。
+
+中文环境的可借鉴项目（2026-10-21核对仓库/官方文档）
+1. V2EX官方公开API：https://www.v2ex.com/p/7v9TEc53
+   最新/热门主题无认证；官方鼓励学术研究，说明默认每IP每小时120次。适合中文科技与AI讨论的补充样本，本轮已新增适配器，但联网验证受阻。
+2. MediaCrawler：https://github.com/NanmiCoder/MediaCrawler
+   小红书、抖音、快手、B站、微博、贴吧、知乎等内容/评论采集。不是免费托管接口，需要自己的登录及运行环境。
+   当前LICENSE为NON-COMMERCIAL LEARNING LICENSE 1.1，非商业学习研究用途；没有安装或复制上游源码。现有小红书、微博、雪球采集路径保持原有授权及停止规则。
+3. WeRSS：https://github.com/rachelos/we-mp-rss
+   公众号订阅与RSS/阅读服务。项目已有专门连接器，本轮不重复部署、不改变账号授权，也未声称新文章采集成功。
+4. RSSHub：https://github.com/DIYgod/RSSHub
+   可借鉴统一订阅路由及输出格式。公开实例可用性、具体路由及登录要求需要逐个验证；本轮仅接入受限的GitHub讨论路由。
+5. AKShare：https://github.com/akfamily/akshare
+   免费开源财经数据接口库，适合作为行情/资讯数据补充。项目已有隔离数据适配，不等同于中文论坛原帖和评论数据库，本轮不升级依赖。
+
+验证
+Python 73项通过：新增公开来源解析/存储/隔离、真实服务处理函数路由与CSRF，以及既有叙事追踪/比较/情绪回归。
+Node 58项通过：新入口无自动采集、正文转义、请求复用、市场背景隔离，以及原有叙事/比较/情绪交互回归。
+上述使用明确标记的合成响应验证契约，不是平台实采成功率。首次集成测试遇到系统临时目录权限错误，改为项目内临时目录后通过。
+浏览器真实视觉验收未完成。原有配色CSS无改动。

@@ -1,0 +1,218 @@
+{
+  "schema_version": "ai-labor-reference-repair-v0.3",
+  "panel_id": "ai-labor-v02-reference-repair-v03",
+  "frozen_at": "2026-10-15T12:32:34.235772+08:00",
+  "execution": "manual_only",
+  "source_run_id": "ai-labor-expanded-20261015-01",
+  "source_result_sha256": "c045b8ecae679afcc62387611c6fffbb453f36c178d070e53050d8ef5fb1fd92",
+  "scope": "exact_10_missing_reference_articles_no_extra_search_no_replacements",
+  "targets": [
+    {
+      "review_key": "E02",
+      "id": "em:202610153896649449",
+      "title": "AI女团“怀孕待产”，别让荒诞成为流量密码",
+      "publisher_reported": "新京报",
+      "observed_url": "http://biz.eastmoney.com/a/202610153896649449.html",
+      "provider_publication_times": [
+        "2026-10-15T11:35:00+08:00",
+        "2026-10-15T11:35:00+08:00",
+        "2026-10-15T11:35:00+08:00",
+        "2026-10-15T11:35:00+08:00",
+        "2026-10-15T11:35:00+08:00",
+        "2026-10-15T11:35:00+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-1:p1:r2",
+        "targeted_discovery:target-1:p1:r4",
+        "targeted_discovery:target-2:p1:r2",
+        "targeted_discovery:target-3:p1:r4",
+        "targeted_discovery:target-4:p1:r2",
+        "targeted_discovery:target-6:p1:r3"
+      ],
+      "parent_status": "body_not_attempted_route_unsupported",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:30.741837+08:00"
+    },
+    {
+      "review_key": "E23",
+      "id": "em:202610153896608868",
+      "title": "“金九银十”招聘季，找机会也要看清公司",
+      "publisher_reported": "北京商报",
+      "observed_url": "http://biz.eastmoney.com/a/202610153896608868.html",
+      "provider_publication_times": [
+        "2026-10-15T10:39:19+08:00",
+        "2026-10-15T10:39:19+08:00",
+        "2026-10-15T10:39:19+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-2:p1:r3",
+        "reference:ref-3:p1:r1",
+        "reference:ref-4:p1:r2"
+      ],
+      "parent_status": "body_not_attempted_route_unsupported",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:31.768582+08:00"
+    },
+    {
+      "review_key": "E24",
+      "id": "em:202610153896611870",
+      "title": "【城事】2027届首场招聘会：山东企业到上海“抢”人才",
+      "publisher_reported": "上观新闻",
+      "observed_url": "http://biz.eastmoney.com/a/202610153896611870.html",
+      "provider_publication_times": [
+        "2026-10-15T10:35:45+08:00",
+        "2026-10-15T10:35:45+08:00",
+        "2026-10-15T10:35:45+08:00",
+        "2026-10-15T10:35:45+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-2:p1:r4",
+        "reference:ref-3:p1:r2",
+        "reference:ref-4:p1:r3",
+        "targeted_discovery:target-5:p1:r7"
+      ],
+      "parent_status": "body_not_attempted_route_unsupported",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:31.768582+08:00"
+    },
+    {
+      "review_key": "E28",
+      "id": "em:202610153896595658",
+      "title": "供给端多重扰动加剧，现在适合买有色ETF吗？宏观利空逐步落地，有色板块有望迎来筑底！低费率有色ETF景顺(560290)备受关注",
+      "publisher_reported": "界面新闻",
+      "observed_url": "http://stock.eastmoney.com/a/202610153896595658.html",
+      "provider_publication_times": [
+        "2026-10-15T09:52:29+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-2:p1:r8"
+      ],
+      "parent_status": "redirect_not_followed",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:31.768582+08:00"
+    },
+    {
+      "review_key": "E39",
+      "id": "em:202610153895912288",
+      "title": "AI都能面试了，毕业生们为何涌入线下招聘会？",
+      "publisher_reported": "上观新闻",
+      "observed_url": "http://biz.eastmoney.com/a/202610153895912288.html",
+      "provider_publication_times": [
+        "2026-10-15T07:03:03+08:00",
+        "2026-10-15T07:03:03+08:00",
+        "2026-10-15T07:03:03+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-2:p2:r9",
+        "reference:ref-3:p1:r9",
+        "reference:ref-4:p2:r6"
+      ],
+      "parent_status": "body_not_attempted_route_unsupported",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:32.054455+08:00"
+    },
+    {
+      "review_key": "E44",
+      "id": "em:202610153896133549",
+      "title": "早报丨通胀升温重锤科技股，AI基建融资又迎“鬼故事”；红利防御股获资金涌入，伯克希尔10连升；苹果市值收盘首破5万亿，报道称国行版本12月推出首批AI功能",
+      "publisher_reported": "哈富证券",
+      "observed_url": "http://hk.eastmoney.com/a/202610153896133549.html",
+      "provider_publication_times": [
+        "2026-10-15T08:18:11+08:00",
+        "2026-10-15T08:18:11+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-3:p1:r7",
+        "reference:ref-4:p2:r1"
+      ],
+      "parent_status": "body_not_attempted_route_unsupported",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:32.455421+08:00"
+    },
+    {
+      "review_key": "E46",
+      "id": "em:202610143895796974",
+      "title": "美银Q3净利润下降17% 营收不及预期股价跌逾7%",
+      "publisher_reported": "财联社",
+      "observed_url": "http://stock.eastmoney.com/a/202610143895796974.html",
+      "provider_publication_times": [
+        "2026-10-15T06:18:09+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-3:p2:r1"
+      ],
+      "parent_status": "redirect_not_followed",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:32.776834+08:00"
+    },
+    {
+      "review_key": "E49",
+      "id": "em:202610153895880190",
+      "title": "美联储褐皮书：涨价提速、消费承压、AI开始改变用工需求",
+      "publisher_reported": "财联社",
+      "observed_url": "http://stock.eastmoney.com/a/202610153895880190.html",
+      "provider_publication_times": [
+        "2026-10-15T04:05:34+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-3:p2:r4"
+      ],
+      "parent_status": "redirect_not_followed",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:32.776834+08:00"
+    },
+    {
+      "review_key": "E61",
+      "id": "em:202610153896134843",
+      "title": "江西裕民银行转型考题重重",
+      "publisher_reported": "北京商报",
+      "observed_url": "http://bank.eastmoney.com/a/202610153896134843.html",
+      "provider_publication_times": [
+        "2026-10-15T07:56:23+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-4:p2:r3"
+      ],
+      "parent_status": "body_not_attempted_route_unsupported",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:33.526541+08:00"
+    },
+    {
+      "review_key": "E63",
+      "id": "em:202610153896004286",
+      "title": "风险处置呈现多元范式？上海人寿、国华人寿密集推进治理调整",
+      "publisher_reported": "南方都市报",
+      "observed_url": "http://insurance.eastmoney.com/a/202610153896004286.html",
+      "provider_publication_times": [
+        "2026-10-15T07:31:00+08:00"
+      ],
+      "parent_row_ids": [
+        "reference:ref-4:p2:r5"
+      ],
+      "parent_status": "body_not_attempted_route_unsupported",
+      "parent_first_candidate_available_at": "2026-10-15T11:51:33.526541+08:00"
+    }
+  ],
+  "allowed_article_hosts": [
+    "finance.eastmoney.com",
+    "stock.eastmoney.com",
+    "biz.eastmoney.com",
+    "hk.eastmoney.com",
+    "bank.eastmoney.com",
+    "insurance.eastmoney.com"
+  ],
+  "route": "observed_/a/{15_to_24_digit_code}.html_only_https_normalization_no_query_credentials_fragment",
+  "redirect_policy": {
+    "max_hops": 2,
+    "follow_only_observed_Location_under_same_allowed_route": true,
+    "may_change_article_code": true,
+    "different_code": "retain_source_ID_and_destination_ID_and_both_times_never_claim_source_page_minute_verified_or_silent_same_ID"
+  },
+  "request_bounds": {
+    "search": 0,
+    "targets": 10,
+    "per_article_max_requests": 3,
+    "total": 30
+  },
+  "shared_refusal_hold": ".private-social/ai-labor-probe/refusal_hold.json",
+  "refusal_policy": "401_403_429_stop_all_provider_hosts_no_retry_or_rotation",
+  "time_policy": "actual_new_body_availability_and_new_review_release_not_backdated_to_parent_capture",
+  "text_scope": "captured_visible_text_images_ignored_whole_article_complete_false",
+  "old_snapshots_immutable": true,
+  "metrics_auto_computed": false,
+  "model_calls": 0,
+  "production_writes": 0,
+  "new_schedule": false,
+  "contract_sha256_excluding_this_field": "0f181931edefb90aea1175922bb32ef825d7ab54ee1371f9e5e15c66fe30b089"
+}

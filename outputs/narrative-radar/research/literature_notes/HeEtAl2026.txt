@@ -1,0 +1,51 @@
+HeEtAl2026 — Chronologically Consistent Large Language Models
+status: waiting-review; source_level: A for listed checked passages; human_accepted: false
+Authors: Songrun He, Linying Lv, Asaf Manela, Jimmy Wu
+Canonical formal DOI: 10.1016/j.jfineco.2026.104374; Journal of Financial Economics, volume185, article104374.
+Crossref gives November2026 issue/publication fields and no published-online field. Client date is October12,2026. Do not invent an online-publication date or call the November issue date already elapsed. Author pages say accepted/forthcoming; publisher discovery result gives an article record. Formal text not acquired.
+ACTUAL METHOD VERSION: arXiv2502.21206v3, July6,2025,43PDFpages; cover FirstdraftFebruary2025/ThisdraftJuly2025.
+Local source: work/literature/goal_batch18/HeEtAl2026_arxiv_v3.pdf
+sha256: 8c8392bc35a27ee50b87893f8977bb3aca50bab0913fb4607a453904eb541b3f
+Reading scope: PDF1-11,18-24,26-30. PDF10 equations1-2 and PDF24 Table6/preceding-year checkpoint rule visually inspected. Other pages extracted for navigation only. No model training, return prediction or code reproduction performed.
+Quality role: directly relevant financial-method source for existing D12/D15; formal JFE metadata and actual working-version method evidence kept separate.
+
+CH-TIME; PDF2,5,10,11; 1;2.4.1
+SOURCE CLAIM: The authors train chronological English-text model vintages with date-restricted pretraining corpora and subsequent yearly updates. Historical text input alone does not restrict knowledge already in model parameters.
+OUR INFERENCE: Register learned-model text cutoffs separately from each retrieved text cutoff.
+Boundary: Does not establish the cutoff of DeepSeek weights or guarantee Chinese narrative validity.
+
+CH-VINTAGE; PDF24; 3.4
+SOURCE CLAIM: For the realtime-model comparison, a year-t news embedding uses the model checkpoint for year t-1.
+OUR INFERENCE: Select a checkpoint by documented training-data cutoff before the feature date; record actual execution date separately.
+Boundary: A model vintage reconstructed later is not proof that it was deployed or available historically.
+
+CH-PROBE; PDF18,21,22,23,24; 3.3;Tables3-6
+SOURCE CLAIM: The authors acknowledge imperfect historical publication dates and test model vintages on masked or next-token completions for presidents and major events before and after their cutoffs.
+OUR INFERENCE: Use preregistered, unprovided future facts as diagnostic probes with pre-cutoff competence controls; retain exact prompts and raw answers.
+Boundary: Failure to retrieve a future fact does not prove absence of all leakage; a correct completion may be predictable, inferable or already contained in the prompt.
+
+CH-PIPELINE; PDF9,10,11,12; 2.3.2;2.4.2;Equations1-2
+SOURCE CLAIM: The stock application pools firm-specific news headlines in a 4pm-to-4pm US trading-day window, embeds them, predicts next-day CRSP close-to-close returns using ridge cross-sectional regressions, and averages previously estimated monthly models for out-of-sample forecasts.
+OUR INFERENCE: Freeze Chinese ETF headline/body pooling, trading calendar, return interval, learned transforms and model selection separately. Treat the paper pipeline as a comparator design rather than a ready ETF recipe.
+Boundary: Daily US stock cross-sectional decile portfolios cannot be replicated by sorting just one sector ETF and one benchmark.
+
+CH-SCOPE; PDF3,26,28,30; 1;3.4;4
+SOURCE CLAIM: The authors interpret the measured lookahead bias as relatively modest in this stock-return forecasting application and emphasize that its effect is model- and application-specific.
+OUR INFERENCE: Compare temporal evidence and sensitivity for the actual Chinese extraction and forecast task without borrowing an assumed bias size.
+Boundary: Statistically insignificant model-performance differences do not demonstrate equivalence, zero bias, or absence of contamination in another model.
+
+CH-MASK; PDF5; 1
+SOURCE CLAIM: The authors motivate date-restricted pretraining as an alternative to masking, noting that masking can destroy useful information and may fail to remove lookahead bias.
+OUR INFERENCE: Treat name/date masking and evidence-only prompting as optional sensitivity controls, not certificates of historical model knowledge.
+Boundary: A new Harness session, temperature zero or telling the model to act in year t cannot establish a pretrained-weight cutoff.
+
+CH-RESOURCE; PDF6,7,10,11,16; 2.1;2.2;2.4.1;Table1
+SOURCE CLAIM: The described initial models use a 7-billion-token English corpus; ChronoBERT repeats training for roughly 460 billion tokens and ChronoGPT for 71 billion tokens. The reported models have about 149M and 1.55B parameters, respectively.
+OUR INFERENCE: Use the paper to specify an audit and possible future checkpoint comparison; do not assume local pretraining is required for a student prototype.
+Boundary: Published English-model resources and generic benchmarks do not establish Chinese ETF suitability or the full cost of reproducing all experiments.
+
+Remaining: final-version comparison; exact corpus/filter/tokenizer/benchmark and downstream model identifiers; stage-specific date provenance; independent Chinese extraction evaluation; model- and application-specific leakage effects.
+The paper is an English news-embedding stock application, not a Chinese causal-narrative-extraction benchmark. Its use of modern architectures and historical text vintages should be distinguished from a claim that the full software/research design was historically deployable. This distinction is OUR INFERENCE.
+Reported decay plots are not adopted as ETF half-lives; reported portfolio Sharpe ratios are not project performance. No claim of equivalence follows from a nonsignificant test.
+
+{"batch": 34, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["CH-TIME", "CH-VINTAGE", "CH-PROBE", "CH-PIPELINE", "CH-SCOPE", "CH-MASK", "CH-RESOURCE"], "description": "实际重读Chrono v3选择页与Bybee正式10/28；文本估计、模型训练/后训练/选择和结果冻结时点分开。历史复盘/时间约束重建/事前记录不混；探针无万能无泄漏证明，原英文横截面/资源量不搬到两ETF。见历史模型信息与事前预测_v0.2候选.txt。"}

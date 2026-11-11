@@ -1,0 +1,7 @@
+{
+  "material_kind": "synthetic_arithmetic_not_empirical_result",
+  "word_term_attention": 0.1,
+  "document_incidence": 0.5,
+  "edge_structure_distance": 0.6666666666666667,
+  "empty_or_unknown_graph_policy": "NA, not measured as agreement"
+}

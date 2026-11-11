@@ -1,0 +1,101 @@
+{
+  "contract_id": "etf-exposure-outcome-candidate-v0.2",
+  "date": "2026-10-12",
+  "status": "specified_candidate_not_empirically_validated",
+  "enabled": false,
+  "production_schema_changed": false,
+  "claim_class": "OUR INFERENCE",
+  "reviewer": "Codex_per_user_delegation",
+  "source_claim_ids": [
+    "DR-PV",
+    "DR-TARGET",
+    "DR-RISK",
+    "DR-BEHAVIOR",
+    "DR-LIQUIDITY",
+    "DR-SCOPE",
+    "EXP-INDEX",
+    "EXP-HOLDINGS",
+    "EXP-PRODUCT"
+  ],
+  "objects": [
+    "159995.SZ",
+    "510300.SH"
+  ],
+  "distinct_objects": [
+    "index",
+    "fund_NAV",
+    "exchange_price"
+  ],
+  "target_fields": [
+    "target_type",
+    "target_variable",
+    "financial_channel",
+    "direction",
+    "horizon",
+    "condition",
+    "source_speaker",
+    "author_stance",
+    "text_evidence"
+  ],
+  "entity_mapping_fields": [
+    "security_id",
+    "name_as_of",
+    "alias_source",
+    "mapping_class",
+    "business_relation_evidence",
+    "business_relation_available_at",
+    "holding_row_id",
+    "mapping_quality"
+  ],
+  "exposure_fields": [
+    "report_period_end",
+    "disclosure_sent_date",
+    "first_available_at",
+    "available_at_evidence_type",
+    "source_capture_time",
+    "reported_weight",
+    "weight_denominator",
+    "weight_precision",
+    "positive_holding_rounded_zero"
+  ],
+  "mapping_classes": [
+    "direct_named_holding",
+    "indirect_business_link",
+    "sector_context",
+    "unresolved"
+  ],
+  "unknown_benchmark_not_zero": true,
+  "report_weight_not_daily_actual_weight": true,
+  "weight_metric": "sum unique verified directly-associated disclosed rows;datedsnapshot only",
+  "outcome_contract": {
+    "horizon_trading_days": 5,
+    "entry": "next eligible trading day open",
+    "exit": "day5 trading close;entry day counted day1",
+    "gross_target": "Holding-period return for1initialunit,split-adjustedunits andcashdistributions,no automatic dividend reinvestment",
+    "returns_formula": "(end_units_per_initial_unit*raw_exit_price+cash_distribution_per_initial_unit)/raw_entry_price-1",
+    "tradable_price_required": true,
+    "label_overlap_and_time_split_audit": true,
+    "portfolio_fees_cash_returns_and_positions": "Separate simulation ledger;not target-label formula"
+  },
+  "parameter_provenance": "5days/21:00/0or30percent/5,10,20bp are preexistingprojectchoices,not optimal or actualpublishedfees",
+  "missing_implementation_data": [
+    "historicalthenavailableholdings",
+    "510300 comparableexposure",
+    "Chinesebusiness/alias mapping gold",
+    "corporateaction/dividend/calendarfullhistory",
+    "prospective ormatchedsampleoutmodelresults"
+  ],
+  "not_inferred_from_text_or_weight": [
+    "currentportfolio",
+    "causalETFimpact",
+    "riskbeta",
+    "expectedreturn",
+    "calibratedwinrate"
+  ],
+  "source_formula_issue": {
+    "source": "Cochrane2011 PDF20",
+    "status": "needs-verification_for_exact_SDF_formula_use",
+    "scope_excluded": "No reproduction of the covariance equality;qualitativemechanismuseonly",
+    "first_pv_identity_checked": "PDF3 terminalvaluationtermretained"
+  }
+}

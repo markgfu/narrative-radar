@@ -1,0 +1,77 @@
+{
+  "batch_id": "semi-news-development-10-v0.1",
+  "selection_method": "purposive development boundary coverage chosen before model output;not representative or held-out",
+  "date": "2026-10-13",
+  "documents": [
+    {
+      "doc_id": "em:202610093891490972",
+      "reason": "纯行情短讯：涨幅不是情绪或原因",
+      "title": "费城半导体指数开盘上涨1.4%",
+      "body_hash": "a2f7923b0808526bc49ecbc24c1849692d29f5fe8d0bfe874bb2528fb37f3b4d",
+      "body_chars": 28
+    },
+    {
+      "doc_id": "em:202610093891087867",
+      "reason": "AI需求、券商归属、其他ETF、事实与解释",
+      "title": "半导体板块继续盘整，而HBM供给仍紧缺！关注科创半导体设备ETF华泰柏瑞(588710)回调窗口",
+      "body_hash": "69cc169320ec2a0869b80afefcd2504d3b15a29af49108df5e4e291044a67443",
+      "body_chars": 2538
+    },
+    {
+      "doc_id": "em:202610093890406535",
+      "reason": "明确担忧、嵌套归属、多行业、多观点",
+      "title": "标普、纳指两连跌，OpenA利空重挫半导体、存储概念股",
+      "body_hash": "712dfbd7cbbab6f22c3c46ef9dafff8108f77bd8eeb39e9edb195ae03ccf0539",
+      "body_chars": 1504
+    },
+    {
+      "doc_id": "em:202610093891439259",
+      "reason": "行情加营收预测：并列不自动构成因果",
+      "title": "半导体设备ETF易方达（159558）逆势获超2亿份净申购，机构预测A股半导体公司26年营收有望突破1万亿元",
+      "body_hash": "1e5bc5e2f9fdc59cc6d70ab9361266a92103601b43d508f16480af13ef0161a3",
+      "body_chars": 299
+    },
+    {
+      "doc_id": "em:202610103891937482",
+      "reason": "AI条件分支、否定恐慌、估值解释、长文选择性覆盖",
+      "title": "不再“沾边就涨”！AI半导体行情到哪一步了？",
+      "body_hash": "d69d7bbbc9f5bd7a7097501c265d446afa48688731afbda6c692832ee5cae6a2",
+      "body_chars": 3238
+    },
+    {
+      "doc_id": "em:202610093890661857",
+      "reason": "收入预期差与算力采购：条件及可能性",
+      "title": "OpenAI被曝年化收入不及预期，多只美股半导体股集体下挫",
+      "body_hash": "3c35de2d9201d36d4e730565722dc280d71595b4a32a599a1dcec2e6753c7ac5",
+      "body_chars": 1085
+    },
+    {
+      "doc_id": "em:202610073888868736",
+      "reason": "半导体与生物医药并列，乐观评价的目标归属",
+      "title": "港股下挫！半导体、生物科技、科网股集体下跌",
+      "body_hash": "39ae74e78790c86aa2af23bd727801fd5ec2a93976df7d2df3d068aa910959f0",
+      "body_chars": 556
+    },
+    {
+      "doc_id": "em:202610083889834111",
+      "reason": "公司澄清与否定业务事实：不得补盈利机制",
+      "title": "603928“两连板”后急发澄清：半导体光刻胶用酚醛树脂还在送样，尚无收入",
+      "body_hash": "6d8b22b00788b76732909a979ecccc19d20fb4ba07771c579942f25d269ed964",
+      "body_chars": 1128
+    },
+    {
+      "doc_id": "em:202610093890057626",
+      "reason": "做空ETF、恐慌指数名称与真实情绪区分",
+      "title": "美股ETF追踪 | 半导体重挫连累纳指 三倍做空纳指ETF涨超4%",
+      "body_hash": "755a2299a41cc0eebf15942ce9432a393f92041788eb7b1a3302689ff5a9ead3",
+      "body_chars": 1760
+    },
+    {
+      "doc_id": "em:202610103891950295",
+      "reason": "国产化、设备验收、产能提升与预测；诉讼否定",
+      "title": "晶盛机电：预计2026年集成电路与化合物半导体设备及材料收入超40亿元",
+      "body_hash": "55581c78840d89fd7e9c402fb307aafe637a8cf099fb0920978f99ad3ca332e3",
+      "body_chars": 919
+    }
+  ]
+}

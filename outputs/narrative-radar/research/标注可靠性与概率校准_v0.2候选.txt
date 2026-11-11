@@ -1,0 +1,45 @@
+独立标注可靠性与概率校准诊断 v0.2（候选）
+2026-10-12；OUR INFERENCE；enabled=false；没有真实人类gold、模型结果或已结算概率。
+
+原始依据
+Krippendorff2011.1.25作者计算指南10页，本批重读PDF1–6/8–9并视觉核4/5矩阵。KR-STRUCT/MISSING/METRIC/INTERPRET范围接受；它是专门技术指南，不是新增顶刊论文。
+Dimitriadis/Gneiting/Jordan2021 PNAS正式10页正文，本批重读PDF1/3–9并视觉核6分解/8假设。CORP-BINS/EST/BANDS/DECOMP/SCOPE范围接受原方法/条件；SI S3/S5没有取得，完整证明/不确定带具体流程未复现，不推广相关事件区间。
+alpha是独立编码一致性，F1是对特定参考标签的匹配，PAV诊断概率–结果关系，Brier衡量概率质量；互不替代，不作为新的叙事指数或ETF买卖信号。
+
+1. 固定单位/变量再评价标注
+unit_id=(document_version,source_account,target,horizon,condition)先固定，再至少两名独立人类对同单位同变量首轮编码。裁决前记录保留；Codex多次输出只是模型稳定性。自己判断授权文献判断，不创造人类标签。
+逐变量评价，nominal用于叙事/驱动/立场等；多标签可逐已冻标签做binary任务，列每类支持数。开放图/quote边界另用固定匹配规则，不将整幅图编成数字后套alpha；该指南不提供unitizing算法。
+数字类别−1/0/+1不自动支持interval距离；ordinal/interval/ratio各有假设。连续VAD沿已核MAE/相关评价；若另用interval-alpha先定尺度，当前主要实现候选仅nominal。
+missing与有效NONE/undetermined类别分开；不能以提高一致性为由删难例。数学处理缺失不修正选择性缺失或样本总体偏差。
+
+2. Nominal-alpha可实施公式
+m_u为单位u非缺失编码数，n_uc为类别c数量。m_u>=2时，o_ck=sum_u[n_uc*(n_uk−I(c=k))/(m_u−1)]。有序pair双向计数和权重必须保留；单标单位不进coincidences但原记录留档。
+n_c=sum_k o_ck，n=sum_c n_c，d_ck=I(c!=k)。Do=sum_ck(o_ck*d_ck)/n；De=sum_ck(n_c*n_k*d_ck)/(n*(n−1))；alpha=1−Do/De。n为pairable值总量，不是全部raw评分或文档数。
+报告单位数、raw/缺失/pairable评分、unpairable单位、类别边际、Do/De、raw agreement与alpha。指南C为41raw/40pairable，alpha=113/152≈.743，不用41作分母。
+单人/无配对时alpha=NA；De=0（所有可配对值同类）也NA，不给1。指南可靠性解释着重0–1，但公式可为负；项目保留负值，不裁0。没有通用.8阈值或足够样本量保证。
+合成100双标单位仅1个不一致，且唯一PRESENT只由一人给一条记录，可有99%raw agreement但alpha0。这不是本项目观察结果，不意味着所有稀有标签不可靠。alpha高也可能共同理解错误，故独立语义评价仍需另做。
+
+3. 概率–结果记录与分层
+沿LMSR/概率评分契约，每个actor/procedure单独选同命题版本/类型/期限/固定cutoff的一条原始p与有效已结算y。记录原值、事件/族、提交/as_of、模型与resolution版本、void/pending/缺报，不补0.5或No，不以后来的结果回填当时概率。
+不同actor、类型、期限、cutoff分层；重复提交、同事件多个盘不是独立案例。市场报价/人类/模型各自保留，原分类置信度不自动成为未来事件概率。输入有限p in[0,1]、y in{0,1}；n=0给NA；全同结果仍可算代数，不因此宣布检验充分或总体校准。
+
+4. PAV点诊断算法
+原p升序排列，先合并相同p为(unique_p,count,sum_y)，不按结果/界面舍入拆ties。每组为初始block，rate=sum_y/count；顺序扫描，当前前block.rate>后block.rate时合并（sum counts/sum events），向前持续检查直到非递减。
+合并按数量加权，不简单平均两块rate；最后每个原case映射到所在block的rate为p_hat。保存排序、ties、原概率范围、count/events/rate和case映射。相等rate可保留相邻块，但表示同一水平段。
+图横轴原p、纵轴PAV估计CEP，配预测分布/样本量；点/水平段及段间插值按plot_version明示。线性连接仅用于看图，不自动成为可部署重校准器；新p/范围外值的映射需另定。
+非递减是拟合约束，不是数据已经证明真实CEP单调。PNAS一致性理论条件为固定联合总体的simple random sample及非递减真实CEP；离散/连续速率不同。来源/模型/制度变化、相关事件不能直接套保证。没有真实预测对时不画伪校准图。
+
+5. Brier分解与事后/事前
+SX=mean((p_i−y_i)^2)，SC=mean((p_hat_i−y_i)^2)，r=mean(y_i)，SR=mean((r−y_i)^2)=r(1−r)。MCB=SX−SC，DSC=SR−SC，UNC=SR，SX=MCB−DSC+UNC；同样本PAV/Brier下分解精确，MCB/DSC非负。
+原Theorem1性质已读，完整证明在未获SI S5，不称重做证明。用其它任意平滑/校准器不能直接继承全部非负性质。当前做原例/合成算法核，不是模型或真实样本检验。
+r含当前结果，是分解内部事后reference，非历史预测baseline；SC在同批y上拟合，降低评分不是未来预测增益。部署重校准须过去train/calibration拟合、冻结映射、未来test评估，不回填旧预测。
+原Brier作为主分；MCB/DSC/UNC意义不同，不做情绪/叙事温度总分。MCB为0/样本图好看不证明总体校准，不同任务难度和筛选集合不能随意排技能。
+
+6. 不确定带与当前缺口
+consistency band在校准原假设下围绕对角线；confidence band围绕估计CEP，两者问题不同。原重采样/渐近办法假设独立或至少exchangeable案例，细节SI S3未取得。
+两类band均禁用，不把五日重叠、同事件多盘和重复提交当iid，不套普通bootstrap生成伪区间。可画明确描述性的原p/p_hat和数量；具体带算法与依赖方法另核。论文0.01/1000/5000等软件默认不是项目有效性阈值。
+原固定窗口/块均值损失比较是另一对象，不自动认证PAV区间。少量命题命中、选择性void/缺报或强相关案例不能证明总体校准；排除结构/coverage仍报告。
+
+7. 已做核验和后续
+reference_checks.py仅为方法参考，未接生产服务。17检查复算指南A/B/C（2/21、155/224、113/152、41/40），单标/De0/负alpha/99%raw等边界，以及ties/PAV/Brier分解/事后fit；不是实际人类评分、Chinese语义、校准数据或完整sourceproof。
+本批9用途范围接受，累计106；40/172/48/29不增，全候选禁用。D03基础可靠性和D16点图/分解有可复算方法；SI/依赖区间缺口保留。下一步D09传播/信念、D12模型时点、D17研究任务效用及D15搜索/HAC条件，仍按原18方面更新全审计。

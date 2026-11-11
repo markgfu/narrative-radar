@@ -1,0 +1,34 @@
+{
+  "client_date": "2026-10-12",
+  "prior_turn_classification": "progress_verified",
+  "new_citekeys": [
+    "Russell1980",
+    "HaalandEtAl2023"
+  ],
+  "new_claim_ids": [
+    "AFF-DIM",
+    "AFF-MEAS",
+    "AFF-STYLE",
+    "INFO-BENCH",
+    "INFO-MULTI",
+    "INFO-CONTROL",
+    "INFO-CONFOUND",
+    "INFO-POWER"
+  ],
+  "new_candidates": [
+    "C_TEXT_EXPRESSED_AFFECT",
+    "C_RESEARCH_TASK_EVALUATION"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "metrics_enabled": false,
+  "participant_study_run": false,
+  "emotion_model_run": false,
+  "remaining": [
+    "Text emotion perspective fulltext andChinese labels",
+    "Haaland2023final-version comparison",
+    "Actual task gold/efficiency/financial validity",
+    "Dependent forecast evaluation andcalibration uncertainty",
+    "Human review andformal appendices"
+  ]
+}

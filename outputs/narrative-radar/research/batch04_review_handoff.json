@@ -1,0 +1,35 @@
+{
+  "client_date": "2026-10-12",
+  "prior_turn_classification": "progress_verified_in_current_files",
+  "gate": "waiting-review",
+  "new_citekeys": [
+    "EliazSpieglerMedia2026",
+    "LanEtAl2025"
+  ],
+  "new_claim_ids": [
+    "MS-CHANNELS",
+    "MS-OBJECTIVE",
+    "MS-EXTERNALITY",
+    "MS-COMPETITION",
+    "FC-TARGET",
+    "FC-ANNOTATION",
+    "FC-OUTPUT",
+    "FC-DATAREPORT",
+    "FC-EVAL"
+  ],
+  "new_candidates": [
+    "C_SOURCE_FACT_FRAME_COMPARE",
+    "C_TARGET_FIN_TONE"
+  ],
+  "external_data_checked": true,
+  "dataset_used_as_gold": false,
+  "metrics_enabled": false,
+  "goal_status": "active",
+  "remaining": [
+    "Both new final PDF comparisons",
+    "FinChina original source times and label mapping",
+    "All psychological emotion and social sample validation",
+    "BybeeIA3 and AndreAppendixE",
+    "Fact verification archive, probability mechanism and local evaluation sources"
+  ]
+}

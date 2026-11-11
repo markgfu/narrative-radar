@@ -1,0 +1,49 @@
+{
+  "client_date": "2026-10-12",
+  "new_citekeys": [
+    "SauriPustejovsky2008",
+    "MohammadEtAl2016",
+    "EmoBank2017"
+  ],
+  "new_claim_ids": [
+    "FB-SOURCE",
+    "FB-MODAL",
+    "FB-LAYERS",
+    "FB-VALID",
+    "ST-TARGET",
+    "ST-NONE",
+    "ST-SAMPLE",
+    "ST-EVAL",
+    "EM-PERSPECTIVE",
+    "EM-ANNOTATE",
+    "EM-EVAL",
+    "EM-MAPPING"
+  ],
+  "new_candidate_ids": [
+    "C_SOURCE_COMMITMENT"
+  ],
+  "extended_candidate_ids": [
+    "C_TEXT_EXPRESSED_AFFECT"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "model_run": false,
+  "real_forecasts": false,
+  "visual_pages": [
+    {
+      "citekey": "EmoBank2017",
+      "pdf_page": 4
+    },
+    {
+      "citekey": "SauriPustejovsky2008",
+      "pdf_page": 4
+    },
+    {
+      "citekey": "MohammadEtAl2016",
+      "pdf_page": 5
+    }
+  ],
+  "journal_FactBank2009_fulltext_received": false
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "sector-news-design-draft-v1",
+  "created_date": "2026-10-19",
+  "status": "design_only_not_loaded_by_runtime",
+  "enabled": false,
+  "execution": "manual_only_after_implementation_and_validation",
+  "research_denominator_eligible": false,
+  "defaults": {
+    "bootstrap_lookback_days": 30,
+    "news_overlap_days": 7,
+    "cutoff_policy": "per_task_verified_completion_not_global_advance_on_partial_failure",
+    "unknown_counts": null,
+    "preserve_all_candidates_and_failures": true,
+    "document_dedup": ["source_identity", "canonical_url", "body_sha256", "immutable_version"],
+    "event_merge": "separate_from_article_dedup_keep_stages_corrections_and_review_evidence",
+    "source_identity_policy": "original_publisher_and_republisher_separate",
+    "company_terms_policy": "dated_disclosed_names_with_source_not_only_top3_not_verified_economic_exposure",
+    "source_selection": "explicit_versioned_registry_ids_no_execution_from_display_URL_or_tags",
+    "unimplemented_source_state": "candidate_requires_adapter_and_access_verification"
+  },
+  "sectors": [
+    {
+      "sector_id": "semiconductor",
+      "label": "半导体",
+      "profile_version": 1,
+      "ETF_candidates": ["159995.SZ"],
+      "ETF_binding_policy": "verify_saved_tracking_index_and_disclosed_holdings_when_freezing_plan",
+      "theme_terms": ["半导体", "芯片", "集成电路"],
+      "industry_terms": ["芯片设计", "晶圆制造", "半导体设备", "半导体材料", "先进封装"],
+      "event_terms": ["产能", "订单", "业绩", "资本开支", "政策", "出口限制", "产品进展"],
+      "existing_adapter_source_candidates": ["media-csb", "media-ssb", "media-stcn", "media-zqrb"],
+      "additional_source_categories": ["official_disclosures", "industry_originals", "company_originals", "overseas_originals"],
+      "collection_status": "not_executed_by_this_design"
+    },
+    {
+      "sector_id": "low_altitude",
+      "label": "低空经济",
+      "profile_version": 1,
+      "ETF_candidates": [],
+      "ETF_binding_policy": "pending_actual_user_watchlist_index_and_holdings_check_no_invented_ticker",
+      "theme_terms": ["低空经济", "通用航空", "无人机", "eVTOL", "垂直起降"],
+      "industry_terms": ["整机", "飞行服务", "起降设施", "低空空域", "动力", "通信导航", "气象保障"],
+      "event_terms": ["适航", "生产许可", "运行批准", "订单", "交付", "招投标", "商业运行", "融资"],
+      "source_import": {
+        "origin": "local_lowalt_newsroom/data/source_registry.xlsx",
+        "snapshot_date": "2026-10-19",
+        "source_registry_version": "1.11",
+        "workbook_sha256": "fc75587a08cbf476aeda5ca7921dbf8202a8c7dd0e1802cadd88d885bda87ce7",
+        "import_status": "planned_only_no_rows_imported",
+        "default_state": "candidate_not_enabled",
+        "preserve_original_ID_and_access_limits": true
+      },
+      "collection_status": "not_executed_by_this_design"
+    }
+  ]
+}

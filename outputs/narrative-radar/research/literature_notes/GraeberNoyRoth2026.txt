@@ -1,0 +1,44 @@
+Transmission of Reliable and Unreliable Information：待审原文方法笔记
+GraeberNoyRoth2026；DOI10.1093/qje/qjag037
+Quarterly Journal of Economics,qjag037;online25July2026;corrected/typeset12August2026；作者网站仍Accepted标签，正式publishermetadata已经online；不据旧homepage更新发表状态。
+实际版本：AuthorJuly10,2026manuscript101pages including online appendix;not final typesetPDF；旧题名Lost in Transmission
+PDF：work/literature/goal_batch14/GraeberNoyRoth2026_author.pdf；SHA256：9070fefa83f2c60ff20734f2d0444a5ad3dbf5e4d9084c3084cb55dc52608342
+已读方法页：[1, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 23, 24, 25, 26, 27, 29, 30, 32, 33, 34, 35, 36]；A只限已核段落，waiting-review，human_accepted=false。
+
+SOURCE CLAIM TR-LEVEL，PDF[9, 10, 11, 12]/2.1–2.2：Prediction level and reliability are distinct:reliability pertains to signal structure,not the forecast states second moment. Message beliefs about level/reliability differ from listeners state beliefs and belief movements.
+OUR INFERENCE：Store forecast target/direction/horizon and expressed sourceconfidence/evidence/competence separately;do not infer subjective beliefs from text alone.
+不能推出：Linguisticcertainty/source credentials are expressed indicators,not verified reliability;missing markers not proof of neutral reliability,unknown state variance or risk appetite.
+
+SOURCE CLAIM TR-DESIGN，PDF[7, 8, 10, 11, 12, 13]/2 Experimental Design：Transmitters hear cross-randomized qualitative messages and relay them;listeners are randomized to original or corresponding transmitted recordings. Priors/posteriors and message beliefs are elicited;incentives and sampling/filter rules are specified.
+OUR INFERENCE：If user research is later authorized,compare matched original/agent-summary information with frozen material and independent assessments rather than assuming summary quality.
+不能推出：Authentic experimentally crossed forecasts,actor recordings,and transmission incentives are not actual investor conversation or ETFreturns;baseline540/1510and filtering choices not projectminimums.
+
+SOURCE CLAIM TR-CODING，PDF[13, 14]/3.1 Transcript Analysis;Figure1：Human coders andGPT-4 mark whether level/reliability information is mentioned,using a broad reliability definition. The authors emphasize that presence coding does not conclusively measure information content loss.
+OUR INFERENCE：Use evidence-based qualifier retention cards for known source/relay pairs and report disagreement/unknown;validate semantic preservation.
+不能推出：Conditional human/LLM agreement percentages are not overall accuracy orDeepSeekperformance;one retained marker does not establish faithful transmitted uncertainty or listener understanding.
+
+SOURCE CLAIM TR-LOSS，PDF[15, 16, 17, 18]/3.2 Message Beliefs;Eq1;3.3 State Beliefs：The original/transmitted interaction in message-belief regressions yields sensitivity change−100β3/β1,with two-way clustering at recording/listener. Transmission compresses distinctions;state belief updating is jointly affected by level and reliability.
+OUR INFERENCE：Keep descriptive text-pair retention apart from actual listener sensitivity loss;retain the regression estimand and assumptions if an experiment is performed.
+不能推出：The slope ratio is not a share of deleted words or text similarity;no individual adoption probability or Chinese-platform90%loss inferred;β1=0makes ratio undefined.
+
+SOURCE CLAIM TR-CUE，PDF[23, 24, 25, 26, 27]/4.3.1–4.3.2：Cue-based retrieval provides a mechanism;reliability cues improve faithful transmission in experiments. Highly salient reminders can improve reliability transmission while crowding out level information. Retrieval interference is discussed but set aside rather than directly tested.
+OUR INFERENCE：Show source/uncertainty/conditions alongside the substantive forecast and evaluate both information dimensions under a balanced task.
+不能推出：More caveats not guaranteed to improve every decision or informationdimension;do not claim source-memory interference proved or reminders fix objective misinformation.
+
+SOURCE CLAIM TR-FIELD，PDF[29, 30]/4.3.3 Observational Evidence：Economic TV news and British National Corpus questions/answers provide suggestive cue/transmission associations;the authors state alternative interpretations and omitted-factor limits. Newspaper uncertainty is a benchmark in this analysis.
+OUR INFERENCE：Separate descriptive platform patterns from experimental causal evidence and save source lineage/selection before comparing uncertainty expressions.
+不能推出：Benchmark is not literal ground truth of all uncertainty;adjacent question-answer correlation or news lead-lag does not identify causal network diffusion/adoption.
+
+SOURCE CLAIM TR-INVEST，PDF[32, 33]/5.1.1 Financial Investing Experiment：A preregistered financial allocation task ties payoffs to upcoming earnings relative to consensus and examines certainty transmission;welfare back-of-envelope estimates rely on homogeneousCRRA and other assumptions.
+OUR INFERENCE：Treat research/task comprehension,stated beliefs,real-stake allocation and netETFreturns as separate outcomes.
+不能推出：No experiment surplus estimate orrelative-consensus assetpayoff transferred asETFalpha,portfolio advice or proven agentwelfare;author warns of assumption sensitivity.
+
+SOURCE CLAIM TR-SCOPE，PDF[34, 35, 36]/5.2;6;Table2：Robustness studies vary sharing choice,quantitative scripts and incentives;Table2 distinguishes transcript presence and sensitivityloss. The paper flags limits from longer delays,multiple transmission stages and real-world strategic incentives.
+OUR INFERENCE：Do not project one-hop spoken results into an entire social network;observe actual route/stage/delay or label it unknown.
+不能推出：A declining transmission count does not itself identify reliabilityloss/memory/contagion;long-run multihop/platformdynamics need additional evidence,not imported coefficients.
+
+needs-verification：Author manuscript and formal metadata separated;final version equivalence not verified；Spoken US experiments and observational Englishcorpora not Chinese social-platform causal diffusion；Interference/source-monitoring channel discussed but not directly tested here；No source/qualifier extraction or actual information-transmission model run in project
+
+{"batch": 33, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["TR-LEVEL", "TR-DESIGN", "TR-CODING", "TR-LOSS", "TR-SCOPE"], "description": "原消息/转述文本保留与听众敏感度、叙事随机分配与点预期/次日表达、主观驱动持续参数分开；9用途按原页自主复核。Andre Table6正文997 vs表977处理未核，不搬样本数/截断或IV条件；QJE为July10作者稿而非最终排版。见叙事转述与预期持续实验_v0.2候选.txt。"}
+
+{"batch": 35, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["TR-CUE", "TR-FIELD", "TR-INVEST"], "description": "JEL选择页与QJE提示/观察/投资任务原页实际重读；研究正确性/用时/信心/预测/收益分开。纠正INFO-POWER：700/组为作者基于80%/.15SD的最低建议，不只是随意例子；项目自行计算功效，不搬原样本。提示可靠性可牺牲level，观察关联/CRRA福利不当本项目效果。见叙事研究任务效果与实验控制_v0.2候选.txt。"}

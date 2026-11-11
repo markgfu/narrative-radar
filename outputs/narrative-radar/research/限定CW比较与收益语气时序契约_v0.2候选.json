@@ -1,0 +1,57 @@
+{
+  "contract_id": "qualified-CW-tone-market-timing-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "CW-NEST",
+    "CW-ADJUST",
+    "CW-DEPEND",
+    "CW-LIMIT",
+    "TM-PREDICT",
+    "VOR-A-OOS"
+  ],
+  "CW": {
+    "source_context": "strictnestedlinearleast-squares;availablepre-outcomeX;directmultistep",
+    "raw": "(y-f1)^2-(y-f2)^2",
+    "adjustment": "(f1-f2)^2",
+    "adjusted": "raw+adjustment",
+    "identity": "-2*(y-f1)*(f1-f2)",
+    "raw_adjusted_and_pseudomspe_separate": true,
+    "population_nestednull_vsactualprocedure_equal_loss_separate": true,
+    "normal_critical_values_approximate_not_universal": true,
+    "fixedR_center_not_assumed_zero": true,
+    "fitconditions_notverified_default_regularized": "not_applicable",
+    "variancezero_or_unknown": "NA/not_executable",
+    "not_searchcorrection_or_properscore": true
+  },
+  "primary_protocol": {
+    "original_regularized_and5daytarget_preserved": true,
+    "GW_ZTaverageprocedurecomparison_kept": true,
+    "no_OLS_substitution_for_CW": true,
+    "separate_version_if_later_eligible_CW": true
+  },
+  "media_timing": {
+    "production_clientavailability_reprint_capture_separate": true,
+    "tone_to_return_and_return_to_tone_separate": true,
+    "returns_volume_volatility_distinct": true,
+    "lag5_NW5_not_copied_default": true,
+    "leadlag_not_intervention": true,
+    "same_day_pretext_market_change_not_forecast": true
+  },
+  "economic_evaluation": {
+    "BybeeexpandingUSmonthly_not_current_boundedmemory": true,
+    "rawloss_CWstat_netreturn_separate": true,
+    "Maxloss_lowest_period_return_not_MDD": true,
+    "Bybeetrailfullsample_normalization_exactimplementation": "needs_verification",
+    "no_copied_performance_or_positions": true
+  },
+  "actual_source_versions": [
+    "ClarkWest2007_NBER200608",
+    "Tetlock2007_JF_UTS_final",
+    "BybeeEtAl2024_VOR2024"
+  ],
+  "actual_loss_panel_rows": 0,
+  "actual_CW_statistics_or_pvalues": 0,
+  "real_model_calls": 0
+}

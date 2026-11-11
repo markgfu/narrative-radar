@@ -1,0 +1,146 @@
+{
+  "date": "2026-10-12",
+  "batch": 22,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "CN-SIM",
+    "CN-TIME",
+    "CN-RISK",
+    "CN-FOLK",
+    "ES-GRAPH",
+    "ES-FIT",
+    "ES-HOPE",
+    "ES-EQUIL",
+    "ES-CORRECTION",
+    "VOR-G-DISTANCE",
+    "B2-G-DIST"
+  ],
+  "passages": [
+    {
+      "claim_id": "CN-SIM",
+      "source_version_id": "GoetzmannKimShiller2024_local_snapshot",
+      "sha256": "c80ab4b12c279d7143e99c577319f0f4e74e53c7d49abfe98c5310848d10ea93",
+      "pdf_pages": [
+        15,
+        16
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "CN-TIME",
+      "source_version_id": "GoetzmannKimShiller2024_local_snapshot",
+      "sha256": "c80ab4b12c279d7143e99c577319f0f4e74e53c7d49abfe98c5310848d10ea93",
+      "pdf_pages": [
+        27,
+        28,
+        57,
+        58
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "CN-RISK",
+      "source_version_id": "GoetzmannKimShiller2024_local_snapshot",
+      "sha256": "c80ab4b12c279d7143e99c577319f0f4e74e53c7d49abfe98c5310848d10ea93",
+      "pdf_pages": [
+        20,
+        21,
+        24
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "CN-FOLK",
+      "source_version_id": "GoetzmannKimShiller2024_local_snapshot",
+      "sha256": "c80ab4b12c279d7143e99c577319f0f4e74e53c7d49abfe98c5310848d10ea93",
+      "pdf_pages": [
+        31,
+        32
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "ES-GRAPH",
+      "source_version_id": "EliazSpiegler2020_AER_UCL",
+      "sha256": "0b6312a8d57b69c80a7aea04a36dee052f2bec350aff96d4d72de87fe8b8555a",
+      "pdf_pages": [
+        2,
+        3,
+        9
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "ES-FIT",
+      "source_version_id": "EliazSpiegler2020_AER_UCL",
+      "sha256": "0b6312a8d57b69c80a7aea04a36dee052f2bec350aff96d4d72de87fe8b8555a",
+      "pdf_pages": [
+        9,
+        10
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "ES-HOPE",
+      "source_version_id": "EliazSpiegler2020_AER_UCL",
+      "sha256": "0b6312a8d57b69c80a7aea04a36dee052f2bec350aff96d4d72de87fe8b8555a",
+      "pdf_pages": [
+        3,
+        10,
+        12
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "ES-EQUIL",
+      "source_version_id": "EliazSpiegler2020_AER_UCL",
+      "sha256": "0b6312a8d57b69c80a7aea04a36dee052f2bec350aff96d4d72de87fe8b8555a",
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "ES-CORRECTION",
+      "source_version_id": "EliazSpiegler2020_Claim2Correction20220609",
+      "sha256": "aaea1b0c3caf36d99d43c10c0b5c1e345dcbc5225b45d2282fdcfa05ab1371fa",
+      "pdf_pages": [
+        1
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "VOR-G-DISTANCE",
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "pdf_pages": [
+        15,
+        16
+      ],
+      "scope": "statedoriginaluseonly"
+    },
+    {
+      "claim_id": "B2-G-DIST",
+      "source_version_id": "AndreEtAl2026_author20250317",
+      "sha256": "e462c4bd2c0a896e0be243a6d6abaec240395290fe7b492b592d38fcb2ea4335",
+      "pdf_pages": [
+        17,
+        80,
+        81
+      ],
+      "scope": "statedoriginaluseonly"
+    }
+  ],
+  "actual_visual_method_pages": [
+    "Crash16",
+    "AER9",
+    "AER12",
+    "Andre_author80"
+  ],
+  "full_proof_or_empirical_replication_claimed": false,
+  "version_boundary": "Author2025 average-linkage program is a valid marked working-version source;formal2026 equivalence still pending",
+  "real_extracted_pairs_or_models": 0
+}

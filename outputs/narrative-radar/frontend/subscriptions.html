@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的订阅 · 叙事雷达</title>
+<style>
+:root{color-scheme:light;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:#18302d;background:#f4f6f3}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:36px auto;padding:0 24px}h1{font-size:30px;margin:8px 0}h2{font-size:20px;margin:0 0 16px}p{margin:8px 0 20px;color:#536661}.eyebrow{color:#30796b;font-weight:700}section{background:#fff;border:1px solid #dae5de;border-radius:14px;padding:24px;margin-top:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:block;color:#3a524d}input,select{width:100%;padding:10px;border:1px solid #bdcec5;border-radius:7px;font:inherit;background:white}input[type=checkbox]{width:auto}button{padding:9px 16px;border-radius:7px;border:1px solid #acc4b8;background:#fff;color:#244b41;cursor:pointer;font:inherit}button.primary{background:#205e4e;color:white;border-color:#205e4e}button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.check{margin-top:12px}#status{min-height:28px;color:#285f4b}.source{border-top:1px solid #e3eae5;padding:18px 0}.source:first-child{border:0}.source b{font-size:18px}.meta{font-size:14px;color:#64756e}.badge{display:inline-block;background:#eef4ef;padding:1px 8px;margin-left:8px;border-radius:6px;font-size:13px}pre{white-space:pre-wrap;word-break:break-word;line-height:1.9;font:15px/1.9 system-ui,sans-serif}footer{color:#6b7b72;margin:28px 0;font-size:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:0 14px}section{padding:18px}}
+</style>
+<main>
+<div class="eyebrow">叙事雷达 / 我的订阅</div><h1>从你关心的信源开始</h1>
+<p>把博客、播客和 newsletter 放在一起。查看订阅更新，整理成个人日报或周报，再将核验后的原文用于叙事研究。</p>
+<section><h2>添加信源</h2><form id="add"><div class="grid">
+<label>信源名称<input id="name" maxlength="120" required placeholder="例如：我订阅的行业博客"></label>
+<label>类型<select id="kind"><option value="blog">博客</option><option value="podcast">播客</option><option value="newsletter">Newsletter</option><option value="wechat">公众号（已生成的 RSS）</option><option value="other">其他 RSS 信源</option></select></label>
+<label>RSS / Atom 链接<input id="url" type="url" required placeholder="https://…/feed.xml"></label>
+<label>关心的主题<input id="tags" placeholder="半导体，ETF，宏观"></label></div>
+<label class="check"><input id="import-only" type="checkbox"> 只导入 RSS 文件（适用于本机 WeRSS 导出，暂不联网读取）</label>
+<label class="check"><input id="use-brief" type="checkbox" checked> 用于我的日报 / 周报</label>
+<label class="check"><input id="use-narrative" type="checkbox" checked> 保留为叙事分析的候选来源</label>
+<div class="actions"><button class="primary" type="submit">添加订阅</button><span class="meta">使用公网 HTTPS RSS / Atom；公众号须先由独立服务生成 RSS。本机 HTTP 服务直连尚未接通。</span></div></form>
+</section>
+<section><h2>我的信源</h2><div id="sources">正在读取…</div><div role="status" id="status" aria-live="polite"></div></section>
+<section><h2>我的简报</h2><p>默认整理订阅基线后新发布、在本期首次收录的内容；首次历史导入、旧文补录和修订不自动算作新增更新。保留发表时间、原文链接和信源状态。</p>
+<div class="actions"><button id="daily" class="primary">生成日报</button><button id="weekly">生成周报</button><button id="download" disabled>下载简报</button></div>
+<pre id="brief">尚未生成。先添加并读取你关心的信源。</pre></section>
+<footer>播客目前读取节目介绍，不下载音频；RSS 摘要与未核验全文会单独标明。个人订阅内容保存在本机。本页由你手动读取与生成，尚未定时运行。</footer>
+</main>
+<script>
+const csrf='__CSRF__', $=id=>document.getElementById(id);let busy=false,briefText='';
+const kindNames={blog:'博客',podcast:'播客',newsletter:'Newsletter',wechat:'公众号 RSS',other:'其他 RSS'};
+function readSummary(r){if(r?.status&&r.status!=='ok')return '读取未完成，新增更新与覆盖未知。';const c=r?.update_counts;if(!c||!Number.isSafeInteger(c.new_publication))return '订阅文字已保存，收录与新增更新分别记录。';const parts=['历史内容 '+c.baseline_history+' 条','新增更新 '+c.new_publication+' 条'];for(const [key,label] of [['historical_backfill','补录旧内容'],['revised_existing_item','已有内容修订'],['publication_time_unknown','发表时间待核'],['publication_time_future','未来发表时间待核'],['unclassified_legacy','历史分类待核']])if(Number.isSafeInteger(c[key])&&c[key]>0)parts.push(label+' '+c[key]+' 条');return (r.baseline_created?'首次基线已建立；':'本次读取完成；')+parts.join('，')+'。';}
+async function api(path,args){const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Subscription-CSRF':csrf},body:JSON.stringify(args)});const value=await response.json();if(!response.ok)throw new Error(value.error);return value;}
+function element(tag,text,parent,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;if(parent)parent.append(n);return n;}
+async function load(){const r=await fetch('/api/state');if(!r.ok)throw new Error('无法读取本机订阅');const state=await r.json();$('sources').replaceChildren();if(!state.sources.length)element('p','还没有信源。先添加一个你已经订阅的 RSS 链接。',$('sources'));
+for(const s of state.sources){const row=element('div','',$('sources'),'source');element('b',s.name,row);element('span',kindNames[s.kind],row,'badge');element('div',s.host+' · '+(s.tags.join(' / ')||'未设置主题'),row,'meta');
+const status=s.last_read?(s.last_read.status==='ok'?'最近读取成功：'+s.last_read.parsed_rows+'条订阅条目':'最近读取未成功，内容覆盖未知'):'尚未读取';element('div',(s.active?'已启用':'已暂停')+' · '+status,row,'meta');element('div','用途：'+[s.use_brief?'个人简报':'',s.use_narrative?'叙事候选（尚未分析）':''].filter(Boolean).join('、'),row,'meta');
+const actions=element('div','',row,'actions');const read=element('button','读取更新',actions);read.disabled=!s.active||s.acquisition_mode==='xml_import_only';read.onclick=()=>run(async()=>{const r=await api('/api/refresh',{source_id:s.source_id});$('status').textContent=readSummary(r)+'全文和叙事尚未核验。';await load();});
+const imported=element('button','导入订阅 XML',actions);imported.disabled=!s.active;const file=document.createElement('input');file.type='file';file.accept='.xml,.rss,.atom';file.hidden=true;row.append(file);imported.onclick=()=>file.click();file.onchange=()=>run(async()=>{const f=file.files[0];if(!f)return;if(f.size>2000000)throw new Error('文件超过2MB');const bytes=new Uint8Array(await f.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));const r=await api('/api/import',{source_id:s.source_id,xml_base64:btoa(binary)});$('status').textContent=readSummary(r);await load();});
+const pause=element('button',s.active?'暂停':'恢复',actions);pause.onclick=()=>run(async()=>{await api('/api/pause',{source_id:s.source_id,paused:s.active});await load();$('status').textContent=s.active?'已暂停后续读取，已有内容保留。':'已恢复，可手动读取。';});}}
+async function run(work){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);$('status').textContent='正在处理…';try{await work();}catch(e){$('status').textContent=e.message;}finally{busy=false;await load().catch(()=>{});$('add').querySelector('button').disabled=false;$('daily').disabled=false;$('weekly').disabled=false;$('download').disabled=!briefText;}}
+$('import-only').onchange=()=>{$('url').required=!$('import-only').checked;$('url').disabled=$('import-only').checked;};
+$('add').onsubmit=e=>{e.preventDefault();run(async()=>{await api('/api/add',{name:$('name').value,kind:$('kind').value,url:$('import-only').checked?null:$('url').value,tags:$('tags').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),use_brief:$('use-brief').checked,use_narrative:$('use-narrative').checked});$('url').value='';$('status').textContent=$('import-only').checked?'信源已添加。点击“导入订阅XML”选择文件。':'订阅已添加。首次读取保存历史库，之后新发布才计为更新。';await load();});};
+for(const cadence of ['daily','weekly'])$(cadence).onclick=()=>run(async()=>{const r=await api('/api/digest',{cadence});briefText=r.text;$('brief').textContent=briefText;$('status').textContent='简报已生成，当前为原文摘录版。';});
+$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([briefText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='我的订阅简报.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+load().catch(e=>$('status').textContent=e.message);
+</script></html>

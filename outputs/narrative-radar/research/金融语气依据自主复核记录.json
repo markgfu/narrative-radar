@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-12",
+  "batch": 25,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "LM-DOMAIN",
+    "LM-CATEGORIES",
+    "LM-MEASURE",
+    "LM-NEGATION",
+    "LM-NOPRED",
+    "TM-CONSTRUCT",
+    "TM-MEASURE",
+    "TM-TIME",
+    "TM-ECONOMIC"
+  ],
+  "passages": [
+    {
+      "claim_id": "LM-DOMAIN",
+      "source_version_id": "LoughranMcDonald2011_JOF_UTS",
+      "sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+      "pdf_pages": [
+        2,
+        3,
+        10,
+        27,
+        28
+      ]
+    },
+    {
+      "claim_id": "LM-CATEGORIES",
+      "source_version_id": "LoughranMcDonald2011_JOF_UTS",
+      "sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+      "pdf_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "claim_id": "LM-MEASURE",
+      "source_version_id": "LoughranMcDonald2011_JOF_UTS",
+      "sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+      "pdf_pages": [
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "claim_id": "LM-NEGATION",
+      "source_version_id": "LoughranMcDonald2011_JOF_UTS",
+      "sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+      "pdf_pages": [
+        10
+      ]
+    },
+    {
+      "claim_id": "LM-NOPRED",
+      "source_version_id": "LoughranMcDonald2011_JOF_UTS",
+      "sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+      "pdf_pages": [
+        3,
+        21,
+        28
+      ]
+    },
+    {
+      "claim_id": "TM-CONSTRUCT",
+      "source_version_id": "Tetlock2007_JF_UTS_final",
+      "sha256": "299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2",
+      "pdf_pages": [
+        1,
+        4,
+        28
+      ]
+    },
+    {
+      "claim_id": "TM-MEASURE",
+      "source_version_id": "Tetlock2007_JF_UTS_final",
+      "sha256": "299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2",
+      "pdf_pages": [
+        6,
+        7,
+        9,
+        29
+      ]
+    },
+    {
+      "claim_id": "TM-TIME",
+      "source_version_id": "Tetlock2007_JF_UTS_final",
+      "sha256": "299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2",
+      "pdf_pages": [
+        7,
+        9,
+        17
+      ]
+    },
+    {
+      "claim_id": "TM-ECONOMIC",
+      "source_version_id": "Tetlock2007_JF_UTS_final",
+      "sha256": "299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2",
+      "pdf_pages": [
+        25,
+        26,
+        28,
+        29
+      ]
+    }
+  ],
+  "actual_reread_pages": {
+    "LoughranMcDonald2011": [
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12,
+      21,
+      27,
+      28
+    ],
+    "Tetlock2007": [
+      1,
+      4,
+      6,
+      7,
+      9,
+      17,
+      25,
+      26,
+      28,
+      29
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch25/LM_p8.png",
+    "work/literature/goal_batch25/Tetlock_p6.png",
+    "work/literature/goal_batch25/Tetlock_p7.png"
+  ],
+  "unresolved_exact_details": [
+    "LM a_j precise parsing operation",
+    "Tetlock covariance/correlation scaling"
+  ],
+  "models_called": 0,
+  "human_gold_created": 0
+}

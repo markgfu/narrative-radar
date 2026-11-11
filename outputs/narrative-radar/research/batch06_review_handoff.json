@@ -1,0 +1,32 @@
+{
+  "client_date": "2026-10-12",
+  "prior_turn_classification": "progress_verified",
+  "new_citekey": "RuthsPfeffer2014",
+  "updated_citekey": "AndreEtAl2026",
+  "new_claim_ids": [
+    "EXP-NARRATIVE",
+    "EXP-UPDATING",
+    "EXP-BOUNDARY",
+    "EXP-PERSISTENCE",
+    "SOC-POPULATION",
+    "SOC-ACCESS",
+    "SOC-BEHAVIOR",
+    "SOC-COMPARISON"
+  ],
+  "new_candidates": [
+    "C_NARRATIVE_INFORMATION_EXPERIMENT",
+    "C_SOCIAL_SAMPLE_AUDIT"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "participant_study_run": false,
+  "new_social_data_collected": false,
+  "metrics_enabled": false,
+  "remaining": [
+    "Psychological emotions not yet theoretically/locally validated",
+    "Social inclusion probabilities and sampling sources actual audit incomplete",
+    "Experiment materials/power/attrition/consent design only proposed",
+    "User efficiency andETF incremental accuracy absent",
+    "Formal appendices and DOI metadata discrepancy unresolved"
+  ]
+}

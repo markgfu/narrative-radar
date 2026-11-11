@@ -1,0 +1,205 @@
+原18方面/29候选/R1–R7理论方法交接终审 v1.0
+2026-10-12；已完成末次范围/方法核对：原项目的理论方法准备与开发交接成立；不认证实证效果或未读精确变体。
+依据：理论方法与开发交接手册v1.0 + 统一方法交接索引v1.0。范围接受笔记175，整篇接受/人审/中文gold/模型/实际效果0。
+判据为实际源用途与构念/单位/算法/条件的交接，不从归档检查数推学术有效。
+
+D01 叙事定义与行为机制；手册H01,H04
+因果account作为操作定义子集；先验模型、个案形式和理论选择分开；不从本体标签预设作者原文解释。
+原文用途：FS-DEF,VOR-G-REPRESENTATION,ES-GRAPH,B2-CMN-UNIT,MM-FRAME,MM-BOUND,FS-OPT,FS-REF,OT-CONSTRUCT,ES-HOPE,ES-EQUIL,VOR-G-DISTANCE,TD-FEATURE,TD-MODEL,MEM-FORM,MEM-CUE,MEM-DESIGN,MEM-RECALL,MEM-MECHANISM,MEM-BOUND
+
+D02 ETF关联与经济暴露；手册H03,H09
+当时可得官方/业务关系与目标渠道分离；权重/数据层/5日总回报及宽基背景口径具化，未使用待核协方差式。
+原文用途：DR-PV,DR-TARGET,EXP-HOLDINGS,INV-ELICIT,INV-DIFF,INV-IDENTIFY,INV-AVERAGE,DR-RISK,DR-BEHAVIOR,DR-LIQUIDITY,DR-SCOPE,EXP-INDEX,EXP-PRODUCT,MM-FRAME,MM-FEATURE,MM-CODING,MM-RISK,MM-LLM,MM-BOUND
+
+D03 因果关系和短链抽取；手册H04,H07
+原span、显式/文本隐含、来源/条件/单位与独立验证/alpha明确；不外部常识补边或合成gold。
+原文用途：VOR-G-REPRESENTATION,TD-PIPELINE,OT-CODEBOOK,KR-STRUCT,KR-MISSING,KR-METRIC,B2-CMN-UNIT,MM-FRAME,MM-CODING,MM-FEATURE,MM-RISK,MM-LLM,MM-BOUND,KR-INTERPRET,OT-CONSTRUCT,FS-REF,OT-HUMAN,OT-ICR,OT-LLM,OT-REPRO,OT-METHOD,TD-AUDIT,TD-INFERENCE,DR-PV,DR-TARGET,DR-RISK,DR-BEHAVIOR,B2-G-REP,VOR-G-CODING
+
+D04 说话者归属与作者立场；手册H04,H09
+嵌套说话者、事件承诺、目标立场与命题认可分别编码，unknown保留；中文认可标签明确扩展。
+原文用途：FB-SOURCE,FB-MODAL,ST-TARGET,TR-LEVEL,TR-CODING,KR-INTERPRET,FB-LAYERS,FB-VALID,ST-NONE,ST-SAMPLE,ST-EVAL,OT-HUMAN,OT-LLM,TR-DESIGN,TR-LOSS,TR-CUE,TR-FIELD,TR-SCOPE,ME-EFFECTS,ME-DATA
+
+D05 经济方向和驱动分解S；手册H06
+BIS方向主机制→项目5粗叶、唯一slot/±5N/unknown/父叶去重已给公式与边界。
+原文用途：B2-S-DIR,B2-S-AGG,DR-TARGET,B15-S-SCREEN,B15-S-PRIMARY,B15-S-CONTEXT
+
+D06 叙事关注A及来源分母；手册H02,H05
+A_doc固定文档池P/N及partial/missing端点，区分词元LDA和参考匹配，IA.3精确复刻继续禁用。
+原文用途：VOR-A-SAMPLE,VOR-A-ATTENTION,B2-A-TERM,OT-CONSTRUCT,FS-REF,TD-FEATURE,TD-MODEL,B2-A-PANEL
+
+D07 因果边频率G及方向；手册H07
+reported/author/condition/uncertain/negated各自边频率，图/视图/分母/去重与非效应解释具化。
+原文用途：VOR-G-FREQUENCY,FB-SOURCE,FB-MODAL,B2-G-FREQ
+
+D08 历史叙事相似度跟踪；手册H08,H10
+log前平均相似度与事件/对照cutoff、Jaccard比较单位、作者2025linkage均明确；相似检索非记忆/重演概率。
+原文用途：CN-SIM,CN-TIME,MEM-CUE,TR-CUE,MEM-FORM,MEM-DESIGN,MEM-RECALL,MEM-MECHANISM,MEM-BOUND,OT-CONSTRUCT
+
+D09 传播、持续与经济反馈；手册H09,H10
+文本持续、账号认可、确认链、回忆、预期和行为分别有对应方法/数据条件；缺识别保持关联，scope不删除。
+原文用途：FS-DYN,EXP-PERSISTENCE,SOC-BEHAVIOR,TR-DESIGN,TR-LOSS,TR-CUE,TR-FIELD,TR-SCOPE,ME-EFFECTS,ME-REDUCED,ME-DYNAMIC,ME-DATA,ME-REF,ME-SAMPLE,TR-LEVEL,TR-CODING,EXP-NARRATIVE,EXP-BOUNDARY,EXP-UPDATING,INV-ELICIT,INV-DIFF,INV-IDENTIFY,INV-AVERAGE,MEM-FORM,MEM-CUE,MEM-DESIGN,MEM-RECALL,MEM-MECHANISM,MEM-BOUND,VOR-G-RETEST,FB-SOURCE,FB-MODAL,OT-HUMAN,GR-COMPARE,INFO-BENCH,INFO-CONTROL,INFO-CONFOUND,INFO-POWER,MM-FRAME
+
+D10 多叙事竞争、分歧和组合；手册H01,H08,H12
+结构/角色/逻辑/预测冲突和不同渠道分开；理论均衡/p_G不可由新闻频率估，作者版/正式E明确。
+原文用途：ES-GRAPH,ES-EQUIL,VOR-G-DISTANCE,B2-G-DIST,MS-CHANNELS,MS-OBJECTIVE,MS-EXTERNALITY,MS-COMPETITION,ES-HOPE
+
+D11 社交平台叙事与样本偏差；手册H02,H09,H12
+每平台观察池与query/rank/access/coverage/selection独立；账号≠人/投资者，不造总体权重/实际曝光。
+原文用途：SOC-POPULATION,SOC-ACCESS,ST-SAMPLE,TR-FIELD,TR-SCOPE,ME-REF,ME-SAMPLE,SOC-BEHAVIOR,SOC-COMPARISON,MS-CHANNELS,MS-OBJECTIVE,MS-EXTERNALITY,MS-COMPETITION
+
+D12 历史时点与模型知识泄漏；手册H02,H13
+历史描述/时间重建/实际事前三模式及所有学得阶段cutoff、版本、探针/输出冻结具化，unknown不no-leak。
+原文用途：VOR-A-ONLINE,CN-TIME,TM-TIME,CH-TIME,CH-VINTAGE,CH-PROBE,CH-MASK,CH-PIPELINE,CH-SCOPE,CH-RESOURCE
+
+D13 事实核验、未来预测与证据；手册H12
+原子事实充分证据/实体/单位/时期与supported/refuted/NEI、研究假设、pending和合约结算各自状态明确。
+原文用途：FV-LABELS,FV-EVIDENCE,FB-MODAL,TR-LEVEL,TR-CODING,FV-ENTITY,MS-CHANNELS,MS-OBJECTIVE,MS-EXTERNALITY,MS-COMPETITION
+
+D14 普通金融语言情绪基准；手册H11,H14
+词频/OPT、对象语气、表达VA、经济方向/命题立场不同；中文/英语/旧数据版本边界和未核精确变体保留。
+原文用途：LM-DOMAIN,TM-CONSTRUCT,EM-PERSPECTIVE,KR-METRIC,LM-CATEGORIES,LM-MEASURE,LM-NEGATION,LM-NOPRED,TM-MEASURE,TM-TIME,TM-ECONOMIC,AFF-DIM,AFF-MEAS,AFF-STYLE,EM-ANNOTATE,EM-EVAL,EM-MAPPING,FC-TARGET,FC-ANNOTATION,FC-OUTPUT,FC-DATAREPORT,FC-EVAL,FS-OPT,OT-CONSTRUCT,TM-PREDICT,TD-AUDIT,SOC-POPULATION
+
+D15 叙事与收益/风险的增量评价；手册H03,H14,H15
+正则化完整有限memory平均loss主比较、fixedK/HAC/searchfamily条件明确；CW仅合格LS分支，rawloss/risklabel/netreturns不同。
+原文用途：CW-NEST,CW-ADJUST,RC-CONDITIONS,TD-INFERENCE,TM-ECONOMIC,CORP-BANDS,CH-PIPELINE,CH-SCOPE,ME-REDUCED,ME-SAMPLE,GW-METHOD,GW-NULL,GW-UNC,GW-SCOPE,ZT-MDS,ZT-LRV,ZT-BLOCK,RC-SEARCH,RC-JOINT,RC-SCOPE,NW-PSD,NW-RATE,NW-SCOPE,CW-DEPEND,CW-LIMIT,TM-PREDICT,VOR-A-OOS,CN-RISK,CN-TIME,MM-BOUND,TM-TIME,OT-REPRO
+
+D16 概率预测、LMSR和校准；手册H16
+固定LMSR成本/报价/损失界、原p评分/void/PAV点图与Brier分解具化；相关区间/未获SI不开放。
+原文用途：GR-PROPER,GR-CALIBRATION,CP-COST,CP-BOUND,CORP-BINS,CORP-EST,CORP-BANDS,CORP-DECOMP,CORP-SCOPE,GR-BINARY,GR-COMPARE,CP-PRICE
+
+D17 建议、风险提示与研究效率；手册H10,H17
+同资料工具包随机比较的任务quality/time/confidence/recall终点、missing/power/控制具化；不宣称ETF盈利或效率提升。
+原文用途：INFO-CONTROL,INFO-CONFOUND,OT-HUMAN,TD-AUDIT,TR-CUE,TR-INVEST,KR-STRUCT,KR-MISSING,KR-INTERPRET,CH-RESOURCE,ME-DATA,KR-METRIC,TR-DESIGN,TR-CODING,TR-LOSS,TR-SCOPE,EXP-NARRATIVE,EXP-BOUNDARY,EXP-UPDATING,INFO-BENCH,INFO-MULTI,INFO-POWER,TR-FIELD,INV-ELICIT,INV-DIFF,INV-IDENTIFY,INV-AVERAGE,MEM-FORM,MEM-CUE,MEM-DESIGN,MEM-RECALL,MEM-MECHANISM,MEM-BOUND,FV-EVIDENCE,GR-COMPARE,EXP-PERSISTENCE
+
+D18 Agent会话、哈希与账本；手册H17,H16
+来源hash/quote/scope/session/账本精度、事务属于工程验收；核心定价已有源公式，不伪造额外经济学权限证明。
+原文用途：CP-COST,CP-BOUND,CP-PRICE,GR-PROPER
+
+全部29候选均保留，以下为各自当前用途与边界：
+C_REF_TFIDF 叙事参考词表匹配对照；H05,H11
+Reference/training vocabulary then per-document selected-term occurrence sum;not causal membership.
+Reference matching describes language, not a causal edge or ETF return probability
+
+C_FIN_LANGUAGE 金融语言乐观度对照；H11,H14
+Transparent finance lexical categories;optional train-frozen optimism contrast. No copiedPCA/unclear LMweight.
+Word-tone and object-tone are different baselines; neither is S, psychological emotion or a proven ETF signal.
+
+C_HIST_ECHO 历史叙事回响候选；H08,H10
+Per-document event/control mean similarity log difference;source/condition/timecutoff required.
+Similarity not recurrence probability; c<=-1 or missing vector => NA; N=0=>NA
+
+C_PANEL_DYNAMICS 叙事持续与群体关联检验；H09
+Repeated account-window endorsedshare with strict leave-one-out peer lag;associational unless identification design independently justified.
+Not an index, not R0; observed lag coefficients do not by themselves identify social contagion
+
+C_RISK_EVALUATION 叙事的未来风险评价分支；H14,H15
+Separate risk outcome/procedure;optional explicitlydefined 5session intradayreturndispersion,not grossholdingreturn or crashprobability.
+Research target, not a validated trading signal or a crash probability; loss/benefit tests required
+
+C_EDGE_STRUCTURE_DISTANCE 解释结构差异（边集Jaccard距离）；H08
+Comparable nonempty validated edge sets Jaccard;averagepairwise linkage explicitauthor2025version,not unreceivedformalE.
+Structure difference, not population belief disagreement, narrative truth, or ETF return. Unknown or empty explanatory graphs => NA for pair comparison.
+
+C_NARRATIVE_PAIR_COMPARISON 同目标叙事解释比较卡；H01,H08
+Same-target evidence/roles/conditions card;structuraldifference,compatibility,forecastdifference anddirectconflict separately.
+Descriptive comparison is not estimated theoretical equilibrium, investor adoption, logical contradiction from graph distance, or ETF action instruction
+
+C_FIN_UNCERTAINTY_LANGUAGE 不确定性与情态措辞辅助通道；H11
+Uncertainty/modal lexical categories separate from semantic certainty,qualityfailures and actualrisk.
+Language uncertainty not actual market risk, return probability, classifier failure or psychological fear; word categories need not sum to one
+
+C_SOURCE_FACT_FRAME_COMPARE 同事件跨来源事实与归因对照；H01,H12
+Match fact identity/period/unit/basis/asof first;compare source-attributed explanations separately from factual verification.
+Source difference is not causal misinformation, reader exposure, adoption or strategic intent; interaction counts not anticipatory utility
+
+C_TARGET_FIN_TONE 对象级金融极性分类对照；H11
+Given resolved entity/horizon,financialpolarity withscope/evidencespan;unknown/abstentionallowed.
+Financial tone is not variable direction S, psychological fear/joy or ETF price prediction; raw archive label2 and PriOrSec unresolved
+
+C_ATOMIC_FACT_VERIFICATION 原子金融事实与充分证据核验；H12
+Retrieve sufficient versioned evidence for atomic fact;Supported/Refuted/NEI separate fromfuturepending/pipelineerror.
+No evidence not refuted; verifying revenue figure does not identify narrative causality; valid hash not semantic proof
+
+C_BINARY_FORECAST_SCORING 已结算二元命题概率评价；H16
+One rawprobability peractor/event/cutoff;valid settledbinaryy,rawBrier/optional log loss,coverage andvoidselection reported.
+Expected scoring incentive not empirical calibration guarantee; no scoring void/pending asNo; no post-result clipping or skill-score reward
+
+C_VIRTUAL_LMSR 固定b二元虚拟积分做市；H16,H17
+Fixed b,q0=0,payout1,costdifference,trades and marginalsoftmax;virtualfreepoint mechanism plus separateengineeringledger.
+No invented trades; initial0.5 not community consensus; price not proven objective probability/ETF signal; theoretical loss bound not total incentive/operation budget
+
+C_NARRATIVE_INFORMATION_EXPERIMENT 叙事解释与新信息的预期更新实验；H09,H17
+Optional randomized causal-frame × new-information design;predeclared expectations and directinteraction;not profits ortruepsychoeffect byLLM.
+Expectation shift not accuracy, welfare, ETF return or trading effect; cannot estimate structural psi/rho from attention counts
+
+C_SOCIAL_SAMPLE_AUDIT 社交来源池与可见样本审计；H02,H09
+Source-specific observable population/query/rank/coverage/provenance andindependentpool;no inventedweights/exposure.
+No all-investor representativeness, unknown sampling weights or inferred bots; fiveposts remain feasibility examples
+
+C_TEXT_EXPRESSED_AFFECT 有证据的情绪表达辅助通道；H11
+Experiencer/source/perspective/evidencespan;optional separatelyannotated VA,not targetfinancialtone or actualmentalstate.
+No latent mental state/clinical diagnosis/investor population inference; financial polarity and economic direction remain separate; missing arousal stays unknown
+
+C_RESEARCH_TASK_EVALUATION 同材料研究任务的质量与时间评价；H17,H10
+Randomized sameavailablematerial toolpackage;independentcriteria tasksuccess/time/confidence and optionalrecall separately.
+Confidence or changed forecast not proven benefit; no claimed efficiency percentage or ETF trading utility before actual study
+
+C_RETURN_REASONING_FEATURES 投资收益解释的经济角色标注；H03,H04,H09
+Evidence-span benefit/cost/price-as-signal/pricedin/riskreasoning features;not mentaltypology frommissingfeature or ETFprediction.
+No automatic investor psychological type, adoption share, profit or relevance from keyword alone
+
+C_RETURN_RULE_ELICITATION 收益预测规则的文本与问卷分层；H09
+Observedtext continuation/reversal labels separate from optional directlyelicited horizon-specific conditionalmeans/gainloss ppcontrast.
+Text labels are not elicited gain-loss values, observed autocorrelation or representative beliefs; no imported DAX thresholds/returns
+
+C_TEXT_ANNOTATION_VALIDATION 经济学文本编码与独立验证；H04
+Independent human/reference validation withunit/codebook/eventsplit;nominalalpha onpairablevalues,not schema/hashproofofmeaning.
+No synthetic gold, no multiple LLM passes as independent humans or inferred representative mental states
+
+C_NESTED_FORECAST_COMPARISON 加入叙事变量的嵌套样本外比较；H14
+Default regularizedcomparison staysGW/ZT;CW only independentlyqualified strictnestedlinearLS andvalidnull/criticalconditions.
+No universal p-value or real improvement from adjusted score alone; not for arbitrary LLM/non-nested forecasts
+
+C_EVIDENCE_FORM_PROFILE 叙事的个案与统计证据结构；H10
+Multiselect case/stat/singleentitynumeric/qualitativeaggregate forms;causalexplanation separate,statistics metadataandunknown preserved.
+No cosine-to-memory probability, anecdote-to-population claim, proof of remembered belief or imported forgetting coefficient
+
+C_MODEL_SEARCH_PROTOCOL 全模型尝试登记与共同评价范围；H15
+Fulltrialregistry,finitefrozenfamily/commonloss andjointcenteredstationarybootstrap;HACsecondary;not selection-proofwinner.
+No bootstrap run, current corrected p-value, per-model winner proof or automatic combination with CW adjustment
+
+C_ETF_FINANCIAL_CHANNEL_EXPOSURE 金融作用渠道与披露时点ETF关联；H03
+Dated official exposure/business evidence × statedeconomicchannel;reportperiod/available/effective/capture androundedweight distinct.
+Descriptive holdings relevance is not beta, causal effect, current holdings or expected return; rounded0.00is not nonholding
+
+C_SOURCE_COMMITMENT 来源层级、目标立场与表达确定性；H04
+Nested attribution/eventcommitment/targetstance/propositionendorsement and conditionality distinct,unknown preserved.
+No quoted assertion→author belief; event factuality/target approval not causal truth or subjective probability
+
+C_TRANSMISSION_FIDELITY 原文与转述的方向/限定语保留对照；H09
+Confirmed original/relay texts;direction/qualifier/source/horizon preservation separately fromexperiment listenerloss/adoption.
+Not objective sourcecredibility,cognitive memory loss,population adoption or causal platform contagion
+
+C_CALIBRATION_DIAGNOSTIC 二元命题概率校准的CORP诊断；H16
+Exactties weightedPAV pointdiagram/Brier decomposition;no unverifiedSI/dependentbands,trainpastcalibrationseparate.
+Same-samplePAVreduction not prospectivegain;monotonicity/dependence conditions andSIalgorithmnotverifiedlocally;bandsdisabled
+
+C_TEMPORAL_MODEL_AUDIT 语言模型与全流程历史信息可得性审计；H13
+Descriptive/reconstructed/prospective modes and perlearnedstage vintage/probe/frozenoutput;unknownrevision not noleak.
+Audit status is not a narrative signal, a calibrated leakage probability, a historical deployment claim or ETF performance proof.
+
+C_FORECAST_PROCEDURE_COMPARISON 正则化预测过程的平均损失比较；H14,H15
+Paired complete bounded-memory regularizedprocedures;unconditional lossdifference,primary K4/K2 withconditions,HACseparate.
+Averageforecastprocedure performance not truecoefficients,conditionalbestforecast,causalnarrativeeffect ornetprofit
+
+R1–R7逐项判定：
+R1 Persistent narrative-primary canonical/versionedsource organization, revieweduses and durable finalhandoff delivered;not requiring perpetual nonscope expansion.
+R2 Source claims mapto construct/unit/data/algorithm/conditions/unknown and developmenthandoff,all18/all29 retained.
+R3 Financiallexicaltone/objecttone/expressedaffect auxiliary;none replaces causalnarrativeASG.
+R4 Alloriginal18 andnamed29 have directlyrelevant reviewed-A method support plus concrete recipes/boundaries;not declaring effect or unadoptedexactvariants verified.
+R5 Primary economics/finance topjournal or reputable workingpaper sources prioritized;specialized methods and3officialobject documents are transparentlyseparate,venue not evidenceupgrade.
+R6 Original18/all29/159995/510300 and A/S/G/ETFresearch/propagation/competingstories/market/prospectivecomparison/conditional simulation preserved;no deletion toclose.
+R7 Only accepted A scopednotes support synthesis,175 unique entries with actualversion/anchors/reviewers. User自己判断 delegates sourcejudgment;human/fullpaperacceptance not fabricated.
+
+精确未核变体、数字冲突与未来真实数据详见手册H18/索引remaining；这些没有自动升级或被删除。当前SOURCE已审范围与未来实证/软件任务分开。
+整篇笔记/旧队列仍保留历史，不冒称所有41来源全文接受。研究程序default仍regularizedGW/ZT、辅助HAC/search、条件CW、独立A/S/G/P和LMSR规则。

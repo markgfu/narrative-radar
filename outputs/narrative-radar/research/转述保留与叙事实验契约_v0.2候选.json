@@ -1,0 +1,107 @@
+{
+  "contract_id": "relay-retention-narrative-experiment-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "source_claim_ids": [
+    "TR-LEVEL",
+    "TR-DESIGN",
+    "TR-CODING",
+    "TR-LOSS",
+    "TR-SCOPE",
+    "EXP-NARRATIVE",
+    "EXP-BOUNDARY",
+    "EXP-PERSISTENCE",
+    "EXP-UPDATING"
+  ],
+  "production_schema_changed": false,
+  "pair": {
+    "confirmed_source_chain_required": true,
+    "similarity_not_confirmation": true,
+    "agent_summary_separate_relation": true,
+    "source_relay_hash_and_asof_required": true
+  },
+  "retention": {
+    "source_presence": [
+      "present",
+      "absent",
+      "unknown"
+    ],
+    "relay_categories": [
+      "retained_semantically",
+      "omitted",
+      "changed/reversed",
+      "ambiguous"
+    ],
+    "denominator": "confirmed pairs,both bodies available,source field present;unknown relay judgment retained asU",
+    "completed_subset": "P/(N-U);NA ifN=U",
+    "fixed_sample_bounds": [
+      "P/N",
+      "(P+U)/N"
+    ],
+    "zero_denominator": "NA",
+    "bounds_not_CI": true,
+    "known_labels_correct_assumption": true,
+    "added_content_separate": true,
+    "missing_source_not_absent": true
+  },
+  "listener_sensitivity": {
+    "formula": "M=b0+b1High+b2Transmitted+b3High*Transmitted+error",
+    "loss_percent": "-100*b3/b1",
+    "b1_zero": "NA",
+    "not_clipped_to_0_100": true,
+    "not_deleted_word_share": true,
+    "message_vs_state_belief_separate": true,
+    "ratio_uncertainty_pending": true
+  },
+  "experiment_families": [
+    "original_vs_summary_understanding",
+    "narrativeA_vsB_expectation_and_followup",
+    "narrative_by_newinformation_interaction"
+  ],
+  "experimental_interpretation": {
+    "direct_interaction_test": true,
+    "belief_shift_not_accuracy": true,
+    "belief_shift_not_ETFreturn": true,
+    "ITT_and_completer_estimands_separate": true,
+    "IV_exclusion_not_verified": true,
+    "no_copied_sample_size_or_clipping": true,
+    "differential_attrition_recorded": true
+  },
+  "time_dimensions": [
+    "forecast_horizon",
+    "followup_delay",
+    "text_persistence",
+    "belief_persistence",
+    "driver_persistence"
+  ],
+  "driver_duration_expression": [
+    "temporary",
+    "persistent",
+    "reversing",
+    "conditional",
+    "unspecified",
+    "ambiguous"
+  ],
+  "driver_parameter": {
+    "psi_rho_from_textcounts_forbidden": true,
+    "LLM_confidence_not_rho": true,
+    "reported_parameter_separate": true
+  },
+  "version_limitations": [
+    "QJEJuly10authornotfinaltypeset",
+    "AndreformalappendixEandcompleteexperimentalappendicesnotreceived",
+    "Andretext997vsTable977exactfilterunknown"
+  ],
+  "remaining_method_review": [
+    "TR-CUE",
+    "TR-FIELD",
+    "TR-INVEST",
+    "INFO-CONTROL",
+    "INFO-CONFOUND",
+    "INFO-POWER"
+  ],
+  "real_confirmed_pairs": 0,
+  "real_reader_or_listener_participants": 0,
+  "real_expectation_observations": 0,
+  "real_model_calls": 0
+}

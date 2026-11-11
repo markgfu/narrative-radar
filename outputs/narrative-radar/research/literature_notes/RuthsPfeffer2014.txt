@@ -1,0 +1,20 @@
+Social media for large studies of behavior：社会文本观测范围待审笔记
+DerekRuths；JürgenPfeffer；Science346(6213):1063-1064，28November2014。
+canonical citekeyRuthsPfeffer2014；canonicalID10.1126/science.346.6213.1063来自PubMed及Crossref匹配标题/日期。
+实际全文：UMass课程机构存档正式排版2页，SHA256见manifest。source_level=A限已读正文/表；status=waiting-review；human_accepted=false；2026-10-12。独立supplement未得。
+元数据异常：PDF末尾打印10.1126/science.1257756，检索Crossref返回1976昆虫光周期论文标题，与本篇不符；保留原文和响应记录，不将两个DOI当已确认别名、不另建同论文笔记。出版社页403，解析关系原因未确认。主张以本PDF实际页/节定位。
+
+SOURCE CLAIM，PDF1Populationbias及2Proxypopulationmismatch：平台人群与研究目标人群可能不同，代理人群与原人群的数量关系往往未知；大样本不能靠数量抵消平台组成偏差。
+OUR INFERENCE：项目先称某平台按某查询/时间/规则已捕获的文本，不称全体投资者。发帖者、独立作者、阅读者、持有人和交易者不同。
+
+SOURCE CLAIM，PDF1Proprietaryalgorithms及表：公开数据可能由私有动态抽样/筛选产生；需报告平台和可得数据偏差，做跨平台或跨时段稳健性比较。
+OUR INFERENCE：记录采集route/query/sort/rank/window/truncation/resultstatus；搜索与热榜是两个抽样框，不因合并就变全量。API、登录可见性和平台推荐规则需当前实际探测，2014实例不能当2026事实。
+
+SOURCE CLAIM，PDF1-2：平台推荐、储存和服务方式会塑造/丢失行为关系，非人和运营账号影响人类行为推断。PDF2给旧Twitter链路储存例；仅历史例，不冒称当今X结构。
+OUR INFERENCE：保存转载/原贴归属与可见父链接，缺链不能补因果传播树；重复文案/高频是待查线索，不自动判bot。可分别报告全部合格文本与证据充分的异常标记敏感性，不以无依据删人修正情绪。
+
+SOURCE CLAIM，表5-8及PDF2Methods：同数据比较方法，独立测试及多数据稳健性；关注featurehunting和只报告成功的偏差。
+OUR INFERENCE：冻结中文本体/提示/阈值并持出平台/事件/时段；真负面或无增益也记录。本文是方法论观点/实践参照，不提供一种万能样本权重或偏差指数，额外算式需另有依据。
+需要验证：中文平台实际可得入口与变更、检索截断、关键词漏检、作者别名/转载、算法/机器人标记精度、代表性调查锚；语料许可/平台政策不从2014讨论推断现行要求。所有候选禁用。
+
+第29批：SOC-POPULATION,SOC-ACCESS,SOC-BEHAVIOR,SOC-COMPARISON依自己判断自主范围复核；原Science2页重读，当前平台API/条款和中文样本总体未核，重复/活跃不证机器人，源footerDOI差异保留。项目规则见事实证据与社交样本_v0.2候选.txt。

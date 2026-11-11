@@ -1,0 +1,33 @@
+Designing Information Provision Experiments：待审方法笔记
+作者：Ingar Haaland；Christopher Roth；Johannes Wohlfart
+canonical citekey：HaalandEtAl2023；ID：10.1257/jel.20211658
+书目：Journal of Economic Literature61(1):3-40
+实际版本：Author-linked77page May6,2021 manuscript, not2023 final journal typeset version
+本地：work/literature/goal_batch07/HaalandEtAl2023_author.pdf
+SHA256：23b44c7dcc0a7810ce5a1f1cd0c97045af2c6c1201127de1db242838035c32f3
+核对PDF页：[1, 2, 18, 19, 20, 29, 30, 31, 43, 44, 49, 50]
+source_level=A限所列段落；status=waiting-review；human_accepted=false；2026-10-12。不是全文复现。
+
+SOURCE CLAIM：INFO-BENCH，PDF[18]，3.3 benchmark discussion：Well-defined benchmark quantities help fix question interpretation, compare beliefs and link information interventions.
+OUR INFERENCE：Freeze target/unit/horizon and independently verified task answers before research-efficiency comparison.
+边界：Vague bullishness/self-confidence cannot substitute task correctness; review not proof this agent helps.
+
+SOURCE CLAIM：INFO-MULTI，PDF[19, 20]，3.5;3.6：Multiple qualitative/point/probability measurements may address classical measurement error but can cause fatigue/attrition; simple correctness rewards elicit the mode.
+OUR INFERENCE：Select measurement matched to target and burden; keep prediction probability, expected value, confidence and mood separate.
+边界：Do not auto-use proxy measures as IV or assume a correctness payment elicits mean/probability.
+
+SOURCE CLAIM：INFO-CONTROL，PDF[29, 30, 31]，4.5：Prior elicitation, follow-up and active controls can mitigate priming; active and pure controls answer different questions and have different side-effect tradeoffs.
+OUR INFERENCE：Use matched active controls for framing mechanisms; use plain-news versus narrative-assisted tasks for incremental product effect, explicitly a separate design.
+边界：One control design not universally best; no deceptive material necessary for project prototype.
+
+SOURCE CLAIM：INFO-CONFOUND，PDF[44, 49]，7.2;8 discussion：Attention checks should be simple/explained; information may change several beliefs and violate IV exclusion.
+OUR INFERENCE：Record attention/understanding without treating credibility or belief shifts as efficacy; primary effect is assigned information package.
+边界：Post-treatment filtering and mediator conditioning require extra assumptions; no automatic causal effect of latent beliefs.
+
+SOURCE CLAIM：INFO-POWER，PDF[49, 50]，8 sample sizes：Behavioral effects can be null despite large belief first stages; sample needs vary with outcomes and attrition. The2021draft gives a generic80%/.15SD example, not a universal setting-independent sample.
+OUR INFERENCE：Predeclare minimum meaningful effect/precision, estimate task variance in pilot and include attrition/design factors in power.
+边界：No importing700perarm as ETF requirement; small demonstration not precise evidence of null/benefit.
+
+needs-verification：2023final body/version equivalence not checked；Methods review not a direct AI/ETF effectiveness study；Local study effect-size, variance, attrition and power unknown
+
+{"batch": 35, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["INFO-BENCH", "INFO-MULTI", "INFO-CONTROL", "INFO-CONFOUND", "INFO-POWER"], "description": "JEL选择页与QJE提示/观察/投资任务原页实际重读；研究正确性/用时/信心/预测/收益分开。纠正INFO-POWER：700/组为作者基于80%/.15SD的最低建议，不只是随意例子；项目自行计算功效，不搬原样本。提示可靠性可牺牲level，观察关联/CRRA福利不当本项目效果。见叙事研究任务效果与实验控制_v0.2候选.txt。"}

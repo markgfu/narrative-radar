@@ -1,0 +1,36 @@
+{
+  "client_date": "2026-10-12",
+  "gate": "waiting-review",
+  "new_citekeys": [
+    "EliazSpiegler2020",
+    "LoughranMcDonald2011"
+  ],
+  "new_claim_ids": [
+    "ES-GRAPH",
+    "ES-FIT",
+    "ES-HOPE",
+    "ES-EQUIL",
+    "ES-CORRECTION",
+    "LM-DOMAIN",
+    "LM-CATEGORIES",
+    "LM-MEASURE",
+    "LM-NEGATION",
+    "LM-NOPRED"
+  ],
+  "new_candidates": [
+    "C_NARRATIVE_PAIR_COMPARISON",
+    "C_FIN_UNCERTAINTY_LANGUAGE"
+  ],
+  "proof_correction_archived": true,
+  "proof_independently_verified": false,
+  "metrics_enabled": false,
+  "human_accepted": false,
+  "goal_status": "active",
+  "remaining_gaps": [
+    "Formal Bybee IA.3 and Andre Appendix E not supplied",
+    "Chinese entity sentiment and psychological emotion ground truth",
+    "Panel/social-sampling validity",
+    "Claim2 proof and LM a_j code not independently verified",
+    "Probability scoring/market equations and local evaluation designs"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "batch": 35,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 44,
+  "checks_total": 44,
+  "checks": [
+    {
+      "name": "inventories_unchanged",
+      "pass": true
+    },
+    {
+      "name": "138_scoped_sourceuses",
+      "pass": true
+    },
+    {
+      "name": "eight_uses_match_record",
+      "pass": true
+    },
+    {
+      "name": "INFO-BENCH_source_identity",
+      "pass": true
+    },
+    {
+      "name": "INFO-BENCH_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "INFO-BENCH_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "INFO-MULTI_source_identity",
+      "pass": true
+    },
+    {
+      "name": "INFO-MULTI_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "INFO-MULTI_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "INFO-CONTROL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "INFO-CONTROL_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "INFO-CONTROL_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "INFO-CONFOUND_source_identity",
+      "pass": true
+    },
+    {
+      "name": "INFO-CONFOUND_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "INFO-CONFOUND_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "INFO-POWER_source_identity",
+      "pass": true
+    },
+    {
+      "name": "INFO-POWER_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "INFO-POWER_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "TR-CUE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "TR-CUE_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "TR-CUE_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "TR-FIELD_source_identity",
+      "pass": true
+    },
+    {
+      "name": "TR-FIELD_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "TR-FIELD_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "TR-INVEST_source_identity",
+      "pass": true
+    },
+    {
+      "name": "TR-INVEST_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "TR-INVEST_page_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "visual_JEL_p30.png",
+      "pass": true
+    },
+    {
+      "name": "visual_JEL_p50.png",
+      "pass": true
+    },
+    {
+      "name": "visual_GNR_p32.png",
+      "pass": true
+    },
+    {
+      "name": "visual_GNR_p33.png",
+      "pass": true
+    },
+    {
+      "name": "INFOPOWER_corrected_transparently",
+      "pass": true
+    },
+    {
+      "name": "fullnotes_noblanketacceptance",
+      "pass": true
+    },
+    {
+      "name": "disabled_no_actual_study",
+      "pass": true
+    },
+    {
+      "name": "task_scoring_unknown_retained",
+      "pass": true
+    },
+    {
+      "name": "missing_not_completecase_ITT",
+      "pass": true
+    },
+    {
+      "name": "primary_not_confidence_or_return",
+      "pass": true
+    },
+    {
+      "name": "timeouts_not_selective_deletion",
+      "pass": true
+    },
+    {
+      "name": "task_question_not_independentparticipant",
+      "pass": true
+    },
+    {
+      "name": "power_unknown_not_copy700",
+      "pass": true
+    },
+    {
+      "name": "new_D17_reference",
+      "pass": true
+    },
+    {
+      "name": "goal_not_completed",
+      "pass": true
+    },
+    {
+      "name": "analysis_coverage.csv_original18",
+      "pass": true
+    },
+    {
+      "name": "分析模块_文献与字段对应表_待审.csv_original18",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/叙事研究任务效果与实验控制_v0.2候选.txt": "4aef3d81a0be5316319fdb8e313545c76bde686665beb20db2a55f4a2cf8ee54",
+    "outputs/narrative-radar/research/研究任务评价与实验控制契约_v0.2候选.json": "866e22029b42481e69769434746bc2fa6c935b47b1fb40d6f8ec1594ff35f4ba",
+    "outputs/narrative-radar/research/研究任务与实验控制依据自主复核记录.json": "28a51f96b86d61c4352b304063a1be2b46b64fef314b9894bb09537d7455f108"
+  },
+  "scope": "New sourceidentity/anchor/scopedreview andtaskprotocol links;not actualgoldaccuracy,randomizedstudy,powercalculation,productefficiency or all18theorycompletion",
+  "actual_participants_or_effects": 0
+}

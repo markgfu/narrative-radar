@@ -1,0 +1,63 @@
+{
+  "kind": "synthetic_rule_discussion_not_gold",
+  "real_observations": false,
+  "model_run": false,
+  "used_for_accuracy": false,
+  "examples": [
+    {
+      "example_id": "TR-SYN-01",
+      "text": "原文：若需求恢复，订单可能增加。转述：订单必然增加。",
+      "review_issue": "方向同而条件/确定性被改；未来真假另核"
+    },
+    {
+      "example_id": "TR-SYN-02",
+      "text": "原文称增长来自两类因素，摘要只留下其中一类。",
+      "review_issue": "因果解释要素遗漏，不能仅凭方向相同算完整保留"
+    },
+    {
+      "example_id": "TR-SYN-03",
+      "text": "原文：分析师预测。转述：公司已经公告。",
+      "review_issue": "来源/证据类型变化，事实核验独立"
+    },
+    {
+      "example_id": "TR-SYN-04",
+      "text": "原文说大概率增长，转述说增长的可能性较高。",
+      "review_issue": "语义保留候选，未逐字复制不等于信息全部丢失"
+    },
+    {
+      "example_id": "TR-SYN-05",
+      "text": "原文有清晰方向但没有可靠性表述。",
+      "review_issue": "不进入原文明示可靠性要素的保留率分母；客观可靠性未知"
+    },
+    {
+      "example_id": "TR-SYN-06",
+      "text": "原文或转述正文不可得。",
+      "review_issue": "无法判断遗漏，NA/unknown"
+    },
+    {
+      "example_id": "TR-SYN-07",
+      "text": "两平台先后发同主题观点，无链接/引语。",
+      "review_issue": "candidate_pair，非确认传播链"
+    },
+    {
+      "example_id": "TR-SYN-08",
+      "text": "不同网站转载同篇正文。",
+      "review_issue": "来源沿革，不是独立接受/解释"
+    },
+    {
+      "example_id": "TR-SYN-09",
+      "text": "摘要增加自己看法并标明是作者补充。",
+      "review_issue": "added内容另有来源，不归原作者"
+    },
+    {
+      "example_id": "TR-SYN-10",
+      "text": "提问后读者复述更完整。",
+      "review_issue": "可观测表述变化，不单凭一例识别干预平均效果"
+    },
+    {
+      "example_id": "TR-SYN-11",
+      "text": "回归比值为−20%或120%。",
+      "review_issue": "敏感度放大/反转可能；不裁到0–100假装保留率"
+    }
+  ]
+}

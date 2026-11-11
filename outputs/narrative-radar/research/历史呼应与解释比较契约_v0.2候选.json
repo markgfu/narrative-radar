@@ -1,0 +1,96 @@
+{
+  "contract_id": "echo-structure-comparison-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "status": "specified_candidate_not_empirically_validated",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "CN-SIM",
+    "CN-TIME",
+    "CN-RISK",
+    "CN-FOLK",
+    "ES-GRAPH",
+    "ES-FIT",
+    "ES-HOPE",
+    "ES-EQUIL",
+    "ES-CORRECTION",
+    "VOR-G-DISTANCE",
+    "B2-G-DIST"
+  ],
+  "reference_fields": [
+    "event_id",
+    "source_doc_version",
+    "event_time",
+    "first_public_at",
+    "historical_conditions",
+    "target",
+    "horizon",
+    "reference_selection_reason",
+    "selection_information_cutoff",
+    "reference_outcome_known_at",
+    "reference_pool_version",
+    "control_pool_version"
+  ],
+  "echo": {
+    "original_method_version": "GoetzmannKimShiller2024 NBER30195 revisedNovember2024",
+    "formula": "mean_d(log(1+mean_reference_cos_d)-log(1+mean_control_cos_d))",
+    "operation_order": "means within each reference/control set,thenlog1p difference,thenmeandoc",
+    "missing": "zeroormissingvectors,emptyreference/control,cosmean<=-1,noeligibleobservations -> NA plus reasons",
+    "standardization_ifused": "trainonlyseparateversion",
+    "not_probability": true,
+    "reference_after_feature_cutoff_excluded": true,
+    "model_and_reference_selection_time_separate": true
+  },
+  "structure": {
+    "unit": [
+      "doc_version",
+      "speaker",
+      "coherent_account_id",
+      "target",
+      "horizon",
+      "condition_scope",
+      "ontology_version",
+      "view"
+    ],
+    "metric": "1-cardinality(intersection)/cardinality(union)",
+    "nonempty_known_comparable_required": true,
+    "empty_unknown_or_scope_mismatch": "NA withreason",
+    "direction_and_conditions_not_dropped": true,
+    "clustering": {
+      "linkage_method_candidate": "meanpairwisedistance acrossclusterindividuals",
+      "linkage_source_version": "AndreEtAl2026_author20250317",
+      "formal_main_distance_source_version": "AndreEtAl2026_VOR20260218",
+      "formal_appendix_E_equivalence_verified": false,
+      "cluster_k": "chooseondevelopmentmaterials,notcopied14or15",
+      "original_published_sample_k": 14,
+      "author_version_sample_k": 15
+    }
+  },
+  "comparison_labels": [
+    "shared_edges",
+    "distinct_roles",
+    "compatible_channels",
+    "conditional_difference",
+    "forecast_disagreement",
+    "explicit_proposition_conflict",
+    "unknown"
+  ],
+  "theoretical_adoption_not_textshare": true,
+  "subjective_belief_factorization_not_estimated_from_G": true,
+  "claim2_correction_notice_only": true,
+  "required_data": [
+    "datedindependentChineseevent/controltexts",
+    "timeboundedembeddingtrainingprovenance",
+    "independentlyvalidatededge/target/conditionunits",
+    "fixedpanelanddeduprules",
+    "exactversionandmodelselectionrecords"
+  ],
+  "not_inferred": [
+    "investorrecallprobability",
+    "narrativetruth",
+    "overallmarketdisagreement",
+    "equilibriumadoptionweights",
+    "ETFdirectionorriskaccuracy"
+  ]
+}

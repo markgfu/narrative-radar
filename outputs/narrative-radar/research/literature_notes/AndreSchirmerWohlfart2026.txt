@@ -1,0 +1,37 @@
+Mental Models of the Stock Market：待审方法笔记
+canonical citekey：AndreSchirmerWohlfart2026；DOI：10.1093/qje/qjag039
+作者：Peter Andre；Philipp Schirmer；Johannes Wohlfart
+正式书目：The Quarterly Journal of Economics, qjag039, online25July2026; corrected31August2026
+实际已读版本：126page author-linked June23,2026 manuscript including its appendices; not final publisher PDF
+本地：work/literature/goal_batch08/AndreSchirmerWohlfart2026_author.pdf
+SHA256：5b34ea8efe1ef288d5d7aceccc6cd343f9e28b7ae34b4e7784ab1a6b7f535607
+已核对PDF页：[1, 8, 9, 10, 11, 19, 20, 26, 27, 58, 59, 60, 61]
+source_level=A仅所列段落；status=waiting-review；human_accepted=false。未全面核对正式刊版、证明或复制实证。
+
+SOURCE CLAIM MM-FRAME，PDF[8, 9, 10]，2.1 Three mental model types：Mental models describe subjective reasoning linking earnings, risk and mispricing to prices and returns. The stale-news setting contrasts efficient pricing, temporary mispricing and expected-earnings reasoning; equal-return implication under efficient pricing conditions on unchanged risk.
+OUR INFERENCE：Record the economic mechanism linking ETF-related business news to expected investment returns; separate cash-flow favorability from return outlook.
+边界：Not an exhaustive taxonomy, proof of efficient Chinese ETF markets, or evidence that company success implies investor returns.
+
+SOURCE CLAIM MM-CODING，PDF[19, 20, 58, 60]，4.1 coding;AppendixC/TableC.1：Model classification uses unique codes with efficiency/mispricing taking precedence over selective-earnings reasoning, residual responses retained; baseline responses independently coded by two reviewers with a third adjudicator.
+OUR INFERENCE：Use a reviewed model-family summary only as a secondary view; preserve underlying feature labels, unresolved and speaker stance.
+边界：Precedence is an author coding choice in tailored survey answers, not a rule to force multi-speaker news into one category; conditional agreement is not kappa.
+
+SOURCE CLAIM MM-FEATURE，PDF[26, 27, 58, 61]，5.2;AppendixC/TableC.2：Feature coding is multi-label: investing benefits; price as investor cost; price as a signal of value; other price references. Mentioning price can reinforce rather than offset earnings-based forecasts.
+OUR INFERENCE：Separate price level/movement from the economic role explicitly attributed to that price.
+边界：A price keyword alone is insufficient; unmentioned costs in a brief text do not prove the writer psychologically ignores costs.
+
+SOURCE CLAIM MM-RISK，PDF[58, 61]，AppendixC/TableC.2 experiment-specific labels：Risk-feature labels distinguish risk lowering expected returns, risk raising expected returns via compensation, and a specific downside possibility; social-cost expressions can coexist with investing benefits.
+OUR INFERENCE：Store the target, signed risk-return relationship and downside condition; keep social/ethical affect separate from investment favorability.
+边界：The codes express reasoning, not an objective risk estimate, risk premium, clinical state or expected ETF return.
+
+SOURCE CLAIM MM-LLM，PDF[27, 59]，5.2 footnote12;AppendixC coding validation：The2026author manuscript uses few-shot gpt-5.2 at temperature0 in batches of20. In200human-coded responses, pooled Dice/microF1 is77%,recall76%,precision78%; repeated coding ten times on200responses yields pairwise Dice96%.
+OUR INFERENCE：Freeze codebook/examples/model/input version; measure human alignment and run stability separately on Chinese ETF text.
+边界：The reported numbers are not current DeepSeek accuracy; repeatability does not establish semantic correctness; original test is selected survey answers and core labels.
+
+SOURCE CLAIM MM-BOUND，PDF[8, 10, 20]，2.1;4.1：Reasoning need not be fixed/stable and model types are non-exhaustive; similar return forecasts can arise from different rationales, and plausible forecasts can occur for incomplete reasons.
+OUR INFERENCE：Track stated rationale and stated forecast independently; aggregate observed documents by platform and period.
+边界：No identifying investor type from bullish tone, no market population adoption rate or forecast skill from code prevalence.
+
+needs-verification：Final publisher body/appendix equivalence not comprehensively checked；Chinese ETF/news/social task and current DeepSeek validation absent；No investor population inference from document features
+
+第27批：MM-FRAME,MM-CODING,MM-FEATURE,MM-RISK,MM-LLM,MM-BOUND依自己判断自主范围复核。实际June23,2026作者稿相关正文/AppendixC重读，最终出版社版等价未全面核；不将77/96%当DeepSeek准确率，不由短文未提价格推断心理忽视。见因果微叙事与收益解释_v0.2候选.txt。

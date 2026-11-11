@@ -1,0 +1,91 @@
+第20批当前入口更新：A/S/G定义以核心指标规格_v0.2候选.txt/json为最新整合说明。已由Codex按用户“自己判断”指示范围复核9项原文主张；生产指标仍禁用、正式IA.3/E及中文验证仍待核。下文保留历史版本，涉及“等待用户逐项审阅”的旧流程不再用于本范围。
+
+叙事雷达：文献方法与文本字段的对应规范 v0.2候选
+日期2026-10-12；status=waiting-review；未改变运行schema；A/S/G仍disabled。
+这是供人工复核和下一阶段实现的操作规范，不是已验收的跨论文综述。
+
+正式版到达后的状态更新：Bybee2024正文和Andre2026正文已收到并核对。下文旧稿公式/附录页码仍标为旧版本，精确IA.3和正式附录E继续待补。正式正文的新增依据及差异以正式版文献核验与方案更新.txt为准，不把下面“尚待正文”的历史状态作为当前缺档状态。
+
+一、依据、版本与范围
+Bybee等正式发表版2024 DOI10.1111/jofi.13377；本轮公式依据是NBER WP29344 October2021旧稿PDF9—10页式(2)—(4)。正式版第II.B.1节指向附录IA.3，正式PDF/附录尚待获取，不能把旧稿页码写成正式版页码。
+Andre等2026 DOI10.1093/restud/rdag014；编码和距离依据March17,2025作者稿PDF6、10—13、17—18、80—81页。正式期刊第4.2节可见聚类数14，作者稿为15。本项目不复用这两个聚类数。
+Kwon等BIS WP1294，PDF8—12、35—39页；方向及底层驱动加总式(1)—(3)和附录A。
+Heddaya等Causal Micro-Narratives，既有PDF3—4页，第3—4节；句子级、目标特定、多标签因果片段与人工标注。
+以下逐项区分SOURCE CLAIM与OUR INFERENCE，所有中文/ETF口径均需本地验证。
+
+二、A：先说明究竟计算什么
+SOURCE CLAIM（Bybee2021式4）：主题关注是窗口内分配给主题的模型词项数除以总模型词项数。
+等价写法：A_term(k,W)=Σ_d L_d·theta_dk / Σ_d L_d，L_d为进入模型的词项数（不直接等于中文字符数）。theta是主题混合份额，各主题在同一文档内合计1。
+OUR INFERENCE：本项目A_doc(k,W)=Σ_d I(d含冻结叙事k)/N(W)。文档等权，每篇对同一类别最多计一次，多标签各类A_doc合计可大于1。它是文档发生比例改造，不能叫原文LDA指标复现。
+演示算例（人工构造，非项目数据）：两篇分别有100与900个模型词项，主题份额1和0，词项关注为10%；若只有第一篇出现该叙事，文档出现占比为50%。两者回答不同问题。
+
+实际统计契约（OUR INFERENCE）
+N(W)来自提前规定的ETF相关文档面板和去重规则；包含有效的NONE文档，不能只对“有叙事”的文档作分母。
+来源、行业相关性、正文/标题类型、转载去重、截止时间和分类版本必须冻结。新闻、公告和各社交平台分别建池；不同池的比率不相加。
+all_eligible_count、classified_count、failed_count、duplicate_count、unknown_time_count同时保存。未处理文档不可自动当NONE；若只在已处理样本计算比率，应明确complete-case/partial口径，不冒称完整面板结果。
+N=0→NA；源面板中断→不可比/partial；完整面板且该类从未出现→0。关键词搜索的100条仍不是已认可面板。
+对应字段：narrative_labels（待增，版本化）、narrative_status、document_id/body_hash、source_panel_version、relevance_status、as_of、classification_quality。
+目前缺口：现有contracts没有机制/主张标签和来源面板验收，不能从candidate布尔值直接生成N1—N4曲线。
+
+三、S：方向、任务失败和驱动必须独立
+SOURCE CLAIM（BIS）：Positive/Negative表示目标宏观变量的方向；Neutral包括方向模糊、正负抵消等相关文本；Null是不相关。底层驱动实例按-1/0/+1加总，父类从子类加总。原任务每篇可含主需求/供给各一个方向，总贡献可在-2与+2之间。
+OUR INFERENCE：行业变量分别为需求、供给/生产、投入成本和盈利等；每个变量分别分类。投入成本上升应记成本方向up，不因“利空”就改成down。不跨变量相加成总情绪。
+
+建议的候选状态（不自动迁移旧标签）
+relevance=related/unrelated/undetermined。
+direction_class=up/down/neutral/unchanged/not_applicable/undetermined。
+neutral_reason=offsetting/text_ambiguous/negligible_effect/not_applicable。
+extraction_quality=complete/failed/partial；failure_reason另存。
+driver_leaf_id、driver_taxonomy_version、selection_basis、instance_id、evidence_spans。
+unchanged是原文明确不变；作为本地扩展单列，不与“模糊”共用理由。是否映射到加总中的0须在评审中确定。
+
+对现有direction的候选映射
+up/down：仅在相关性和语义验证通过后分别映射+1/-1；仍须有驱动和引用。
+uncertain：不能直接映射0。若原文明说效果难判且任务完整，可候选对应Neutral；若由模型失败、信息缺失或不知如何分类造成，保留undetermined/failed，不入已知方向。
+unchanged：保留原状态和“不变”证据；待冻结本地零分映射。
+expectations=[]：只表示未抽取到记录，不能推断Null、Neutral或0。
+
+去重与层级（OUR INFERENCE）
+单位为(document_version,variable,accepted_leaf_driver)，同一实例不重复进叶类、父类和总量。一个文档可涉及多个不同驱动，但不能因为识别更多句子就增加同一实例的权重。
+原BIS主需求/供给双通道的限制与我们的行业驱动体系不同，不能一面声称原法一篇最多±2，一面任意按所有句子加总。需冻结primary-driver选择或明确多驱动扩展版。
+OTHER是有定义的残余类，undetermined是无法可靠归属，不能相互代替。无法分驱动时可保存变量方向，但对应S分解标partial而非强塞OTHER。
+显示正向、负向、中性、不变、不相关、未判定及失败数。已知方向抵消→0；没有可用观测→NA；任务未完成→partial。
+
+四、G：原文解释、说话者、作者立场与关系方向
+SOURCE CLAIM（Andre）：按因素与因果连接编码解释，使用图/邻接矩阵表示；其节点常是已有方向的事件，如劳动力短缺，而非无方向连续变量。图是解释的描述，不是已经识别的客观因果结构。
+SOURCE CLAIM（Heddaya）：先定目标、本体，再判断句子是否含原因/结果片段，允许语言隐含关系。项目以文档聚合、固定原文引用的规则是本地改造；较严格证据阈值的召回损失需评价。
+
+候选新增字段（OUR INFERENCE）
+target_variable_id、cause_node_id、effect_node_id：冻结含义，原文称呼另存raw_text。
+cause_state/effect_state：分别表示节点的变化状态；不与金融好坏混称。
+relation_sign=positive/negative/unspecified：只描述局部的“更多X→更多/更少Y”，没有原文支持时unspecified，不能凭行业常识补。
+speaker_id/speaker_raw、attribution：谁提出这条解释。
+author_stance=endorses/rejects/reports/mixed/unknown：作者对该解释的立场；每条主张独立判断。
+statement_mode=affirmed/negated/conditional/uncertain：该说话者如何陈述关系，不能与作者立场共用一个字段。
+support_type=explicit/linguistically_implied/insufficient：语言支持程度；隐含推断必须保留范围和待审理由。
+time_orientation/horizon、quote spans、extraction_quality和review_status。
+这些枚举为工程/标注设计；原调查通常询问本人解释，没有直接提供我们的全部媒体转引立场标签。
+
+统计口径（OUR INFERENCE）
+G_reported(e,W)=Σ_d I(d中至少一个可定位说话者肯定提出e)/N(W)，每篇同一规范化边最多一次。作者反驳的被引述主张仍可出现在reported视图，但必须显式展示其拒斥立场。
+G_author_endorsed是单独的候选视图，仅统计作者明确认同；它不能静默替换原G。
+conditional/negated/uncertain边保留明细、分别查询；不进“肯定关系”视图。A可记录这些关系受到讨论，与G肯定视图的分子不同。
+source观点的affirmed不等于事实supported。未来预测和识别的因果效应仍分开核验。
+若多个文章分别有A→B和B→C，不合成为同一说话者的A→B→C。聚合图可以有环，不自动宣称为原文中的个人DAG；必要时按时间节点展开。
+
+五、解释结构差异：新增候选方法
+SOURCE CLAIM（Andre2025第4.2节和附录E）：对因果边集合E_i、E_j使用Jaccard距离D=1-|交集|/|并集|，并作平均连接的层次聚类。
+OUR INFERENCE：先在同一目标、可比期限、同一节点/边本体和同一立场视图内比较非空解释。它描述结构差异，不直接测全市场信念分歧。
+例：解释1={需求→订单,订单→盈利}，解释2={供给限制→订单,订单→盈利}；共享1条边，合计3条不同边，D=2/3。此为演示，不是已观测样本结果。
+无因果解释文本不参与图距离，却仍可进入A/G总文档分母。任一边集未知→NA；空集比较不被约定为“没有分歧”。
+忽略边方向、节点变化状态或立场可能把相反解释判为相同。是否加入relation_sign到边ID是本地扩展，须与原二元边集距离分别测试。
+原研究的聚类数/30例展示门槛不直接搬到5条社交样本。只有本体、样本和抽取质量通过后才考虑聚类；名称稳定性和新类别管理也需冻结。
+
+六、人工评价与实施顺序
+先试读并标注少量边界样本，冻结对象/驱动/方向/立场定义；再建立事件分组的训练/验证/测试样本。人工构造案例用于规则讨论，不作真实准确率分母。
+分别评价是否有目标因果叙事、目标相关性、变量方向、driver、speaker/stance、节点/边语义和引用。报告任务失败，不以结构校验代替语义准确率。
+原Andre描述性编码使用独立双人编码并复核冲突；一个人加AI辅助不是两个独立人类编码者。若仅有一名人类审核，明确写assisted review，并保留未满足的独立一致性评价。
+后续才做来源固定面板、版本迁移、确定性聚合与历史/前瞻对照。图距离暂只做解释比较，不加权成总分、风险概率或交易信号。
+
+七、当前状态
+生产contracts仍text-extraction-v0.1；旧样例不自动改标签。本规范与演示均waiting-review。正式2024/2026版PDF/附录对照、中文ETF测量有效性、完整日频样本与人工标注尚待完成。

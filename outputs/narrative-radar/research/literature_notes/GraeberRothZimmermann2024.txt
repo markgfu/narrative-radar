@@ -1,0 +1,37 @@
+Stories, Statistics, and Memory：待审方法笔记
+canonical citekey：GraeberRothZimmermann2024；DOI：10.1093/qje/qjae020
+作者：Thomas Graeber；Christopher Roth；Florian Zimmermann
+正式书目：Quarterly Journal of Economics139(4),November2024:2181-2225; online11June2024
+实际来源：ECONtribute208 public86page author manuscript and appendices; outer coverJune2024 updated, inner titleMay22,2024; not final45page journal PDF
+归档：work/literature/goal_batch10/GraeberRothZimmermann2024_ECONtribute.pdf
+SHA256：e9abd4dce36feee1179017f98974f69c5b6134bdaeabd7d81b70eb20486a1dc1；hash对象：acquired_pdf_bytes
+已读相关段落PDF页：[1, 2, 3, 4, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
+source_level=A仅所列实际原文段落；status=waiting-review；human_accepted=false。未复现全部证明或实证；White数学公式未经视觉核验，不在本轮导出其可执行公式。
+
+SOURCE CLAIM MEM-FORM，PDF[3, 14, 24]，Intro;3.1;3.5：The study distinguishes multiple-review quantitative statistics from a single-review story with qualitative details. The baseline varies both sample size and qualitative content; an extension adds uninformative qualitative content to statistics.
+OUR INFERENCE：Record individual-instance anecdotes, aggregate statistics and causal explanations as separate, possibly coexisting attributes.
+边界：A percentage or one company result is not automatically a population statistic; a vivid anecdote is not automatically a causal narrative or representative evidence.
+
+SOURCE CLAIM MEM-CUE，PDF[8, 9, 10, 11, 12]，2.2 Eq1;2.3;2.4 Eq2：The model uses cue-dependent retrieval: target similarity increases recall, while similarity of other memories creates interference. Cues are theoretical constructs, and the two-belief-state model is a simplifying assumption.
+OUR INFERENCE：Keep historical text matches and source/event-specific recall evidence separate; label similarity as retrieval relevance only.
+边界：Embedding cosine is not the model recall probability, no population memory or ETF direction inferred; no universal forgetting parameter.
+
+SOURCE CLAIM MEM-DESIGN，PDF[3, 14, 15, 17, 18, 19, 20]，3 baseline design/results;Table1：The baseline randomizes information type across scenarios, elicits immediate and one-day-delayed beliefs without intervening information, and uses immediate impact to account for initial perceived informativeness; participant-clustered comparisons are reported.
+OUR INFERENCE：A later authorized research-task evaluation can separately test immediate understanding, delayed factual recall and belief change with matched materials.
+边界：No migration of73/32percent decay, one-day horizon or50percent prior to ETF indices; exclusions and attrition require explicit handling, not copied as harmless.
+
+SOURCE CLAIM MEM-RECALL，PDF[16, 19, 20, 22, 23]，3.1 recall coding;3.3;3.4：Free recall is coded for correct information type/direction, qualitative details and exact statistic; independent dual coding plus adjudication is used. Free recall is a lower bound on what could be recalled, and structured recall is a distinct robustness measure.
+OUR INFERENCE：If studying users, compare answers against the specific exposed source facts and distinguish wrong recall, unprompted omission and unknown.
+边界：Published94percent agreement is not current model accuracy; absent mention does not prove complete forgetting or failure to adopt a narrative.
+
+SOURCE CLAIM MEM-MECHANISM，PDF[24, 27, 28, 29, 30, 31]，3.5;4.1;4.2：Manipulating prompt-target similarity and similarity of non-target stories changes delayed recall/belief impact; non-target similarity can crowd out target retrieval even when the target story is held fixed.
+OUR INFERENCE：Show source/event/period distinctions on evidence cards and flag similar but different historical episodes rather than treating all matches as support.
+边界：Similar stories need not reinforce recall monotonically; cosine manipulation checks do not calibrate a market memory index or actual causal reliability.
+
+SOURCE CLAIM MEM-BOUND，PDF[12, 17, 26, 32, 33, 34, 35, 36, 37]，Model discussion;sampling;5;6：The setting is controlled reviews with study exclusions and follow-up attrition; the memory decomposition is exploratory, and the authors call for tests of longer delays, external validity and virality.
+OUR INFERENCE：Treat persistence of text, remembered information, subjective driver persistence and diffusion as different observation problems.
+边界：News frequencies cannot identify latent recall or individual belief-decay parameters; remembered information is not proven true, representative or useful for trading.
+
+needs-verification：Final publisher version equivalence not comprehensively checked；Cue similarity is not calibrated retrieval/market belief probability；Author manuscript text627 versusFigure4 caption670 sample discrepancy needs verification; no sample/effect parameter imported；No Chinese financial memory experiment, disclosure panel or real investor recall observed
+
+{"batch": 41, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["MEM-FORM", "MEM-CUE", "MEM-DESIGN", "MEM-RECALL", "MEM-MECHANISM", "MEM-BOUND"], "description": "已实际重读个案/统计、cue理论与prompt、延迟回忆/独立编码、干扰实验及探索性分解。作者稿PDF28/29样本627/670不一致待核；百分比/单公司数字非自动总体统计，相似度非记忆概率，文本持续非记忆/采纳。见个案统计证据与记忆边界候选。"}

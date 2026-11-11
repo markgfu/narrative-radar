@@ -1,0 +1,36 @@
+{
+  "client_date": "2026-10-12",
+  "paper": {
+    "actual_key": "GraeberNoyRoth2026",
+    "original_discovery_filename": "GraeberNoyRoth2025.pdf",
+    "corrected_filename": "work/literature/goal_batch14/GraeberNoyRoth2026_author.pdf",
+    "actual_cover_date": "2026-07-10",
+    "canonical_DOI": "10.1093/qje/qjag037",
+    "published_online": "2026-07-25",
+    "corrected_typeset": "2026-08-12",
+    "finalPDF_received": false
+  },
+  "Bybee_IA3": {
+    "status": "failed_public_download_403",
+    "source_page": "https://onlinelibrary.wiley.com/doi/10.1111/jofi.13377",
+    "localPDF_received": false
+  },
+  "Andre_supplement": {
+    "status": "publisher_web_click_resolved_to_svg_instead_of_pdf",
+    "source_page": "https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag014/8489219",
+    "localPDF_received": false
+  },
+  "Andre_replication": {
+    "record_url": "https://zenodo.org/records/15311300",
+    "doi": "10.5281/zenodo.15311300",
+    "client_date": "2026-10-12",
+    "requested_url": "https://zenodo.org/records/15311300/files/narratives_replication.zip?download=1",
+    "execution": false,
+    "extraction": false,
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "signed_urls_saved": false,
+  "credentials_used": false,
+  "upstream_code_executed": false
+}

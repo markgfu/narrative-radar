@@ -1,0 +1,38 @@
+{
+  "client_date": "2026-10-12",
+  "prior_turn_classification": "progress_verified",
+  "gate": "waiting-review",
+  "new_citekeys": [
+    "GneitingRaftery2007",
+    "ChenPennock2007"
+  ],
+  "updated_citekey": "ThorneEtAl2018",
+  "new_claim_ids": [
+    "FV-LABELS",
+    "FV-EVIDENCE",
+    "FV-ENTITY",
+    "GR-PROPER",
+    "GR-BINARY",
+    "GR-CALIBRATION",
+    "GR-COMPARE",
+    "CP-COST",
+    "CP-BOUND",
+    "CP-PRICE"
+  ],
+  "new_candidate_ids": [
+    "C_ATOMIC_FACT_VERIFICATION",
+    "C_BINARY_FORECAST_SCORING",
+    "C_VIRTUAL_LMSR"
+  ],
+  "metrics_enabled": false,
+  "market_implemented": false,
+  "math_examples_synthetic": true,
+  "goal_status": "active",
+  "remaining": [
+    "No human-accepted notes or local finance evidence gold",
+    "Calibration/dependence/selection evaluation incomplete",
+    "No running production market/ledger",
+    "Social/psychological/emotion and research-efficiency sources incomplete",
+    "Formal appendix and new-version comparisons remain pending"
+  ]
+}

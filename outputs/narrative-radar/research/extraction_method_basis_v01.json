@@ -1,0 +1,298 @@
+{
+  "stage": "candidate engineering extraction based on delegated scoped A notes;not new whole-paper acceptance",
+  "scoped_notes": [
+    {
+      "note_id": "SCOPED-B2-CMN-UNIT",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "B2-CMN-UNIT",
+      "citekey": "HeddayaEtAl2024",
+      "source_kind": "see canonical/source-quality registry",
+      "canonical_id": "10.48550/arXiv.2410.05252",
+      "source_version_id": "HeddayaEtAl2024_arxiv_v1",
+      "actual_source_path": "work/literature/causalmicro2024.pdf",
+      "source_sha256": "7e350494e00b6e26244f351a55a5a25f424e20fa268aa0ccea0dbfd550edcc0b",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "section": "3.1—4.4",
+      "SOURCE CLAIM": "Causal micro-narratives are target-specific sentence explanations; implicit relations and multilabel causes/effects are included",
+      "accepted_scope": "Original sentence-target causal micro-narrative definition and stated return-reasoning/coding/validation methods only;not Chinese implicit-cause correctness, psychological investor types, market adoption, objective causality or ETF forecasting efficacy",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Use spans as evidence units but document incidence for A/G; preserve strict-versus-implied support evaluation",
+        "cannot_conclude": "Keyword mentions are not sufficient and sentence statistics do not directly become document measures"
+      },
+      "canonical_full_note": "work/literature/notes/HeddayaEtAl2024.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-VOR-G-REPRESENTATION",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "VOR-G-REPRESENTATION",
+      "citekey": "AndreEtAl2026",
+      "source_kind": "see canonical/source-quality registry",
+      "canonical_id": "10.1093/restud/rdag014",
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "actual_source_path": "work/literature/user_supplied_20261012/AndreEtAl2026_VOR.pdf",
+      "source_sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        5
+      ],
+      "section": "2;footnote3",
+      "SOURCE CLAIM": "Narratives are subjective causal accounts represented descriptively with directed factors and links",
+      "accepted_scope": "Only the stated source claim and its labeled project interpretation;not missing supplement formulas, clustering implementation or Chinese validity",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Use text-supported attributed causal graphs and separately defined event/variable direction",
+        "cannot_conclude": "A reported explanation is not identified true causation; arbitrary signed slope fields are a local extension"
+      },
+      "canonical_full_note": "work/literature/notes/AndreEtAl2026.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-LM-DOMAIN",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "LM-DOMAIN",
+      "citekey": "LoughranMcDonald2011",
+      "source_kind": "see canonical/source-quality registry",
+      "canonical_id": "10.1111/j.1540-6261.2010.01625.x",
+      "source_version_id": "LoughranMcDonald2011_JOF_UTS",
+      "actual_source_path": "work/literature/goal_batch03/LoughranMcDonald2011_UTS.pdf",
+      "source_sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        2,
+        3,
+        10,
+        27,
+        28
+      ],
+      "section": "Introduction; III; IV.G; V",
+      "SOURCE CLAIM": "Financial usage can make general negative vocabulary nontonal or an industry proxy; domain-specific vocabulary and term weighting address measurement error. Tests beyond 10-Ks are preliminary.",
+      "accepted_scope": "Stated original financial-language measurement, construct, timing and economic-interpretation guidance only;exact a_j parser operation and PCA covariance/correlation scaling unresolved;not Chinese semantic efficacy, objective sentiment, causal effect or ETF net profit",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Audit Chinese financial context and entity targets; compare generic and financial-language baselines instead of assuming source-dictionary superiority.",
+        "cannot_conclude": "Original English filing findings do not validate Chinese posts or prove all general lexicons useless; with weighting their empirical performance can be similar."
+      },
+      "canonical_full_note": "outputs/narrative-radar/research/literature_notes/LoughranMcDonald2011.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-FC-TARGET",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "FC-TARGET",
+      "citekey": "LanEtAl2025",
+      "source_kind": "see canonical/source-quality registry",
+      "canonical_id": "10.1007/s00521-024-10603-6",
+      "source_version_id": "LanEtAl2025_arxiv230614096v5_20230915",
+      "actual_source_path": "work/literature/goal_batch04/LanEtAlFinChina2023v5.pdf",
+      "source_sha256": "8c458ab82b847b8bb9f715068b834d1830dfab5cf4ad5ed2761d336bdf2cc1b3",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        1,
+        4
+      ],
+      "section": "Figure1;5.1 Task Definition",
+      "SOURCE CLAIM": "Given a news text and company names, the task predicts sentiment polarity and enterprise warning type per company. One news can contain companies with different labels.",
+      "accepted_scope": "Original affect construct, annotation perspective/scale, company-target task and reported method/evaluation/statistic statements only;not inner investor state, ChineseETF emotion efficacy, numeric label equivalence or final journal/arxiv equivalence",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Use target-specific finance-tone records with identity mapping and evidence; make company-to-ETF exposure a separate step.",
+        "cannot_conclude": "Not free entity discovery, psychological fear/joy, ETF return probability or a causal edge."
+      },
+      "canonical_full_note": "outputs/narrative-radar/research/literature_notes/LanEtAl2025.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-AFF-DIM",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "AFF-DIM",
+      "citekey": "Russell1980",
+      "source_kind": "see canonical/source-quality registry",
+      "canonical_id": "10.1037/h0077714",
+      "source_version_id": "Russell1980_JPSP_UVM",
+      "actual_source_path": "work/literature/goal_batch07/Russell1980.pdf",
+      "source_sha256": "a8ff2db65a240a3c115d369cd015dba7418af8b7ccf45cf31e51e3e42e654cf1",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        1,
+        3,
+        4
+      ],
+      "section": "Intro;Figure1",
+      "SOURCE CLAIM": "Affective concepts are represented in a circular two-dimensional bipolar pleasure-displeasure and arousal-sleep space; excitement combines high pleasure and high arousal.",
+      "accepted_scope": "Original affect construct, annotation perspective/scale, company-target task and reported method/evaluation/statistic statements only;not inner investor state, ChineseETF emotion efficacy, numeric label equivalence or final journal/arxiv equivalence",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Use affect-valence and activation as conceptual references distinct from financial favorability.",
+        "cannot_conclude": "Original conceptual positions not Chinese token scores, investor states or ETF probabilities."
+      },
+      "canonical_full_note": "outputs/narrative-radar/research/literature_notes/Russell1980.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-FB-SOURCE",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "FB-SOURCE",
+      "citekey": "SauriPustejovsky2008",
+      "source_kind": "academic_method_paper",
+      "canonical_id": "SauriPustejovsky2008_double_layered_factuality",
+      "source_version_id": "SauriPustejovsky2008_original_proceedings",
+      "actual_source_path": "work/literature/goal_batch12/SauriPustejovsky2008.pdf",
+      "source_sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "section": "3.2 Relevant sources",
+      "SOURCE CLAIM": "An event can have multiple relevant nested discourse sources with different factuality assessments; a quoted source can assert while the author remains uncommitted.",
+      "accepted_scope": "Original source-relative event factuality and target-specific stance definitions, sample/evaluation and reported human-agreement procedures only;not Chinese cause-edge endorsement accuracy, objective truth, latent beliefs or calibrated probabilities",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Keep author and attributed source perspectives separately with a declared nesting convention and clause scope.",
+        "cannot_conclude": "Source reported by the author is not direct access to the quoted persons actual beliefs; event factuality is not objective truth or causal-edge endorsement."
+      },
+      "canonical_full_note": "outputs/narrative-radar/research/literature_notes/SauriPustejovsky2008.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-FB-MODAL",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "FB-MODAL",
+      "citekey": "SauriPustejovsky2008",
+      "source_kind": "academic_method_paper",
+      "canonical_id": "SauriPustejovsky2008_double_layered_factuality",
+      "source_version_id": "SauriPustejovsky2008_original_proceedings",
+      "actual_source_path": "work/literature/goal_batch12/SauriPustejovsky2008.pdf",
+      "source_sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        2,
+        3,
+        4
+      ],
+      "section": "2.1–2.4;3.1",
+      "SOURCE CLAIM": "Factuality separates epistemic commitment and positive/negative event polarity; local and nonlocal lexical and syntactic operators interact. Unknown/uncommitted values are represented.",
+      "accepted_scope": "Original source-relative event factuality and target-specific stance definitions, sample/evaluation and reported human-agreement procedures only;not Chinese cause-edge endorsement accuracy, objective truth, latent beliefs or calibrated probabilities",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Keep negation scope, commitment, condition, horizon and relation sign separate; record uncertain and uncommitted text rather than forcing binary labels.",
+        "cannot_conclude": "Event negation is not negative sentiment or a negative economic causal coefficient; categories are linguistic labels not numerical probabilities."
+      },
+      "canonical_full_note": "outputs/narrative-radar/research/literature_notes/SauriPustejovsky2008.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-EM-PERSPECTIVE",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "EM-PERSPECTIVE",
+      "citekey": "EmoBank2017",
+      "source_kind": "academic_method_paper",
+      "canonical_id": "10.18653/v1/E17-2092",
+      "source_version_id": "EmoBank2017_original_proceedings",
+      "actual_source_path": "work/literature/goal_batch12/EmoBank2017.pdf",
+      "source_sha256": "d4fcec9b2f67273cd17f89cea0fc83ef2d83a0b4e08352c01022f2a5ca426652",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        1,
+        2,
+        3
+      ],
+      "section": "2;3",
+      "SOURCE CLAIM": "EmoBank distinguishes perceived writer emotion from emotion predicted for an average reader; the reader task was not the annotators personal feeling. VAD represents valence, arousal and perceived dominance/control.",
+      "accepted_scope": "Original affect construct, annotation perspective/scale, company-target task and reported method/evaluation/statistic statements only;not inner investor state, ChineseETF emotion efficacy, numeric label equivalence or final journal/arxiv equivalence",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Label emotion experiencer, text evidence and annotation perspective. Keep reader-evoked rating as a separate optional annotation task.",
+        "cannot_conclude": "Estimated average-reader affect is not observed reader response, investor population emotion, or a subjects latent state; dominance is not trading confidence/risk appetite."
+      },
+      "canonical_full_note": "outputs/narrative-radar/research/literature_notes/EmoBank2017.txt",
+      "canonical_full_note_status_unchanged": true
+    },
+    {
+      "note_id": "SCOPED-TM-CONSTRUCT",
+      "status": "accepted",
+      "source_level": "A",
+      "reviewer": "Codex",
+      "human_accepted": false,
+      "review_delegation": "User自己判断",
+      "claim_id": "TM-CONSTRUCT",
+      "citekey": "Tetlock2007",
+      "source_kind": "academic_article",
+      "canonical_id": "10.1111/j.1540-6261.2007.01232.x",
+      "source_version_id": "Tetlock2007_JF_UTS_final",
+      "actual_source_path": "work/literature/goal_batch13/Tetlock2007_VOR.pdf",
+      "source_sha256": "299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2",
+      "hash_target": "actual material bytes",
+      "pdf_pages": [
+        1,
+        4,
+        28
+      ],
+      "section": "I Theory;V Conclusion",
+      "SOURCE CLAIM": "The paper distinguishes news inducing/amplifying/reflecting interpretations. Noise-trader beliefs and noninformational liquidity/risk-aversion mechanisms can yield similar predictions; the media factor is a proxy interpretation.",
+      "accepted_scope": "Stated original financial-language measurement, construct, timing and economic-interpretation guidance only;exact a_j parser operation and PCA covariance/correlation scaling unresolved;not Chinese semantic efficacy, objective sentiment, causal effect or ETF net profit",
+      "review_qualifiers": null,
+      "OUR INFERENCE": {
+        "claim_class": "OUR INFERENCE",
+        "candidate_use": "Keep financial language as a comparator and separate text tone from participant beliefs, expressed affect and required-return channels.",
+        "cannot_conclude": "Media pessimism is not an observed investor mental state or a unique identified psychological mechanism; market text correlation does not validate narrative causality."
+      },
+      "canonical_full_note": "outputs/narrative-radar/research/literature_notes/Tetlock2007.txt",
+      "canonical_full_note_status_unchanged": true
+    }
+  ],
+  "project_adaptations": [
+    "N1–N4 mechanism taxonomy",
+    "target-tone labels and explicit-expression affect categories",
+    "negated/attenuated affect reference status",
+    "raw quote only then unique deterministic offsets",
+    "no VAD scores or actual psychological state",
+    "no metric production binding"
+  ]
+}

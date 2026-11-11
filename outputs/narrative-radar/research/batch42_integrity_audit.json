@@ -1,0 +1,21 @@
+{
+  "batch": 42,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 11,
+  "checks_total": 11,
+  "checks": {
+    "inventory_and175scopednotes": true,
+    "accepted_bundle_exact": true,
+    "six_actualsourcebytes_andpages": true,
+    "snapshots_preserved": true,
+    "allcandidate_primary_supportreviewed": true,
+    "no_fullnote_or_human_acceptance": true,
+    "attention_denominators": true,
+    "graph_boundary": true,
+    "retest_distinctions_and_conflict": true,
+    "disabled_no_empirical": true,
+    "handoff_not_yet_completion": true
+  },
+  "scope": "Source versions/scoped acceptednotes and coding/retest distinctions,not wholepaperreview or empiricalvalidity"
+}

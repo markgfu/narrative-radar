@@ -1,0 +1,13 @@
+A Utility Framework for Bounded-Loss Market Makers：LMSR机制待审笔记
+YilingChen；DavidM.Pennock；UAI2007pp49-56，stableIDUAI-P-2007-PG-49-56。arXiv1206.5252在2012上传，自述该会议；实际读Harvard作者网站11页长稿，未注明日期。URL中的2025不是刊年，未确认与8页会稿逐字一致。
+source_level=A限PDF1-3、5-7模型/公式段落；status=waiting-review；human_accepted=false；2026-10-12。无整篇证明复现。
+SOURCE CLAIM，PDF2Background：N个互斥穷尽结果；评分规则可顺序改变预测，myopic激励。PDF3式3：风险中性概率p_i=pi_i*u'(m_i)/sum_jpi_j*u'(m_j)，风险厌恶时不同于主观概率。
+OUR INFERENCE：市场报价是机制价格，不自动是所有用户的真实信念或经校准概率。免费虚拟积分的激励、风险态度、预算/持仓限制及少数用户仍需评价。
+SOURCE CLAIM，PDF5Section5.1：正确份额支付1，交易收费C(q_new)-C(q_old)，瞬时价为偏导。PDF6Section5.3式19-20：C(q)=b*log(sum_jexp(q_j/b))；p_i(q)=exp(q_i/b)/sum_jexp(q_j/b)。公式已经视觉核对。
+OUR INFERENCE：二元独立合约用固定b，q=(q_yes,q_no)，状态由用户操作与定价程序更新，模型不定价。有限买单不能以当前边际报价乘数量。数值稳定的logsumexp与定点账本是工程改造，尚未进入生产。
+SOURCE CLAIM，PDF3：均匀初始log市场最坏做市损失b*log(N)；PDF7Section6.2有q0=0和C(0)=0的规范化。
+OUR INFERENCE/算术：未规范化C(0)=b*logN，实际累计收款C(q)-C(q0)。二元B=b*log2，仅对应固定b、均匀起点、单份支付1和约定结果。费用、额外积分发放、变动b、作废撤销不由该界自动涵盖。
+演示b100/q0=(0,0)/买60Yes：成本约34.4341积分，成交后Yes报价约0.645656，初价0.5乘60=30会算错；最坏补贴界约69.3147。这是synthetic公式检查，不是已发生交易、预测准确率或ETF价格。
+需要验证：最终会稿版本、整篇证明、真实参与信息汇聚、账户预算/持仓、订单重试/并发/舍入、作废账本和外部来源是否可被影响。当前没有市场开盘，候选disabled。
+
+第30批：CP-COST,CP-BOUND,CP-PRICE按自己判断自主范围复核，实际段落重读并视觉核公式。原概率reward与二元loss、有限成本与边际报价、基准偏移和固定b/均匀起点支付结构分别标。CP实际undated作者长稿，未收到其按请求提供的完整证明，不称已复现HARA定理。见预测市场定价与概率评分_v0.2候选.txt。

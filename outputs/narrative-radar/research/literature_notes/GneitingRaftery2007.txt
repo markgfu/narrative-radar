@@ -1,0 +1,12 @@
+Strictly Proper Scoring Rules, Prediction, and Estimation：概率评价待审笔记
+TilmannGneiting；AdrianE.Raftery；JASA102(477):359-378(2007)，DOI10.1198/016214506000001437。
+作者机构存档正式排版20页，哈希见manifest。source_level=A限PDF1/359、4/362、5/363相关段落；status=waiting-review；human_accepted=false；2026-10-12。未精读全部一般空间定理/交叉验证/证明。
+SOURCE CLAIM，PDF1：严格适当性是报真实主观分布使期望评分唯一最优；原文用越高越好的reward。Calibration为概率与结果的一致，Sharpness为概率本身的集中，两者不同。
+OUR INFERENCE：项目用低分好的loss需显式改符号。模型语义抽取置信度不是未来概率；一个结算或小样本不能验证校准。
+SOURCE CLAIM，PDF5Examples1/3：S(p,i)=-sum_j(delta_ij-p_j)^2；logscore=log(p_i)。二元向量(p,1-p)与标量p在3.2区分。
+OUR INFERENCE/算术：两分类原reward=-2*(p-y)^2；选定binaryBrierloss=(p-y)^2=-S/2，0-1范围，越小越好。Logloss=-log(p)当y=1，=-log(1-p)当y=0；不可能事件发生时+infinity，不静默封顶/事后剪裁。若限制输入概率，需事前声明域与原始值；不能声称任意裁剪仍完整保留适当性。
+SOURCE CLAIM，PDF4Section2.3：平均分须在同样预测情景比较；不同集合受任务难度混杂。归一化skillscore通常不适当，即使底层评分适当。
+OUR INFERENCE：同命题、同截止快照比较人类/模型/市场/冻结基准；rawBrier做主分，不把相对skillscore当严格适当奖励。覆盖率、作废和未报单列；不能靠只挑容易盘得到更低分。
+需要核验：重叠命题/期限的依赖、校准区间估计、选择性作废及参与激励；论文随机交叉验证不移植进时间序列。未获得真实已结算预测，所有候选仍disabled。
+
+第30批：GR-PROPER,GR-BINARY,GR-CALIBRATION,GR-COMPARE按自己判断自主范围复核，实际段落重读并视觉核公式。原概率reward与二元loss、有限成本与边际报价、基准偏移和固定b/均匀起点支付结构分别标。CP实际undated作者长稿，未收到其按请求提供的完整证明，不称已复现HARA定理。见预测市场定价与概率评分_v0.2候选.txt。

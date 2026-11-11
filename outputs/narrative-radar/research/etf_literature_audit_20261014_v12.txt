@@ -1,0 +1,130 @@
+ETF监测、叙事关联与预测：文献要求审计 v12
+日期：2026-10-14；仅Codex依用户“自己判断”委托进行范围复核，非人类审阅/独立金标准。
+结论：可先交付自选ETF、明显报价和每分钟异动提示；提醒阈值属工程规则。文献支持固定文本面板、保留原文、严格时间对齐和样本外比较，不支持由共现直接宣称叙事导致ETF涨跌。
+本次新建14张指标/方法卡，11份实际PDF版本哈希核对并重新提取指定页；没有修改原论文、旧笔记或175条已范围复核记录。
+
+当前事实：137条研究正文、194方法片段、revision13、9候选、1开发档案；日价910条/共同428日，尚无合格连续叙事时间序列或OOS预测结果。
+
+开发顺序：
+1. 自选ETF+同步/陈旧报价状态、明确来源时点、每60秒页面内监测、可配置且去重的涨跌异动提示。
+2. 在异动旁显示时间匹配的叙事更新和证据，明确事前/事后、行业关联与未确认映射；不生成假相关系数。
+3. 固定来源连续采集，补齐价量/分红/拆分/交易日历和独立中文标注，才计算可比A/S/G序列。
+4. 冻结预测任务，以价格和金融语气为基准，按时间walk-forward；先检验风险，也独立检验收益方向。合格数据与样本外结果前保持未启用。
+
+行情口径：涨跌幅(last/pre_close-1)需同单位。相邻快照变动有实际间隔，不能把陈旧/重复值叫一分钟收益。累计量先差分且处理重置；异常量需历史同交易时段基准，缺失时NA。
+159995已知1:2折算需隔离机械跳价；拆分单位修正不等于含分红总收益。ETF-宽基变动差仅是描述性差，不是alpha或因果异常收益。
+
+论文/指标对应：
+
+[life-cycle-concept] Narrative Economics (2017)
+版本：AER2017 formal PDF；PDF页1,2,5；AER printed967–968,971; opening and SectionII
+SOURCE CLAIM：叙事的传播与兴衰是经济研究对象；故事可能并不真实，传播成功及传播率受难以直接观测的因素影响。
+OUR INFERENCE：记录首次观察、持续出现、更新和消退；用观测窗口与覆盖率说明状态。关注下降只标为观测衰减，不能直接宣布消亡。
+当前缺项：连续日序列；独立传播链与相同主体追踪；生命周期阈值的实证验证
+边界：不得由文本数量估计真实感染人数或R0；不得把未采到当成叙事死亡；不得声称概念性论文验证ETF盈利
+
+[attention-panel] Business News and Business Cycles (2024)
+版本：JoF2024 formal PDF；PDF页8,9；I.B The WSJ Data Set
+SOURCE CLAIM：原研究只用可比的完整正文、持续存在的核心栏目并排除非经济内容，以减少语料组成变化；该处理并不保证残余变化完全消失。
+OUR INFERENCE：每个来源/日记录预期范围、实际条数、失败及正文完整性；个人订阅与研究面板分池。自选ETF对应固定关联筛选规则。
+当前缺项：持续固定面板；搜不到、失败、无讨论的完整区分；覆盖率分母
+边界：不得把搜索前100条当市场代表样本；用户RSS偏好不得自动成为市场总体分母
+
+[attention-document-share] Business News and Business Cycles (2024)
+版本：JoF2024 formal PDF；PDF页7,13；I.A;II.B.1
+SOURCE CLAIM：原文把文章表示为主题混合，并跨月聚合主题关注；正式正文把精确聚合式指向独立附录IA.3。它测媒体关注分配，并非投资者信念。
+OUR INFERENCE：可用审核后的文档级叙事是否出现计算等权占比，清楚命名为A_doc；多标签各占比不要求总和等于1。不能称复现原LDA关注。
+当前缺项：持续面板与独立中文标签；正式IA.3全文；日频A_doc序列
+边界：不得混同词项加权主题关注、鼠标停留与文档份额；不得把份额当真实参与者采用率
+公式[OUR INFERENCE]：A_doc(n,t)=sum_{d in D_t} 1[n is expressed in d]/|D_t|; |D_t|=0 -> NA；本项目等权文档出现率，不是Bybee正式论文的IA.3公式
+
+[causal-account] Narratives about the Macroeconomy (2026)
+版本：ReStud2026 formal main PDF; final Appendix E not received；PDF页5,8,10,12；Section2;Section3.4
+SOURCE CLAIM：叙事被定义为个人对经济事件的主观因果解释，描述为因素与有向联系；原调查数据编码保留明确和隐含联系，并由独立编码者复核分歧。
+OUR INFERENCE：在ETF相关正文中保留谁说、原因、结果、条件、方向及原句；隐含关系单独标为待核。只有提到一个话题仍不足以形成这一选定的因果叙事。
+当前缺项：独立中文标签金标准；规模化复核；ETF持仓/行业暴露映射
+边界：不能把原文解释当真实因果；不能把Codex复核说成论文要求的独立双盲编码；不能从单帖热度推出叙事已流行
+
+[edge-share] Narratives about the Macroeconomy (2026)
+版本：ReStud2026 formal main PDF; final Appendix E not received；PDF页13,16；Figure2;Figure4 captions
+SOURCE CLAIM：平均叙事图的连线粗细表示样本或簇内包含该因果联系的叙事份额；全样本与簇内分母不同，图中显示过滤不等同删掉原始频率。
+OUR INFERENCE：显示某解释链的哪些原文因果边增加或减少，附有效文档数和适用的叙事版本。我们的观测单位是去重文档，不是原文的调查参与者。
+当前缺项：稳定连续面板；大规模边标签复核；可比较的历史边序列
+边界：边频率不是因果系数、信念概率或收益敏感度；不能用图形线宽伪装估计效果
+公式[OUR INFERENCE]：G_doc(e,n,t)=sum_{d in D_(n,t)} 1[e is supported in d]/|D_(n,t)|; empty denominator -> NA；文档级项目改编，不能把原调查主体份额直接挪成市场人口份额
+
+[structure-distance] Narratives about the Macroeconomy (2026)
+版本：March17,2025 author manuscript including AppendixE; not final2026 AppendixE；PDF页80,81；author March2025 AppendixE.1; distinct from final AppendixE
+SOURCE CLAIM：已获得的2025作者稿用有向因果边集合的Jaccard距离、平均连接层次聚类并参考Silhouette选择簇数；正式2026正文簇数不同，正式独立AppendixE尚缺。
+OUR INFERENCE：把同一叙事前后保存版本的有向边集合差异作为可解释的结构变化候选；不复制原簇数或显示阈值。
+当前缺项：连续有效边集合；最终刊版AppendixE；本项目语义稳定性测试
+边界：不能把集合距离当全市场分歧或心理信念变化；不能声称最终刊版附录精确复现
+公式[SOURCE CLAIM]：D(E_i,E_j)=1-|E_i intersect E_j|/|E_i union E_j|；原作者稿公式已核；两集合均为空时原式无定义，本项目应NA而非静默设0
+
+[financial-tone] When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks (2011)
+版本：JoF2011 formal PDF, university-hosted copy；PDF页8,9,10,11,21,28；II.E;III;IV.C;V
+SOURCE CLAIM：金融语言里的increase/decrease须根据收入或成本等对象解释；原词典区分负面、正面、不确定性、诉讼及情态并允许重叠。词项比例和tf-idf是不同测量，本文长期策略未发现显著超额表现。
+OUR INFERENCE：单独做中文金融语气对照，保留对象、否定、引用人和不确定原因；用同窗数据比较叙事解释是否增加信息。
+当前缺项：中文独立准确性；固定金融语气时间序列；词典/LLM中文比较
+边界：变量上升不等于利好，通胀升高也不等于乐观；金融语气不是投资者心理情绪；不能声称英文10-K效果验证中文帖子或ETF预测
+公式[OUR INFERENCE]：tone_category_share(d)=category_token_occurrences(d)/valid_word_count(d)；比率设计借鉴原文；中文分词、字典、有效词分母及训练冻结是项目规则。精确加权a_j操作未核，不展示为复现
+
+[target-direction] Parsing the pulse: decomposing macroeconomic sentiment with LLMs (2025)
+版本：BIS WP1294 October2025 local snapshot；PDF页8,9,10,11,12；BIS WP1294 Sections2.2–2.4
+SOURCE CLAIM：增长与通胀分别按照目标变量的上行/下行、模糊或抵消、无关进行分类，驱动聚合有独立的去重和层级规则；这不是通用好坏情绪。
+OUR INFERENCE：对半导体相关的需求、收入、盈利、成本或产能分别提取方向和因果驱动，不能直接压成ETF涨跌预测。保持未知、持平与抽取失败分离。
+当前缺项：独立行业方向标签；长期可比S时间序列；半导体行业聚合权重验证
+边界：不能把Neutral直接当模型未识别；不能复制原宏观聚合边界到任意行业本体；不能把正增长说成ETF正收益
+
+[time-and-reverse-link] Giving Content to Investor Sentiment: The Role of Media in the Stock Market (2007)
+版本：JoF2007 formal PDF；PDF页7,9,10,11,17,19,27；II;III timing/VAR;IV
+SOURCE CLAIM：原专栏通常在所描述的交易活动之后完成，先发通讯社次日转载；过去年度载荷构造当年因子。原研究检验悲观语气与收益/成交的先后关系，行情下跌也可能在更悲观语言之前。
+OUR INFERENCE：并排展示文本首次公开时间、项目可用时间和行情时间；分别检验过去行情→后续文本以及先前文本→未来收益/波动/成交的预测联系。
+当前缺项：稳定分钟价量历史；连续文本变量序列；共同新闻冲击与转载控制
+边界：先后或Granger关系不能证明语言干预导致ETF价格；收盘后报道不能预测当天已发生异动；不能把行业ETF同宽基的简单差当因果异常收益
+
+[risk-versus-direction] Crash Narratives (2024)
+版本：NBER30195 revised November2024; initial2022；PDF页15,16,20,21,24,27,28；Sections2–4.2
+SOURCE CLAIM：修订2024工作稿用Doc2Vec的事件报道/对照报道相对相似度测1987崩盘叙事回响；在其日频收益检验未发现显著联系，并分别研究风险/关注。它另以截至上月训练的模型检查前视问题。
+OUR INFERENCE：优先把未来波动或下行风险列为待检预测目标，与收益方向分开展示。相似叙事只表示文本回响，不能当崩盘概率。
+当前缺项：独立中文参考/对照；完整总收益和连续文本历史；真正样本外风险预测
+边界：相似度不是重演概率；论文风险发现不保证159995风险预测；当前预训练LLM抽历史新闻不自动消除历史知识前视
+
+[forecast-as-of] Business News and Business Cycles (2024)
+版本：JoF2024 formal PDF；PDF页10,28,37,38；I.D;IV.C;V;TableVI
+SOURCE CLAIM：online LDA通过截至当时的顺序批次减少全样本主题估计前视；股票市场部分用逐月扩展训练并与多种文本/数值和买入持有基准比较。TableVI的Maxloss是最低单期收益，并非最大回撤。
+OUR INFERENCE：ETF首版保留既定21:00截点/下一可交易开盘/5交易日目标的候选契约；分钟监测独立于该预测契约。比较行情、行情+语气、行情+叙事，而不声称复现美国月频策略。
+当前缺项：未来可用历史面板；全部分红/拆分和交易日历；足够独立OOS窗口；已训练与校准的模型
+边界：不能引用论文Sharpe当项目效果；不能把原trailing full-sample措辞视为已核无前视实现；不能将每分钟刷新等同每分钟有效预测
+
+[construct-validation] Text as Data (2019)
+版本：JEL2019 formal PDF；PDF页2,7,8,19,20,21,22；Methods;Uncertainty;Model Validation and Interpretation
+SOURCE CLAIM：文本表示、估计属性及下游描述/因果分析使用不同假设；预测要检验保留样本，而用于实质性变量的文本模型还需构念验证和上下文人工审计。
+OUR INFERENCE：论文/指标页面分别显示原文依据、项目改编、输入要求、当前有无可计算数据、中文标签质量以及独立预测评价。
+当前缺项：独立中文金标准；明确概率定义和校准数据；下游平均损失验证
+边界：通过软件单元测试不代表指标有构念效度；模型自信度不是标准误或涨跌概率；重复一致不代表语义正确
+
+[procedure-loss-comparison] Tests of Conditional Predictive Ability (2006)
+版本：Econometrica2006 formal PDF；PDF页5,6,7,8,12,13,14；Sections2.1–2.2;3.1;3.3–3.4
+SOURCE CLAIM：比较对象包括模型、估计窗口、估计程序与观测权重；有界记忆环境和相关/矩条件是方法适用前提。条件与无条件预测能力是不同零假设，HAC需一致估计。
+OUR INFERENCE：继续采用项目既定的有界历史简单正则化比较方案；记录原始样本外误差，适用条件未满足时不报显著性。5日目标重叠不自动意味着只需4阶HAC。
+当前缺项：实际预测对；适用条件与不确定性验证；足量样本外损失序列
+边界：不能在一条预测上做显著性检验；平均优势不是每日条件优势；方法并未批准任意非平稳价位/LLM自适应管线
+
+[conditional-cw] Approximately normal tests for equal predictive accuracy in nested models (2007)
+版本：NBER Technical326 August2006; not final2007 journal PDF；PDF页3,4,6,7,8,9,10,13,14；NBER2006 Sections2–5;Eq2.1,3.9
+SOURCE CLAIM：嵌套大模型额外估计参数在原设定的零假设下增加噪声；调整的损失差加上两模型预测差平方。原正态临界值是有条件的实践近似，并非通用精确结论。
+OUR INFERENCE：把CW保留为原条件满足后的另一个研究分支；默认正则化完整方法比较仍沿既定方案。显示raw损失与CW统计不同含义，不把调整量当准确率改善。
+当前缺项：2007最终刊版等价核验；实际适用预测对；项目有限样本与方差条件
+边界：不适用于任意两份LLM回答；调整量不是盈利或实际误差改善；不能默认CW适用于全部ridge/elasticnet管线
+公式[SOURCE CLAIM]：d_CW=(y-f1)^2-(y-f2)^2+(f1-f2)^2；NBER2006版本Eq2.1/3.9原式已核；适用性未满足时not_applicable
+
+预测门禁：保持现有21:00截点/下一可交易开盘/5交易日目标候选契约，分钟行情监控是另一个功能。发布日期、编辑日、首次公开、capture、入库和available_at不混同。训练只用已成熟结果；过去材料后改版不回填历史；模型预训练历史知识也须注明。
+按时间拆分，重叠持有期训练标签须从验证/测试边界排除；purging/embargo是本项目设计，不冒称这里所列原论文的程序。所有词典、标准化、PCA和阈值在训练内拟合。
+同origin对比行情/行情+语气/行情+叙事；点预测报原始损失与OOS增益，概率另做校准。CW只在严格适用条件另开分支，不将调整量叫准确率或盈利。
+收益/成交/波动分开评价；净策略检验另含成本、换手、敞口及净值峰谷最大回撤。不得借论文Sharpe或美国历史收益给当前系统背书。
+
+待核：Bybee正式独立IA.3及标准化/成本原实现未核；Andre最终AppendixE缺失，作者2025与最终2026版本不能混作同一簇数/阈值；LM精确a_j实现与Tetlock协方差/相关缩放仍待核；ClarkWest最终期刊全文等价未核；Engelberg/Barber未在当前来源清单中作为已核全文，故本审计不借名添加指标；没有论文给出本项目分钟提醒阈值或合法样本数量通用保证；原论文效果不能移植为DeepSeek抽取准确率或A股ETF预测效果
+
+Gate：源用途与产品规格可推进；中文测量、传播/生命周期、因果识别和实际预测效果仍待验证。
+本次未调用付费模型，未新采市场/社交数据，未改任何正式数据库。

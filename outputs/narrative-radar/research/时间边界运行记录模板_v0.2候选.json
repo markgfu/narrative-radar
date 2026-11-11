@@ -1,0 +1,25 @@
+{
+  "artifact_kind": "empty_template_not_actual_run",
+  "run_id": null,
+  "mode": null,
+  "feature_cutoff": null,
+  "input_snapshots": [],
+  "learned_stages": [],
+  "run_started_at": null,
+  "output_frozen_at": null,
+  "forecast_first_visible_at": null,
+  "time_evidence": [],
+  "target": {
+    "event_id": null,
+    "already_occurred": null,
+    "window_start": null,
+    "window_end": null
+  },
+  "raw_output_hash": null,
+  "outcome": {
+    "status": "not_recorded",
+    "first_available_at": null,
+    "value": null
+  },
+  "unknown_reasons": []
+}

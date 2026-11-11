@@ -1,0 +1,22 @@
+/* Reading actions stay out of the original text so quoted offsets remain exact. */
+#discovery-selection-tools{position:fixed;z-index:74;display:flex;align-items:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:calc(100vw - 20px);padding:6px;background:#163e32;color:#fff;border:0;border-radius:9px;box-shadow:0 6px 20px #183d3229;font-size:12px;line-height:1.6}
+#discovery-selection-tools[hidden]{display:none}
+#discovery-selection-tools button{min-height:36px;border:0;border-radius:5px;padding:6px 11px;color:#fff;background:transparent;font-size:13px;white-space:nowrap}
+#discovery-selection-tools button:hover{background:#2d5c4b}
+#discovery-selection-tools button:focus-visible{outline:2px solid #c9f0d9;outline-offset:1px}
+#discovery-selection-tools button:disabled{color:#c2cfc7;opacity:.7;cursor:not-allowed}
+#discovery-selection-tools .discovery-selection-count{padding:0 8px;color:#dcf0e4;font-variant-numeric:tabular-nums}
+#discovery-selection-tools .discovery-selection-dismiss{font-size:20px;min-width:34px;padding:2px 7px}
+#discovery-selection-tools small{flex-basis:100%;color:#e2efe8;padding:1px 8px 5px;font-size:12px}
+.subscription-reading-body::selection,.subscription-reading-body *::selection{background:#c5e4cc;color:#143d30}
+.discovery-chat-excerpt{border:1px solid #cadbcf;border-radius:8px;background:#f1f6f1;padding:11px 12px;margin:7px 0 10px;color:#244b3b;font-size:12px;overflow-wrap:anywhere}
+.discovery-chat-excerpt>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.discovery-chat-excerpt b{font-size:12px}
+.discovery-chat-excerpt button{padding:3px 7px;min-height:28px;font-size:12px;background:transparent;border-color:#b9cdbf;color:#355d47}
+.discovery-chat-excerpt>span{display:block;margin-top:6px;line-height:1.7}
+.discovery-chat-excerpt blockquote{margin:8px 0;padding:0;max-height:108px;overflow:auto;border:0;background:none;color:#254f3d;white-space:pre-wrap;line-height:1.8;font-size:13px}
+.discovery-chat-excerpt small{color:#4d6556;font-size:11px;line-height:1.7}
+.discovery-chat-excerpt.is-stale{border-color:#d6bb8b;background:#fff8ec;color:#725226}
+.discovery-chat-excerpt.is-stale p{font-size:12px;line-height:1.7}
+.chat-reader-citation{font-size:12px;line-height:1.8;color:#4c6758}
+@media(prefers-reduced-motion:reduce){#discovery-selection-tools{scroll-behavior:auto}}

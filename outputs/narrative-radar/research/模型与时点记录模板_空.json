@@ -1,0 +1,38 @@
+{
+  "schema_version": "candidate-temporal-run-v0.1",
+  "status": "waiting-review",
+  "enabled": false,
+  "records": [],
+  "real_runs_recorded_in_this_template": 0,
+  "required_run_fields": [
+    "run_id",
+    "run_mode",
+    "feature_cutoff",
+    "input_snapshot_hash",
+    "source_available_at",
+    "observed_at",
+    "holdings_snapshot_available_at",
+    "inference_started_at",
+    "output_frozen_at",
+    "output_hash",
+    "forecast_first_visible_at",
+    "target_window_start",
+    "target_window_end",
+    "outcome_first_available_at"
+  ],
+  "stage_fields": [
+    "stage_id",
+    "provider",
+    "declared_model_id",
+    "observed_revision",
+    "weights_hash",
+    "training_text_cutoff",
+    "fine_tuning_cutoff",
+    "cutoff_evidence_uri",
+    "cutoff_evidence_hash",
+    "evidence_type",
+    "revision_first_available_at"
+  ],
+  "unknown_handling": "null plus reason;not zero/current date/assumed absence",
+  "not_gold": true
+}

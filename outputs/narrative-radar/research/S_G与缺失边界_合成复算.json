@@ -1,0 +1,845 @@
+{
+  "kind": "synthetic_given_label_arithmetic_not_semantic_gold",
+  "client_date": "2026-10-12",
+  "source_contract": "outputs/narrative-radar/research/S_G候选计数契约.json",
+  "contract_sha256": "c56e717d8cc9699eeafd9be470c3791629f4de7cc51993f9850b8736995c1580",
+  "real_observations": false,
+  "model_run": false,
+  "used_for_accuracy": false,
+  "confidence_intervals": false,
+  "assumptions": "Fixed observedeligible universe;given knownlabels correct;fixed5leafslots. Not a rawtextextractor orproduciblemarketseries.",
+  "cases": [
+    {
+      "case_id": "observed_pool_missing_label_bound",
+      "inputs": {
+        "N": 5,
+        "C": 4,
+        "P": 2
+      },
+      "result": {
+        "status": "partial",
+        "eligible": 5,
+        "classified": 4,
+        "unknown": 1,
+        "positive": 2,
+        "complete_case": 0.5,
+        "full_observed_pool_bounds": [
+          0.4,
+          0.6
+        ]
+      }
+    },
+    {
+      "case_id": "complete_known_absence",
+      "inputs": {
+        "N": 3,
+        "C": 3,
+        "P": 0
+      },
+      "result": {
+        "status": "complete",
+        "eligible": 3,
+        "classified": 3,
+        "unknown": 0,
+        "positive": 0,
+        "complete_case": 0.0,
+        "full_observed_pool_bounds": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case_id": "empty_pool_NA",
+      "inputs": {
+        "N": 0,
+        "C": 0,
+        "P": 0
+      },
+      "result": {
+        "status": "empty_NA",
+        "eligible": 0,
+        "classified": 0,
+        "unknown": 0,
+        "positive": 0,
+        "complete_case": null,
+        "full_observed_pool_bounds": null
+      }
+    },
+    {
+      "case_id": "all_classification_unknown",
+      "inputs": {
+        "N": 3,
+        "C": 0,
+        "P": 0
+      },
+      "result": {
+        "status": "partial",
+        "eligible": 3,
+        "classified": 0,
+        "unknown": 3,
+        "positive": 0,
+        "complete_case": null,
+        "full_observed_pool_bounds": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "case_id": "attribution_modes_and_repeated_edge",
+      "inputs": [
+        {
+          "doc": "d1",
+          "edges": [
+            {
+              "edge_id": "orders_up_to_profit_up_unconditional",
+              "mode": "affirmed",
+              "speaker_affirms": true,
+              "author_stance": "rejects"
+            },
+            {
+              "edge_id": "orders_up_to_profit_up_unconditional",
+              "mode": "affirmed",
+              "speaker_affirms": true,
+              "author_stance": "rejects"
+            }
+          ]
+        },
+        {
+          "doc": "d2",
+          "edges": [
+            {
+              "edge_id": "orders_up_to_profit_up_condition_demand_recovers",
+              "mode": "conditional",
+              "speaker_affirms": true,
+              "author_stance": "endorses"
+            }
+          ]
+        },
+        {
+          "doc": "d3",
+          "edges": []
+        }
+      ],
+      "result": {
+        "reported_affirmed": {
+          "status": "complete",
+          "eligible": 3,
+          "classified": 3,
+          "unknown": 0,
+          "positive": 1,
+          "complete_case": 0.3333333333333333,
+          "full_observed_pool_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        "author_endorsed_affirmed": {
+          "status": "complete",
+          "eligible": 3,
+          "classified": 3,
+          "unknown": 0,
+          "positive": 0,
+          "complete_case": 0.0,
+          "full_observed_pool_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "conditional_specific_edge": {
+          "status": "complete",
+          "eligible": 3,
+          "classified": 3,
+          "unknown": 0,
+          "positive": 1,
+          "complete_case": 0.3333333333333333,
+          "full_observed_pool_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        "narrative_mention": {
+          "status": "complete",
+          "eligible": 3,
+          "classified": 3,
+          "unknown": 0,
+          "positive": 2,
+          "complete_case": 0.6666666666666666,
+          "full_observed_pool_bounds": [
+            0.6666666666666666,
+            0.6666666666666666
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "view_specific_unknown",
+      "inputs": [
+        {
+          "doc": "d1",
+          "edges": [
+            {
+              "edge_id": "orders_up_to_profit_up_unconditional",
+              "mode": "affirmed",
+              "speaker_affirms": true,
+              "author_stance": "unknown"
+            },
+            {
+              "edge_id": "orders_up_to_profit_up_unconditional",
+              "mode": "affirmed",
+              "speaker_affirms": true,
+              "author_stance": "unknown"
+            }
+          ]
+        },
+        {
+          "doc": "d2",
+          "edges": [
+            {
+              "edge_id": "orders_up_to_profit_up_condition_demand_recovers",
+              "mode": "conditional",
+              "speaker_affirms": true,
+              "author_stance": "endorses"
+            }
+          ]
+        },
+        {
+          "doc": "d3",
+          "edges": []
+        }
+      ],
+      "result": {
+        "reported": {
+          "status": "complete",
+          "eligible": 3,
+          "classified": 3,
+          "unknown": 0,
+          "positive": 1,
+          "complete_case": 0.3333333333333333,
+          "full_observed_pool_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        "author": {
+          "status": "partial",
+          "eligible": 3,
+          "classified": 2,
+          "unknown": 1,
+          "positive": 0,
+          "complete_case": 0.0,
+          "full_observed_pool_bounds": [
+            0.0,
+            0.3333333333333333
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "label_balance_zero_not_economic_offset",
+      "inputs": [
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "PRODUCTION",
+          "score": -1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "POLICY_CONSTRAINT",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "FINANCIAL",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "OTHER_RESOLVED",
+          "score": 0,
+          "related": false
+        }
+      ],
+      "result": {
+        "status": "complete",
+        "value": 0,
+        "known_sum": 0,
+        "unknown_slots": 0,
+        "leaf_known_sums": {
+          "DEMAND": 1,
+          "PRODUCTION": -1,
+          "POLICY_CONSTRAINT": 0,
+          "FINANCIAL": 0,
+          "OTHER_RESOLVED": 0
+        },
+        "bounds": [
+          0,
+          0
+        ],
+        "known_scores": [
+          1,
+          -1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "leaf_unique_and_parent_only_sum",
+      "inputs": [
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "PRODUCTION",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "POLICY_CONSTRAINT",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "FINANCIAL",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "OTHER_RESOLVED",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": 1,
+          "related": true
+        }
+      ],
+      "result": {
+        "status": "complete",
+        "value": 2,
+        "known_sum": 2,
+        "unknown_slots": 0,
+        "leaf_known_sums": {
+          "DEMAND": 1,
+          "PRODUCTION": 0,
+          "POLICY_CONSTRAINT": 0,
+          "FINANCIAL": 1,
+          "OTHER_RESOLVED": 0
+        },
+        "bounds": [
+          2,
+          2
+        ],
+        "known_scores": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "related_neutral_zero",
+      "inputs": [
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": 0,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "PRODUCTION",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "POLICY_CONSTRAINT",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "FINANCIAL",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "OTHER_RESOLVED",
+          "score": 0,
+          "related": false
+        }
+      ],
+      "result": {
+        "status": "complete",
+        "value": 0,
+        "known_sum": 0,
+        "unknown_slots": 0,
+        "leaf_known_sums": {
+          "DEMAND": 0,
+          "PRODUCTION": 0,
+          "POLICY_CONSTRAINT": 0,
+          "FINANCIAL": 0,
+          "OTHER_RESOLVED": 0
+        },
+        "bounds": [
+          0,
+          0
+        ],
+        "known_scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "all_unrelated_NA",
+      "inputs": [
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "PRODUCTION",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "POLICY_CONSTRAINT",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "FINANCIAL",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "OTHER_RESOLVED",
+          "score": 0,
+          "related": false
+        }
+      ],
+      "result": {
+        "status": "no_related_variable_NA",
+        "value": null,
+        "known_sum": 0,
+        "unknown_slots": 0,
+        "leaf_known_sums": {
+          "DEMAND": 0,
+          "PRODUCTION": 0,
+          "POLICY_CONSTRAINT": 0,
+          "FINANCIAL": 0,
+          "OTHER_RESOLVED": 0
+        },
+        "bounds": [
+          0,
+          0
+        ],
+        "known_scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "unknown_slot_count_bound",
+      "inputs": [
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "PRODUCTION",
+          "score": -1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "POLICY_CONSTRAINT",
+          "score": null,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "FINANCIAL",
+          "score": 0,
+          "related": false
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "OTHER_RESOLVED",
+          "score": 0,
+          "related": false
+        }
+      ],
+      "result": {
+        "status": "partial",
+        "value": null,
+        "known_sum": 0,
+        "unknown_slots": 1,
+        "leaf_known_sums": {
+          "DEMAND": 1,
+          "PRODUCTION": -1,
+          "POLICY_CONSTRAINT": 0,
+          "FINANCIAL": 0,
+          "OTHER_RESOLVED": 0
+        },
+        "bounds": [
+          -1,
+          1
+        ],
+        "known_scores": [
+          1,
+          -1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "unresolved_driver_all_possible_slots",
+      "inputs": [
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": null,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "PRODUCTION",
+          "score": null,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "POLICY_CONSTRAINT",
+          "score": null,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "FINANCIAL",
+          "score": null,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "OTHER_RESOLVED",
+          "score": null,
+          "related": true
+        }
+      ],
+      "result": {
+        "status": "partial",
+        "value": null,
+        "known_sum": 0,
+        "unknown_slots": 5,
+        "leaf_known_sums": {
+          "DEMAND": 0,
+          "PRODUCTION": 0,
+          "POLICY_CONSTRAINT": 0,
+          "FINANCIAL": 0,
+          "OTHER_RESOLVED": 0
+        },
+        "bounds": [
+          -5,
+          5
+        ],
+        "known_scores": []
+      }
+    },
+    {
+      "case_id": "five_leaf_project_extension",
+      "inputs": [
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "DEMAND",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "PRODUCTION",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "POLICY_CONSTRAINT",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "FINANCIAL",
+          "score": 1,
+          "related": true
+        },
+        {
+          "doc": "d1",
+          "variable": "profit",
+          "horizon": "future_explicit_same_bucket",
+          "perspective": "document_reported_content",
+          "leaf": "OTHER_RESOLVED",
+          "score": 1,
+          "related": true
+        }
+      ],
+      "result": {
+        "status": "complete",
+        "value": 5,
+        "known_sum": 5,
+        "unknown_slots": 0,
+        "leaf_known_sums": {
+          "DEMAND": 1,
+          "PRODUCTION": 1,
+          "POLICY_CONSTRAINT": 1,
+          "FINANCIAL": 1,
+          "OTHER_RESOLVED": 1
+        },
+        "bounds": [
+          5,
+          5
+        ],
+        "known_scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "partial case ratio and bound",
+      "passed": true
+    },
+    {
+      "check": "binary completions match endpoints",
+      "passed": true
+    },
+    {
+      "check": "known absence zero",
+      "passed": true
+    },
+    {
+      "check": "empty not zero",
+      "passed": true
+    },
+    {
+      "check": "all unknown no case ratio",
+      "passed": true
+    },
+    {
+      "check": "quote counts once reported",
+      "passed": true
+    },
+    {
+      "check": "rejected quote not author endorse",
+      "passed": true
+    },
+    {
+      "check": "condition has separate edge/view",
+      "passed": true
+    },
+    {
+      "check": "A mention and G differ",
+      "passed": true
+    },
+    {
+      "check": "authorunknown keeps reported valid",
+      "passed": true
+    },
+    {
+      "check": "positive and negative count cancel",
+      "passed": true
+    },
+    {
+      "check": "duplicate no extra contribution",
+      "passed": true
+    },
+    {
+      "check": "related0exists",
+      "passed": true
+    },
+    {
+      "check": "unrelated NA",
+      "passed": true
+    },
+    {
+      "check": "unknownslot interval exactly covers",
+      "passed": true
+    },
+    {
+      "check": "unresolved driver not OTHER",
+      "passed": true
+    },
+    {
+      "check": "projectbound differsfromBIS",
+      "passed": true
+    },
+    {
+      "check": "no crossvariable pooling",
+      "passed": true
+    },
+    {
+      "check": "parent not leaf input",
+      "passed": true
+    },
+    {
+      "check": "conflict requires semantic resolution",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "checks_passed": 20,
+  "checks_total": 20
+}

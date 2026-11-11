@@ -1,0 +1,148 @@
+原18方面：理论/方法收口审计，2026-10-12，第29批
+目标尚未完成；按原v1.4/用户全部范围，不以部署/盈利或档案数量替代理论完成。自己判断授权继续科学范围复核，不制造人类gold，不重新请求逐项方法确认。
+
+D01 叙事定义与行为机制
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：因果抽取与收益角色契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D02 ETF关联与经济暴露
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：ETF关联证据契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D03 因果关系和短链抽取
+评估：necessary_source_use_or_method_review_remaining
+当前材料：因果抽取与收益角色契约_v0.2候选.json, 文本编码与验证契约_v0.2候选.json
+必要待核用途：KR-STRUCT, KR-MISSING, KR-METRIC
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D04 说话者归属与作者立场
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：来源与立场契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D05 经济方向和驱动分解S
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：核心指标规格_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D06 叙事关注A及来源分母
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：核心指标规格_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：Bybee formalIA.3 notacquired;A_doc explicitlyprojectadaptation peroriginalv1.2,notLDAreplication
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D07 因果边频率G及方向
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：核心指标规格_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D08 历史叙事相似度跟踪
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：历史呼应与解释比较契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D09 传播、持续与经济反馈
+评估：necessary_source_use_or_method_review_remaining
+当前材料：叙事传播与信念采纳观测规范_待审.txt, 转述链与叙事限定语保留规范_待审.txt
+必要待核用途：FS-DYN, TR-DESIGN, TR-LOSS, TR-SCOPE, ME-EFFECTS, ME-REDUCED, ME-DYNAMIC, ME-DATA
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D10 多叙事竞争、分歧和组合
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：历史呼应与解释比较契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：Andre formalE notacquired;currentaverage-linkagecandidate explicitlyuseschecked2025authorversion
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D11 社交平台叙事与样本偏差
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：事实证据与社交样本契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D12 历史时点与模型知识泄漏
+评估：necessary_source_use_or_method_review_remaining
+当前材料：历史模型信息与事前预测验证规范_待审.txt
+必要待核用途：CH-TIME, CH-VINTAGE, CH-PROBE, CH-MASK, VOR-A-ONLINE
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D13 事实核验、未来预测与证据
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：事实证据与社交样本契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D14 普通金融语言情绪基准
+评估：reviewed_candidate_basis_available_empirical_validation_separate
+当前材料：金融语气测量契约_v0.2候选.json, 表达情绪与对象语气契约_v0.2候选.json
+必要待核用途：本行当前候选无新增必要待核用途
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：LM exacta_j andTetlockPCA covariance/correlation unresolved;currentrawtokenratio doesnotuse them; FinChina final/arxiv equivalence andexternalnumericlabelmap unresolved;notlocalgold
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D15 叙事与收益/风险的增量评价
+评估：necessary_source_use_or_method_review_remaining
+当前材料：预测过程比较契约_v0.2候选.json, 叙事增量预测比较协议_待审.txt
+必要待核用途：RC-SEARCH, RC-JOINT, RC-CONDITIONS, RC-SCOPE
+必要方法缺口：ExactHACbandwidthsource/algorithm notfinalized forsecondarypath; Multiplemodelsearchcontrolsource/useconditions stillpending
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D16 概率预测、LMSR和校准
+评估：necessary_source_use_or_method_review_remaining
+当前材料：预测命题与评分规范_待审.txt, 独立标注一致性与概率校准评价规范_待审.txt
+必要待核用途：GR-PROPER, GR-BINARY, GR-CALIBRATION, CP-COST, CP-BOUND, CP-PRICE, CORP-EST, CORP-DECOMP, CORP-SCOPE
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：CORPSI S3 anddependentuncertainty bands unresolved;theydonotfollowfromPAVpointdiagnostic
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D17 建议、风险提示与研究效率
+评估：necessary_source_use_or_method_review_remaining
+当前材料：情绪表达与研究任务评价规范_待审.txt, 文本编码与验证契约_v0.2候选.json
+必要待核用途：INFO-CONTROL, INFO-CONFOUND, KR-INTERPRET
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+D18 Agent会话、哈希与账本
+评估：necessary_source_use_or_method_review_remaining
+当前材料：预测命题与评分规范_待审.txt
+必要待核用途：CP-COST, CP-BOUND, CP-PRICE
+必要方法缺口：见候选规则和适用条件
+版本/精确变体缺口保留：不声称原文完整证明/实证复现
+真实数据/语义/效度另需实施验证；本次不运行。
+
+下一批先核概率评分/LMSR/PAV，随后传播/信念与历史模型时点，再收口独立编码/研究效率和搜索推断。均已有相关原文，优先核既有材料，不无限增加无关论文。原IA.3/E、精确a_j/PCA/外部标签及SI S3继续标未核；当前替代项目口径何处明确在原方案/已审作者稿得到支持，逐行说明，不假装补件已收到。

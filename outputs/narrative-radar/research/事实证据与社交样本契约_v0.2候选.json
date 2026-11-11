@@ -1,0 +1,72 @@
+{
+  "contract_id": "atomic-facts-social-sample-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "FV-LABELS",
+    "FV-EVIDENCE",
+    "FV-ENTITY",
+    "SOC-POPULATION",
+    "SOC-ACCESS",
+    "SOC-BEHAVIOR",
+    "SOC-COMPARISON"
+  ],
+  "enabled": false,
+  "production_schema_changed": false,
+  "fact_fields": [
+    "target_entity_id",
+    "metric",
+    "value_or_comparator",
+    "unit_currency",
+    "report_period",
+    "time_scope",
+    "accounting_basis",
+    "revision_version",
+    "source_span"
+  ],
+  "semantic_labels": [
+    "Supported",
+    "Refuted",
+    "NEI"
+  ],
+  "workflow_states_separate": [
+    "API_ERROR",
+    "ACCESS_UNAVAILABLE",
+    "IDENTITY_UNRESOLVED",
+    "scope_unresolved",
+    "disputed_evidence",
+    "future_pending"
+  ],
+  "sufficient_evidence_set_required": true,
+  "retrieval_span_and_semantic_checks_separate": true,
+  "cause_endpoints_not_causal_identification": true,
+  "facts_hypotheses_forecasts_and_market_resolution_separate": true,
+  "social_pool_fields": [
+    "platform",
+    "route",
+    "query",
+    "sort_rank",
+    "request_time",
+    "observed_window",
+    "truncation_pagination",
+    "capture_time",
+    "body_type",
+    "available_metadata",
+    "rule_version",
+    "counts_failures_unknowncoverage"
+  ],
+  "news_social_platform_denominators_separate": true,
+  "unknown_inclusion_not_fabricated_weights": true,
+  "similarity_or_time_not_confirmed_exposure": true,
+  "account_not_naturalperson_or_ETFholder": true,
+  "repetition_not_bot_proof": true,
+  "historical_Science_not_current_API_or_terms": true,
+  "source_footer_DOI_discrepancy_retained": true,
+  "real_model_runs": 0,
+  "independent_Chinese_gold_count": 0,
+  "dependencies": [
+    "outputs/narrative-radar/research/ETF关联证据契约_v0.2候选.json",
+    "outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json",
+    "outputs/narrative-radar/research/核心指标规格_v0.2候选.json"
+  ]
+}

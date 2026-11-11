@@ -1,0 +1,121 @@
+{
+  "updated_at": "2026-10-12 Asia/Shanghai",
+  "user_preference": "尽量选取较为权威期刊，尽量考虑顶刊以及好的工作论文",
+  "selection_policy": "Relevance first, prioritize leading economics/finance venues and carefully assessed institutional working papers; assess specialist methods within their field",
+  "venue_quality_does_not_promote_evidence_level": true,
+  "working_paper_series_not_sufficient_quality_test": true,
+  "existing_sources_preserved": true,
+  "next_fulltext_queue": [
+    {
+      "id": "10.1093/qje/qjag039",
+      "title": "Mental Models of the Stock Market",
+      "authors": [
+        "Peter Andre",
+        "Philipp Schirmer",
+        "Johannes Wohlfart"
+      ],
+      "venue": "The Quarterly Journal of Economics",
+      "published_online": "2026-07-25",
+      "corrected_typeset": "2026-08-31",
+      "url": "https://academic.oup.com/qje/advance-article/doi/10.1093/qje/qjag039/8741817",
+      "priority": 1,
+      "decision": "selected_method_passages_reviewed_waiting_review",
+      "source_level": "A",
+      "reason": "Relevant passages and codebook/design anchored in acquired working version; formal metadata verified separately; no final-version equivalence assumed",
+      "method_citekey": "AndreSchirmerWohlfart2026",
+      "active_method_source_version": "AndreSchirmerWohlfart2026_author20260623"
+    },
+    {
+      "id": "10.1093/rfs/hhae063",
+      "title": "Beliefs about the Stock Market and Investment Choices: Evidence from a Survey and a Field Experiment",
+      "authors": [
+        "Christine Laudenbach",
+        "Annika Weber",
+        "Rüdiger Weber",
+        "Johannes Wohlfart"
+      ],
+      "venue": "The Review of Financial Studies",
+      "published_online": "2024-10-09",
+      "issue": "39(6), June 2026, 1654-1699",
+      "url": "https://academic.oup.com/rfs/article-abstract/39/6/1654/7816264",
+      "priority": 2,
+      "decision": "selected_method_passages_reviewed_waiting_review",
+      "source_level": "A",
+      "reason": "Relevant passages and codebook/design anchored in acquired working version; formal metadata verified separately; no final-version equivalence assumed",
+      "method_citekey": "LaudenbachEtAl2026",
+      "active_method_source_version": "LaudenbachEtAl2026_CESifo202309"
+    }
+  ],
+  "method_transfer_and_human_acceptance_pending": false,
+  "next_priority_topics": [
+    "Freshoriginal18requirementclosure;remainingnecessary sourceuses only"
+  ],
+  "latest_method_sources": [
+    {
+      "citekey": "Krippendorff2011",
+      "source_kind": "academic_method_report",
+      "role": "original_specialist_method_not_economic_mechanism",
+      "actual_version": "Originalauthor20110125computationalguide",
+      "status": "waiting-review"
+    },
+    {
+      "citekey": "DimitriadisEtAl2021",
+      "source_kind": "academic_article",
+      "role": "original_specialist_method_not_economic_mechanism",
+      "actual_version": "FinaltypesetPNASmainarticle10pages inKITinstitutionalarchive;SI not acquired",
+      "status": "waiting-review"
+    },
+    {
+      "citekey": "HeEtAl2026",
+      "source_kind": "academic_article",
+      "role": "direct_D12_financial_method_support",
+      "canonical_venue": "Journal of Financial Economics",
+      "actual_version": "HeEtAl2026_arxiv250221206v3_20250706",
+      "status": "waiting-review",
+      "final_version_equivalence_verified": false,
+      "issue_date_note": "Crossref November2026 issue;online date unavailable"
+    },
+    {
+      "citekey": "Manski1993",
+      "canonical_venue": "Review of Economic Studies",
+      "source_kind": "academic_article",
+      "role": "direct_social_influence_identification_boundary",
+      "actual_version": "Manski1993_ReStud_UMN_scan",
+      "status": "waiting-review",
+      "reading_route": "visual_original_scan"
+    },
+    {
+      "citekey": "GiacominiWhite2006",
+      "venue": "Econometrica",
+      "role": "predictiveprocedureconditions",
+      "source_level": "A_selectedpassages"
+    },
+    {
+      "citekey": "ZhuTimmermann2022",
+      "venue": "authorworkingpaperarxivv2",
+      "role": "directcriticalassessment_andstationaryblockstatistic",
+      "source_level": "A_selectedpassages",
+      "not_inferred_peer_review": true
+    },
+    {
+      "citekey": "NeweyWest1986",
+      "source_kind": "original_NBER_technical_workingpaper",
+      "role": "specificHACcovariancealgorithm_andgrowthconditions",
+      "actual_version": "April1986NBERcover/Februaryinner;notfinaljournaltext",
+      "status": "waiting-review",
+      "scoped_uses_reviewed": [
+        "NW-PSD",
+        "NW-RATE",
+        "NW-SCOPE"
+      ],
+      "selection_reason": "Directly closes previouslyidentified HACestimator/lagrate methodgap;not corpus expansion forcount"
+    }
+  ],
+  "current_review_entry": "outputs/narrative-radar/research/叙事雷达_理论方法与开发交接手册_v1.0.txt",
+  "current_review_index": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+  "historical_queue_warning": "Oldscreening/humanreviewqueue retainedhistorically;current user自己判断 authorizes scopedAIreview;liveledger145,not automatic fullpaperacceptance.",
+  "historical_method_transfer_and_human_acceptance_pending": "Methodtransfer/localvalidation pending;humanliteratureapprovalgate overriddenbyuser;fullnotes remainwaiting-scopedusesseparate",
+  "current_review_policy": "Codex scopedsource review delegated byuser自己判断;independent Chinese annotations remainfuture empiricaldata,not a new human literatureapproval gate",
+  "current_scoped_source_use_count": 175,
+  "whole_paper_acceptance_claimed": false
+}

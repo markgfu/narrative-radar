@@ -1,0 +1,49 @@
+{
+  "batch": 38,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "FS-DEF",
+    "FS-OPT",
+    "FS-REF",
+    "OT-CONSTRUCT"
+  ],
+  "actual_reread_pages": {
+    "FlynnSastry2024": [
+      9,
+      10,
+      27,
+      28,
+      44,
+      45,
+      46,
+      95,
+      96,
+      97
+    ],
+    "HaalandEtAlOpen2025": [
+      2,
+      6,
+      13,
+      14
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch38/Flynn_p27.png",
+    "work/literature/goal_batch38/Flynn_p28.png",
+    "work/literature/goal_batch38/Flynn_p44.png",
+    "work/literature/goal_batch38/Flynn_p45.png",
+    "work/literature/goal_batch38/Open_p6.png"
+  ],
+  "clarifications": [
+    "TFIDFselection_not_scoreweight",
+    "sourceoptimism>=butreference>median",
+    "fullsampletransform_not_prospective",
+    "originalbigramdictionary_vsChineseunigramshare_adaptation",
+    "causalextraction_NOnarrative_not_allbeliefabsence"
+  ],
+  "new_contract": "outputs/narrative-radar/research/参考词表与训练期语气变换契约_v0.2候选.json",
+  "real_lexicon_or_model_runs": 0
+}

@@ -1,0 +1,56 @@
+{
+  "contract_id": "evidence-form-recall-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "MEM-FORM",
+    "MEM-CUE",
+    "MEM-DESIGN",
+    "MEM-RECALL",
+    "MEM-MECHANISM",
+    "MEM-BOUND"
+  ],
+  "forms": [
+    "individual_instance",
+    "aggregate_statistic",
+    "single_entity_numeric_fact",
+    "qualitative_aggregate_claim"
+  ],
+  "form_is_multiselect": true,
+  "causal_claim_is_separate_axis": true,
+  "reported_form_basisverification_factverdict_separate": true,
+  "statistic_fields": [
+    "population",
+    "sample",
+    "period",
+    "metric",
+    "unit",
+    "N",
+    "numerator",
+    "denominator",
+    "method",
+    "source",
+    "uncertainty"
+  ],
+  "unprovided_field": "unknown",
+  "onecompanypercent_not_populationstatistic": true,
+  "historical_modes": [
+    "author_explicit_analogy",
+    "system_retrieved_case",
+    "reader_measured_recall"
+  ],
+  "cosine_not_memory_probability": true,
+  "text_persistence_not_belief_adoption": true,
+  "similarity_can_interfere": true,
+  "free_omission_not_completeforgetting": true,
+  "original94percent_not_local_accuracy": true,
+  "experimental50percentprior_not_marketdefault": true,
+  "lambda_requires_sameperson_beliefs_and_justifiedprior": true,
+  "zero_denominator": "NA",
+  "exploratory_memorydecomposition_not_validated_typology": true,
+  "original_mechanism_sample_627_vs_caption670": "needs_verification",
+  "actual_chinese_labels": 0,
+  "actual_user_recall_observations": 0,
+  "real_model_calls": 0
+}

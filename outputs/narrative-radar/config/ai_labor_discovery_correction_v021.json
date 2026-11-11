@@ -1,0 +1,44 @@
+{
+  "schema_version": "ai-labor-discovery-correction-v0.2.1",
+  "panel_id": "ai-labor-layoff-unemployment-discovery-v021",
+  "frozen_at": "2026-10-15T11:55:56.419415+08:00",
+  "execution": "manual_only",
+  "parent_capture": "ai-labor-expanded-20261015-01",
+  "reason": "spaced_multiword_query_precision_insufficient_do_not_assume_Boolean_AND",
+  "queries": [
+    {
+      "query_id": "correction-layoff",
+      "keyword": "裁员",
+      "page": 1,
+      "page_size": 10,
+      "sort": "time"
+    },
+    {
+      "query_id": "correction-unemployment",
+      "keyword": "失业",
+      "page": 1,
+      "page_size": 10,
+      "sort": "time"
+    }
+  ],
+  "request_bounds": {
+    "search": 2,
+    "body": 20,
+    "total": 22
+  },
+  "publisher_policy": "retain_all_labels_attempt_all_unique_approved_URLs",
+  "allowed_article_hosts": [
+    "finance.eastmoney.com",
+    "stock.eastmoney.com"
+  ],
+  "raw_policy": "all_rows_duplicate_missing_failure_no_positive_replacement",
+  "denominator_eligible": false,
+  "role": "targeted_discovery_only_not_reference_or_main_panel",
+  "causal_policy": "layoff_unemployment_not_AI_cause_without_explicit_saved_text_link",
+  "shared_refusal_hold": ".private-social/ai-labor-probe/refusal_hold.json",
+  "no_retry_or_rotation": true,
+  "model_calls": 0,
+  "production_writes": 0,
+  "new_schedule": false,
+  "contract_sha256_excluding_this_field": "4d08c944b0ffd115e24c43dcdeab9a70e88397151a3b59add212658e7cc7512d"
+}

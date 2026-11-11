@@ -1,0 +1,57 @@
+来源归属、表达确定性与命题立场 v0.2（候选）
+2026-10-12；OUR INFERENCE；enabled=false；对象159995/510300；生产schema未改，真实模型调用/独立标签为0。
+
+原方法与使用层级
+Sauri/Pustejovsky2008为实际已读LREC工作坊8页稿，本批重读PDF2–7并视觉核Table4/PDF7；2009 Language Resources and Evaluation期刊全文未取得，不能拿其书目代替本稿或声称两版完全一致。FB-SOURCE/MODAL/LAYERS/VALID接受所述原用途。
+Mohammad等2016为ACL Anthology官方SemEval论文11页，本批重读PDF1–6/9，视觉核PDF5评价公式。ST-TARGET/NONE/SAMPLE/EVAL接受所述原用途。
+它们是针对语言标注任务的方法来源，不是经济学顶刊证据；不能证明文本已测出实际信念或金融因果效应。经济机制与A/S/G依据仍保持既有主线。
+
+1. 三种方向必须分开
+event_polarity：相对一个明确事件命题X，文本说X发生/不发生/未确定。X若本身是“成本下降”，否定X不等于成本上升；也不能把它当情绪负面。
+local_relation_sign：原文经济变量或已方向化事件的关系/趋势方向，按核心S/G候选口径固定单位。它与event_polarity、情绪和认可态度不同。用两个方向化事件连接时，不再凭负面词重复翻转符号。
+stance：对具体目标的态度。赞成某政策/公司/产品，和接受“政策使利润提高”命题是两个任务。态度目标的表述、时间、条件必须冻结；不能按其后价格来决定立场。
+
+2. 来源链与作用域：先归属，再解读
+单位沿现有coherent_account=(doc_version,speaker,account,target,horizon,condition_scope)规则；每个命题保留原文span、引述动词/标记span、attributed_span、source_chain、source_id/别名及消歧证据。
+项目source_chain按最外层作者到最内层来源排序，如[author,broker,company]；这与2008论文反向下标记法显式互译，不凭字符串次序猜测。只表示作者报道的链，不表示直接获知他人真实心理或独立找到首发。
+作者报道券商称公司预计需求增长，不将公司、券商、作者各算一次独立原创预测。各来源的文本承诺可不同；角色重复表达、转载去重与G文档分母沿核心契约。
+说话者可为机构/群体/个人；省略或“市场认为”保留unspecified/generic以及原文span，不能解释成所有投资者，也不能补实名。2008任务把某些无显式源标为GEN是其语料标签，不证明市场共识。
+相邻句/段的来源归属靠明确上下文与指代证据，不能把上一位说话者无限延伸到全文。转引终点或否定范围有多种合理读法时保留scope_ambiguous，不用常识强行确定。
+
+3. 承诺与语言模态
+事件表达可分别记录certainty_text={certain,probable,possible,uncommitted,undetermined}和event_polarity={positive,negative,unspecified}；这组中文候选字段是项目适配，不声称精确复现2008完整标签表/算法。
+2008理论表和实际任务表不同：任务Table4还允许PRu/PSu、OTHER、NA。必须保存raw_source_label和映射版本，不能误称只有6个确定类别，也不能把OTHER全算无叙事。
+表达明确的“可能增长”可以有变量增长方向，同时certainty=possible；certain/probable/possible不给1/.75/.5等数值，不等于校准概率。预测条件单独保存，不因说话者很确定就当客观事实。
+不承诺(Uu)、不知道、话语未表态和本模型不能判定分开：前者是文本中主体的状态，后者是分析质量/不确定性。API失败另留runtime_status，不进入语言模态。
+先定位事件及局部否定/模态/转引，再核非局部算子和条件。报道动词存在只支持有报道行为，不直接证明其宾语事实被作者认可。中文句法和语气词需独立核验，不能照搬英语词表/测试就自动分类。
+
+4. 因果命题认可为明确的项目扩展
+每个P需有proposition_id、完整变量/事件、方向、目标、期限、条件与原文证据。给stance_target_type={entity_or_policy,proposition}，目标与文本意见对象分别记录。
+命题的source_position候选={accept,reject,withhold_judgment,no_expressed_position,undetermined}；对有条件P的accept只接受该条件命题，不能提升为无条件P。conditional放mode和condition字段，不作为假装互斥的另一立场。
+作者纯转引通常no_expressed_position/uncommitted；若作者明确赞同/反驳或通过可核上下文表态，才给accept/reject。并非所有无引号句自动认可，问句/反问/假设/讽刺需证据。
+“不认为P”“未证实P”“没有证据支持P”不能统一转为reject(P)或accept(notP)；根据原文是否明确否认P分别标withhold/undetermined或reject，保留负面证据类型。
+原SemEval的Favor/Against/Neither为预选实体/政策/命题目标任务；Neither合并明确中立与无线索，论文明确缺少赞反证据不等于中立。项目区分这些状态、质量unknown和运行失败；entity_favor不是自动proposition_accept。
+原2008是事件-来源的factuality标注，不是因果边认可数据集；本项目额外proposition_position须独立真实中文评估，不能把原kappa或SemEval Favg当迁移准确率。
+
+5. 如何接入A/S/G与证据卡
+沿核心v0.2契约分别展示reported_affirmed与author_endorsed，且mode/条件/否定独立留痕；叙事出现与被接受分别计，不能只计肯定观点从而修改关注A的固定池。
+明确反驳的边保留rejected_claim，不把否认原因作用改为一条经济负向关系。否定表达、模态、scope未知与错误提取不进入affirmed正计数；条件命题按固定condition_signature独立比较。
+表示“成本下降”的正面预期仍是成本变量down；传闻“ETF会涨”不构成需求/利润因果短链。作者未认可的转引可进报告视图，但不能进入作者认可视图。真实心理采用、证据SUPPORTED、到期预测命中与语言承诺分别显示。
+证据卡示例（均为合成规则说明，不是独立gold或已采帖子）：
+1“券商甲认为下季订单可能增加。”来源[author,券商甲]；订单up/possible；作者仅转引，不能记作者认可或投资者实际信念。
+2“我支持补贴政策，但无法判断它会否提高企业利润。”政策entity_favor；利润命题withhold/undetermined，不能据此补齐政策→利润→ETF链。
+3“如果补贴落地，订单可能增长。”条件=补贴落地；订单up/possible；有条件表达保留，不作无条件增长或已落地事实。
+4“不排除估值上升。”承认可发生的可能性而非否认上升；无明确因果driver就不补原因；不能给概率或买入指令。
+5“没有证据表明政策推升了ETF。”证据不足和否认因果真值分开；不记“政策降低ETF”的负关系。
+6“政策未导致订单下降。”否认该因果命题，不能推出政策使订单增加；下降事件与关系否定分开。
+7“市场普遍预计需求回暖。”保留原文generic群体；没有代表性观测不改称市场多数概率，也不生成用户数量。
+8“难道产能越多毛利就越高？”问句/反问需要上下文；不能只见方向词就认可边，信息不足undetermined。
+9“补贴使成本下降。”如明确表述且无转引/否定/假设，记录所表达成本down；语气、利润或ETF方向不能自动继承。
+
+6. 样本与评价的原方法边界
+2008 FactBank208文档8837事件属当时稿，三任务两人/裁决，kappa .88/.95/.82分别在事件数40/40/30%上。来源/承诺层分别评估，不能将人类协议数当模型分数；原文真实作用域歧义保留。
+2016语料先按赞/反/模糊hashtags等量检索，移除retweet/URL，限末尾query标签并删除，删除后手标，≥60%协议筛选后按时间70/30切分。检索/筛选为构造任务，不能估全平台态度份额；hashtags不保证立场。项目保留原文/查询/变换/筛掉原因，不未经标注直接复用标签或丢掉真实混淆样本。
+SemEval原Favg=(Ffavor+Fagainst)/2；favor/against先跨目标合并各自TP/FP/FN再计算F1，不等于平均各目标Favg，也不是三类macroF1或accuracy。Neither误报仍影响precision/recall，不能不计。67.82/56.28是参赛系统原分，组织者SVM基线另列，不能写成任何方法最高分或我方准确率。
+项目采用文本编码与验证v0.2的逐字段/联合边、支持数、coverage、unknown、裁决前人类可靠性和模型重复性；另评来源链/作用域完全匹配、实体态度与命题认可混淆、目标未直指、否定/条件、未见主体/目标类别。匹配规则先冻结，当前没有这组独立标签。
+
+仍待：因果抽取原始细则/隐含原因处理、金融语气与情绪专门原方法、正则化/相关预测损失推断；2009期刊版本和正式IA.3/E缺口保留。文献与方法范围可由Codex复核，实证人类参考的独立性不能因此取消。

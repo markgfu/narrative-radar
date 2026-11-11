@@ -1,0 +1,104 @@
+{
+  "kind": "synthetic_rule_discussion_not_gold",
+  "real_observations": false,
+  "model_run": false,
+  "used_for_accuracy": false,
+  "examples": [
+    {
+      "example_id": "MEM-SYN-01",
+      "text": "某位经理说，他所在工厂本月接到更多芯片订单。",
+      "case_anecdote": true,
+      "aggregate_statistic": false,
+      "review_issue": "单个主体的经验描述；不补行业总体代表性",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MEM-SYN-02",
+      "text": "行业协会统计30家厂商，其中18家订单环比增加。",
+      "case_anecdote": false,
+      "aggregate_statistic": true,
+      "review_issue": "集合统计；仍需核验统计来源/期间/样本选择",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MEM-SYN-03",
+      "text": "一家公司的订单增加20%。",
+      "case_anecdote": true,
+      "aggregate_statistic": false,
+      "review_issue": "有数字的单一个案不自动是总体统计",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MEM-SYN-04",
+      "text": "30家厂商有18家订单增加；其中一家经理讲述了具体新增订单。",
+      "case_anecdote": true,
+      "aggregate_statistic": true,
+      "review_issue": "集合与个案同时出现",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MEM-SYN-05",
+      "text": "行业将迎来机会。",
+      "case_anecdote": false,
+      "aggregate_statistic": false,
+      "review_issue": "无适用证据形式，不自动补统计或个案",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MEM-SYN-06",
+      "text": "专家称多数企业订单改善，但没有给出样本或统计来源。",
+      "case_anecdote": false,
+      "aggregate_statistic": null,
+      "review_issue": "泛化声明与合格统计区分，未知来源/分母不能造",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MEM-SYN-07",
+      "text": "这一轮情况让我想起过去库存周期，但当时融资环境不同。",
+      "case_anecdote": null,
+      "aggregate_statistic": null,
+      "review_issue": "明确历史类比与条件差异，不能由此证明记忆机制",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MEM-SYN-08",
+      "text": "检索工具发现两篇相似的旧文章。",
+      "case_anecdote": null,
+      "aggregate_statistic": null,
+      "review_issue": "系统候选匹配不是用户回忆或采用的观测",
+      "claim_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-BOUND"
+      ]
+    }
+  ]
+}

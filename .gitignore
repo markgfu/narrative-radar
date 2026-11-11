@@ -1,0 +1,19 @@
+# Local model credentials and isolated Harness runtime/state
+outputs/narrative-radar/harness/.env.local
+outputs/narrative-radar/.harness-home/
+outputs/narrative-radar/.venv-harness/
+outputs/narrative-radar/.venv-data/
+outputs/narrative-radar/config/social.local.json
+outputs/narrative-radar/config/weibo.local.json
+outputs/narrative-radar/config/werss.local.json
+outputs/narrative-radar/.venv-werss/
+outputs/narrative-radar/.private-werss/
+outputs/narrative-radar/config/xiaohongshu.local.json
+outputs/narrative-radar/config/x.local.json
+outputs/narrative-radar/config/x.session.local.json
+outputs/narrative-radar/.venv-x/
+outputs/narrative-radar/.private-social/
+outputs/narrative-radar/.private-subscriptions/
+outputs/narrative-radar/.private-knowledge/
+**/__pycache__/
+*.pyc

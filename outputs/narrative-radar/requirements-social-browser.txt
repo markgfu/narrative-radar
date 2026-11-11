@@ -1,0 +1,3 @@
+# Isolated browser intake runtime; uses the user's installed Edge/Chrome.
+# No platform scraper, signature library, browser binary or account pool.
+playwright==1.64.0

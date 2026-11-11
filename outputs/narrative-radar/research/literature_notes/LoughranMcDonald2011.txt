@@ -1,0 +1,27 @@
+When Is a Liability Not a Liability?：金融文本测量待审笔记
+Tim Loughran；Bill McDonald。The Journal of Finance66(1)，February2011，35-65；DOI10.1111/j.1540-6261.2010.01625.x。
+canonical citekey：LoughranMcDonald2011。UTS公开存档31页正式排版PDF；哈希见source_manifest/source_versions。
+日期2026-10-12；source_level=A仅已核对段落；status=waiting-review；human_accepted=false。
+阅读PDF1-6、8-12、21、23、26-28相关段落与表注；并非所有回归复现。具体主张LM-*见ledger。
+
+SOURCE CLAIM：PDF2/36页：通用负面词表可能把税、负债、董事会等业务名词算为负面，或把行业词当语气。PDF3/37、27-28/61-62也表明词项加权后两种词表结果更相似，其他媒体证据属初步比较。
+OUR INFERENCE：中文金融词典与通用分类器均需对象/平台分层的人工检验；不能仅凭词典名称预设哪个一定更好。不能直接翻译英语词表就称中文版LM测量。
+
+SOURCE CLAIM：PDF5-6/39-40：数据为1994-2008年EDGAR10-K/10-K405，排除修订文档，按金融数据条件筛选成50,115份。正文分析排除表格和exhibits；“full10-K”并非原文件每个部分。细节另指InternetAppendix，尚未取得。
+OUR INFERENCE：采集的数据类型是企业年度披露，不是雪球/微博；新闻和帖子需独立正文、模板去除、去重和采样规则。原筛选条件不能照搬短帖子。
+
+SOURCE CLAIM：PDF10-11/44-45：原文6类为negative、positive、uncertainty、litigious、strongmodal、weakmodal。uncertainty偏重不精确，非仅风险；词表可重叠。
+OUR INFERENCE：语气、不确定性措辞和强弱情态可作辅助通道，各自有分子、分母、原文和缺失状态；不构造互斥6类概率，不把语言不确定性当模型失败或金融风险概率。当前作者词典已更新，不把2026资源字段倒称2011设定。
+
+SOURCE CLAIM：PDF8/42式(1)，图像核对分子分母：w_ij=(1+log(tf_ij))/(1+log(a_j))*log(N/df_i) if tf_ij>=1，否则0。作者正文称a_j为文档averagewordcount，实际代码对应定义未核对。PDF12/46TableII表注：简单比例为该类词出现次数/总词数。
+OUR INFERENCE：首版先选择可审计的中文词频比例候选f_c(d)=categorytokenoccurrences/validtokenoccurrences，冻结中文分词和词类定义。不要用汉字数冒充英文词分母。TF-IDF复现等附录/代码核对后再决定。训练期估计df、标准化和阈值是项目防前视改造，不称原文实时方案。
+
+SOURCE CLAIM：PDF10/44：原文对正面词用6个否定词与前3词窗口，负面词不做对应否定规则；increase/decrease的语气取决于收入、成本等对象。
+OUR INFERENCE：不照搬英语窗口。独立检验“成本下降”“利润下降”“未改善”“并非没有改善”、反讽和引述作用域；变量方向S、对象利好利空和说话者心理情绪分别记录。
+
+SOURCE CLAIM：PDF3/37与21/55：检验的负面词指标交易策略没有证据显示未来收益可预测；PDF28/62说明语气可能代理同时发布的财务信息，相关性不识别因果。
+OUR INFERENCE：词典仅作比较基准；评估叙事是否增加ETF研究或预测信息，分别评价抽取、风险、收益。不能以本文事件相关或波动相关当作交易建议的可靠性。
+
+needs-verification：英文原词典年份与资源版本、原解析附录和a_j、中文领域词典来源、对目标对象的人工语气标签、独立语气/情态金标准；若进一步谈恐惧/兴奋需专门情绪理论和标注，本文不提供。
+
+第25批：LM-DOMAIN,LM-CATEGORIES,LM-MEASURE,LM-NEGATION,LM-NOPRED依用户自己判断自主范围复核。原正式JoF相关页重读；语气比例与理论/时点/成本边界可引用，LM a_j精确程序与Tetlock协方差/相关缩放仍未解决。当前契约见金融语气对照_v0.2候选.txt；未以他文效果代替中文ETF验证。

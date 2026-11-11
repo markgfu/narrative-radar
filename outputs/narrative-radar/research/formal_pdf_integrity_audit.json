@@ -1,0 +1,1158 @@
+{
+  "audited_at": "2026-10-12T10:00:38.598327+08:00",
+  "artifact_integrity_status": "pass",
+  "checks_passed": 285,
+  "checks_total": 285,
+  "errors": [],
+  "checks": [
+    {
+      "check": "source canonical IDs unique",
+      "passed": true
+    },
+    {
+      "check": "source citekeys unique",
+      "passed": true
+    },
+    {
+      "check": "source version IDs unique",
+      "passed": true
+    },
+    {
+      "check": "claim IDs unique",
+      "passed": true
+    },
+    {
+      "check": "candidate method IDs unique",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists Shiller2017",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted Shiller2017",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists AndreEtAl2026",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted AndreEtAl2026",
+      "passed": true
+    },
+    {
+      "check": "active method version belongs to citekey AndreEtAl2026",
+      "passed": true
+    },
+    {
+      "check": "active method hash matches canonical source AndreEtAl2026",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists HeddayaEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted HeddayaEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "active method version belongs to citekey HeddayaEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "active method hash matches canonical source HeddayaEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists BybeeEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted BybeeEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "active method version belongs to citekey BybeeEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "active method hash matches canonical source BybeeEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists KwonEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted KwonEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "active method version belongs to citekey KwonEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "active method hash matches canonical source KwonEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists ThorneEtAl2018",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted ThorneEtAl2018",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists GuetaEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted GuetaEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists FlynnSastry2024",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted FlynnSastry2024",
+      "passed": true
+    },
+    {
+      "check": "canonical note exists GoetzmannKimShiller2024",
+      "passed": true
+    },
+    {
+      "check": "note remains unaccepted GoetzmannKimShiller2024",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists FlynnSastry2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash FlynnSastry2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false FlynnSastry2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists GoetzmannKimShiller2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash GoetzmannKimShiller2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false GoetzmannKimShiller2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists Shiller2017_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash Shiller2017_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false Shiller2017_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists GuetaEtAl2025_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash GuetaEtAl2025_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false GuetaEtAl2025_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists BybeeEtAl2024_NBER2021",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash BybeeEtAl2024_NBER2021",
+      "passed": true
+    },
+    {
+      "check": "source page count BybeeEtAl2024_NBER2021",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false BybeeEtAl2024_NBER2021",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists AndreEtAl2026_author20250317",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash AndreEtAl2026_author20250317",
+      "passed": true
+    },
+    {
+      "check": "source page count AndreEtAl2026_author20250317",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false AndreEtAl2026_author20250317",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists KwonEtAl2025_BIS1294_202510",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash KwonEtAl2025_BIS1294_202510",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false KwonEtAl2025_BIS1294_202510",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists HeddayaEtAl2024_arxiv_v1",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash HeddayaEtAl2024_arxiv_v1",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false HeddayaEtAl2024_arxiv_v1",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists Andre_survey_instructions_20220703",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash Andre_survey_instructions_20220703",
+      "passed": true
+    },
+    {
+      "check": "source page count Andre_survey_instructions_20220703",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false Andre_survey_instructions_20220703",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists AndreEtAl2026_publisher_cluster_HTML",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash AndreEtAl2026_publisher_cluster_HTML",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false AndreEtAl2026_publisher_cluster_HTML",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists BybeeEtAl2024_VOR2024",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash BybeeEtAl2024_VOR2024",
+      "passed": true
+    },
+    {
+      "check": "source page count BybeeEtAl2024_VOR2024",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false BybeeEtAl2024_VOR2024",
+      "passed": true
+    },
+    {
+      "check": "source artifact exists AndreEtAl2026_VOR20260218",
+      "passed": true
+    },
+    {
+      "check": "source artifact hash AndreEtAl2026_VOR20260218",
+      "passed": true
+    },
+    {
+      "check": "source page count AndreEtAl2026_VOR20260218",
+      "passed": true
+    },
+    {
+      "check": "source acceptance remains false AndreEtAl2026_VOR20260218",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A FS-DEF",
+      "passed": true
+    },
+    {
+      "check": "claim source hash FS-DEF",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey FS-DEF",
+      "passed": true
+    },
+    {
+      "check": "method passage markers FS-DEF",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate FS-DEF",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A FS-OPT",
+      "passed": true
+    },
+    {
+      "check": "claim source hash FS-OPT",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey FS-OPT",
+      "passed": true
+    },
+    {
+      "check": "method passage markers FS-OPT",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate FS-OPT",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A FS-DYN",
+      "passed": true
+    },
+    {
+      "check": "claim source hash FS-DYN",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey FS-DYN",
+      "passed": true
+    },
+    {
+      "check": "method passage markers FS-DYN",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate FS-DYN",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A FS-REF",
+      "passed": true
+    },
+    {
+      "check": "claim source hash FS-REF",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey FS-REF",
+      "passed": true
+    },
+    {
+      "check": "method passage markers FS-REF",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate FS-REF",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A CN-SIM",
+      "passed": true
+    },
+    {
+      "check": "claim source hash CN-SIM",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey CN-SIM",
+      "passed": true
+    },
+    {
+      "check": "method passage markers CN-SIM",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate CN-SIM",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A CN-TIME",
+      "passed": true
+    },
+    {
+      "check": "claim source hash CN-TIME",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey CN-TIME",
+      "passed": true
+    },
+    {
+      "check": "method passage markers CN-TIME",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate CN-TIME",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A CN-RISK",
+      "passed": true
+    },
+    {
+      "check": "claim source hash CN-RISK",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey CN-RISK",
+      "passed": true
+    },
+    {
+      "check": "method passage markers CN-RISK",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate CN-RISK",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A CN-FOLK",
+      "passed": true
+    },
+    {
+      "check": "claim source hash CN-FOLK",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey CN-FOLK",
+      "passed": true
+    },
+    {
+      "check": "method passage markers CN-FOLK",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate CN-FOLK",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-A-TERM",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-A-TERM",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-A-TERM",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-A-TERM",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-A-TERM",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-A-PANEL",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-A-PANEL",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-A-PANEL",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-A-PANEL",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-A-PANEL",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-G-REP",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-G-REP",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-G-REP",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-G-REP",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-G-REP",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-G-FREQ",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-G-FREQ",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-G-FREQ",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-G-FREQ",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-G-FREQ",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-G-DIST",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-G-DIST",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-G-DIST",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-G-DIST",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-G-DIST",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-S-DIR",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-S-DIR",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-S-DIR",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-S-DIR",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-S-DIR",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-S-AGG",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-S-AGG",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-S-AGG",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-S-AGG",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-S-AGG",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A B2-CMN-UNIT",
+      "passed": true
+    },
+    {
+      "check": "claim source hash B2-CMN-UNIT",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey B2-CMN-UNIT",
+      "passed": true
+    },
+    {
+      "check": "method passage markers B2-CMN-UNIT",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate B2-CMN-UNIT",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-A-SAMPLE",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-A-SAMPLE",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-A-SAMPLE",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-A-SAMPLE",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-A-SAMPLE",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-A-ATTENTION",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-A-ATTENTION",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-A-ATTENTION",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-A-ATTENTION",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-A-ATTENTION",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-A-ONLINE",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-A-ONLINE",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-A-ONLINE",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-A-ONLINE",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-A-ONLINE",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-A-OOS",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-A-OOS",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-A-OOS",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-A-OOS",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-A-OOS",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-G-REPRESENTATION",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-G-REPRESENTATION",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-G-REPRESENTATION",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-G-REPRESENTATION",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-G-REPRESENTATION",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-G-CODING",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-G-CODING",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-G-CODING",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-G-CODING",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-G-CODING",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-G-FREQUENCY",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-G-FREQUENCY",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-G-FREQUENCY",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-G-FREQUENCY",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-G-FREQUENCY",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-G-DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-G-DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-G-DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-G-DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-G-DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "claim source is checked A VOR-G-RETEST",
+      "passed": true
+    },
+    {
+      "check": "claim source hash VOR-G-RETEST",
+      "passed": true
+    },
+    {
+      "check": "claim source citekey VOR-G-RETEST",
+      "passed": true
+    },
+    {
+      "check": "method passage markers VOR-G-RETEST",
+      "passed": true
+    },
+    {
+      "check": "claim/inference separate VOR-G-RETEST",
+      "passed": true
+    },
+    {
+      "check": "old questionnaire not promoted to coding method",
+      "passed": true
+    },
+    {
+      "check": "publisher cluster count 14 passage exists",
+      "passed": true
+    },
+    {
+      "check": "author draft cluster count 15 separately retained",
+      "passed": true
+    },
+    {
+      "check": "candidate references verified claim C_REF_TFIDF",
+      "passed": true
+    },
+    {
+      "check": "candidate remains disabled C_REF_TFIDF",
+      "passed": true
+    },
+    {
+      "check": "candidate references verified claim C_FIN_LANGUAGE",
+      "passed": true
+    },
+    {
+      "check": "candidate remains disabled C_FIN_LANGUAGE",
+      "passed": true
+    },
+    {
+      "check": "candidate references verified claim C_HIST_ECHO",
+      "passed": true
+    },
+    {
+      "check": "candidate remains disabled C_HIST_ECHO",
+      "passed": true
+    },
+    {
+      "check": "candidate references verified claim C_PANEL_DYNAMICS",
+      "passed": true
+    },
+    {
+      "check": "candidate remains disabled C_PANEL_DYNAMICS",
+      "passed": true
+    },
+    {
+      "check": "candidate references verified claim C_RISK_EVALUATION",
+      "passed": true
+    },
+    {
+      "check": "candidate remains disabled C_RISK_EVALUATION",
+      "passed": true
+    },
+    {
+      "check": "candidate references verified claim C_EDGE_STRUCTURE_DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "candidate remains disabled C_EDGE_STRUCTURE_DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "synthetic case count equals 20",
+      "passed": true
+    },
+    {
+      "check": "synthetic cases not gold and not observed",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E01",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E01",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E01",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E02",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E02",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E02",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E03",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E03",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E03",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E04",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E04",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E04",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E05",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E05",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E05",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E06",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E06",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E06",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E07",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E07",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E07",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E08",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E08",
+      "passed": true
+    },
+    {
+      "check": "API failure fixture has no invented quote",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E09",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E09",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E09",
+      "passed": true
+    },
+    {
+      "check": "intentionally invalid quote is distinguished",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E10",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E10",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E10",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E11",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E11",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E11",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E12",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E12",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E12",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E13",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E13",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E13",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E14",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E14",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E14",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E15",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E15",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E15",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E16",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E16",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E16",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E17",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E17",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E17",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E18",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E18",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E18",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E19",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E19",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E19",
+      "passed": true
+    },
+    {
+      "check": "case cites existing methods B2-E20",
+      "passed": true
+    },
+    {
+      "check": "case explicitly inference and waiting B2-E20",
+      "passed": true
+    },
+    {
+      "check": "case hash and evidence B2-E20",
+      "passed": true
+    },
+    {
+      "check": "company forecast not auto-endorsed by media author",
+      "passed": true
+    },
+    {
+      "check": "term/document estimands differ as specified",
+      "passed": true
+    },
+    {
+      "check": "structure-distance arithmetic matches derivation",
+      "passed": true
+    },
+    {
+      "check": "current A/S/G disabled",
+      "passed": true
+    },
+    {
+      "check": "research modes not enabled config/scope.json",
+      "passed": true
+    },
+    {
+      "check": "research modes not enabled config/text_scope.json",
+      "passed": true
+    },
+    {
+      "check": "18 functional rows remain",
+      "passed": true
+    },
+    {
+      "check": "unresolved gaps retained",
+      "passed": true
+    },
+    {
+      "check": "completion not overstated",
+      "passed": true
+    },
+    {
+      "check": "formal synthesis not allowed without acceptance",
+      "passed": true
+    }
+  ],
+  "scope": "Hash/reference integrity, checked method passage markers, declared gate states, synthetic evidence and arithmetic only; no semantic accuracy or empirical/local-validity approval",
+  "source_versions": 12,
+  "canonical_notes": 9,
+  "source_claims": 25,
+  "candidate_methods": 6,
+  "synthetic_cases": 20,
+  "gold_annotations": 0,
+  "research_gate": "waiting-review",
+  "goal_complete": false
+}

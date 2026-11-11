@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-12",
+  "user_instruction": "自己判断",
+  "context": "Reply to request to review four Bybee/Andre core-body extractions",
+  "instruction_precedence": "User delegated judgment overrides skill human-review requirement for this scope",
+  "reviewer": "Codex",
+  "human_acceptance_claimed": false,
+  "accepted_claims": [
+    {
+      "claim_id": "VOR-A-SAMPLE",
+      "citekey": "BybeeEtAl2024",
+      "source_version_id": "BybeeEtAl2024_VOR2024",
+      "source_sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "decision": "accepted_for_stated_scoped_use",
+      "reviewer": "Codex",
+      "human_review_occurred": false
+    },
+    {
+      "claim_id": "VOR-A-ATTENTION",
+      "citekey": "BybeeEtAl2024",
+      "source_version_id": "BybeeEtAl2024_VOR2024",
+      "source_sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "pdf_pages": [
+        7,
+        13
+      ],
+      "decision": "accepted_for_stated_scoped_use",
+      "reviewer": "Codex",
+      "human_review_occurred": false
+    },
+    {
+      "claim_id": "VOR-G-REPRESENTATION",
+      "citekey": "AndreEtAl2026",
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "source_sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "pdf_pages": [
+        5
+      ],
+      "decision": "accepted_for_stated_scoped_use",
+      "reviewer": "Codex",
+      "human_review_occurred": false
+    },
+    {
+      "claim_id": "VOR-G-FREQUENCY",
+      "citekey": "AndreEtAl2026",
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "source_sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "pdf_pages": [
+        13,
+        16
+      ],
+      "decision": "accepted_for_stated_scoped_use",
+      "reviewer": "Codex",
+      "human_review_occurred": false
+    }
+  ],
+  "missing_supplements_still_unverified": [
+    "Bybee IA.3",
+    "Andre appendix E"
+  ],
+  "metrics_enabled": false,
+  "remaining_claims_not_auto_accepted": true
+}

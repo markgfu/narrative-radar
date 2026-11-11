@@ -1,0 +1,87 @@
+{
+  "contract_id": "source-stance-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "FB-SOURCE",
+    "FB-MODAL",
+    "FB-LAYERS",
+    "FB-VALID",
+    "ST-TARGET",
+    "ST-NONE",
+    "ST-SAMPLE",
+    "ST-EVAL"
+  ],
+  "enabled": false,
+  "production_schema_changed": false,
+  "method_versions": {
+    "event_factuality": "SauriPustejovsky2008_original_proceedings",
+    "target_stance": "MohammadEtAl2016_original_proceedings",
+    "2009journal_fulltext_received": false
+  },
+  "source_chain_order": "outer_author_to_inner_source;explicit reverse mapping to2008subscripts",
+  "source_fields": [
+    "source_chain",
+    "source_id",
+    "source_alias",
+    "source_evidence_span",
+    "reporting_marker_span",
+    "attributed_span",
+    "scope_status"
+  ],
+  "event_fields": [
+    "event_proposition",
+    "certainty_text",
+    "event_polarity",
+    "raw_source_label",
+    "mapping_version",
+    "condition_signature",
+    "horizon_bucket"
+  ],
+  "certainty_text": [
+    "certain",
+    "probable",
+    "possible",
+    "uncommitted",
+    "undetermined"
+  ],
+  "event_polarity": [
+    "positive",
+    "negative",
+    "unspecified"
+  ],
+  "stance_target_types": [
+    "entity_or_policy",
+    "proposition"
+  ],
+  "source_position": [
+    "accept",
+    "reject",
+    "withhold_judgment",
+    "no_expressed_position",
+    "undetermined"
+  ],
+  "proposition_endorsement_is_project_extension": true,
+  "language_certainty_not_numeric_probability": true,
+  "generic_source_not_population_consensus": true,
+  "runtime_failure_not_language_label": true,
+  "economic_direction_not_event_polarity_or_stance": true,
+  "not_believe_P_not_automatically_believe_notP": true,
+  "reported_and_author_endorsed_separate": true,
+  "metrics_contract": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+  "validation_contract": "outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json",
+  "original_SemEval_metric": "0.5*(F1_favor_from_pooled_target_counts+F1_against_from_pooled_target_counts);neither_errors_count",
+  "semantic_validation_focus": [
+    "source_nesting",
+    "attributed_scope",
+    "entity_vs_proposition",
+    "negation_scope",
+    "conditional_claim",
+    "implicit_target",
+    "unseen_target",
+    "unknown_coverage"
+  ],
+  "illustrative_cases_count": 9,
+  "illustrative_cases_synthetic_not_gold": true,
+  "independent_Chinese_gold_count": 0
+}

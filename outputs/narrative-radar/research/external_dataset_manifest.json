@@ -1,0 +1,19 @@
+[
+  {
+    "dataset_id": "FinChinaSA",
+    "associated_citekey": "LanEtAl2025",
+    "source_version_id": "LanEtAl2025_FinChinaSA_repo_33b71ac",
+    "source_url": "https://raw.githubusercontent.com/YerayL/FinChina-SA/33b71ac3e6df97825591f952796dc9298d1ee5eb/FinChina%20SA.zip",
+    "repository": "https://github.com/YerayL/FinChina-SA",
+    "commit": "33b71ac3e6df97825591f952796dc9298d1ee5eb",
+    "archive_path": "work/literature/goal_batch04/FinChinaSA_pinned_33b71ac.zip",
+    "sha256": "ff2c92eec503803948136e2ccbb723a5df09962381dd78e04e189c9228511c0f",
+    "raw_schema_audited": true,
+    "labels_human_accepted": false,
+    "used_in_project_corpus": false,
+    "used_as_gold": false,
+    "used_for_model_training": false,
+    "used_for_financial_backtest": false,
+    "audit_path": "outputs/narrative-radar/research/FinChinaSA_数据与论文核对.json"
+  }
+]

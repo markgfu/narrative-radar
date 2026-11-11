@@ -1,0 +1,42 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_policy_and_discovery_updates",
+  "new_citekeys": [
+    "AndreSchirmerWohlfart2026",
+    "LaudenbachEtAl2026"
+  ],
+  "new_claim_ids": [
+    "MM-FRAME",
+    "MM-CODING",
+    "MM-FEATURE",
+    "MM-RISK",
+    "MM-LLM",
+    "MM-BOUND",
+    "INV-ELICIT",
+    "INV-DIFF",
+    "INV-IDENTIFY",
+    "INV-AVERAGE"
+  ],
+  "new_candidate_ids": [
+    "C_RETURN_REASONING_FEATURES",
+    "C_RETURN_RULE_ELICITATION"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "model_run": false,
+  "participant_study_run": false,
+  "production_schema_changed": false,
+  "real_indices_computed": false,
+  "metrics_enabled": false,
+  "final_version_equivalence_checked": false,
+  "visual_pages": [
+    {
+      "citekey": "AndreSchirmerWohlfart2026",
+      "pdf_page": 61
+    },
+    {
+      "citekey": "LaudenbachEtAl2026",
+      "pdf_page": 31
+    }
+  ]
+}

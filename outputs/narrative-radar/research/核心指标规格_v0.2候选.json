@@ -1,0 +1,262 @@
+{
+  "spec_id": "core-metrics-candidate-v0.2",
+  "date": "2026-10-12",
+  "design_status": "specified_candidate_not_empirically_validated",
+  "reviewer": "Codex_per_user_delegation",
+  "human_review_claimed": false,
+  "enabled": false,
+  "production_schema_changed": false,
+  "objects": {
+    "sector_etf": "159995.SZ",
+    "benchmark": "510300.SH"
+  },
+  "counting_contract": "outputs/narrative-radar/research/S_G候选计数契约.json",
+  "source_use_review": {
+    "accepted_scoped_claim_ids": [
+      "VOR-A-SAMPLE",
+      "VOR-A-ATTENTION",
+      "VOR-G-REPRESENTATION",
+      "VOR-G-FREQUENCY",
+      "B2-S-DIR",
+      "B2-S-AGG",
+      "B15-S-SCREEN",
+      "B15-S-PRIMARY",
+      "B15-S-CONTEXT"
+    ],
+    "not_blanket_note_acceptance": true,
+    "missing_exact_versions": [
+      "Bybee2024 final IA.3",
+      "Andre2026 final appendix E"
+    ]
+  },
+  "scope_keys": [
+    "etf",
+    "source_pool_id",
+    "pool_version",
+    "window_start",
+    "window_end",
+    "as_of",
+    "target_variable",
+    "horizon_bucket",
+    "perspective_view",
+    "ontology_version",
+    "classifier_revision"
+  ],
+  "source_pool_contract": {
+    "eligibility": "Known ETF relevance and then-available source scope, independent of narrative/direction positivity",
+    "contains_valid_NONE": true,
+    "unknown_eligibility": "Separate count;denominator not assumed known",
+    "news_social_announcement_pools_separate": true,
+    "default_ranked_search_is_not_fixed_panel": true
+  },
+  "A_doc": {
+    "question": "What share of eligible observed documents discusses frozen narrative k?",
+    "source_claim_ids": [
+      "VOR-A-SAMPLE",
+      "VOR-A-ATTENTION"
+    ],
+    "formula_complete": "P_k/N_all when N_all>0 and all membership decisions known",
+    "membership_unit": [
+      "document_id",
+      "body_hash",
+      "narrative_id",
+      "ontology_version"
+    ],
+    "label_rule": "Frozen causal-mechanism narrative membership,not merely semiconductor orAI keyword;discussion may include attribution,negation orconditional views as predefined",
+    "count_once_per_document": true,
+    "multilabel_totals_may_exceed_one": true,
+    "required_candidate_fields": [
+      "eligible_doc_status",
+      "narrative_membership",
+      "membership_quality",
+      "evidence_spans",
+      "narrative_id",
+      "body_hash"
+    ],
+    "original_method_difference": "Bybee article topic mixtures and monthly aggregation are not identical to binary document incidence;finalIA.3 missing",
+    "forbidden_interpretations": [
+      "marketwide belief share",
+      "LDA exact replication",
+      "ETF return probability"
+    ]
+  },
+  "S_variable_driver": {
+    "question": "Which explicit target-variable directions and drivers are expressed in the documents?",
+    "source_claim_ids": [
+      "B2-S-DIR",
+      "B2-S-AGG",
+      "B15-S-SCREEN",
+      "B15-S-PRIMARY",
+      "B15-S-CONTEXT"
+    ],
+    "leaf_formula": "S_vhpd(W)=sum of s_i over unique doc_version/variable/horizon/view/driver_leaf instances",
+    "root_formula": "S_vhp(W)=sum of five leaf totals;parent/root not counted again",
+    "s_i_values": [
+      -1,
+      0,
+      1
+    ],
+    "unknown_not_scored": true,
+    "five_leaves": [
+      "DEMAND",
+      "PRODUCTION",
+      "POLICY_CONSTRAINT",
+      "FINANCIAL",
+      "OTHER_RESOLVED"
+    ],
+    "five_leaf_taxonomy_is_project_choice": true,
+    "per_doc_bound": [
+      -5,
+      5
+    ],
+    "window_bound_if_N_complete_known": "[-5*N,5*N];not[-5,5] for a multi-document window",
+    "original_BIS_per_doc_bound": [
+      -2,
+      2
+    ],
+    "default_view": "document_reported_content_with_attribution",
+    "original_modality_preserved": true,
+    "neutral_zero_requires_reason": [
+      "offsetting",
+      "direction_text_ambiguous",
+      "negligible",
+      "unchanged_project_extension"
+    ],
+    "direction_rule": "Direction of target variable;lower input costs stay cost_down,not recoded as positiveprofit ornegativefear",
+    "required_candidate_fields": [
+      "target_variable",
+      "direction_class",
+      "neutral_reason",
+      "driver_leaf_id",
+      "driver_selection_basis",
+      "horizon_bucket",
+      "perspective_view",
+      "statement_mode",
+      "extraction_quality",
+      "evidence_spans"
+    ],
+    "no_total_across_variables": true,
+    "raw_sum_news_volume_dependent": true,
+    "do_not_add_new_normalization_silently": true,
+    "forbidden_interpretations": [
+      "emotion intensity",
+      "economic effect elasticity",
+      "automatic ETF trade instruction",
+      "guaranteed expected return"
+    ]
+  },
+  "G_reported_affirmed": {
+    "question": "What share of eligible observed documents includes attributable affirmation of edge e?",
+    "source_claim_ids": [
+      "VOR-G-REPRESENTATION",
+      "VOR-G-FREQUENCY"
+    ],
+    "formula_complete": "P_e_view/N_all when N_all>0 and all view-specific edge decisions known",
+    "edge_identity": [
+      "cause_event_node",
+      "effect_event_node",
+      "local_relation_sign",
+      "horizon_bucket",
+      "condition_signature",
+      "ontology_version"
+    ],
+    "count_once_per_document": true,
+    "default_view": "reported_affirmed",
+    "author_endorsed_is_separate_view": true,
+    "author_rejection_preserved": true,
+    "conditional_uncertain_negated_separate": true,
+    "graph_can_contain_aggregate_cycles": true,
+    "no_cross_document_personal_chain_join": true,
+    "required_candidate_fields": [
+      "cause",
+      "effect",
+      "cause_state",
+      "effect_state",
+      "speaker",
+      "author_stance",
+      "statement_mode",
+      "support_type",
+      "local_relation_sign",
+      "horizon_bucket",
+      "condition_signature",
+      "evidence_spans",
+      "extraction_quality"
+    ],
+    "forbidden_interpretations": [
+      "true causal effect",
+      "subjective probability automatically",
+      "personal DAG from aggregated documents",
+      "exact final hierarchical clustering replication"
+    ]
+  },
+  "missing_reporting": {
+    "eligible_known_pool": "N_all",
+    "classified_per_metric_view": "C_view",
+    "unknown_per_view": "U=N_all-C_view",
+    "positive": "P_view",
+    "complete_case": "P/C_view ifC_view>0;explicitlypartial",
+    "observed_pool_missing_label_bounds": [
+      "P/N_all",
+      "(P+U)/N_all"
+    ],
+    "bound_label": "OUR INFERENCE elementary counting bound,not statistical confidence interval",
+    "bound_assumptions": [
+      "knownlabels correct",
+      "eligibility and N_all known",
+      "unknowns within observed eligible pool"
+    ],
+    "outside_pool_or_unknown_eligibility_not_covered": true,
+    "S_if_unknown_slots": "NA/partial plus known_sum;slot bounds only if possible unknown slot count fixed and known",
+    "zero_denominator": "NA",
+    "all_unrelated_for_variable_S": "NA;absence contributions still0 internally"
+  },
+  "output_fields": [
+    "metric_id",
+    "metric_version",
+    "scope",
+    "value",
+    "status",
+    "N_all",
+    "C_view",
+    "U_view",
+    "positive_count",
+    "negative_count",
+    "neutral_counts",
+    "known_sum",
+    "missing_bounds",
+    "bounds_assumptions",
+    "source_claim_ids",
+    "source_versions",
+    "input_snapshot_hash",
+    "codebook_version",
+    "model_revision",
+    "warnings_or_limitations"
+  ],
+  "production_contract_gap": {
+    "schema": "text-extraction-v0.1",
+    "missing_fields": [
+      "driver_leaf_id",
+      "target_variable_id",
+      "horizon_bucket",
+      "author_stance",
+      "local_relation_sign",
+      "narrative_membership",
+      "condition_signature",
+      "eligible_source_panel"
+    ],
+    "body_hash_or_quote_validity_not_semantic_truth": true
+  },
+  "implementation_entry_conditions": [
+    "sourcepool/time/ETFmapping independently specified",
+    "Chinese semantic units validated",
+    "candidate schema and deterministic aggregation reviewed",
+    "time/provenance and failure reporting preserved"
+  ],
+  "downstream_analysis_remains_separate": [
+    "narrative transmission/adoption",
+    "ETF exposure/financial mechanism",
+    "sample-outside prediction and modelsearch",
+    "calibration and prediction market",
+    "finance tone/affect comparator"
+  ]
+}

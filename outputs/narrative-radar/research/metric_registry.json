@@ -1,0 +1,36 @@
+{
+  "version": "p0-registry-v0.1",
+  "definition_source": "outputs/叙事雷达_指标口径与文献依据.txt v1.2",
+  "literature_review_status": "waiting-review",
+  "metrics": [
+    {
+      "id": "A",
+      "formula": "sum(document contains frozen narrative k)/N(etf,window)",
+      "basis": "Bybee et al. 2024; document-incidence adaptation, not LDA replication",
+      "doi": "10.1111/jofi.13377",
+      "enabled": false
+    },
+    {
+      "id": "S",
+      "formula": "sum(-1,+1) by economic variable and unique leaf driver",
+      "basis": "Kwon et al. 2025, BIS WP1294; sector taxonomy adaptation",
+      "url": "https://www.bis.org/publications/working-paper-1294-parsing-pulse-decomposing-macroeconomic-sentiment-llms",
+      "enabled": false
+    },
+    {
+      "id": "G",
+      "formula": "sum(doc contains attributed affirmed edge)/N(etf,window)",
+      "basis": "Andre et al. 2026 graph representation and Heddaya et al. 2024 causal extraction; document-frequency adaptation",
+      "doi": "10.1093/restud/rdag014",
+      "url": "https://arxiv.org/html/2410.05252v1",
+      "enabled": false
+    }
+  ],
+  "missing_rule": "NA or partial; never silently zero",
+  "disable_reason": "Default-ranked keyword sample is not a complete fixed news panel; no accepted annotation set",
+  "candidate_counting_contract": "outputs/narrative-radar/research/S_G候选计数契约.json",
+  "candidate_counting_contract_status": "waiting-review_not_production_binding",
+  "candidate_definition_spec": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+  "candidate_definition_spec_status": "specified_by_Codex_per_user_delegation;not_production_binding",
+  "source_use_scoped_review": "outputs/narrative-radar/research/指标依据自主复核记录.json"
+}

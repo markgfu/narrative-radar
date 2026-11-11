@@ -1,0 +1,25 @@
+A Circumplex Model of Affect：待审方法笔记
+作者：James A. Russell
+canonical citekey：Russell1980；ID：10.1037/h0077714
+书目：Journal of Personality and Social Psychology39(6):1161-1178
+实际版本：18page final journal scan in UVM institutional archive; OCR imperfections remain
+本地：work/literature/goal_batch07/Russell1980.pdf
+SHA256：a8ff2db65a240a3c115d369cd015dba7418af8b7ccf45cf31e51e3e42e654cf1
+核对PDF页：[1, 2, 3, 4, 10, 11, 12, 15]
+source_level=A限所列段落；status=waiting-review；human_accepted=false；2026-10-12。不是全文复现。
+
+SOURCE CLAIM：AFF-DIM，PDF[1, 3, 4]，Intro;Figure1：Affective concepts are represented in a circular two-dimensional bipolar pleasure-displeasure and arousal-sleep space; excitement combines high pleasure and high arousal.
+OUR INFERENCE：Use affect-valence and activation as conceptual references distinct from financial favorability.
+边界：Original conceptual positions not Chinese token scores, investor states or ETF probabilities.
+
+SOURCE CLAIM：AFF-MEAS，PDF[4, 12]，Word-scaling methods;self-report methods：The word-meaning studies ask how affect terms relate; the self-report study asks343students to rate adjectives describing how they felt that day.
+OUR INFERENCE：Separate text expression, attribution of another speaker state, annotator inferred writer state and annotator own response.
+边界：No direct access to actual inner state from text; self-report sample not a validated finance/social corpus.
+
+SOURCE CLAIM：AFF-STYLE，PDF[11, 15]，Self-report structure;Discussion：Rating format/response styles affect measured structure; conceptual distinctness does not imply empirical independence of pleasure and arousal.
+OUR INFERENCE：Review label scales and annotator perspective; measure agreement with independent contextual examples.
+边界：Do not assume axes uncorrelated in sample or sum emotional categories into a single universal sentiment temperature.
+
+needs-verification：No Chinese finance text or reader/writer annotation validation；Word semantic similarity and self-reported affect not identical to classifier labels；Full original scale/adjective inventory and later circumplex literature not comprehensively reviewed
+
+第26批：AFF-DIM,AFF-MEAS,AFF-STYLE按自己判断自主范围复核；原文相关页重读并视觉核方法表。情绪理论/视角和对象预警任务可引用，非真实心理/中文ETF准确率；FinChina实际方法版本仍2023v5，数字口径/标签映射疑点保留。见表达情绪与对象语气_v0.2候选.txt。

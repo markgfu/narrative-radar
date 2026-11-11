@@ -1,0 +1,48 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_batch10",
+  "new_citekeys": [
+    "Cochrane2011",
+    "CNI980017Methodology",
+    "ChinaAMC159995Interim2026",
+    "ChinaAMC159995ProductSummary"
+  ],
+  "new_claim_ids": [
+    "DR-PV",
+    "DR-TARGET",
+    "DR-RISK",
+    "DR-BEHAVIOR",
+    "DR-LIQUIDITY",
+    "DR-SCOPE",
+    "EXP-INDEX",
+    "EXP-HOLDINGS",
+    "EXP-PRODUCT"
+  ],
+  "new_candidate_ids": [
+    "C_ETF_FINANCIAL_CHANNEL_EXPOSURE"
+  ],
+  "new_academic_papers": 1,
+  "existing_official_documents_reviewed": 3,
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "model_run": false,
+  "real_forecasts": false,
+  "actual_weighted_narrative_metric_computed": false,
+  "new_holdings_collected": false,
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "visual_pages": [
+    {
+      "citekey": "Cochrane2011",
+      "pdf_page": 3
+    },
+    {
+      "citekey": "ChinaAMC159995Interim2026",
+      "pdf_page": 44
+    },
+    {
+      "citekey": "CNI980017Methodology",
+      "pdf_page": 2
+    }
+  ]
+}

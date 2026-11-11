@@ -1,0 +1,42 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_batch15",
+  "new_citekeys": [
+    "Krippendorff2011",
+    "DimitriadisEtAl2021"
+  ],
+  "new_claim_ids": [
+    "KR-STRUCT",
+    "KR-MISSING",
+    "KR-METRIC",
+    "KR-INTERPRET",
+    "CORP-BINS",
+    "CORP-EST",
+    "CORP-BANDS",
+    "CORP-DECOMP",
+    "CORP-SCOPE"
+  ],
+  "new_candidate_ids": [
+    "C_CALIBRATION_DIAGNOSTIC"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "model_run": false,
+  "real_annotation": false,
+  "real_forecasts": false,
+  "bands_computed": false,
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "visual_pages": [
+    {
+      "citekey": "Krippendorff2011",
+      "pdf_page": 5,
+      "file": "Krippendorff2011_p5.png"
+    },
+    {
+      "citekey": "DimitriadisEtAl2021",
+      "pdf_page": 6,
+      "file": "DimitriadisEtAl2021_p6.png"
+    }
+  ]
+}

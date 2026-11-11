@@ -1,0 +1,24 @@
+关注、因果图编码与复测口径 v0.2候选
+2026-10-12；enabled=false，实际中文gold/模型/复测数据0；以下项目迁移均OUR INFERENCE。
+
+1 Bybee2021：词元份额与数据池
+SOURCE CLAIM：实际NBER29344 October2021 66页，PDF9–11 Eq2–4/2.3重读，PDF10视觉核。每篇分配topic的词元数/该篇所有分配词元，月汇总为sumarticle topicterms/sumarticle allterms。不是先取每篇份额再等权平均；长篇权重较大。Eq2/3原估计选择不纳入priors，不能把α平滑抄成同一公式。
+原为WSJ1984–2017 fulltext，排除此前摘要，维持三核心sections/经济subjects，去非经济和几乎只有表格的文档。即使处理后作者仍承认产品结构变化；763887篇/18432词表仅该祖版本，不能混为正式2024样本。
+OUR INFERENCE：项目主A_doc为固定合格可观察正文池内含目标因果叙事的文档数/N，每篇一次。即便为同主题，词元topicshare、文档share、因果edgefrequency是不同测量；不称A_doc复刻Eq4或正式IA.3。固定来源/正文规则/相关性/去重/capture可用时点，并单报coverage，100条默认排名关键词搜索不能变成完整每日N。若单独LDA扩展另留训练/词表/topic/termassignment/版本，不与主A混算。
+
+2 Andre2025：图与频率
+SOURCE CLAIM：实际March17,2025作者稿124页，PDF6/10/13/18/80/81重读，80视觉核。作者将经济narrative工作定义为事件因果account，用factor及连接的DAG作描述表示。其脚注节点为已带状态的事件，正连接表示moreA→moreB；不能直接说其符号就是任意底层变量signed derivative。图无cycle在该样本影响可忽略，不证明自然媒体多作者合图必须无环。
+作者允许明确/隐含factor连接，mapping如printingmoney/accommodativepolicy→monetarypolicy有定制训练，precision受原话限制。描述性survey每答独立双编码冲突复核；其实验部分未双编码，不能写整篇全部双盲双编码。blind researchobjective也不等于所有outcome/identity细节都已盲。
+平均图factor大小/edge厚度为样本或该cluster内出现份额，非效应系数、正确概率或某个人实际DAG。E作者版Jaccard edge sets+averagepairwiselinkage，silhouette15，only>=30cluster和20%node/5%edge图示过滤；阈值只展示简化，不把未画边变为0或否认其存在。本文提供surveybelief解释数据，不是媒体曝光数据。
+OUR INFERENCE：主G按来源/声称者/立场/因果span、变量/状态/方向/条件/时间地平去重，明确edge在指定池的频率与denominator。cluster内Ncluster、总体N、因果onlysubsetN不能换着用。平均graph可cycles、不能强行消环改变观察；单个account保留原frame与条件。作者版聚类仅explicitversionreference；正式2026main示14cluster且正式E缺失，不声称阈值/代码完全一致。无需为15/14去调整中文聚类结果。
+
+3 正式Andre2026：编码与复测
+SOURCE CLAIM：用户提供ReviewofEconomicStudies advance2026PDF40页，PDF8/10/12重读，12视觉核。编码显式/隐含连接、独立双编码适用于描述性survey，非全部实验。原低质量/不知/没因果不同类别，为项目NONE和unknown提供区分思路但项目enum并非该文直接给出。
+同一人的多次narrative测量一致性同时含测量可靠性和真实narrative稳定性；不是只测模型。PDF12原称512首轮、384三天后跟进并写68%；384/512=75%，原百分率分母不一致待核。平均factor相关0.63属原sample/变量/时期，不是中文模型准确率、真实心理稳定系数或所有edge可靠性。
+OUR INFERENCE：记录四种对象：同snapshot重复抽取输出稳定性；不同独立编码者同snapshot一致性；同人不同wave表达复测；固定池日序列/变化样本构成。前三才有对应paired单位，最后不能证明同个人belief更新。任何agreement/correlation都不等于事实真或预测盈利。
+复测必须sameparticipant、相同问题/编码本体、两个独立原response的时间/materialprovenance，记录期间新信息/曝光/失访/写法变化。单平台account不是已确认同一自然人，新闻publisher更不是受访者；跨日重复转载不作心理复测。paired N、missing、factorprevalence/variance与denom报告；constantfactor方差0相关NA，不能填1。标签全0多数类agreement高仍需rareedge诊断/alpha及span召回验证。
+单抽取LLM重复十次只能证明该版本稳定，不能替代独立中文gold；认知变化由新信息/样本变化/表达与编码共同解释，观测panel自回归先叫预测关联，不认peer/adoptioncausal。
+
+4 状态与边界
+本批6用途范围接受→175/175，41来源/50版本/29候选不增；这不是整篇接受，也不因数目推总体完成。新accepted-A范围笔记v0.6保持旧v0.1–5不动。正式BybeeIA.3、AndreE及原代码仍未核，其精确复刻不开放；项目已定A_doc/explicit作者版聚类用途没有借未读附录证明算法。
+之后按原18方面/29候选/R1–R7与v1.4项目完整范围构成统一手册并复核；真实gold/模型/指标/概率/策略仍未运行。

@@ -1,0 +1,76 @@
+{
+  "kind": "synthetic_formula_demonstration_not_empirical",
+  "real_forecasts": false,
+  "inference_run": false,
+  "participants": 0,
+  "used_for_accuracy": false,
+  "source_claim_id": "CW-ADJUST",
+  "examples": [
+    {
+      "case": "raw_worse_adjusted_positive",
+      "y": 1.0,
+      "forecast1": 0.9,
+      "forecast2": 1.2,
+      "e1_squared": 0.01,
+      "e2_squared": 0.04,
+      "raw_loss_difference": -0.03,
+      "adjustment": 0.09,
+      "cw_difference": 0.06,
+      "algebra_equivalent": 0.06,
+      "exact_cw_fraction": "3/50"
+    },
+    {
+      "case": "identical_forecasts",
+      "y": 1.0,
+      "forecast1": 0.9,
+      "forecast2": 0.9,
+      "e1_squared": 0.01,
+      "e2_squared": 0.01,
+      "raw_loss_difference": 0.0,
+      "adjustment": 0.0,
+      "cw_difference": 0.0,
+      "algebra_equivalent": 0.0,
+      "exact_cw_fraction": "0"
+    },
+    {
+      "case": "alternative_better",
+      "y": 1.0,
+      "forecast1": 0.0,
+      "forecast2": 0.5,
+      "e1_squared": 1.0,
+      "e2_squared": 0.25,
+      "raw_loss_difference": 0.75,
+      "adjustment": 0.25,
+      "cw_difference": 1.0,
+      "algebra_equivalent": 1.0,
+      "exact_cw_fraction": "1"
+    },
+    {
+      "case": "baseline_exact",
+      "y": 1.0,
+      "forecast1": 1.0,
+      "forecast2": 1.2,
+      "e1_squared": 0.0,
+      "e2_squared": 0.04,
+      "raw_loss_difference": -0.04,
+      "adjustment": 0.04,
+      "cw_difference": 0.0,
+      "algebra_equivalent": 0.0,
+      "exact_cw_fraction": "0"
+    },
+    {
+      "case": "alternative_far_worse",
+      "y": 1.0,
+      "forecast1": 0.9,
+      "forecast2": 2.0,
+      "e1_squared": 0.01,
+      "e2_squared": 1.0,
+      "raw_loss_difference": -0.99,
+      "adjustment": 1.21,
+      "cw_difference": 0.22,
+      "algebra_equivalent": 0.22,
+      "exact_cw_fraction": "11/50"
+    }
+  ],
+  "interpretation": "Raw loss can be worse while adjusted difference positive; a single positive case is no evidence of significance or actual improvement."
+}

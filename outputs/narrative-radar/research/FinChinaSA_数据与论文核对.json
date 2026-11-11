@@ -1,0 +1,94 @@
+{
+  "client_date": "2026-10-12",
+  "source_commit": "33b71ac3e6df97825591f952796dc9298d1ee5eb",
+  "archive_sha256": "ff2c92eec503803948136e2ccbb723a5df09962381dd78e04e189c9228511c0f",
+  "kind": "read_only_dataset_metadata_and_exact_duplication_audit",
+  "splits": {
+    "train": {
+      "news_records": 9933,
+      "institution_records": 19116,
+      "record_field_counts": {
+        "newscode": 9933,
+        "title": 9933,
+        "text": 9933,
+        "institution": 9933
+      },
+      "institution_field_counts": {
+        "ins_name": 19116,
+        "sentiment_level": 19116,
+        "label_type": 19116,
+        "PriOrSec": 19116
+      },
+      "sentiment_level_counts": {
+        "-1": 10879,
+        "0": 6318,
+        "-2": 1698,
+        "-3": 213,
+        "2": 1,
+        "1": 7
+      },
+      "PriOrSec_counts": {
+        "1": 12797,
+        "2": 6319
+      },
+      "empty_bodies": 0,
+      "unique_newscodes": 9933,
+      "distinct_exact_bodies": 9904,
+      "institution_name_not_literal_in_title_or_body": 10847
+    },
+    "test": {
+      "news_records": 1103,
+      "institution_records": 2157,
+      "record_field_counts": {
+        "newscode": 1103,
+        "title": 1103,
+        "text": 1103,
+        "institution": 1103
+      },
+      "institution_field_counts": {
+        "ins_name": 2157,
+        "sentiment_level": 2157,
+        "label_type": 2157,
+        "PriOrSec": 2157
+      },
+      "sentiment_level_counts": {
+        "-1": 1291,
+        "0": 665,
+        "-2": 188,
+        "-3": 12,
+        "1": 1
+      },
+      "PriOrSec_counts": {
+        "1": 1440,
+        "2": 717
+      },
+      "empty_bodies": 0,
+      "unique_newscodes": 1103,
+      "distinct_exact_bodies": 1102,
+      "institution_name_not_literal_in_title_or_body": 1212
+    }
+  },
+  "total_news_records": 11036,
+  "total_institution_records": 21273,
+  "sentiment_level_counts": {
+    "-1": 12170,
+    "0": 6983,
+    "-2": 1886,
+    "-3": 225,
+    "2": 1,
+    "1": 8
+  },
+  "distinct_institution_names": 8739,
+  "distinct_warning_type_strings": 190,
+  "train_test_shared_newscodes": 0,
+  "train_test_shared_exact_bodies": 6,
+  "total_distinct_exact_bodies": 11000,
+  "timestamp_or_source_url_fields_present": false,
+  "limitations": [
+    "No near-duplicate or same-event split audit performed",
+    "sentiment_level numeric-to-verbal mapping is not independently documented by file",
+    "PriOrSec meaning not assumed",
+    "No source/time imputation from newscode or dates inside bodies",
+    "No model output, ETF metric or gold-set acceptance created"
+  ]
+}

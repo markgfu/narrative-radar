@@ -1,0 +1,204 @@
+{
+  "batch": 33,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 47,
+  "checks_total": 47,
+  "checks": [
+    {
+      "name": "fixed_inventory",
+      "pass": true
+    },
+    {
+      "name": "scoped_count122",
+      "pass": true
+    },
+    {
+      "name": "nine_uses_same_contract_review",
+      "pass": true
+    },
+    {
+      "name": "TR-LEVEL_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "TR-LEVEL_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "TR-LEVEL_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "TR-DESIGN_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "TR-DESIGN_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "TR-DESIGN_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "TR-CODING_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "TR-CODING_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "TR-CODING_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "TR-LOSS_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "TR-LOSS_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "TR-LOSS_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "TR-SCOPE_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "TR-SCOPE_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "TR-SCOPE_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "EXP-NARRATIVE_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "EXP-NARRATIVE_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "EXP-NARRATIVE_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "EXP-BOUNDARY_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "EXP-BOUNDARY_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "EXP-BOUNDARY_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "EXP-PERSISTENCE_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "EXP-PERSISTENCE_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "EXP-PERSISTENCE_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "EXP-UPDATING_sourcehash",
+      "pass": true
+    },
+    {
+      "name": "EXP-UPDATING_scoped_not_human",
+      "pass": true
+    },
+    {
+      "name": "EXP-UPDATING_anchor_reread",
+      "pass": true
+    },
+    {
+      "name": "visual_GNR_p15.png",
+      "pass": true
+    },
+    {
+      "name": "visual_GNR_p36.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Andre_p27.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Andre_p28.png",
+      "pass": true
+    },
+    {
+      "name": "fullnotes_not_blanketaccepted",
+      "pass": true
+    },
+    {
+      "name": "structured_Andre_note_still_valid",
+      "pass": true
+    },
+    {
+      "name": "all_candidates_disabled",
+      "pass": true
+    },
+    {
+      "name": "zero_actual_readers_pairs",
+      "pass": true
+    },
+    {
+      "name": "semantic_and_listener_objects_separate",
+      "pass": true
+    },
+    {
+      "name": "ratio_invalid_zero_not_clipped",
+      "pass": true
+    },
+    {
+      "name": "time_dimensions_separate",
+      "pass": true
+    },
+    {
+      "name": "experiment_boundaries",
+      "pass": true
+    },
+    {
+      "name": "unverified_variants_preserved",
+      "pass": true
+    },
+    {
+      "name": "remaining_uses_not_autoaccepted",
+      "pass": true
+    },
+    {
+      "name": "analysis_coverage.csv_original18",
+      "pass": true
+    },
+    {
+      "name": "分析模块_文献与字段对应表_待审.csv_original18",
+      "pass": true
+    },
+    {
+      "name": "goal_not_claimedcomplete",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/叙事转述与预期持续实验_v0.2候选.txt": "2ccfead6da94d62ff68893a1d842a8e5a942391db7fc1533a46804766b005bd8",
+    "outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json": "1a44209ed8b20b24e8b73af7ae1b59534fbab1b7b2bea987c38231a1fd7c9bd3",
+    "outputs/narrative-radar/research/转述与预期实验依据自主复核记录.json": "9d87604a28c749a8bd62af68d645cc4d9f8dcbea7b54ed3501b293ca8c8a30db"
+  },
+  "scope": "New scoped review source identities,page anchors,state links and explicit method guards;not Chinese semantic validation,real listener experiment,fullpaper proof replication or complete18theory audit",
+  "real_pairs_or_readers": 0
+}

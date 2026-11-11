@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-12",
+  "batch": 24,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "FB-SOURCE",
+    "FB-MODAL",
+    "FB-LAYERS",
+    "FB-VALID",
+    "ST-TARGET",
+    "ST-NONE",
+    "ST-SAMPLE",
+    "ST-EVAL"
+  ],
+  "passages": [
+    {
+      "claim_id": "FB-SOURCE",
+      "source_version_id": "SauriPustejovsky2008_original_proceedings",
+      "sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "pdf_pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "claim_id": "FB-MODAL",
+      "source_version_id": "SauriPustejovsky2008_original_proceedings",
+      "sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "pdf_pages": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "claim_id": "FB-LAYERS",
+      "source_version_id": "SauriPustejovsky2008_original_proceedings",
+      "sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "pdf_pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "claim_id": "FB-VALID",
+      "source_version_id": "SauriPustejovsky2008_original_proceedings",
+      "sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "pdf_pages": [
+        6,
+        7
+      ]
+    },
+    {
+      "claim_id": "ST-TARGET",
+      "source_version_id": "MohammadEtAl2016_original_proceedings",
+      "sha256": "6edb610e8b1d157a8545a7c557eb1278ecf8b6fe20f2cb1a76c00f29edac1a40",
+      "pdf_pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "claim_id": "ST-NONE",
+      "source_version_id": "MohammadEtAl2016_original_proceedings",
+      "sha256": "6edb610e8b1d157a8545a7c557eb1278ecf8b6fe20f2cb1a76c00f29edac1a40",
+      "pdf_pages": [
+        2,
+        4
+      ]
+    },
+    {
+      "claim_id": "ST-SAMPLE",
+      "source_version_id": "MohammadEtAl2016_original_proceedings",
+      "sha256": "6edb610e8b1d157a8545a7c557eb1278ecf8b6fe20f2cb1a76c00f29edac1a40",
+      "pdf_pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "claim_id": "ST-EVAL",
+      "source_version_id": "MohammadEtAl2016_original_proceedings",
+      "sha256": "6edb610e8b1d157a8545a7c557eb1278ecf8b6fe20f2cb1a76c00f29edac1a40",
+      "pdf_pages": [
+        5,
+        6,
+        9
+      ]
+    }
+  ],
+  "actual_reread_pages": {
+    "SauriPustejovsky2008": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "MohammadEtAl2016": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9
+    ]
+  },
+  "visual_pages": [
+    "work/literature/goal_batch24/FactBank_p7.png",
+    "work/literature/goal_batch24/Stance_p5.png"
+  ],
+  "source_claim_not_local_semantic_validation": true,
+  "models_called": 0,
+  "human_gold_created": 0
+}

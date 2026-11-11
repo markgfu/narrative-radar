@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-12",
+  "batch": 30,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "GR-PROPER",
+    "GR-BINARY",
+    "GR-CALIBRATION",
+    "GR-COMPARE",
+    "CP-COST",
+    "CP-BOUND",
+    "CP-PRICE"
+  ],
+  "actual_reread_pages": {
+    "GneitingRaftery2007": [
+      1,
+      4,
+      5
+    ],
+    "ChenPennock2007": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch30/GR_p4.png",
+    "work/literature/goal_batch30/GR_p5.png",
+    "work/literature/goal_batch30/CP_p6.png",
+    "work/literature/goal_batch30/CP_p7.png"
+  ],
+  "source_proofs_fully_reproduced": false,
+  "Chinese_current_users_or_forecast_accuracy_verified": false,
+  "model_calls": 0
+}

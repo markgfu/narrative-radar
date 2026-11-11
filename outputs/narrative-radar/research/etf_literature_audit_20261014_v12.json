@@ -1,0 +1,1349 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "etf-literature-audit-20261014-v12",
+  "created_at": "2026-10-14T13:58:30.454059+08:00",
+  "scope": "自选ETF、页面打开时每分钟监测、异动提醒、叙事行情联系及预测和论文指标页面",
+  "skill": "C:/Users/duoran/.codex/skills/economics-literature-review/SKILL.md",
+  "reviewer": "Codex delegated source audit",
+  "human_accepted": false,
+  "independent_gold_created": false,
+  "canonical_notes_modified": false,
+  "gate_status": "pass_for_source_grounded_product_spec;waiting_for_Chinese_measurement_and_predictive_validation",
+  "existing_review_policy": {
+    "prior_user_delegation": "自己判断",
+    "canonical_full_accepted_count": 0,
+    "scoped_source_uses_accepted_before_task": 175,
+    "this_audit_adds_canonical_acceptance": false,
+    "full_notes_status_unchanged": "waiting-review",
+    "no_human_review_claimed": true
+  },
+  "baseline_snapshot": {
+    "research_documents": 137,
+    "method_passages": 194,
+    "catalogue_revision": 13,
+    "candidates": 9,
+    "registered_development_dossiers": 1,
+    "daily_price_observations": 910,
+    "common_159995_510300_dates": 428,
+    "latest_daily_date": "2026-10-13",
+    "complete_total_return_series": false,
+    "continuous_narrative_time_series": false,
+    "measured_narrative_etf_correlation": false,
+    "oos_forecast_result": false,
+    "personal_rss_not_market_denominator": true
+  },
+  "top_line": "可以做自选ETF监测与叙事关联研究；实时提醒是工程规则。已有文献支持严谨测量、对齐和样本外比较，并未验证当前项目的因果作用或预测能力。",
+  "cards": [
+    {
+      "card_id": "life-cycle-concept",
+      "paper_id": "Shiller2017",
+      "title": "Narrative Economics",
+      "year": 2017,
+      "authors": [
+        "Robert J. Shiller"
+      ],
+      "source_url": "https://www.aeaweb.org/articles?id=10.1257/aer.107.4.967",
+      "source_level": "A",
+      "evidence_status": "full_text_conceptual_anchor_rechecked_waiting_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "AER2017 formal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/shiller2017.pdf",
+        "pdf_pages": [
+          1,
+          2,
+          5
+        ],
+        "section": "AER printed967–968,971; opening and SectionII",
+        "sha256": "d4584193e52bc781864fedc236a722985fbaf59cefd7b827d602f3f1ffa7f477",
+        "source_version_id": "AER2017 formal PDF"
+      },
+      "prior_scoped_claim_ids": [],
+      "original_claim_paraphrase": "叙事的传播与兴衰是经济研究对象；故事可能并不真实，传播成功及传播率受难以直接观测的因素影响。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "叙事生命周期观察",
+      "formula": null,
+      "our_application": "记录首次观察、持续出现、更新和消退；用观测窗口与覆盖率说明状态。关注下降只标为观测衰减，不能直接宣布消亡。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "固定且持续采集的来源面板",
+        "重复时间窗口和去重/转载规则",
+        "来源缺采与无提及分开",
+        "先冻结状态规则和观察窗口"
+      ],
+      "available_now": [
+        "已有来源时间和保存事件",
+        "一条开发观察档案"
+      ],
+      "missing": [
+        "连续日序列",
+        "独立传播链与相同主体追踪",
+        "生命周期阈值的实证验证"
+      ],
+      "category": "lifecycle",
+      "prohibited_claims": [
+        "不得由文本数量估计真实感染人数或R0",
+        "不得把未采到当成叙事死亡",
+        "不得声称概念性论文验证ETF盈利"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Narrative Economics",
+      "metric_state": "method_definition_only"
+    },
+    {
+      "card_id": "attention-panel",
+      "paper_id": "BybeeEtAl2024",
+      "title": "Business News and Business Cycles",
+      "year": 2024,
+      "authors": [
+        "Leland Bybee",
+        "Bryan T. Kelly",
+        "Asaf Manela",
+        "Dacheng Xiu"
+      ],
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/jofi.13377",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "JoF2024 formal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/user_supplied_20261012/BybeeEtAl2024_VOR.pdf",
+        "pdf_pages": [
+          8,
+          9
+        ],
+        "section": "I.B The WSJ Data Set",
+        "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+        "source_version_id": "JoF2024 formal PDF"
+      },
+      "prior_scoped_claim_ids": [
+        "VOR-A-SAMPLE"
+      ],
+      "original_claim_paraphrase": "原研究只用可比的完整正文、持续存在的核心栏目并排除非经济内容，以减少语料组成变化；该处理并不保证残余变化完全消失。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "来源覆盖与可比样本",
+      "formula": null,
+      "our_application": "每个来源/日记录预期范围、实际条数、失败及正文完整性；个人订阅与研究面板分池。自选ETF对应固定关联筛选规则。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "预登记来源清单与ETF相关性规则",
+        "保留无关文档分母或完整可比行业样本",
+        "来源变更登记版本",
+        "同稿去重和分平台展示"
+      ],
+      "available_now": [
+        "137条固定开发正文",
+        "新闻/社交来源快照和哈希",
+        "个人RSS独立保存"
+      ],
+      "missing": [
+        "持续固定面板",
+        "搜不到、失败、无讨论的完整区分",
+        "覆盖率分母"
+      ],
+      "category": "attention",
+      "prohibited_claims": [
+        "不得把搜索前100条当市场代表样本",
+        "用户RSS偏好不得自动成为市场总体分母"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Business News and Business Cycles",
+      "metric_state": "method_definition_only"
+    },
+    {
+      "card_id": "attention-document-share",
+      "paper_id": "BybeeEtAl2024",
+      "title": "Business News and Business Cycles",
+      "year": 2024,
+      "authors": [
+        "Leland Bybee",
+        "Bryan T. Kelly",
+        "Asaf Manela",
+        "Dacheng Xiu"
+      ],
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/jofi.13377",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "JoF2024 formal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/user_supplied_20261012/BybeeEtAl2024_VOR.pdf",
+        "pdf_pages": [
+          7,
+          13
+        ],
+        "section": "I.A;II.B.1",
+        "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+        "source_version_id": "JoF2024 formal PDF"
+      },
+      "prior_scoped_claim_ids": [
+        "VOR-A-ATTENTION"
+      ],
+      "original_claim_paraphrase": "原文把文章表示为主题混合，并跨月聚合主题关注；正式正文把精确聚合式指向独立附录IA.3。它测媒体关注分配，并非投资者信念。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "等权文档叙事出现占比 A_doc（项目改编）",
+      "formula": {
+        "expression": "A_doc(n,t)=sum_{d in D_t} 1[n is expressed in d]/|D_t|; |D_t|=0 -> NA",
+        "claim_class": "OUR INFERENCE",
+        "evidence_status": "engineering_or_measurement_adaptation",
+        "implementation_status": "project_proposed_not_computed",
+        "notes": "本项目等权文档出现率，不是Bybee正式论文的IA.3公式"
+      },
+      "our_application": "可用审核后的文档级叙事是否出现计算等权占比，清楚命名为A_doc；多标签各占比不要求总和等于1。不能称复现原LDA关注。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "文档级语义纳入标准和冻结叙事版本",
+        "等权、去重及多标签规则",
+        "同窗可比有效文档分母",
+        "没有合格文档返回NA"
+      ],
+      "available_now": [
+        "可定位正文与候选引用"
+      ],
+      "missing": [
+        "持续面板与独立中文标签",
+        "正式IA.3全文",
+        "日频A_doc序列"
+      ],
+      "category": "attention",
+      "prohibited_claims": [
+        "不得混同词项加权主题关注、鼠标停留与文档份额",
+        "不得把份额当真实参与者采用率"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Business News and Business Cycles",
+      "metric_state": "disabled_pending_valid_data_and_validation"
+    },
+    {
+      "card_id": "causal-account",
+      "paper_id": "AndreEtAl2026",
+      "title": "Narratives about the Macroeconomy",
+      "year": 2026,
+      "authors": [
+        "Peter Andre",
+        "Ingar Haaland",
+        "Christopher Roth",
+        "Mirko Wiederholt",
+        "Johannes Wohlfart"
+      ],
+      "source_url": "https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag014/8489219",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "ReStud2026 formal main PDF; final Appendix E not received",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/user_supplied_20261012/AndreEtAl2026_VOR.pdf",
+        "pdf_pages": [
+          5,
+          8,
+          10,
+          12
+        ],
+        "section": "Section2;Section3.4",
+        "sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+        "source_version_id": "ReStud2026 formal main PDF; final Appendix E not received"
+      },
+      "prior_scoped_claim_ids": [
+        "VOR-G-REPRESENTATION",
+        "VOR-G-CODING"
+      ],
+      "original_claim_paraphrase": "叙事被定义为个人对经济事件的主观因果解释，描述为因素与有向联系；原调查数据编码保留明确和隐含联系，并由独立编码者复核分歧。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "有原文依据的因果解释 G",
+      "formula": null,
+      "our_application": "在ETF相关正文中保留谁说、原因、结果、条件、方向及原句；隐含关系单独标为待核。只有提到一个话题仍不足以形成这一选定的因果叙事。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "冻结因素本体与解释对象",
+        "精确原句/偏移/哈希",
+        "引用作者与转述者区分",
+        "独立中文复核和显式/隐式分层"
+      ],
+      "available_now": [
+        "现有候选与一条开发档案",
+        "原文引用和支持类型"
+      ],
+      "missing": [
+        "独立中文标签金标准",
+        "规模化复核",
+        "ETF持仓/行业暴露映射"
+      ],
+      "category": "narrative_structure",
+      "prohibited_claims": [
+        "不能把原文解释当真实因果",
+        "不能把Codex复核说成论文要求的独立双盲编码",
+        "不能从单帖热度推出叙事已流行"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Narratives about the Macroeconomy",
+      "metric_state": "method_definition_only"
+    },
+    {
+      "card_id": "edge-share",
+      "paper_id": "AndreEtAl2026",
+      "title": "Narratives about the Macroeconomy",
+      "year": 2026,
+      "authors": [
+        "Peter Andre",
+        "Ingar Haaland",
+        "Christopher Roth",
+        "Mirko Wiederholt",
+        "Johannes Wohlfart"
+      ],
+      "source_url": "https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag014/8489219",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "ReStud2026 formal main PDF; final Appendix E not received",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/user_supplied_20261012/AndreEtAl2026_VOR.pdf",
+        "pdf_pages": [
+          13,
+          16
+        ],
+        "section": "Figure2;Figure4 captions",
+        "sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+        "source_version_id": "ReStud2026 formal main PDF; final Appendix E not received"
+      },
+      "prior_scoped_claim_ids": [
+        "VOR-G-FREQUENCY"
+      ],
+      "original_claim_paraphrase": "平均叙事图的连线粗细表示样本或簇内包含该因果联系的叙事份额；全样本与簇内分母不同，图中显示过滤不等同删掉原始频率。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "因果边的出现占比 G_doc（项目改编）",
+      "formula": {
+        "expression": "G_doc(e,n,t)=sum_{d in D_(n,t)} 1[e is supported in d]/|D_(n,t)|; empty denominator -> NA",
+        "claim_class": "OUR INFERENCE",
+        "evidence_status": "engineering_or_measurement_adaptation",
+        "implementation_status": "project_proposed_not_computed",
+        "notes": "文档级项目改编，不能把原调查主体份额直接挪成市场人口份额"
+      },
+      "our_application": "显示某解释链的哪些原文因果边增加或减少，附有效文档数和适用的叙事版本。我们的观测单位是去重文档，不是原文的调查参与者。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "统一文档观测单位与版本",
+        "全样本/簇内分母分别固定",
+        "独立确认边语义",
+        "保留低频原数和缺失"
+      ],
+      "available_now": [
+        "已保存的因素与边"
+      ],
+      "missing": [
+        "稳定连续面板",
+        "大规模边标签复核",
+        "可比较的历史边序列"
+      ],
+      "category": "narrative_structure",
+      "prohibited_claims": [
+        "边频率不是因果系数、信念概率或收益敏感度",
+        "不能用图形线宽伪装估计效果"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Narratives about the Macroeconomy",
+      "metric_state": "disabled_pending_valid_data_and_validation"
+    },
+    {
+      "card_id": "structure-distance",
+      "paper_id": "AndreEtAl2026",
+      "title": "Narratives about the Macroeconomy",
+      "year": 2026,
+      "authors": [
+        "Peter Andre",
+        "Ingar Haaland",
+        "Christopher Roth",
+        "Mirko Wiederholt",
+        "Johannes Wohlfart"
+      ],
+      "source_url": "https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag014/8489219",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "March17,2025 author manuscript including AppendixE; not final2026 AppendixE",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/goal_batch02/AndreEtAl2026_author_mirror.pdf",
+        "pdf_pages": [
+          80,
+          81
+        ],
+        "section": "author March2025 AppendixE.1; distinct from final AppendixE",
+        "sha256": "e462c4bd2c0a896e0be243a6d6abaec240395290fe7b492b592d38fcb2ea4335",
+        "source_version_id": "March17,2025 author manuscript including AppendixE; not final2026 AppendixE"
+      },
+      "prior_scoped_claim_ids": [
+        "B2-G-DIST"
+      ],
+      "original_claim_paraphrase": "已获得的2025作者稿用有向因果边集合的Jaccard距离、平均连接层次聚类并参考Silhouette选择簇数；正式2026正文簇数不同，正式独立AppendixE尚缺。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "叙事结构变化 Jaccard distance",
+      "formula": {
+        "expression": "D(E_i,E_j)=1-|E_i intersect E_j|/|E_i union E_j|",
+        "claim_class": "SOURCE CLAIM",
+        "evidence_status": "verified_source_formula",
+        "implementation_status": "project_proposed_not_computed",
+        "notes": "原作者稿公式已核；两集合均为空时原式无定义，本项目应NA而非静默设0"
+      },
+      "our_application": "把同一叙事前后保存版本的有向边集合差异作为可解释的结构变化候选；不复制原簇数或显示阈值。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "冻结边本体与集合比较单位",
+        "比较版本都有真实审核边",
+        "空集合约定显式登记",
+        "版本变更与真实内容变化分开"
+      ],
+      "available_now": [
+        "原作者稿附录和正式正文分版本保存",
+        "档案版本化机制"
+      ],
+      "missing": [
+        "连续有效边集合",
+        "最终刊版AppendixE",
+        "本项目语义稳定性测试"
+      ],
+      "category": "narrative_structure",
+      "prohibited_claims": [
+        "不能把集合距离当全市场分歧或心理信念变化",
+        "不能声称最终刊版附录精确复现"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Narratives about the Macroeconomy",
+      "metric_state": "disabled_pending_valid_data_and_validation"
+    },
+    {
+      "card_id": "financial-tone",
+      "paper_id": "LoughranMcDonald2011",
+      "title": "When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks",
+      "year": 2011,
+      "authors": [
+        "Tim Loughran",
+        "Bill McDonald"
+      ],
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2010.01625.x",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "JoF2011 formal PDF, university-hosted copy",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/goal_batch03/LoughranMcDonald2011_UTS.pdf",
+        "pdf_pages": [
+          8,
+          9,
+          10,
+          11,
+          21,
+          28
+        ],
+        "section": "II.E;III;IV.C;V",
+        "sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+        "source_version_id": "JoF2011 formal PDF, university-hosted copy"
+      },
+      "prior_scoped_claim_ids": [
+        "LM-CATEGORIES",
+        "LM-MEASURE",
+        "LM-NEGATION",
+        "LM-NOPRED"
+      ],
+      "original_claim_paraphrase": "金融语言里的increase/decrease须根据收入或成本等对象解释；原词典区分负面、正面、不确定性、诉讼及情态并允许重叠。词项比例和tf-idf是不同测量，本文长期策略未发现显著超额表现。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "金融语气、否定与不确定性",
+      "formula": {
+        "expression": "tone_category_share(d)=category_token_occurrences(d)/valid_word_count(d)",
+        "claim_class": "OUR INFERENCE",
+        "evidence_status": "engineering_or_measurement_adaptation",
+        "implementation_status": "project_proposed_not_computed",
+        "notes": "比率设计借鉴原文；中文分词、字典、有效词分母及训练冻结是项目规则。精确加权a_j操作未核，不展示为复现"
+      },
+      "our_application": "单独做中文金融语气对照，保留对象、否定、引用人和不确定原因；用同窗数据比较叙事解释是否增加信息。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "中文对象/否定/引述校验",
+        "冻结词典和分词器",
+        "长度分母定义",
+        "训练期拟合df/阈值",
+        "独立中文验证"
+      ],
+      "available_now": [
+        "原文语气字段和引用位置",
+        "正式英文原文方法"
+      ],
+      "missing": [
+        "中文独立准确性",
+        "固定金融语气时间序列",
+        "词典/LLM中文比较"
+      ],
+      "category": "sentiment",
+      "prohibited_claims": [
+        "变量上升不等于利好，通胀升高也不等于乐观",
+        "金融语气不是投资者心理情绪",
+        "不能声称英文10-K效果验证中文帖子或ETF预测"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks",
+      "metric_state": "disabled_pending_valid_data_and_validation"
+    },
+    {
+      "card_id": "target-direction",
+      "paper_id": "KwonEtAl2025",
+      "title": "Parsing the pulse: decomposing macroeconomic sentiment with LLMs",
+      "year": 2025,
+      "authors": [
+        "Byeungchun Kwon",
+        "Taejin Park",
+        "Phurichai Rungcharoenkitkul",
+        "Frank Smets"
+      ],
+      "source_url": "https://www.bis.org/publications/working-paper-1294-parsing-pulse-decomposing-macroeconomic-sentiment-llms",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "BIS WP1294 October2025 local snapshot",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/bis1294.pdf",
+        "pdf_pages": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "section": "BIS WP1294 Sections2.2–2.4",
+        "sha256": "f2839b47a73cd9d237ba2994cdee51d781aba41f2b3cf76ab768d8888562b229",
+        "source_version_id": "BIS WP1294 October2025 local snapshot"
+      },
+      "prior_scoped_claim_ids": [
+        "B2-S-DIR",
+        "B2-S-AGG"
+      ],
+      "original_claim_paraphrase": "增长与通胀分别按照目标变量的上行/下行、模糊或抵消、无关进行分类，驱动聚合有独立的去重和层级规则；这不是通用好坏情绪。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "经济变量方向与结构驱动 S（项目适配）",
+      "formula": null,
+      "our_application": "对半导体相关的需求、收入、盈利、成本或产能分别提取方向和因果驱动，不能直接压成ETF涨跌预测。保持未知、持平与抽取失败分离。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "行业目标变量与驱动本体",
+        "唯一驱动实例去重",
+        "父子节点不重复求和",
+        "方向与投资收益评价分开"
+      ],
+      "available_now": [
+        "已核BIS工作论文方法",
+        "小批中文提取字段"
+      ],
+      "missing": [
+        "独立行业方向标签",
+        "长期可比S时间序列",
+        "半导体行业聚合权重验证"
+      ],
+      "category": "sentiment",
+      "prohibited_claims": [
+        "不能把Neutral直接当模型未识别",
+        "不能复制原宏观聚合边界到任意行业本体",
+        "不能把正增长说成ETF正收益"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Parsing the pulse: decomposing macroeconomic sentiment with LLMs",
+      "metric_state": "disabled_pending_valid_data_and_validation"
+    },
+    {
+      "card_id": "time-and-reverse-link",
+      "paper_id": "Tetlock2007",
+      "title": "Giving Content to Investor Sentiment: The Role of Media in the Stock Market",
+      "year": 2007,
+      "authors": [
+        "Paul C. Tetlock"
+      ],
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2007.01232.x",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "JoF2007 formal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/goal_batch13/Tetlock2007_VOR.pdf",
+        "pdf_pages": [
+          7,
+          9,
+          10,
+          11,
+          17,
+          19,
+          27
+        ],
+        "section": "II;III timing/VAR;IV",
+        "sha256": "299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2",
+        "source_version_id": "JoF2007 formal PDF"
+      },
+      "prior_scoped_claim_ids": [
+        "TM-TIME",
+        "TM-PREDICT"
+      ],
+      "original_claim_paraphrase": "原专栏通常在所描述的交易活动之后完成，先发通讯社次日转载；过去年度载荷构造当年因子。原研究检验悲观语气与收益/成交的先后关系，行情下跌也可能在更悲观语言之前。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "叙事与行情的双向时间关系",
+      "formula": null,
+      "our_application": "并排展示文本首次公开时间、项目可用时间和行情时间；分别检验过去行情→后续文本以及先前文本→未来收益/波动/成交的预测联系。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "首次公开/再刊/编辑/抓取/入库时间分开",
+        "行情报价时间与获取时间分开",
+        "以available_at约束预测",
+        "时间分辨率不足则拒绝盘中对齐",
+        "相关分析保留价格和来源控制"
+      ],
+      "available_now": [
+        "已保存发布/抓取/入库时间字段",
+        "159995和510300日OHLC",
+        "来源对齐视图"
+      ],
+      "missing": [
+        "稳定分钟价量历史",
+        "连续文本变量序列",
+        "共同新闻冲击与转载控制"
+      ],
+      "category": "timing",
+      "prohibited_claims": [
+        "先后或Granger关系不能证明语言干预导致ETF价格",
+        "收盘后报道不能预测当天已发生异动",
+        "不能把行业ETF同宽基的简单差当因果异常收益"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Giving Content to Investor Sentiment: The Role of Media in the Stock Market",
+      "metric_state": "method_definition_only"
+    },
+    {
+      "card_id": "risk-versus-direction",
+      "paper_id": "GoetzmannKimShiller2024",
+      "title": "Crash Narratives",
+      "year": 2024,
+      "authors": [
+        "William N. Goetzmann",
+        "Dasol Kim",
+        "Robert J. Shiller"
+      ],
+      "source_url": "https://www.nber.org/system/files/working_papers/w30195/w30195.pdf",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "NBER30195 revised November2024; initial2022",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/goal_batch01/GoetzmannKimShiller2024.pdf",
+        "pdf_pages": [
+          15,
+          16,
+          20,
+          21,
+          24,
+          27,
+          28
+        ],
+        "section": "Sections2–4.2",
+        "sha256": "c80ab4b12c279d7143e99c577319f0f4e74e53c7d49abfe98c5310848d10ea93",
+        "source_version_id": "NBER30195 revised November2024; initial2022"
+      },
+      "prior_scoped_claim_ids": [
+        "CN-SIM",
+        "CN-TIME",
+        "CN-RISK"
+      ],
+      "original_claim_paraphrase": "修订2024工作稿用Doc2Vec的事件报道/对照报道相对相似度测1987崩盘叙事回响；在其日频收益检验未发现显著联系，并分别研究风险/关注。它另以截至上月训练的模型检查前视问题。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "历史叙事回响与未来风险",
+      "formula": null,
+      "our_application": "优先把未来波动或下行风险列为待检预测目标，与收益方向分开展示。相似叙事只表示文本回响，不能当崩盘概率。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "独立匹配参考与对照文本",
+        "模型与参考集截止日期",
+        "修正公司行动的收益",
+        "同origin风险/收益基准",
+        "只用已成熟标签"
+      ],
+      "available_now": [
+        "已核相关原页",
+        "原始日价和已知拆分事件"
+      ],
+      "missing": [
+        "独立中文参考/对照",
+        "完整总收益和连续文本历史",
+        "真正样本外风险预测"
+      ],
+      "category": "forecast_evaluation",
+      "prohibited_claims": [
+        "相似度不是重演概率",
+        "论文风险发现不保证159995风险预测",
+        "当前预训练LLM抽历史新闻不自动消除历史知识前视"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Crash Narratives",
+      "metric_state": "disabled_pending_valid_data_and_validation"
+    },
+    {
+      "card_id": "forecast-as-of",
+      "paper_id": "BybeeEtAl2024",
+      "title": "Business News and Business Cycles",
+      "year": 2024,
+      "authors": [
+        "Leland Bybee",
+        "Bryan T. Kelly",
+        "Asaf Manela",
+        "Dacheng Xiu"
+      ],
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/jofi.13377",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "JoF2024 formal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/user_supplied_20261012/BybeeEtAl2024_VOR.pdf",
+        "pdf_pages": [
+          10,
+          28,
+          37,
+          38
+        ],
+        "section": "I.D;IV.C;V;TableVI",
+        "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+        "source_version_id": "JoF2024 formal PDF"
+      },
+      "prior_scoped_claim_ids": [
+        "VOR-A-ONLINE",
+        "VOR-A-OOS"
+      ],
+      "original_claim_paraphrase": "online LDA通过截至当时的顺序批次减少全样本主题估计前视；股票市场部分用逐月扩展训练并与多种文本/数值和买入持有基准比较。TableVI的Maxloss是最低单期收益，并非最大回撤。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "样本外预测与基准比较",
+      "formula": null,
+      "our_application": "ETF首版保留既定21:00截点/下一可交易开盘/5交易日目标的候选契约；分钟监测独立于该预测契约。比较行情、行情+语气、行情+叙事，而不声称复现美国月频策略。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "发布时间且项目available_at不晚于origin",
+        "标签entry/exit都已成熟",
+        "每个训练/调参/标准化步骤只用历史",
+        "冻结目标/程序/成本/基准",
+        "保留最终未参与调参的时间测试段"
+      ],
+      "available_now": [
+        "论文OOS设计原页",
+        "既有预测方法候选契约"
+      ],
+      "missing": [
+        "未来可用历史面板",
+        "全部分红/拆分和交易日历",
+        "足够独立OOS窗口",
+        "已训练与校准的模型"
+      ],
+      "category": "forecast_evaluation",
+      "prohibited_claims": [
+        "不能引用论文Sharpe当项目效果",
+        "不能把原trailing full-sample措辞视为已核无前视实现",
+        "不能将每分钟刷新等同每分钟有效预测"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Business News and Business Cycles",
+      "metric_state": "method_definition_only"
+    },
+    {
+      "card_id": "construct-validation",
+      "paper_id": "GentzkowKellyTaddy2019",
+      "title": "Text as Data",
+      "year": 2019,
+      "authors": [
+        "Matthew Gentzkow",
+        "Bryan Kelly",
+        "Matt Taddy"
+      ],
+      "source_url": "https://www.aeaweb.org/articles?id=10.1257/jel.20181020",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "JEL2019 formal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/goal_batch13/GentzkowKellyTaddy2019.pdf",
+        "pdf_pages": [
+          2,
+          7,
+          8,
+          19,
+          20,
+          21,
+          22
+        ],
+        "section": "Methods;Uncertainty;Model Validation and Interpretation",
+        "sha256": "4b9fcc1e3eccbefec0cdeae8b0de54f3d0652beec80766f9a8ed97ee8cbf7207",
+        "source_version_id": "JEL2019 formal PDF"
+      },
+      "prior_scoped_claim_ids": [
+        "TD-PIPELINE",
+        "TD-AUDIT",
+        "TD-INFERENCE"
+      ],
+      "original_claim_paraphrase": "文本表示、估计属性及下游描述/因果分析使用不同假设；预测要检验保留样本，而用于实质性变量的文本模型还需构念验证和上下文人工审计。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "文本构念、抽取质量与预测分开验收",
+      "formula": null,
+      "our_application": "论文/指标页面分别显示原文依据、项目改编、输入要求、当前有无可计算数据、中文标签质量以及独立预测评价。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "独立中文标注与分平台/主题误差",
+        "冻结模型/提示词/本体",
+        "抽取稳定性与正确性分开",
+        "覆盖和测量误差透明",
+        "概率须实证校准"
+      ],
+      "available_now": [
+        "175条已范围复核用途记录",
+        "不可变正文与版本审计",
+        "Codex开发复核"
+      ],
+      "missing": [
+        "独立中文金标准",
+        "明确概率定义和校准数据",
+        "下游平均损失验证"
+      ],
+      "category": "validation",
+      "prohibited_claims": [
+        "通过软件单元测试不代表指标有构念效度",
+        "模型自信度不是标准误或涨跌概率",
+        "重复一致不代表语义正确"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Text as Data",
+      "metric_state": "method_definition_only"
+    },
+    {
+      "card_id": "procedure-loss-comparison",
+      "paper_id": "GiacominiWhite2006",
+      "title": "Tests of Conditional Predictive Ability",
+      "year": 2006,
+      "authors": [
+        "Raffaella Giacomini",
+        "Halbert White"
+      ],
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0262.2006.00718.x",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "Econometrica2006 formal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/goal_batch28/GiacominiWhite2006_final.pdf",
+        "pdf_pages": [
+          5,
+          6,
+          7,
+          8,
+          12,
+          13,
+          14
+        ],
+        "section": "Sections2.1–2.2;3.1;3.3–3.4",
+        "sha256": "cc6e86b69e2cc70f484b45367528bd47f58e17f35102a87179ed3ce9060a0642",
+        "source_version_id": "Econometrica2006 formal PDF"
+      },
+      "prior_scoped_claim_ids": [
+        "GW-METHOD",
+        "GW-NULL",
+        "GW-UNC",
+        "GW-SCOPE"
+      ],
+      "original_claim_paraphrase": "比较对象包括模型、估计窗口、估计程序与观测权重；有界记忆环境和相关/矩条件是方法适用前提。条件与无条件预测能力是不同零假设，HAC需一致估计。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "完整预测程序的平均损失比较",
+      "formula": null,
+      "our_application": "继续采用项目既定的有界历史简单正则化比较方案；记录原始样本外误差，适用条件未满足时不报显著性。5日目标重叠不自动意味着只需4阶HAC。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "相同origin与成熟目标",
+        "登记窗口/程序/损失",
+        "时间依赖和异方差诊断",
+        "模型搜索家族登记",
+        "不因想用检验改掉既定模型"
+      ],
+      "available_now": [
+        "原论文方法相关页",
+        "候选平均损失比较契约"
+      ],
+      "missing": [
+        "实际预测对",
+        "适用条件与不确定性验证",
+        "足量样本外损失序列"
+      ],
+      "category": "forecast_evaluation",
+      "prohibited_claims": [
+        "不能在一条预测上做显著性检验",
+        "平均优势不是每日条件优势",
+        "方法并未批准任意非平稳价位/LLM自适应管线"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Tests of Conditional Predictive Ability",
+      "metric_state": "method_definition_only"
+    },
+    {
+      "card_id": "conditional-cw",
+      "paper_id": "ClarkWest2007",
+      "title": "Approximately normal tests for equal predictive accuracy in nested models",
+      "year": 2007,
+      "authors": [
+        "Todd E. Clark",
+        "Kenneth D. West"
+      ],
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0304407606000960",
+      "source_level": "A",
+      "evidence_status": "scoped_full_text_rechecked_codex_delegated_review",
+      "human_accepted": false,
+      "canonical_full_note_promoted": false,
+      "source_version": "NBER Technical326 August2006; not final2007 journal PDF",
+      "locator": {
+        "local_pdf": "C:/Users/duoran/Documents/ChatGPT/叙事金融/work/literature/goal_batch09/ClarkWest2007_NBER2006.pdf",
+        "pdf_pages": [
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13,
+          14
+        ],
+        "section": "NBER2006 Sections2–5;Eq2.1,3.9",
+        "sha256": "69d6c6c90399b12ebc33bf683b564506745f95943a57cefac9ebddf4ffa90362",
+        "source_version_id": "NBER Technical326 August2006; not final2007 journal PDF"
+      },
+      "prior_scoped_claim_ids": [
+        "CW-NEST",
+        "CW-ADJUST",
+        "CW-DEPEND",
+        "CW-LIMIT"
+      ],
+      "original_claim_paraphrase": "嵌套大模型额外估计参数在原设定的零假设下增加噪声；调整的损失差加上两模型预测差平方。原正态临界值是有条件的实践近似，并非通用精确结论。",
+      "original_claim_class": "SOURCE CLAIM",
+      "measure_name": "严格嵌套预测的CW条件分支",
+      "formula": {
+        "expression": "d_CW=(y-f1)^2-(y-f2)^2+(f1-f2)^2",
+        "claim_class": "SOURCE CLAIM",
+        "evidence_status": "verified_source_formula",
+        "implementation_status": "project_proposed_not_computed",
+        "notes": "NBER2006版本Eq2.1/3.9原式已核；适用性未满足时not_applicable"
+      },
+      "our_application": "把CW保留为原条件满足后的另一个研究分支；默认正则化完整方法比较仍沿既定方案。显示raw损失与CW统计不同含义，不把调整量当准确率改善。",
+      "application_claim_class": "OUR INFERENCE",
+      "requirements": [
+        "严格嵌套且参数/估计环境匹配",
+        "输入在结果前可得",
+        "窗口/步长/方差/临界方法登记",
+        "原始损失同列",
+        "模型搜索另行控制"
+      ],
+      "available_now": [
+        "已核NBER2006方法公式",
+        "最终期刊书目信息"
+      ],
+      "missing": [
+        "2007最终刊版等价核验",
+        "实际适用预测对",
+        "项目有限样本与方差条件"
+      ],
+      "category": "forecast_evaluation",
+      "prohibited_claims": [
+        "不适用于任意两份LLM回答",
+        "调整量不是盈利或实际误差改善",
+        "不能默认CW适用于全部ridge/elasticnet管线"
+      ],
+      "implementation_status": "definition_and_requirements_only_no_new_statistic",
+      "paper_title": "Approximately normal tests for equal predictive accuracy in nested models",
+      "metric_state": "method_definition_only"
+    }
+  ],
+  "verified_sources": {
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\shiller2017.pdf": {
+      "sha256": "d4584193e52bc781864fedc236a722985fbaf59cefd7b827d602f3f1ffa7f477",
+      "source_version": "AER2017 formal PDF",
+      "pdf_page_count": 43,
+      "pages_freshly_reextracted": [
+        1,
+        2,
+        5
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\user_supplied_20261012\\BybeeEtAl2024_VOR.pdf": {
+      "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "source_version": "JoF2024 formal PDF",
+      "pdf_page_count": 44,
+      "pages_freshly_reextracted": [
+        7,
+        8,
+        9,
+        10,
+        13,
+        28,
+        37,
+        38
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\user_supplied_20261012\\AndreEtAl2026_VOR.pdf": {
+      "sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "source_version": "ReStud2026 formal main PDF; final Appendix E not received",
+      "pdf_page_count": 40,
+      "pages_freshly_reextracted": [
+        5,
+        8,
+        10,
+        12,
+        13,
+        16
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch02\\AndreEtAl2026_author_mirror.pdf": {
+      "sha256": "e462c4bd2c0a896e0be243a6d6abaec240395290fe7b492b592d38fcb2ea4335",
+      "source_version": "March17,2025 author manuscript including AppendixE",
+      "pdf_page_count": 124,
+      "pages_freshly_reextracted": [
+        80,
+        81
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch03\\LoughranMcDonald2011_UTS.pdf": {
+      "sha256": "9d631018cf48906ef307ae5f16358edef5a862a299d7db3105bb598e83e934cb",
+      "source_version": "JoF2011 formal PDF, university-hosted copy",
+      "pdf_page_count": 31,
+      "pages_freshly_reextracted": [
+        8,
+        9,
+        10,
+        11,
+        21,
+        28
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\bis1294.pdf": {
+      "sha256": "f2839b47a73cd9d237ba2994cdee51d781aba41f2b3cf76ab768d8888562b229",
+      "source_version": "BIS WP1294 October2025 local snapshot",
+      "pdf_page_count": 47,
+      "pages_freshly_reextracted": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch13\\Tetlock2007_VOR.pdf": {
+      "sha256": "299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2",
+      "source_version": "JoF2007 formal PDF",
+      "pdf_page_count": 30,
+      "pages_freshly_reextracted": [
+        7,
+        9,
+        10,
+        11,
+        17,
+        19,
+        27
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch01\\GoetzmannKimShiller2024.pdf": {
+      "sha256": "c80ab4b12c279d7143e99c577319f0f4e74e53c7d49abfe98c5310848d10ea93",
+      "source_version": "NBER30195 revised November2024; initial2022",
+      "pdf_page_count": 64,
+      "pages_freshly_reextracted": [
+        15,
+        16,
+        20,
+        21,
+        24,
+        27,
+        28
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch13\\GentzkowKellyTaddy2019.pdf": {
+      "sha256": "4b9fcc1e3eccbefec0cdeae8b0de54f3d0652beec80766f9a8ed97ee8cbf7207",
+      "source_version": "JEL2019 formal PDF",
+      "pdf_page_count": 40,
+      "pages_freshly_reextracted": [
+        2,
+        7,
+        8,
+        19,
+        20,
+        21,
+        22
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch28\\GiacominiWhite2006_final.pdf": {
+      "sha256": "cc6e86b69e2cc70f484b45367528bd47f58e17f35102a87179ed3ce9060a0642",
+      "source_version": "Econometrica2006 formal PDF",
+      "pdf_page_count": 34,
+      "pages_freshly_reextracted": [
+        5,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    },
+    "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch09\\ClarkWest2007_NBER2006.pdf": {
+      "sha256": "69d6c6c90399b12ebc33bf683b564506745f95943a57cefac9ebddf4ffa90362",
+      "source_version": "NBER Technical326 August2006; not final2007 journal PDF",
+      "pdf_page_count": 41,
+      "pages_freshly_reextracted": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14
+      ],
+      "verification": "local PDF bytes hashed; named pages reextracted using bundled pypdf; no source rewritten"
+    }
+  },
+  "engineering_monitoring": {
+    "claim_class": "OUR INFERENCE",
+    "paper_mandated_thresholds": false,
+    "monitor_choice": "页面打开期间每60秒尝试获取盘中报价；用户已明确选择",
+    "price_metrics": [
+      {
+        "name": "相对昨收涨跌幅",
+        "formula": "100*(last/pre_close-1)",
+        "conditions": [
+          "last和pre_close来自同证券同单位同报价口径",
+          "pre_close>0",
+          "行情时间有据"
+        ]
+      },
+      {
+        "name": "相邻观测价格变动",
+        "formula": "100*(last_t/last_previous_valid-1)",
+        "conditions": [
+          "实际报价时间间隔展示",
+          "异步/重复/陈旧值不能算一分钟收益",
+          "除权/折算日需公司行动标记"
+        ]
+      },
+      {
+        "name": "相对宽基的变动差",
+        "formula": "r_ETF-r_benchmark",
+        "conditions": [
+          "报价同步或明确时间差",
+          "称简单变动差而非风险调整异常收益或alpha"
+        ]
+      },
+      {
+        "name": "成交异动候选",
+        "formula": null,
+        "conditions": [
+          "累计量不能直接当一分钟量",
+          "需相邻有效快照或真实分钟成交量",
+          "异常量基准需历史同交易时段、单位和交易日历",
+          "缺失基准时不显示已验证异常量"
+        ]
+      }
+    ],
+    "alerts": [
+      "用户阈值/初始默认值明确标为可配置产品规则，未由文献给定",
+      "涨幅阈值越界不表示叙事导致",
+      "保留首次触发、持续状态、解除和去重",
+      "数据失败/陈旧独立提示，禁止制造0涨跌",
+      "交易时间和实际最新行情时间可见；午休/非交易日避免误报",
+      "页面关闭不运行；监测不调用模型或下单"
+    ],
+    "price_corporate_action_boundary": "159995已知2026-07-07的1:2份额折算，原始价格跌幅不能当经济损失；仅拆分单位修正不是含分红总收益。成交量也需处理份额单位变化。ETF NAV/溢价率缺失时不生成相关指标。"
+  },
+  "association_gate": {
+    "mode": "chronological_context_then_exploratory_association",
+    "can_show_now": [
+      "真实文本发布时间/可用时间与实际行情时间并排",
+      "审核后的叙事边/来源版本变化",
+      "已明确审核的行业/持仓相关性及不确定关系"
+    ],
+    "cannot_show_as_measured_now": [
+      "A/S/G连续变化数值",
+      "相关系数/显著性",
+      "由文本导致ETF异动",
+      "因同屏展示而推定暴露",
+      "全市场情绪"
+    ],
+    "next_requirements": [
+      "连续固定覆盖日序列",
+      "ETF暴露映射与至少合适宽基对照",
+      "公司行动/价量/交易日历",
+      "测量版本、来源重印和共同冲击控制",
+      "正向与逆向先后关系分检"
+    ],
+    "interpretation": "同日共现、滞后相关与预测改进不等于识别因果；若报价先发生或文本收盘后发表，其解释应标事后报道。"
+  },
+  "prediction_gate": {
+    "enabled": false,
+    "disabled_reason": "没有合格连续文本历史、完整收益定义、独立中文标签和实际样本外预测对；不输出虚构涨跌概率",
+    "candidate_targets": [
+      "未来波动/下行风险",
+      "既定5交易日收益方向/收益预测；需冻结版本"
+    ],
+    "preserve_existing_contract": "现有21:00日截止、下一eligible开盘进入、5交易日持有的候选规则不因分钟报价自动改变。分钟预测若要增加，应另定数据、目标和实验版本。",
+    "timing_rules": [
+      "pub_at、edited_at、first_public_at、captured_at、intake_at、available_at分别保存；未知不补猜",
+      "预测仅使用origin前项目实际可用的对应正文版本；后续编辑不回填历史",
+      "保留行情source_timestamp和acquired_at及模型/提示词/本体/训练截止",
+      "训练样本标签在origin之前完整成熟",
+      "所有标准化、词典选择、PCA、参考集和阈值只在训练内拟合",
+      "旧新闻用当前预训练LLM抽取须标retrospective，无法仅靠RAG过滤消除未知预训练前视"
+    ],
+    "evaluation_rules": [
+      "按时间walk-forward，最终测试段在定稿后才使用",
+      "同一origin比较价格基准、价格+语气、价格+A/S/少量G；基准定义匹配同ETF目标",
+      "训练/调参边界排除同验证/测试持有区间相交的标签；所用purging/embargo是项目设计，不冒称上述论文的原规则",
+      "重叠5日目标和特征依赖影响有效样本量，不能随机切分和iid置信区间",
+      "概率模式需清楚事件定义、Brier/logloss及可靠性图校准；点预测用MAE/MSE/相对基准的OOS损失；这些是项目评价选择",
+      "登记模型搜索家族与多次尝试；测试样本不足或条件未核只报描述性结果",
+      "净经济评价同时报告换手、手续费/滑点敏感性、敞口匹配基准、净值峰谷最大回撤；既定5/10/20bp是敏感性情景而非已证实成本"
+    ],
+    "causal_claim_allowed": false,
+    "trading_execution_allowed": false,
+    "literature_performance_transferred": false
+  },
+  "page_design": [
+    {
+      "page": "ETF观察",
+      "shows": [
+        "自选ETF和宽基",
+        "最新价/涨跌幅/报价时间/陈旧状态",
+        "可配置规则与当前提醒",
+        "公司行动和数据口径"
+      ],
+      "literature_cards": [
+        "time-and-reverse-link"
+      ]
+    },
+    {
+      "page": "叙事与ETF",
+      "shows": [
+        "文本首次可用与行情的时间线",
+        "叙事版本/原文变化",
+        "暴露映射及未知",
+        "探索性关联准备状态"
+      ],
+      "literature_cards": [
+        "causal-account",
+        "edge-share",
+        "time-and-reverse-link",
+        "risk-versus-direction"
+      ]
+    },
+    {
+      "page": "论文与指标",
+      "shows": [
+        "源版本/页码/原文意涵",
+        "项目改编公式",
+        "可计算/尚缺数据",
+        "禁止推论和当前验证状态"
+      ],
+      "literature_cards": [
+        "life-cycle-concept",
+        "attention-panel",
+        "attention-document-share",
+        "causal-account",
+        "edge-share",
+        "structure-distance",
+        "financial-tone",
+        "target-direction",
+        "time-and-reverse-link",
+        "risk-versus-direction",
+        "forecast-as-of",
+        "construct-validation",
+        "procedure-loss-comparison",
+        "conditional-cw"
+      ]
+    },
+    {
+      "page": "预测研究",
+      "shows": [
+        "未启用原因",
+        "冻结目标与成熟标签",
+        "基准/历史可用性/OOS规则",
+        "实证结果为空时明确为空"
+      ],
+      "literature_cards": [
+        "forecast-as-of",
+        "construct-validation",
+        "procedure-loss-comparison",
+        "conditional-cw"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Bybee正式独立IA.3及标准化/成本原实现未核",
+    "Andre最终AppendixE缺失，作者2025与最终2026版本不能混作同一簇数/阈值",
+    "LM精确a_j实现与Tetlock协方差/相关缩放仍待核",
+    "ClarkWest最终期刊全文等价未核",
+    "Engelberg/Barber未在当前来源清单中作为已核全文，故本审计不借名添加指标",
+    "没有论文给出本项目分钟提醒阈值或合法样本数量通用保证",
+    "原论文效果不能移植为DeepSeek抽取准确率或A股ETF预测效果"
+  ],
+  "writes_owned": [
+    "research/etf_literature_audit_20261014_v12.json",
+    "research/etf_literature_audit_20261014_v12.txt"
+  ],
+  "no_models_called": true,
+  "no_market_or_social_fetch_performed": true,
+  "metric_readiness": {
+    "A_doc": {
+      "enabled": false,
+      "value": null,
+      "reason": "没有固定面板连续有效分母和独立中文叙事标签；NONE/失败/缺采不同，不能填0"
+    },
+    "S": {
+      "enabled": false,
+      "value": null,
+      "reason": "经济目标变量方向和一般金融语气不同；行业本体与唯一驱动聚合待验证"
+    },
+    "G_doc": {
+      "enabled": false,
+      "value": null,
+      "reason": "尚无持续可比且审核的因果边文档序列；边份额不是因果系数"
+    },
+    "observed_document_count": {
+      "enabled": true,
+      "meaning": "固定开发快照中有证据的文档数，可显示但不称热度/采用率"
+    },
+    "observed_saved_timeline": {
+      "enabled": true,
+      "meaning": "实际入库/编辑/复核事件，可显示但不等于完整生命周期"
+    },
+    "forecast_probability": {
+      "enabled": false,
+      "value": null,
+      "reason": "需要walk-forward合格数据与概率校准；不得用LLM自信度代替"
+    },
+    "volatility_alert_threshold": {
+      "enabled": "product_rule_only",
+      "meaning": "若有有效收益和历史窗口，可设工程阈值；不是上述论文推荐的数字"
+    }
+  }
+}

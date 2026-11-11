@@ -1,0 +1,123 @@
+原18方面理论/方法收口审计 v0.2（2026-10-12，第37批）
+本文件是对原计划及当前方法文件的实际核对，不是全项目完成证明。全29候选保留，无新增科学接受，实际模型/标签/预测/参与者仍0。
+旧第29批收口文件为历史快照；本文件取代其当前入口，145个已接受A用途已独立整理成范围笔记，原整篇canonical笔记未自动接受。
+
+D01 叙事定义与行为机制
+原文因果解释→目标/原因/结果/条件，属于操作化子集，不宣称穷尽所有经济叙事。
+已核范围用途：VOR-G-REPRESENTATION,B2-CMN-UNIT,MM-FRAME,ES-GRAPH
+当前方法：outputs/narrative-radar/research/因果抽取与收益角色契约_v0.2候选.json
+仍保留未复核主要分支：C_REF_TFIDF,C_EVIDENCE_FORM_PROFILE
+
+D02 ETF关联与经济暴露
+现金流/估值/风险/流动性区分；ETF/指数/交易价和披露权重/可得时点分开，关系不估因果impact。
+已核范围用途：DR-PV,DR-TARGET,EXP-INDEX,EXP-HOLDINGS,EXP-PRODUCT
+当前方法：outputs/narrative-radar/research/ETF关联证据契约_v0.2候选.json
+仍保留未复核主要分支：C_RETURN_RULE_ELICITATION
+
+D03 因果关系和短链抽取
+可定位短链和主体单位；训练/冻结独立标签与alpha名义一致性分开；结构/quote正确不等于语义正确。
+已核范围用途：B2-CMN-UNIT,MM-CODING,TD-PIPELINE,OT-CODEBOOK,OT-HUMAN,KR-STRUCT,KR-MISSING,KR-METRIC
+当前方法：outputs/narrative-radar/research/因果抽取与收益角色契约_v0.2候选.json, outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json, outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json
+仍保留未复核主要分支：C_REF_TFIDF
+
+D04 说话者归属与作者立场
+嵌套来源、变量方向、命题认可、条件与表达确定性各自记录；报告不等于认同。
+已核范围用途：FB-SOURCE,FB-MODAL,FB-LAYERS,ST-TARGET,ST-NONE
+当前方法：outputs/narrative-radar/research/来源与立场契约_v0.2候选.json
+仍保留未复核主要分支：此方面当前默认方法没有未复核主要候选分支；跨模块补充用途和精确版本按全表保留
+
+D05 经济方向和驱动分解S
+同变量/期限/视角唯一叶实例方向加总；五叶为项目迁移，未知不作0，窗口界±5N不是±5。
+已核范围用途：B2-S-DIR,B2-S-AGG,B15-S-PRIMARY,B15-S-CONTEXT
+当前方法：outputs/narrative-radar/research/核心指标规格_v0.2候选.json
+仍保留未复核主要分支：此方面当前默认方法没有未复核主要候选分支；跨模块补充用途和精确版本按全表保留
+
+D06 叙事关注A及来源分母
+冻结来源池的文档出现份额P/N；Bybee原主题词项法与A_doc迁移分开，未知分母不伪造完整日频。
+已核范围用途：VOR-A-SAMPLE,VOR-A-ATTENTION
+当前方法：outputs/narrative-radar/research/核心指标规格_v0.2候选.json
+仍保留未复核主要分支：C_REF_TFIDF
+
+D07 因果边频率G及方向
+被某主体肯定的边按文档出现份额；作者认可/条件/否定分视图，不合并不同人链或当客观因果。
+已核范围用途：VOR-G-REPRESENTATION,VOR-G-FREQUENCY,FB-SOURCE,FB-MODAL
+当前方法：outputs/narrative-radar/research/核心指标规格_v0.2候选.json
+仍保留未复核主要分支：此方面当前默认方法没有未复核主要候选分支；跨模块补充用途和精确版本按全表保留
+
+D08 历史叙事相似度跟踪
+冻结参考/对照的相对log余弦和原文类比卡；Jaccard结构距离不等于认知/逻辑距离。记忆证据形式分支尚待复核。
+已核范围用途：CN-SIM,CN-TIME,CN-RISK,TR-CUE
+当前方法：outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json
+仍保留未复核主要分支：C_EVIDENCE_FORM_PROFILE
+
+D09 传播、持续与经济反馈
+作者表达面板/排除自身群体滞后、确认引用链、读者消息理解、预期与驱动持续各自测量，文本重复不识别采纳。
+已核范围用途：FS-DYN,ME-EFFECTS,ME-REF,ME-SAMPLE,ME-DYNAMIC,TR-DESIGN,TR-CODING,TR-LOSS,EXP-NARRATIVE,EXP-PERSISTENCE,EXP-UPDATING
+当前方法：outputs/narrative-radar/research/叙事持续与群体关联契约_v0.2候选.json, outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json
+仍保留未复核主要分支：C_RETURN_RULE_ELICITATION
+
+D10 多叙事竞争、分歧和组合
+同目标/期限/条件比较结构、经济角色及命题分歧；允许多机制并存，均衡sigma/主观pG不以帖量替代。
+已核范围用途：ES-GRAPH,ES-FIT,ES-EQUIL,VOR-G-DISTANCE,B2-G-DIST
+当前方法：outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json
+仍保留未复核主要分支：C_SOURCE_FACT_FRAME_COMPARE
+
+D11 社交平台叙事与样本偏差
+新闻/各平台独立可见池与采集/截断记录；账号不当投资者，相似不当曝光，未知采样概率不造权重。
+已核范围用途：SOC-POPULATION,SOC-ACCESS,SOC-BEHAVIOR,SOC-COMPARISON,ME-REF,ME-SAMPLE
+当前方法：outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json
+仍保留未复核主要分支：C_SOURCE_FACT_FRAME_COMPARE
+
+D12 历史时点与模型知识泄漏
+输入可得性、全部学习/选择阶段与真实冻结时点三层审计；复盘/时间重建/事前记录分开，探针不证明全无泄漏。
+已核范围用途：VOR-A-ONLINE,CH-TIME,CH-VINTAGE,CH-PROBE,CH-MASK,CH-SCOPE
+当前方法：outputs/narrative-radar/research/时间信息边界与预测记录契约_v0.2候选.json
+仍保留未复核主要分支：此方面当前默认方法没有未复核主要候选分支；跨模块补充用途和精确版本按全表保留
+
+D13 事实核验、未来预测与证据
+原子事实和充分证据集、身份/期间/单位版本；事实/解释假设/未来命题/合约结算状态不同。
+已核范围用途：FV-LABELS,FV-EVIDENCE,FV-ENTITY,FB-MODAL
+当前方法：outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json
+仍保留未复核主要分支：C_SOURCE_FACT_FRAME_COMPARE
+
+D14 普通金融语言情绪基准
+经济方向、对象金融语气和表达情绪分层；领域词频基线/作者读者视角各验，不推断全市场心理。
+已核范围用途：LM-DOMAIN,LM-MEASURE,LM-NEGATION,TM-CONSTRUCT,TM-MEASURE,AFF-DIM,EM-PERSPECTIVE,FC-TARGET,FC-EVAL
+当前方法：outputs/narrative-radar/research/表达情绪与对象语气契约_v0.2候选.json, outputs/narrative-radar/research/金融语气测量契约_v0.2候选.json
+仍保留未复核主要分支：C_FIN_LANGUAGE
+
+D15 叙事与收益/风险的增量评价
+保留正则化价格/语气/ASG与5交易日目标；固定K块均值主比较、HAC次比较、全搜索family共同重采样，推断有条件。
+已核范围用途：GW-METHOD,GW-NULL,GW-UNC,GW-SCOPE,ZT-BLOCK,RC-SEARCH,RC-JOINT,RC-CONDITIONS,NW-PSD,NW-RATE
+当前方法：outputs/narrative-radar/research/模型搜索联合评价与HAC契约_v0.2候选.json, outputs/narrative-radar/research/预测过程比较契约_v0.2候选.json
+仍保留未复核主要分支：C_FIN_LANGUAGE,C_NESTED_FORECAST_COMPARISON
+
+D16 概率预测、LMSR和校准
+Brier适当评分、固定bLMSR成本/边际价格/补贴界；PAV点诊断和分解，SI及相关事件不确定带仍禁用。
+已核范围用途：GR-PROPER,GR-BINARY,GR-COMPARE,CP-COST,CP-PRICE,CP-BOUND,CORP-EST,CORP-DECOMP,CORP-SCOPE
+当前方法：outputs/narrative-radar/research/LMSR与概率评分契约_v0.2候选.json, outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json
+仍保留未复核主要分支：此方面当前默认方法没有未复核主要候选分支；跨模块补充用途和精确版本按全表保留
+
+D17 建议、风险提示与研究效率
+工具包随机分配与固定任务正确性/用时/信心分开，失访/注意/多信念变化/功效另核，不许用理解变化当收益。
+已核范围用途：INFO-BENCH,INFO-MULTI,INFO-CONTROL,INFO-CONFOUND,INFO-POWER,TR-CUE,TR-INVEST,KR-STRUCT
+当前方法：outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json, outputs/narrative-radar/research/研究任务评价与实验控制契约_v0.2候选.json, outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json
+仍保留未复核主要分支：C_RETURN_RULE_ELICITATION,C_EVIDENCE_FORM_PROFILE
+
+D18 Agent会话、哈希与账本
+LMSR数学以外的会话scope/hash/事务/并发属于工程契约；工程测试不冒称经济因果或理论论文。
+已核范围用途：CP-COST,CP-PRICE,CP-BOUND
+当前方法：outputs/narrative-radar/research/LMSR与概率评分契约_v0.2候选.json
+仍保留未复核主要分支：此方面当前默认方法没有未复核主要候选分支；跨模块补充用途和精确版本按全表保留
+
+六类主要用途待复核（不因已有替代依据而删除已列入的候选）：
+C_REF_TFIDF 叙事参考词表匹配对照 → FS-REF；support待核 FS-REF
+C_FIN_LANGUAGE 金融语言乐观度对照 → FS-OPT；support待核 FS-OPT,TM-PREDICT
+C_SOURCE_FACT_FRAME_COMPARE 同事件跨来源事实与归因对照 → MS-CHANNELS；support待核 MS-CHANNELS,MS-OBJECTIVE,MS-EXTERNALITY,MS-COMPETITION
+C_RETURN_RULE_ELICITATION 收益预测规则的文本与问卷分层 → INV-ELICIT；support待核 INV-ELICIT,INV-DIFF,INV-IDENTIFY,INV-AVERAGE
+C_NESTED_FORECAST_COMPARISON 加入叙事变量的嵌套样本外比较 → CW-NEST；support待核 CW-NEST,CW-ADJUST,CW-DEPEND,CW-LIMIT,VOR-A-OOS,TM-PREDICT
+C_EVIDENCE_FORM_PROFILE 叙事的个案与统计证据结构 → MEM-FORM；support待核 MEM-FORM,MEM-CUE,MEM-DESIGN,MEM-RECALL,MEM-MECHANISM,MEM-BOUND,OT-CONSTRUCT
+
+后续固定工作：1复核既有六类方法及相关support/定义用途；2写统一理论—字段—算法—条件—实施手册；3按R1–R7、原18方面和全29候选验证手册。
+原正式附录/精确变体和未采用原数学式缺口仍保留，不冒称已复现。实际中文gold、完整源池、用户/收益/校准数据是后续实证，不能拿它们的缺失代替本次理论/方法缺口，也不将部署/盈利强加为文献目标条件。
+本次没有宣布所有理论已齐或goalcomplete。

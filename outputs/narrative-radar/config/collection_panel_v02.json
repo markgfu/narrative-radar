@@ -1,0 +1,66 @@
+{
+  "panel_id": "semiconductor-159995-manual-v2",
+  "version": 2,
+  "timezone": "Asia/Shanghai",
+  "execution": "manual",
+  "publication_window": "rolling_24_hours_ending_at_run_start",
+  "target_etf": "159995.SZ",
+  "benchmark": "510300.SH",
+  "sampling": "fixed_bounded_queries_and_watchlist_not_all_platform_posts",
+  "news": {
+    "keywords": [
+      "半导体",
+      "159995"
+    ],
+    "sort": "time",
+    "pages": 2,
+    "page_size": 10,
+    "max_article_bodies_per_query": 12
+  },
+  "xueqiu": {
+    "symbol": "SZ159995",
+    "author_ids": [
+      "4955645651",
+      "6475642479"
+    ],
+    "symbol_count": 20,
+    "author_count": 5,
+    "max_details": 10,
+    "max_requests": 13
+  },
+  "x": {
+    "queries": [
+      "159995 lang:zh -is:retweet",
+      "(半导体 OR 芯片 OR 存储) lang:zh -is:retweet"
+    ],
+    "author_handles": [
+      "allen5951"
+    ],
+    "max_records_per_operation": 10,
+    "max_data_requests": 6
+  },
+  "market": {
+    "provider": "em",
+    "symbols": [
+      "159995.SZ",
+      "510300.SH"
+    ],
+    "whole_call_timeout_seconds": 25,
+    "returns_ready": false
+  },
+  "worker_deadlines_seconds": {
+    "news": 180,
+    "xueqiu": 180,
+    "x": 180,
+    "market": 65
+  },
+  "excluded_platforms": {
+    "weibo": "full_publication_year_and_detail_access_pending",
+    "xiaohongshu": "browser_only_day_dates_and_unmarked_publication_type",
+    "personal_RSS": "separate_user_interest_pool_not_market_panel"
+  },
+  "media_processing": "excluded_by_user_request",
+  "automatic_model_calls": false,
+  "metrics_enabled": false,
+  "discovery_contract": "sector_explanations_first_ETF_mapping_separate_unreviewed"
+}

@@ -1,0 +1,15 @@
+{
+  "etf": "159995.SZ",
+  "etf_name": "华夏国证半导体芯片ETF",
+  "benchmark": "510300.SH",
+  "benchmark_name": "华泰柏瑞沪深300ETF",
+  "index": "980017",
+  "benchmark_index": "000300",
+  "as_of": "2026-10-11T12:44:25+08:00",
+  "dataset_id": "p0-em-semi-search-20261011-v1",
+  "taxonomy_version": "semi-narrative-v0.1-waiting-review",
+  "source_panel_version": "em-search-semi-p0-audit-only",
+  "mode": "data_feasibility_probe",
+  "A_S_G_enabled": false,
+  "live_trading_enabled": false
+}

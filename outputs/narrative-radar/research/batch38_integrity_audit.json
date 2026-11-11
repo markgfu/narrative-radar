@@ -1,0 +1,132 @@
+{
+  "batch": 38,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 29,
+  "checks_total": 29,
+  "checks": [
+    {
+      "name": "inventory41_175_50_29",
+      "pass": true
+    },
+    {
+      "name": "149_scoped_accepted",
+      "pass": true
+    },
+    {
+      "name": "FS-DEF_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "FS-DEF_anchored_scoped_A",
+      "pass": true
+    },
+    {
+      "name": "FS-OPT_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "FS-OPT_anchored_scoped_A",
+      "pass": true
+    },
+    {
+      "name": "FS-REF_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "FS-REF_anchored_scoped_A",
+      "pass": true
+    },
+    {
+      "name": "OT-CONSTRUCT_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "OT-CONSTRUCT_anchored_scoped_A",
+      "pass": true
+    },
+    {
+      "name": "actual_render_Flynn_p27.png",
+      "pass": true
+    },
+    {
+      "name": "actual_render_Flynn_p28.png",
+      "pass": true
+    },
+    {
+      "name": "actual_render_Flynn_p44.png",
+      "pass": true
+    },
+    {
+      "name": "actual_render_Flynn_p45.png",
+      "pass": true
+    },
+    {
+      "name": "actual_render_Open_p6.png",
+      "pass": true
+    },
+    {
+      "name": "scope_bundle149_no_duplicate",
+      "pass": true
+    },
+    {
+      "name": "prior_bundle145_preserved",
+      "pass": true
+    },
+    {
+      "name": "all_fullnotes_waiting",
+      "pass": true
+    },
+    {
+      "name": "4primary_named_gaps_retained",
+      "pass": true
+    },
+    {
+      "name": "TM_PREDICT_not_autoaccepted",
+      "pass": true
+    },
+    {
+      "name": "TFIDF_rank_not_score_weight",
+      "pass": true
+    },
+    {
+      "name": "distinct_inequalities",
+      "pass": true
+    },
+    {
+      "name": "transform_degeneracy_not_epsilon",
+      "pass": true
+    },
+    {
+      "name": "Chinese_unigram_not_originalreplication",
+      "pass": true
+    },
+    {
+      "name": "constructs_separate",
+      "pass": true
+    },
+    {
+      "name": "all_disabled_no_lexicon_or_gold",
+      "pass": true
+    },
+    {
+      "name": "not_goal_complete",
+      "pass": true
+    },
+    {
+      "name": "illustration_fraction_idf",
+      "pass": true
+    },
+    {
+      "name": "illustration_threshold_tie",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/参考词表金融乐观度与构念边界_v0.2候选.txt": "911921d4a0f62bf7cb544e8486426d470c7f9a22c85644f0b726f0e660f4abf1",
+    "outputs/narrative-radar/research/参考词表与训练期语气变换契约_v0.2候选.json": "0c55fd8d5988407bb12e57a821f9cf23e07a0ef75232b35617603c80eb6b7b48",
+    "outputs/narrative-radar/research/参考词表与语气构念依据自主复核记录.json": "1708f713a3389d37276815be91c55657403470627b680b6cf81bbc3259bbc1a5"
+  },
+  "scope": "4originalscope sourceidentities/anchors,149notebundle links andtwo arithmetic definitions;not validChinese lexicons,causalnarrativedetection,realoptimismorforecasteffects",
+  "actual_model_or_gold_or_lexicon_runs": 0
+}

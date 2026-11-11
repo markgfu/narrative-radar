@@ -1,0 +1,40 @@
+{
+  "contract_id": "attention-graph-coding-retest-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "B2-A-TERM",
+    "B2-A-PANEL",
+    "B2-G-REP",
+    "B2-G-FREQ",
+    "VOR-G-CODING",
+    "VOR-G-RETEST"
+  ],
+  "attention": {
+    "Bybee2021_termweighted_not_equaldoc": true,
+    "main_A_doc_is_explicit_adaptation": true,
+    "fixed_pool_and_coverage_required": true,
+    "formalIA3_not_verified": true
+  },
+  "graph": {
+    "coder_explicit_textimplied_separate": true,
+    "descriptive_dualcoding_not_allexperiments": true,
+    "cluster_vs_overall_denominator_separate": true,
+    "display_filter_not_data_zeroing": true,
+    "pooledgraph_not_individualDAG": true,
+    "frequency_not_effectsize_or_truebelief": true,
+    "author2025_E_not_formal2026_E": true
+  },
+  "retest": {
+    "measurement_and_underlyingchange_both": true,
+    "same_snapshot_repeat_vs_independentcoders_vs_samepersonwave_vs_poolcomposition_distinct": true,
+    "original512_384_68percent": "needs_verification:384/512=75percent",
+    "source0.63_not_localaccuracy": true,
+    "constant_factor_correlation": "NA",
+    "account_not_confirmed_person": true
+  },
+  "actual_retest_observations": 0,
+  "actual_chinese_gold": 0,
+  "real_model_calls": 0
+}

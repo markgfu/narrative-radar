@@ -1,0 +1,65 @@
+{
+  "schema_version": "metric-evidence-card-v1",
+  "metric_id": "unclear_share",
+  "method_class": "literature_grounded_adaptation_with_explicit_mapping",
+  "reviewed_by": "Codex root原文复核与适配判断；非独立人工金标准。立场/归因原文另有只读子代理交叉核验；沿用用户“自己判断”授权。",
+  "reviewed_at": "2026-10-15T19:48:54.146509+08:00",
+  "originals": [
+    {
+      "source_id": "mohammad2016_semeval",
+      "pdf_pages": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "printed_pages": "31、32、34、35",
+      "section_anchor": "1；2.1–2.2；3.3 / 4；Table 1；4.3 Eqs.(1)–(3)",
+      "original_definition": "识别推文作者相对给定目标的favor、against、neither；立场与情绪不同，缺乏支持或反对证据不能直接判断作者中立。该任务将明确中立和无判断线索合并为neither。表1按目标和训练/测试集展示类别分布。",
+      "original_formula": "表1是选定标注数据集中的类别百分比，无日级support/T或reject/T时间序列公式。PDF5式(1)为Favg=(Ffavor+Fagainst)/2，式(2)(3)为2PR/(P+R)的F1评估；它们不是作者支持占比，项目不套用F1为叙事指标。"
+    },
+    {
+      "source_id": "sauri2008_workshop",
+      "pdf_pages": [
+        2,
+        4,
+        5
+      ],
+      "printed_pages": "无印刷页码；使用物理PDF第2、4–5页",
+      "section_anchor": "2.1–2.2 / Table 1；3.1；3.2 / Example (25)",
+      "original_definition": "以来源相关的事件事实性区分模态确定程度与极性；同一事件的被引来源可以相互冲突，而作者对事件仍可不作承诺。标注区分作者和嵌套消息源，并非把引语直接当成作者立场或来源真实心理。",
+      "original_formula": "事实性表示为<mod,pol>，表1包括CT/PR/PS/U与正负或未明取值。没有reported/T、unclear/T或mixed/T比例公式，也没有将事实性直接转换成作者支持的公式。"
+    }
+  ],
+  "project": {
+    "formula": "unclear/T",
+    "numerator": "unclear：正文和归因复核已完成、目标讨论明确，但仍无足够证据判断作者支持/反对且不满足仅转述类的文档数；不含抓取、正文、日期、审核缺失。",
+    "denominator": "T：同采样组同日期全部经完整复核的目标讨论文档。包含support、reject、mixed、reported、unclear五类；mixed比例停用也不从T剔除，不把其余四类重归一到100%。",
+    "unit": "已保存且逐篇复核的去重文本版本；每篇在既有标签层只记一个已定位的子命题/作者归因结果，不把评论数、阅读量、词数或被引人数当篇数。异质子命题需分面解释，不能冒充统一命题投票。",
+    "time": "历史回顾按已核对的文章发布日期分日，明确是事后重建。正式日级的target_date是采集目标日，独立保存发表、编辑、采集、复核及发布时点；进入可用特征/与ETF检验的时间按feature_available_at和实际复核发布时点，不能按发表日向过去回填。日级观测还要求真实运行时窗；未知或相对日期未核清不能补猜，历史补采不可回写正式跟踪。",
+    "sampling": "严格沿用各运行冻结的信源、关键词/账号/订阅、时间窗、排序、前缀配额和采样组；这是查询选择的AI—劳动样本，不是全网、全媒体或全体投资者的概率抽样。历史回顾与正式日级跟踪分开，不跨组拼接。",
+    "deduplication": "按现有冻结provider/document身份键和版本哈希跨查询去重；多个搜索词命中同文只计一次；不可把重叠查询当独立媒体加权。转载同一观点不证明独立扩散。",
+    "missingness": "M1依据核验与M2数据完整性须分别通过后才可计算/发布新值；正文、来源身份、时间、候选边界、复核和分母任一未齐则保留NA与原因。N=0全部比例NA；T=0且N>0时T/N=0、所有作者与条件比例NA。技术缺失不得归为立场未明。"
+  },
+  "adaptations": [
+    "neither合并明确中立与无判断线索，项目unclear并非其原样复制；另拆reported后保留剩余无法判断情况。",
+    "仅在语义审核完成后记unclear；技术未取到、时间未核和未审材料进入M2缺失而非分子。"
+  ],
+  "allowed_interpretations": [
+    "作为已复核文本的作者立场可解释性/信息质量诊断；单独报告比例与原文原因。"
+  ],
+  "forbidden_interpretations": [
+    "不等于真实就业/裁员规模、全体投资者情绪或社会信念。",
+    "没有独立中文语义标注验证（M3）或ETF因果、预测与交易有效性验证（M4）；代码测试不能代替这些验证。",
+    "不合成为净叙事强度、不设论文未提供的生长/衰退阈值，也不凭单日值生成叙事OHLC或涨跌概率。",
+    "不能将仅转述、立场未明当中立/反对；不能把混合停用理解为材料消失或把剩余类别重新归一。"
+  ],
+  "validation": {
+    "M3": "not_validated",
+    "M4": "not_validated"
+  },
+  "decision": {
+    "enabled": true,
+    "reason": "原文反对把无支持/反对线索当成中立，也允许作者未承诺。项目拆出仅转述后剩余的unclear是可解释性诊断适配，不能当叙事强弱或中立率。"
+  }
+}

@@ -1,0 +1,16 @@
+华夏国证半导体芯片ETF基金产品资料概要更新：待审来源笔记
+canonical citekey：ChinaAMC159995ProductSummary；ID：https://www.chinaamc.com/upload/resources/file/2026/05/29/c1381721297543fd900c05c426587f03.pdf
+来源类型：official_document；官方对象/产品事实，不作顶刊机制论文
+实际版本：Official compiled2026-05-28/sent2026-05-29summary;factual contract/product disclosure,not economic experiment
+本地PDF：work/literature/goal_batch11/official_sources/chinaamc_159995_summary.pdf
+SHA256：bfdc1c0f9a75c0a28b331cd69e4528404f01157deb9d1351255ab41a46346fb2
+已读PDF页：[1, 2, 3, 4, 5, 6]
+source_level=A限所列实际段落；status=waiting-review；human_accepted=false；未复现全篇。
+
+SOURCE CLAIM EXP-PRODUCT，PDF[1, 2, 5]，Investment goal/scope;benchmark;specific ETF risks：The product aims to track the index but permits other investments; the document distinguishes fund/index-return deviation and exchange-price premium/discount risks and may lag actual circumstances.
+OUR INFERENCE：Separate index series, fund NAV and exchange price, and select the series appropriate to the research outcome.
+边界：Target tracking-error limits are objectives, not measured performance or guarantees; fees/current allocations require date-specific evidence.
+
+needs-verification：Official descriptive source, not academic mechanism evidence；Historical weights/business aliases and then-available disclosures not complete；No actual narrative-to-return effect established
+
+第21批范围复核：按用户自己判断由Codex重新读取所列原文页，EXP-PRODUCT接受用于既有主张的限定用途；不声称人类审阅或整篇所有用途已核。经营/支付、要求收益、价格变化、基金/指数/场内对象分别记录。

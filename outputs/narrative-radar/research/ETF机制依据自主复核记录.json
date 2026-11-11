@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-12",
+  "batch": 21,
+  "user_instruction": "自己判断",
+  "reviewer": "Codex",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "DR-PV",
+    "DR-TARGET",
+    "DR-RISK",
+    "DR-BEHAVIOR",
+    "DR-LIQUIDITY",
+    "DR-SCOPE",
+    "EXP-INDEX",
+    "EXP-HOLDINGS",
+    "EXP-PRODUCT"
+  ],
+  "source_passages": [
+    {
+      "claim_id": "DR-PV",
+      "version": "Cochrane2011_JF_author_archive",
+      "sha256": "5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a",
+      "pdf_pages": [
+        2,
+        3,
+        4,
+        5,
+        19
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "DR-TARGET",
+      "version": "Cochrane2011_JF_author_archive",
+      "sha256": "5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a",
+      "pdf_pages": [
+        5,
+        6,
+        19
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "DR-RISK",
+      "version": "Cochrane2011_JF_author_archive",
+      "sha256": "5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a",
+      "pdf_pages": [
+        20,
+        21,
+        27
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "DR-BEHAVIOR",
+      "version": "Cochrane2011_JF_author_archive",
+      "sha256": "5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a",
+      "pdf_pages": [
+        22
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "DR-LIQUIDITY",
+      "version": "Cochrane2011_JF_author_archive",
+      "sha256": "5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "DR-SCOPE",
+      "version": "Cochrane2011_JF_author_archive",
+      "sha256": "5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a",
+      "pdf_pages": [
+        2,
+        3,
+        5,
+        6,
+        19
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "EXP-INDEX",
+      "version": "CNI980017Methodology_capture20261011",
+      "sha256": "86cb3c80f9bc8674e262b8388d467c5c2fc70b9cbcb0e5e9b631177cab2658a8",
+      "pdf_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "EXP-HOLDINGS",
+      "version": "ChinaAMC159995Interim2026_20260831",
+      "sha256": "a935d5793c8bed00aeec0b563decd8aacdc852ed224e0b64f298ad20573551b1",
+      "pdf_pages": [
+        1,
+        44,
+        45,
+        46
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    },
+    {
+      "claim_id": "EXP-PRODUCT",
+      "version": "ChinaAMC159995ProductSummary20260529",
+      "sha256": "bfdc1c0f9a75c0a28b331cd69e4528404f01157deb9d1351255ab41a46346fb2",
+      "pdf_pages": [
+        1,
+        2,
+        5
+      ],
+      "decision": "accepted_for_qualitative_mechanism_or_dated_official_fact_only"
+    }
+  ],
+  "visual_source_pages": [
+    "CochranePDF3",
+    "CochranePDF20",
+    "holdingPDF45"
+  ],
+  "formula_issue": {
+    "source": "Cochrane2011 PDF20",
+    "status": "needs-verification_for_exact_SDF_formula_use",
+    "scope_excluded": "No reproduction of the covariance equality;qualitativemechanismuseonly",
+    "first_pv_identity_checked": "PDF3 terminalvaluationtermretained"
+  },
+  "not_a_full_note_or_model_acceptance": true,
+  "scope_preserved": "OriginalETF andfive-daycandidateobjective;allotheranalysisextensionsretained"
+}

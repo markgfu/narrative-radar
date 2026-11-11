@@ -1,0 +1,45 @@
+参考词表匹配、金融语言乐观度与测量构念 v0.2（候选）
+2026-10-12；OUR INFERENCE为项目迁移；enabled=false；没有真实中文词表训练、模型调用或标签。
+
+1 来源与定义边界
+Flynn/Sastry，The Macroeconomics of Narratives，实际NBER32602 June2024共136页；本批重读PDF9–10/27–28/44–46/95–97，视觉核27/28/44/45，不声称最终刊版等价或完整模型校准重做。
+SOURCE CLAIM：作者用概率分布Nk与混合权重lambda描述先验，不要求DAG；假定叙事不影响偏好，主分析用宏观生产率乐观/悲观先验。他们对因果DAG的讨论是其模型选择理由，不是所有叙事研究的公理。
+OUR INFERENCE：项目核心保留原文原因—结果解释这一操作化子集。NONE仅指在该任务下没有可定位因果解释，不能解释为“作者没有任何叙事/信念”。词表匹配或主观先验不是图的替代测量；图边频率/A/S也不估其lambda、rho或均衡宏观份额。
+Haaland等 Open-Ended Survey Data and Economic Research，JEL2025正式版；本批重读PDF2/6/13–14、视觉核Table1。解释/注意/回忆/知识/传递是不同elicitation；不回答、努力差异、歧义和问法引起更多思考均可能影响观测。问卷自报构念不能自动外推到自选帖子/全投资者群体。
+
+2 原参考匹配步骤（SOURCE CLAIM）
+Eq47：w_rank(k,w)=tf_reference(k,w)*log(1/df(w))；tf_reference是Shiller相应章节的词出现次数，df是10-K含词文档比例，不是文档数。按排序取原top100构成Wk。
+Eq48：raw_match(d,k)=sum_{w in Wk}tf_document(d,w)。筛选阶段用TF-IDF，得分阶段没有再乘排名权重；原binary=I(raw_match>in-samplemedian)。Eq49 LDA的topicposterior及相应>median标签是另一路，不当用户心理采纳概率。
+原美国章节/公司10-K、样本中位数及K=100是原设计。项目未取得或处理Shiller整本书，不复制章节/原词表，也不预告复现作者的宏观校准系数。
+
+3 中文候选的训练冻结规则（OUR INFERENCE）
+每个机制参考记录reference_id、主题/目标、文本/来源/权限、作者/版本/可用日和选择理由。可以用项目N1–N4的短参考说明及训练期原文材料，但说明本体为研究者选择；参考中没有的词/机制可能被漏掉，不按匹配结果反过来定义真叙事。
+冻结training_panel_id、文档版本/合格性/去重、tokenizer和phrase_dictionary。开发语料仅用feature_cutoff前可得文档；同tokenizer处理参考和新闻；未分类为叙事的合格文档也可用于df，不能只留阳性后计算背景频率。
+Ntrain为成功完成分词的训练文档数，Dw为含词的文档数（同文档重复出现不增加Dw）；df=Dw/Ntrain。tf_reference为参考中该token计数。仅tf_reference>0且0<Dw<=Ntrain的token进入rank；Dw=0列reference_unseen清单，不用0除数/epsilon默默给无限权重。排除未见词是我们的有限可计算政策，非论文明确原步骤。
+配置K_requested=20为开发候选，不是论文最优值；正排名token按rank降序、相同分数按冻结token字典序取min(K_requested,eligible_count)，报告实际词数。rank=0不进默认词表是项目政策；全空W记not_fitted/NA，不能把它的所有匹配输出0。改变K/切词/参考或未见词平滑都是新method_version，并登记搜索。
+测试文档raw_match=sum selectedtoken counts，保存每token命中位置。合法非空文本有已拟合W而无命中可为0；缺正文、分词失败或空有效token给NA。词不代表关系，含“需求”不补“需求→盈利”，否认/引述可能同样命中；语义和立场沿独立抽取评价。
+若另给length_ratio=raw_match/validtoken_count，单列新字段与分母；它不是原Eq48，阈值需独立训练冻结，不混用rawmedian。参考raw阈值只在同冻结训练池计算median，binary采用严格>，相等=0。未经训练或阈值未冻不输出binary；没有正负区分的训练分布标degenerate，不宣传分类成功。
+逐平台/同一文档范围报告值、有效/失败/未知、版本与长度；词表/参考不随测试结果在线更新。它用于可解释检索排序与语义抽取的对照，不直接写A_doc阳性或预测盘结算。
+
+4 原金融乐观度（SOURCE CLAIM）
+原Eq32分别加总LMpositive/negative词相关的termfrequency；正文写为含词bigramfrequency，附录C.1描述清洗、英文stopwords、lemmatization及phrase模型再bagfrequency，C.3使用更新词典与lemma映射。不是简单把所有英文tokens或中文翻译词等同处理。
+原sentiment=z(pos)−z(neg)，两个z和median在全样本计算；Eq33乐观indicator使用>=median。参考匹配及LDAindicator则是>，两个不等号不可合并。
+原作者在其模型与多项数据检验下解释这些语言指标为公司叙事乐观度；单独一个词频分数不证明作者心理、因果机制或现代ETF收益。
+
+5 项目金融语气变换（OUR INFERENCE，与已核LM基线衔接）
+保留LM原词频比例基线与独立对象语气/表达情绪。Chinese词典须有来源/版本、金融含义和独立语义验证，不自动机器翻译LM后称有效；词典未准备时全部not_fitted，数值不能填0。
+候选一元token口径：p=positive_hit_count/T，q=negative_hit_count/T；同token同category最多一命中，crosscategory可重叠；T为冻结规则的有效token数。名词/引述/否定等上下文记录为独立对照，不偷偷修改原raw命中计数。phrase/bigram另定版，不叫精确复现原10-K实现。
+训练同平台/相同body范围各文档p/q的等权均值muP/muQ及标准差sigmaP/sigmaQ，ddof0为本项目数值选择；tone=(p−muP)/sigmaP−(q−muQ)/sigmaQ。保存trainhash、单位、日期、有效N、mu/sigma、词典/分词/上下文版本。
+任一sigma=0、缺数据或非有限则tone=NA，不加epsilon。训练tone零变异另标degenerate，不靠>=median制造“全部乐观”。非退化时冻结m=median(train_tone)，binary_lexical_optimism=I(tone>=m)；这是语言阈值标签，不是概率、真实信念或S。
+跨测试日期复用训练mu/sigma/m，禁止全样本重算；新版词典/参考/模型要重冻训练版本，老输出保留。按固定文档聚合的均值与池化token比例不同；默认词表与变换评价在文档层，同账号和窗口可另聚合但须写权重/分母。
+金融不确定性词汇单列，未出现情绪词不推断心理中性；“可能订单上升”的up来自语义S，不由positiveword计数决定。tone、対象利好利空、VAD和买卖动作各自不同；不把全平台median排名说成ETF上涨概率。
+
+6 构念与验证
+明确text_origin=媒体/公告/帖子/问卷；measurement_task=expressed_reasoning/topic_mention/recall/selfreported_attention/knowledge/transmission等，并保存question/prompt、主体、表达条件、来源与选择规则。这里枚举是项目迁移，不是假称JEL现成金融金标准。
+“我用了经济知识”而没写机制给unspecified_reasoning；没答、没发帖、正文不可得或API失败不能都当NONE。更长文本可能反映努力/问法/篇幅，不一定是更丰富心理模型；词表命中不区分作者认同和引用。
+评价先对齐独立语义任务：有无可定位因果解释、归属/方向、词表命中的含义和误报；用同source/event-family隔离的开发/冻结测试。词频排名正确只说明计算，不能证明叙事构念、中文金融有效性或投资收益。原中文标注/人工评价流程仍保留，未实际实施。
+原期刊/工作稿的回归或主题posterior不是直接情绪准确率；C_FIN_LANGUAGE中的Tetlock收益/成交leadlag用途仍待单独复核，不能随本批自动接受。后续按三模型/相同origin/样本外目标评价增益，不将原全样本阈值放进历史交易检验。
+
+7 本批结果和剩余
+FS3+OT1用途范围复核后累计149；41/175/50/29不增，未增加新论文或候选。六个主要源用途待核候选减少为四个，但support分支（包括TM-PREDICT/记忆/CW等）仍保留，不以primary已核宣布候选整体已验证。
+下一复核既有跨来源框架、收益预测规则、限定嵌套比较、个案/统计证据与记忆。正式附录/精确未采用版本、中文数据/模型效果继续分层保留；目标未证明完成。

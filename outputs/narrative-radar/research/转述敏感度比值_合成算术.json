@@ -1,0 +1,53 @@
+{
+  "kind": "synthetic_beta_ratio_not_regression",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_id": "TR-LOSS",
+  "formula": "-100*beta3/beta1",
+  "real_observations": false,
+  "model_fit": false,
+  "used_for_accuracy": false,
+  "examples": [
+    {
+      "case": "no_change",
+      "beta1": "1",
+      "beta3": "0",
+      "loss_percent": 0.0,
+      "status": "defined_unclipped"
+    },
+    {
+      "case": "attenuation",
+      "beta1": "1",
+      "beta3": "-2/5",
+      "loss_percent": 40.0,
+      "status": "defined_unclipped"
+    },
+    {
+      "case": "enhancement",
+      "beta1": "1",
+      "beta3": "1/5",
+      "loss_percent": -20.0,
+      "status": "defined_unclipped"
+    },
+    {
+      "case": "reversal",
+      "beta1": "1",
+      "beta3": "-6/5",
+      "loss_percent": 120.0,
+      "status": "defined_unclipped"
+    },
+    {
+      "case": "negative_baseline",
+      "beta1": "-1",
+      "beta3": "2/5",
+      "loss_percent": 40.0,
+      "status": "defined_unclipped"
+    },
+    {
+      "case": "undefined_zero",
+      "beta1": "0",
+      "beta3": "1/5",
+      "loss_percent": null,
+      "status": "undefined_zero_baseline"
+    }
+  ]
+}

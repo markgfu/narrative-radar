@@ -1,0 +1,58 @@
+{
+  "batch": 40,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "CW-NEST",
+    "CW-ADJUST",
+    "CW-DEPEND",
+    "CW-LIMIT",
+    "TM-PREDICT",
+    "VOR-A-OOS"
+  ],
+  "actual_reread_pages": {
+    "ClarkWest2007": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "Tetlock2007": [
+      9,
+      10,
+      11,
+      19,
+      27
+    ],
+    "BybeeEtAl2024": [
+      36,
+      37,
+      38
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch40/CW_p6.png",
+    "work/literature/goal_batch40/CW_p9.png",
+    "work/literature/goal_batch40/CW_p14.png",
+    "work/literature/goal_batch40/Bybee_p37.png"
+  ],
+  "source_limits": [
+    "CWactualNBER2006notfinal2007journal",
+    "preferredEnc-tnonnormal",
+    "fixedRmeanmaynonzero",
+    "Tetlockobservational",
+    "Bybeeexactstandardization/detrendcostcode_unverified"
+  ],
+  "new_contract": "outputs/narrative-radar/research/限定CW比较与收益语气时序契约_v0.2候选.json",
+  "actual_models_or_pvalues": 0
+}

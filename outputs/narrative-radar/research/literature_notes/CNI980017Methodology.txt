@@ -1,0 +1,16 @@
+国证半导体芯片指数编制方案：待审来源笔记
+canonical citekey：CNI980017Methodology；ID：https://www.cnindex.com.cn/docs/gz_980017.pdf
+来源类型：official_document；官方对象/产品事实，不作顶刊机制论文
+实际版本：Index methodology snapshot captured2026-10-11;publication/effective date not supplied in PDF; not historical component weights
+本地PDF：work/literature/goal_batch11/official_sources/cnindex_980017.pdf
+SHA256：86cb3c80f9bc8674e262b8388d467c5c2fc70b9cbcb0e5e9b631177cab2658a8
+已读PDF页：[1, 2, 3, 4]
+source_level=A限所列实际段落；status=waiting-review；human_accepted=false；未复现全篇。
+
+SOURCE CLAIM EXP-INDEX，PDF[1, 2, 3, 4]，Universe;selection;calculation;rebalancing：The captured index scheme covers materials/equipment/design/manufacturing/packaging/testing, selects30samples, uses a price-weight/share/adjustment-factor formula and applies weight caps at periodic adjustments.
+OUR INFERENCE：Use index business scope to motivate semantic taxonomy and keep index samples separate from fund holdings.
+边界：Snapshot scheme not a dated historical component list; cap-at-adjustment is not an always-fixed daily weight or a rule for fund holdings.
+
+needs-verification：Official descriptive source, not academic mechanism evidence；Historical weights/business aliases and then-available disclosures not complete；No actual narrative-to-return effect established
+
+第21批范围复核：按用户自己判断由Codex重新读取所列原文页，EXP-INDEX接受用于既有主张的限定用途；不声称人类审阅或整篇所有用途已核。经营/支付、要求收益、价格变化、基金/指数/场内对象分别记录。

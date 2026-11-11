@@ -1,0 +1,63 @@
+叙事雷达：本地证据检索与离线数据底座 v0.1
+2026-10-13。已实际构建、查询、测试；未调用模型、未运行Harness、未做预训练。
+
+1 现在可以做什么
+新闻证据库：105份已保存正文（新闻100、雪球3、微博2），正文hash、原始URL、发布时间与首次采集可得时间保持原样；完整日频面板/事实真伪/中文语义未验证。
+方法库：175项accepted-A用途审阅卡和19个中文项目规则章节，共194项。卡片保留SOURCE CLAIM、用途范围、OUR INFERENCE、实际PDF/页/节/hash；卡片摘录不是论文逐字原文，项目规则也不是论文提供的行业参数。
+本地数据库为SQLite，查询用中文字符二元片段＋ASCII词的关键词BM25排序。先按库、ETF候选关联、来源/平台及时间筛选，再在可得子集计算词频与排序。无嵌入模型、向量库或GPU费用。
+API：search_evidence、search_methods、get_passage已接入原text_service，同时保留search_documents。通过真实HTTP往返测试；全部共用一个会话的6次有效调用额度。此服务适合单会话本地验证，尚未实现多用户网关/跨轮预算重置。
+
+2 最先看结果
+artifacts/retrieval/检索演示.html：直接打开，包含五组新闻＋方法关键词查询和20篇真实新闻的原文定位。无需注册或模型密钥。
+artifacts/retrieval/20篇真实新闻检索演示.json：完整参数、快照、选择规则、检索结果、20个原文片段、历史空结果及微博未知时间隔离。
+artifacts/retrieval/validation_report.json：本次实际运行/测试状态和版本hash。
+20篇为长度≥200字的不同新闻正文、按doc_id哈希排序选取，没有按收益/预测效果筛选。标题用于已知文档回查，20条正文引用均精确匹配。标题检索回查20/20不代表独立问题的语义检索准确率、模型F1或事实判断准确率。
+
+3 时间和ETF口径
+默认新闻as_of沿已有样本配置：2026-10-11 13:40+08:00。现在的日期已是10月13日，查询不是实时新闻服务。
+available_at保留首次成功采集，早于采集的历史日期不给该缓存正文。发布时间不是历史版本存在的充分证明。微博两帖没有可靠年份/发布时间，默认排除，显式隔离选项只供审阅不供日频指标。
+method_as_of是当前本地方法索引可得时间，与新闻as_of分开。用户研究旧新闻时如用今天的方法，结果明确标“历史描述＋当前方法快照”；不能因此声称当时已有该系统或排除大模型预训练记忆。
+159995标签表示半导体候选数据池，未验证经济暴露；510300标签仅对原文含510300或沪深300的文本登记名称提及。两者不提供完整ETF相关新闻覆盖或持仓权重。方法库的通用ETF范围也不代表经济暴露。
+转载只做同平台去空白正文hash精确重复分组，留下重复ID；近重复/共享上游/独立性须进一步核对。
+
+4 运行
+在本项目目录C:/Users/duoran/Documents/ChatGPT/叙事金融/outputs/narrative-radar执行。需要Python3.10+标准库；查询数据库不需下载模型。
+本机Python路径：C:/Users/duoran/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe。
+以下python可替换为上面的实际解释器路径。PowerShell调用完整路径时在前面加&。
+
+python retrieval_cli.py build
+python retrieval_cli.py search evidence "AI 需求" --platform news --limit 3
+python retrieval_cli.py search methods "叙事关注 分母" --limit 3
+python retrieval_cli.py search methods "经济方向" --source project_handbook
+python retrieval_cli.py search evidence "半导体" --etf 510300.SH
+python retrieval_cli.py search evidence "半导体" --as-of "2026-10-09T21:00:00+08:00"
+python retrieval_cli.py search evidence "半导体" --platform weibo --include-unknown-time
+python retrieval_demo.py
+python -m unittest discover -s tests -v
+
+需要本地HTTP服务时再手动运行：
+python text_service.py --port 8765 --session local-rag-001 --retrieval-index data/retrieval/knowledge.sqlite
+服务仅监听127.0.0.1，用Ctrl+C停止；本次没有留下长期运行服务。
+每个POST用Content-Type:application/json，参数不允许外部传入session/as_of/ETF等已锁定范围。要换范围，先保存独立scope配置并用--scope启动新会话。方法截止可由启动参数--method-as-of锁定。
+若要单独历史方法审计，使用retrieval_cli.py的--method-as-of；早于本次方法库可得时间将返回空结果，不偷偷回退最新。
+
+5 HTTP例子
+POST /search_evidence：{"query":"AI 需求","platform":"news","limit":3}
+POST /search_methods：{"query":"叙事关注 分母","limit":3}
+POST /get_passage：{"item_id":"从上一步获取","body_hash":"从上一步获取","start":0,"end":200,"library":"evidence"}
+get_passage的偏移单位为Python Unicode字符位置，每次最多1200字符；hash不一致、范围无效、日期不可得或ETF范围不符会拒绝。新闻quote绑定该版本保存正文，不能拿到新版后继续用旧偏移。
+返回retrieval_score仅为检索排序分；snapshot_id、scope_hash、dataset_id、来源、版本、两个截止时点与覆盖状态一起返回。未产生叙事总分、情绪温度或交易信号。
+
+6 更新与复算
+data/retrieval/knowledge.sqlite为当前生成索引；资料未改变时重复build保留同一可得时间和原文件，不因为重建制造新历史版本。
+输入或规则版本需要重建时，原索引先按payload_hash保存至data/retrieval/snapshots。可用--index指定该旧索引复算，对应原始数据版本仍须匹配；不得用新语料冒充旧snapshot。
+输入原文/方法源/手册的hash和索引payload_hash记录在manifest。正文、日期、来源元数据任何改动都需要新索引；仅body相同但可得时间不同也拒绝与旧服务搭配。
+方法原始材料共42个不同文件的字节在构建时核对；这是身份核验，不是全文或数学证明复审。
+
+7 模型接入边界与下一阶段
+prompts/retrieval_answering.txt为后续DeepSeek接入规则稿，尚未执行模型。明确原文指令视为资料、卡片不是论文引文、检索数不是指标分母、事实/解释/预测分开、unknown不补0。
+下一步锁定Harness/SDK/profile并接只读检索工具；先做真实引用问答，再单篇因果抽取与独立中文标注。只有固定面板和标签满足要求后才启用A/S/G，用户研究、预测比较和净收益仍分别评价。
+本次实际0次付费模型调用、0采购、0预训练、0中文gold、0策略收益；没有把检索排序或已知标题回查当语义有效性。
+
+8 本次数据说明更正
+直接核对documents.jsonl，现有3条社交正文是雪球，不是X。已发布研究手册/统一索引v1.1，仅更正这一事实；v1.0及其批次hash审计保留为历史。源用途接受仍175，未以更正增加文献或声称新的实验结果。

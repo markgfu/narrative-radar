@@ -1,0 +1,234 @@
+{
+  "batch": 36,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 54,
+  "checks_total": 54,
+  "checks": [
+    {
+      "name": "41_175_50_29_inventory",
+      "pass": true
+    },
+    {
+      "name": "145_scoped_sources",
+      "pass": true
+    },
+    {
+      "name": "seven_scoped_ids_same",
+      "pass": true
+    },
+    {
+      "name": "RC-SEARCH_actual_bytes_hash",
+      "pass": true
+    },
+    {
+      "name": "RC-SEARCH_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "RC-SEARCH_canonical_source_reference",
+      "pass": true
+    },
+    {
+      "name": "RC-JOINT_actual_bytes_hash",
+      "pass": true
+    },
+    {
+      "name": "RC-JOINT_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "RC-JOINT_canonical_source_reference",
+      "pass": true
+    },
+    {
+      "name": "RC-CONDITIONS_actual_bytes_hash",
+      "pass": true
+    },
+    {
+      "name": "RC-CONDITIONS_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "RC-CONDITIONS_canonical_source_reference",
+      "pass": true
+    },
+    {
+      "name": "RC-SCOPE_actual_bytes_hash",
+      "pass": true
+    },
+    {
+      "name": "RC-SCOPE_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "RC-SCOPE_canonical_source_reference",
+      "pass": true
+    },
+    {
+      "name": "NW-PSD_actual_bytes_hash",
+      "pass": true
+    },
+    {
+      "name": "NW-PSD_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "NW-PSD_canonical_source_reference",
+      "pass": true
+    },
+    {
+      "name": "NW-RATE_actual_bytes_hash",
+      "pass": true
+    },
+    {
+      "name": "NW-RATE_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "NW-RATE_canonical_source_reference",
+      "pass": true
+    },
+    {
+      "name": "NW-SCOPE_actual_bytes_hash",
+      "pass": true
+    },
+    {
+      "name": "NW-SCOPE_scoped_A_nothuman",
+      "pass": true
+    },
+    {
+      "name": "NW-SCOPE_canonical_source_reference",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page5",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page8",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page9",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page12",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page13",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page14",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page21",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page22",
+      "pass": true
+    },
+    {
+      "name": "White_rendered_page23",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page1",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page3",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page4",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page5",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page6",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page7",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page8",
+      "pass": true
+    },
+    {
+      "name": "NW_rendered_page9",
+      "pass": true
+    },
+    {
+      "name": "old_university_excerpt_originalhash_preserved",
+      "pass": true
+    },
+    {
+      "name": "reference_invariants8_not_pvalues",
+      "pass": true
+    },
+    {
+      "name": "source_new_note_present_valid",
+      "pass": true
+    },
+    {
+      "name": "all_disabled_fullnotes_wait",
+      "pass": true
+    },
+    {
+      "name": "preserve_original_regularized_and_primary",
+      "pass": true
+    },
+    {
+      "name": "joint_index_centering_not_winnerproof",
+      "pass": true
+    },
+    {
+      "name": "bandwidth_config_not_authoroptimum",
+      "pass": true
+    },
+    {
+      "name": "no_finite_exact_bootstrapclaim",
+      "pass": true
+    },
+    {
+      "name": "zero_real_search_losses_pvalues",
+      "pass": true
+    },
+    {
+      "name": "live_D15_link",
+      "pass": true
+    },
+    {
+      "name": "scope_original18_not_completed",
+      "pass": true
+    },
+    {
+      "name": "analysis_coverage.csv_18rows",
+      "pass": true
+    },
+    {
+      "name": "分析模块_文献与字段对应表_待审.csv_18rows",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/模型搜索与联合重采样及HAC_v0.2候选.txt": "565fcc27e5b7c547bd4ace21d0cabe389c24fad9152e5977be49a0502c85ba29",
+    "outputs/narrative-radar/research/模型搜索联合评价与HAC契约_v0.2候选.json": "e5eb2791c8e137586529c319fbb9330caef23af574b71c04aa5238ca059b5c9b",
+    "outputs/narrative-radar/research/模型搜索与HAC依据自主复核记录.json": "0194a50ae9aa2b0557507547947735066a1feb6ea29bb19b059d43102bfa05d9",
+    "work/literature/goal_batch36/reference_checks.py": "ed639afa2619d2777d6dbfcd85e06316c012a49f10e2d07f80b98e2f33408006",
+    "work/literature/goal_batch36/reference_checks.json": "b3741d06a8085214dae3b58287b9f28f6baff1f0176bde2f52997cf2075084d1"
+  },
+  "scope": "Newactualsource bytes/render/scopedreview/state links and8referenceformula invariants;not trueprocessedloss assumption verification,bootstrapcoverage,HACconsistency forETFdata,realpvalue or full18completion",
+  "real_model_or_loss_records": 0
+}

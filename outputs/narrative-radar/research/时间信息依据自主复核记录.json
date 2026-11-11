@@ -1,0 +1,58 @@
+{
+  "batch": 34,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "VOR-A-ONLINE",
+    "CH-TIME",
+    "CH-VINTAGE",
+    "CH-PROBE",
+    "CH-PIPELINE",
+    "CH-SCOPE",
+    "CH-MASK",
+    "CH-RESOURCE"
+  ],
+  "actual_reread_pages": {
+    "HeEtAl2026": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      26,
+      28,
+      30
+    ],
+    "BybeeEtAl2024": [
+      10,
+      28
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch34/Chrono_p10.png",
+    "work/literature/goal_batch34/Chrono_p24.png",
+    "work/literature/goal_batch34/Bybee_p10.png"
+  ],
+  "version_limitations": [
+    "Chronoarxivv3notfinaljournaltext",
+    "BybeeIA.3notreceived"
+  ],
+  "source_scope": "Sequentialtopics andchronologicalmodelmethod;resource/application andlimits not transferable ETF results",
+  "new_contract": "outputs/narrative-radar/research/时间信息边界与预测记录契约_v0.2候选.json",
+  "real_model_or_probe_runs": 0
+}

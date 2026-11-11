@@ -1,0 +1,68 @@
+{
+  "kind": "synthetic_protocol_discussion",
+  "observed_data": false,
+  "gold_labels": false,
+  "used_for_accuracy": false,
+  "cases": [
+    {
+      "id": "s1",
+      "kind": "fact",
+      "scenario": "报告期收入数值能定位，单位与目标一致，原始披露可得",
+      "expect": "可判断Supported；证据范围明确，不证明某叙事原因"
+    },
+    {
+      "id": "s2",
+      "kind": "fact",
+      "scenario": "只检索到公司网站没搜到数值",
+      "expect": "当前证据不足/检索状态另列；不能Refuted"
+    },
+    {
+      "id": "s3",
+      "kind": "forecast",
+      "scenario": "财务兑现观察或披露窗未结束",
+      "expect": "pending；不记No或Refuted，不评分"
+    },
+    {
+      "id": "s4",
+      "kind": "contract",
+      "scenario": "冻结关注阈值为≥30%，分子12分母40且全部覆盖条件满足",
+      "expect": "Yes仅表示该池关注谓词；不证明12篇支持或ETF上涨"
+    },
+    {
+      "id": "s5",
+      "kind": "contract",
+      "scenario": "同样比例但有效数低于最低要求或抽取覆盖不足",
+      "expect": "冻结规则延期或void；不No、不事后放宽阈值"
+    },
+    {
+      "id": "s6",
+      "kind": "contract",
+      "scenario": "初始合约用提及，结算方想改为认可",
+      "expect": "不允许换谓词；新版本只能新问题"
+    },
+    {
+      "id": "s7",
+      "kind": "evaluation",
+      "scenario": "一方只预测2个容易盘，另一方预测10个盘",
+      "expect": "报告覆盖；仅在共同命题/截止可比集合比较，不能只凭总平均排能力"
+    },
+    {
+      "id": "s8",
+      "kind": "market",
+      "scenario": "q0=(0,0)尚无用户交易",
+      "expect": "初始化50/50，无参与；不宣称社区共识"
+    },
+    {
+      "id": "s9",
+      "kind": "market",
+      "scenario": "买单预览后已有其他用户成交",
+      "expect": "按最新状态和用户授权限额校验；不可静默超出预览成本"
+    },
+    {
+      "id": "s10",
+      "kind": "score",
+      "scenario": "p=0的Yes事件最终发生",
+      "expect": "Brier=1，原logloss=+infinity；不事后降到有限封顶值"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "empty_design_template_not_executed_trials",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "RC-SEARCH",
+    "RC-JOINT",
+    "RC-CONDITIONS",
+    "RC-SCOPE"
+  ],
+  "actual_trials": [],
+  "required_fields": [
+    "trial_id",
+    "family_id",
+    "question",
+    "model_spec",
+    "benchmark_spec",
+    "features_version",
+    "codebook_version",
+    "target",
+    "horizon",
+    "loss",
+    "train_range",
+    "validation_range",
+    "test_range",
+    "availability_cutoff",
+    "selection_reason",
+    "result_viewed_at",
+    "result_path",
+    "result_sha256",
+    "status",
+    "failure_reason",
+    "prior_search_known"
+  ],
+  "metrics_enabled": false
+}

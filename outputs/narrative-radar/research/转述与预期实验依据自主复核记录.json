@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-12",
+  "batch": 33,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "TR-LEVEL",
+    "TR-DESIGN",
+    "TR-CODING",
+    "TR-LOSS",
+    "TR-SCOPE",
+    "EXP-NARRATIVE",
+    "EXP-BOUNDARY",
+    "EXP-PERSISTENCE",
+    "EXP-UPDATING"
+  ],
+  "actual_reread_pages": {
+    "GraeberNoyRoth2026": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      34,
+      35,
+      36
+    ],
+    "AndreEtAl2026": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch33/GNR_p15.png",
+    "work/literature/goal_batch33/GNR_p36.png",
+    "work/literature/goal_batch33/Andre_p27.png",
+    "work/literature/goal_batch33/Andre_p28.png"
+  ],
+  "source_vs_inference": "Presence coding,listener sensitivity andexperimental pointbeliefs original;Chinese semantic-retention rubric/bounds/driver enums OUR INFERENCE",
+  "remaining_ambiguities": [
+    "QJEJuly10authornotfinaltypeset",
+    "AndreformalappendixEandcompleteexperimentalappendicesnotreceived",
+    "Andretext997vsTable977exactfilterunknown"
+  ],
+  "full_note_acceptance": false,
+  "independent_human_labels": 0,
+  "new_contract": "outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json"
+}

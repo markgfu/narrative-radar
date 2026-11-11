@@ -1,0 +1,99 @@
+{
+  "contract_id": "text-coding-validation-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "TD-PIPELINE",
+    "TD-FEATURE",
+    "TD-AUDIT",
+    "TD-INFERENCE",
+    "TD-MODEL",
+    "OT-CODEBOOK",
+    "OT-HUMAN",
+    "OT-ICR",
+    "OT-LLM",
+    "OT-REPRO",
+    "OT-METHOD"
+  ],
+  "layers": [
+    "raw_provenance",
+    "representation",
+    "semantic_labels",
+    "aggregation",
+    "downstream_analysis"
+  ],
+  "codebook_fields": [
+    "code_id",
+    "source_claim_ids",
+    "project_adaptation",
+    "definition",
+    "unit",
+    "inclusion",
+    "exclusion",
+    "multiplicity",
+    "scope_rules",
+    "unknown_reason",
+    "positive_example",
+    "negative_example",
+    "boundary_example",
+    "decision_log",
+    "codebook_version"
+  ],
+  "candidate_semantic_fields": [
+    "driver_leaf",
+    "target_variable_id",
+    "horizon_bucket",
+    "author_stance",
+    "local_relation_sign",
+    "narrative_membership",
+    "condition_signature",
+    "eligible_source_panel"
+  ],
+  "dataset_modes": {
+    "development": "codebook/prompt refinement allowed",
+    "frozen_test": "no refinement;event/relay-family leakage checks",
+    "exploration": "explicitly unvalidated"
+  },
+  "human_reference": {
+    "independent_of_evaluated_model": true,
+    "initial_labels_preserved": true,
+    "adjudicated_labels_separate": true,
+    "blind_future_outcomes": true,
+    "human_labels_available": false,
+    "single_human_not_ICR": true
+  },
+  "evaluation_tables": [
+    "format_provenance",
+    "semantic_field_and_joint_edge",
+    "pre_adjudication_human_agreement",
+    "model_repeatability",
+    "aggregation_and_downstream"
+  ],
+  "semantic_counts": [
+    "TP",
+    "FP",
+    "FN",
+    "label_support",
+    "unknown",
+    "runtime_failure",
+    "eligible_total"
+  ],
+  "match_rule_status": "must freeze with development codebook;not implemented",
+  "macro_label_set": "predefined;undefined labels and support disclosed",
+  "failure_exclusion": "all eligible test units recorded;conditional success metrics must show coverage",
+  "original_200_150_50": "planning configuration only;not observed or power-guaranteed",
+  "source_review_not_human_annotation": true,
+  "synthetic_not_gold": true,
+  "semantic_validity_not_quote_hash": true,
+  "ICR_not_accuracy": true,
+  "repeatability_not_correctness": true,
+  "text_F1_not_ETF_forecast_success": true,
+  "universal_uncertainty_procedure_selected": false,
+  "remaining_specialized_reviews": [
+    "source_attribution_and_stance",
+    "financial_tone_and_affect",
+    "regularized_dependent_forecast_inference"
+  ]
+}

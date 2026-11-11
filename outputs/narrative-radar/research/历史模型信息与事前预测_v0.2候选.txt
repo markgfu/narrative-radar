@@ -1,0 +1,44 @@
+历史模型信息边界与事前预测 v0.2（候选）
+2026-10-12；项目规则均标OUR INFERENCE；enabled=false；模型/探针/预测未运行。
+
+1 本批原文与限定用途
+Bybee等 JoF2024正式44页正文，实际重读PDF10/28，视觉核10；原线上主题估计通过1到t的文档顺序更新，避免全样本主题载荷Phi将未来词频带入历史theta_t。逐批统计文本与现代LLM知识截止是两层问题。A_doc仍是文档出现份额的项目迁移，不称oLDA复现；正式IA.3未获。
+PDF28对recession主题用topwordlist对应后比较VAR；估计衰减可能来自降低lookahead或较短样本的额外噪声，不应反推原差异全是泄漏、也不把VAR脉冲当ETF交易信号。
+He/Lv/Manela/Wu，实际依据为2025年7月arXivv3共43页，已注册最终JFE元数据但本批未拿最终刊版，不假定文本等价。实际重读PDF2/3/5–12/16/18–24/26/28/30，视觉核10/24。
+Chrono用日期受限英文预训练、后续年份增量更新；年t新闻用t−1模型检查点。原作者对日期错误/OCR等保留风险，并用总统/重大事件补词探针检查；所得“未发现证据”不能扩大为所有任务全部无泄漏。
+原美国股票流程：单公司新闻标题4pm到4pm窗口、token表示平均、次日CRSP收盘到收盘收益、月度ridge回归并平均历史月度模型，随后横截面十等分组合。原历史模型平均是扩展过去，不替代我们已经写定的有限记忆程序比较契约；两只ETF不是足够复现十等分横截面组合的样本。
+原语言benchmark包含任务微调；不能把某个预训练年份标签当全部后训练、下游选择都截止合格。其149M/1552M参数、初始约7B语料、多次处理460B/71B tokens是原训练规模，训练处理量不是独立语料量或本项目费用报价，不要求本项目从零预训练。
+原文称股票任务偏差较小且模型/任务依赖；差异不显著不证明等价/无污染；不搬Sharpe、衰减曲线或英语GLUE到中文ETF抽取。
+
+2 三种运行模式（OUR INFERENCE）
+historical_descriptive_reconstruction：现在模型分析过去材料，用于复盘/编码候选；明示模型训练边界未知，不能写为当年可交易的事前预测。
+historical_temporal_reconstruction：重建时逐阶段有可核截至feature_cutoff的数据边界，所有输入/学习/选择满足当时信息规则。允许研究人员后来构建过去语料约束模型，但必须另列代码/权重/规则首次存在日；这种研究重建不等于模型当年已发布或部署。
+prospective_forecast_record：固定目标/截止/规则，输出在事件尚未发生且预测窗口尚未开始前真正生成并冻结，未来结算才加入评分。现代API训练历史可unknown，仍如实披露；已发生事件、事后生成的历史输出不能倒填该组。事前记录本身也不证明泛化、获利或总体校准。
+mode是用途声明与证据状态，不是无偏证书。historical_temporal_reconstruction缺训练/后训练证据时标unverified并退回描述用途；不能凭供应商自述、年号或诊断答错判合格。不同模式分开评价，不混成一条全历史胜率。
+
+3 必须记录的时间/版本
+原文published_at、first_available_at、captured_at、text_version/asof与availability_basis/证据分开。缺首次可用证据时，只能从本系统实际captured_at起证明已持有该快照，不由早期网页日期推断早已可得；发布日期失真或版本后改保留unknown。
+feature_cutoff沿原计划Asia/Shanghai21:00；目标保持下一可交易开盘起的既有5交易日收益契约；run_started_at、output_frozen_at、forecast_first_visible_at、target_window_start/end、outcome_first_available_at分开，闭市/节假日按真实交易日历，不按5自然日替代。
+每个用到的learned_stage记录stage_id/role、provider/model_id、observed_revision、weights_hash_if_available、training_text_cutoff、posttraining_cutoff、fit_data_latest_available_at、cutoff_evidence_type/uri/hash、revision_first_available_at、execution_time、stage_status。包括实际使用的tokenizer/encoder/baseLLM/translator/retriever-ranker/cluster/calibrator/predictor；没用的not_used，不知道的unknown。
+基模型早于截止而下游词表/聚类/阈值/翻译器/校准器用未来材料，整条历史时间约束仍不合格。语料日期受限与参数/阈值挑选受限分别核；研究人员和标注者已知结果的影响需盲法/冻结代码本等单列，不能宣称提示词使人或模型忘掉未来。
+API名称不保证固定权重。保存返回标识、配置、提示/工具输入、检索快照、原输出、quote定位与哈希；无固定revision时披露冻结失败。后续重跑/newrevision是新记录，不覆盖旧输出。
+文件哈希只能验证内容身份，不能独立证明文件在过去已存在。内部appendlog/parenthash与真实冻结/可见时间证据并列；没有可核时点证据的历史文件不能因文件名写着旧日期就升为事前记录。日志不是本批已经建立的存证服务。
+ETF持仓披露时间、报告期、指数成份版本和价格/分红/拆分可用时点沿ETF契约，不能未来回填。训练标签只有结果已成熟且实际可得才可用；5日重叠标签按既有purging/依赖评价处理，不能把分拆单位变化当可知“市场暴跌”。
+
+4 诊断探针（OUR INFERENCE；不输出泄漏概率）
+先冻结问题池、事实首次可知时间、前截止能力控制、题干/答案、模型revision、评分与可推断性。将题干暗示、历史重复名字、可预期结果与真正新事实区别保存；不能把所有正确补词归为记忆泄漏。
+记录futurefact_id、fact_first_available_at/evidence、reference_cutoff、exact_prompt、answer_disclosed_in_prompt、predictability_review、raw_output、answer_match_rule、result(correct/incorrect/ambiguous/failed/not_applicable)、reviewer、run_time。未知可用时点不强分pre/post。
+按时间/任务报有效题数及结果，失败不算错、歧义不自动算对；能力控制不通过意味着未来题答错更难解释。原总统探针一些正确重复名字/近年姓名的情况原文已讨论；不能复制“未来答对0”作为通用认证阈值。
+无模型调用则不生成实测探针表。姓名/日期mask、只引用证据提示、新Harness会话、temperature0均可做对照，不能替代训练截止；mask可能损伤有效信息，诊断比较应报覆盖/语义变化而非保证改进。
+
+5 如何进入项目评价
+历史复盘展示叙事解释/证据链，所有历史收益关系明示模式；不将后来的语义抽取当当时已知信息。若使用未来材料选ontology、语料池、事件或最好模型，则把选择路径登记到模型搜索记录。
+保留价格基线、金融语气比较和价格+A/S/G正则化主方案，沿既有预测程序/费用/持仓规则；不为了时间审计改成另一个易通过的目标。可加训练窗内词典/TF-IDF作为时间边界更可核的比较，但不自动替代主模型。
+真正事前评价先记录全部计划origin、模型/人工/市场概率、unknown/缺报/void与原因，等目标结果成熟后评分。估计/校准/选择只用过去已成熟标签，不能同批结果重校准后覆盖当时预测；结果好坏与时点合格是两项评价。
+若以后试用Chrono检查点，还需核实际文件/发布和训练资料、中文能力及抽取语义，不因开源年份名字直接替代DeepSeek。原英文任务成绩和资源量不产生本项目准确率/费用估计。
+
+6 当前状态与边界例
+DeepSeek实际训练/后训练时间、固定revision、历史快照、独立中文标签、模型探针和事前记录尚未获得，本批运行数0。缺口是后续实证输入，不阻止本次把文献方法和适用条件写清。
+例：2026模型读2023文章仍是历史描述；2026后来训练的仅2022语料模型可作时间约束重建候选，但不是2023部署；基模型截止2022而2024校准器拟合2023概率仍有未来依赖；已发生公告后在公开结算前补预测不是事件前预测。全部是合成逻辑边界，不是项目运行结果。
+本批8用途范围核后累计130；40/172/48/29不增，全候选禁用。正式BybeeIA.3、Chrono最终刊版等精确版本缺口保留，不冒充复现；用户自己判断授权自主文献复核，未声称人类核心审阅或模型成功。
+下一步D17研究任务效果与INFO控制/混淆/功效，再补D15模型搜索条件，随后按原18方面刷新收口审计，目标完成仍未证明。

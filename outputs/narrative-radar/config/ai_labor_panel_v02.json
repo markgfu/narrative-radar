@@ -1,0 +1,188 @@
+{
+  "schema_version": "ai-labor-expanded-panel-v0.2",
+  "panel_id": "ai-labor-expanded-snapshot-v02",
+  "frozen_at": "2026-10-15T11:49:52.567675+08:00",
+  "execution": "manual_only",
+  "supersedes_for_new_runs_only": "ai_labor_probe_v0.1",
+  "old_contract_immutable": true,
+  "pools": [
+    {
+      "pool_id": "reference",
+      "purpose": "neutral_retrieval_snapshot_not_market_population",
+      "page_size": 10,
+      "sort": "time",
+      "queries": [
+        {
+          "query_id": "ref-1",
+          "keyword": "人工智能",
+          "pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "query_id": "ref-2",
+          "keyword": "就业",
+          "pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "query_id": "ref-3",
+          "keyword": "招聘",
+          "pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "query_id": "ref-4",
+          "keyword": "岗位",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "pool_id": "targeted_discovery",
+      "purpose": "topic_enrichment_excluded_from_reference_denominator",
+      "page_size": 10,
+      "sort": "time",
+      "queries": [
+        {
+          "query_id": "target-1",
+          "keyword": "AI 替代",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "query_id": "target-2",
+          "keyword": "人工智能 替代",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "query_id": "target-3",
+          "keyword": "AI 裁员",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "query_id": "target-4",
+          "keyword": "人工智能 裁员",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "query_id": "target-5",
+          "keyword": "AI 岗位变化",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "query_id": "target-6",
+          "keyword": "人工智能 工作",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "publisher_policy": "all_returned_rows_retained_no_mediaName_filter_each_unique_approved_observed_URL_attempted_unsupported_URLs_retained_unknown_not_attempted",
+  "publisher_verification": "reported_label_and_page_credit_only_not_verified_official_original_or_independence",
+  "article_routes": [
+    "https://finance.eastmoney.com/a/{observed_code}.html",
+    "https://stock.eastmoney.com/a/{observed_code}.html"
+  ],
+  "article_url_policy": "observed_safe_url_only_no_manufactured_alternate_or_redirect",
+  "request_bounds": {
+    "search": 14,
+    "body": 140,
+    "total": 154
+  },
+  "pagination": {
+    "page_size": 10,
+    "sort": "time",
+    "stop_if_empty_page": true,
+    "cap_means": "bounded_prefix_not_history_or_24h_complete"
+  },
+  "persistent_refusal_hold": ".private-social/ai-labor-probe/refusal_hold.json",
+  "refusal_policy": "401_403_429_stop_all_provider_hosts_no_retry_rotation_or_new_run_bypass",
+  "time": {
+    "unit": "actual_manual_retrieval_snapshot",
+    "publication_filter": null,
+    "timezone": "Asia/Shanghai",
+    "provider_seconds": "retain_separately",
+    "page_minutes": "retain_separately_and_compare",
+    "edited_at": "unknown_unless_explicit",
+    "availability": "actual_body_capture_and_later_label_release_never_backdated"
+  },
+  "text_scope": "ContentBody_captured_text_images_ignored_whole_article_complete_false",
+  "denominator": {
+    "reference_frame": "unique_stable_provider_documents_returned_by_reference_queries_in_declared_prefix",
+    "eligible": "reference_frame_saved_text_substantively_discusses_AI_and_work_tasks_hiring_jobs_skills_or_labor_including_denied_uncertain_or_proposed_links_no_established_causality_required",
+    "includes": [
+      "augmentation",
+      "job_creation",
+      "skills",
+      "labor_intensity_decoupling",
+      "rejection_of_replacement",
+      "domain_relevant_NON_target"
+    ],
+    "excludes": [
+      "domain_out",
+      "targeted_only",
+      "external_supplement_only",
+      "personal_selected_materials",
+      "social_pool"
+    ],
+    "target_numerator": "eligible_documents_explicitly_discussing_AI_task_job_or_labor_demand_substitution_including_qualified_or_rejected_claims",
+    "targeted_overlap": "a_document_in_both_pools_gets_one_reference_vote_only_by_reference_membership",
+    "unknown": "missing_body_date_identity_domain_or_target_status_never_zero_or_silent_exclusion_suppress_scalar",
+    "duplicate_policy": "metric_unit_explicitly_provider_document_ID_not_verified_unique_content_or_independent_source; query_overlap_removed; exact_body_alerts_verified_reprint_and_event_families_separate",
+    "event_unit": "repeated_same_event_not_new_independent_fact",
+    "A_reference_snapshot": "N_target/N_domain_eligible_only_when_all_scope_and_unknown_gates_pass",
+    "A_main": null,
+    "R": null,
+    "B": null,
+    "no_claims": [
+      "representative_news_attention",
+      "complete_publication_day_flow",
+      "causal_ETF_impact",
+      "v01_v02_direct_trend"
+    ],
+    "author_stance": "quoted_speaker_stance_separate_from_reporter_author_endorsement; rejected_or_conditional_target_discussion_is_not_support",
+    "label_of_any_ratio": "本次固定检索前缀内AI—劳动文字样本的替代叙事讨论占比（供应商文档ID口径）"
+  },
+  "coding_codebook": "artifacts/research-20261015-ai-work-review-v01/coding_codebook_v01_adjudicated.json",
+  "coding_status": "separate_Codex_saved_text_review_not_independent_human_gold",
+  "source_tags": [
+    "reported_publisher",
+    "suggested_source_family_unverified",
+    "agency_or_state_media",
+    "financial_press",
+    "general_media",
+    "unknown"
+  ],
+  "change_note": "Expanded all publisher labels and labor-neutral keywords; new topic-only retrieval pool; new baseline segment, old33 and v01 not merged. This exploratory provider-document-ID share differs from prior verified-reprint unique-content-unit proposal; no unique-content or source-independence claim. Pre-execution method-review clarifications archived; no network under initial proposal.",
+  "model_calls": 0,
+  "production_writes": 0,
+  "new_schedule": false,
+  "unsupported_article_route": "body_not_attempted_route_unsupported_is_unknown_not_excluded_from_potential_reference_denominator",
+  "pre_execution_amendment": {
+    "previous_proposal_hash": "5df7e8f30aec95daaef1e15e53cf252cd821423d436889c95f197e606c5115b9",
+    "previous_proposal_network_runs": 0,
+    "review": "artifacts/research-20261015-ai-work-expanded-v02/method_review_v02.json",
+    "queries_sources_pages_budgets_changed": false
+  },
+  "contract_sha256_excluding_this_field": "f6089d7858404862804a627d3b473d31f81a49723a14af2041cad3acc5e7cabc"
+}

@@ -1,0 +1,78 @@
+{
+  "contract_id": "financial-language-comparator-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "LM-DOMAIN",
+    "LM-CATEGORIES",
+    "LM-MEASURE",
+    "LM-NEGATION",
+    "LM-NOPRED",
+    "TM-CONSTRUCT",
+    "TM-MEASURE",
+    "TM-TIME",
+    "TM-ECONOMIC"
+  ],
+  "enabled": false,
+  "production_schema_changed": false,
+  "constructs_separate": [
+    "lexical_finance_tone",
+    "object_financial_tone",
+    "expressed_affect",
+    "economic_direction",
+    "source_commitment_and_position"
+  ],
+  "primary_measure": "category token occurrences divided by frozen valid-word token count",
+  "token_matching": "one hit per token per category;crosscategory overlap allowed",
+  "categories": [
+    "negative",
+    "positive",
+    "uncertainty",
+    "strong_modal",
+    "weak_modal"
+  ],
+  "denominator": "valid-word tokens;not characters,docs or matched-only tokens",
+  "zero_vs_missing": "no hits with known positive denominator=0;missing/zero token denominator or parser failure=NA",
+  "aggregation_modes": [
+    "equal_document_mean",
+    "pooled_token_ratio"
+  ],
+  "platforms_reported_separately": true,
+  "context_adjusted_tone_separate_from_raw_counts": true,
+  "Chinese_dictionary_validated": false,
+  "independent_Chinese_gold_count": 0,
+  "LM2011_exact_weighting": {
+    "printed_formula_visually_checked": true,
+    "formula": "((1+log(tf))/(1+log(a_j)))*log(N/df) iftf>=1 else0",
+    "a_j_exact_parser_operation_verified": false,
+    "enabled": false
+  },
+  "Tetlock_exact_PCA": {
+    "covariance_vs_correlation_scaling_resolved": false,
+    "enabled": false,
+    "original_prior_year_loading_rule_checked": true
+  },
+  "Flynn_transform_scope_reviewed_in_this_batch": false,
+  "TM_PREDICT_scope_reviewed_in_this_batch": false,
+  "dictionary_category_share_not_probability": true,
+  "negative_word_not_negative_relation": true,
+  "strategy_plan_preserved": {
+    "positions": "0/30percentETF_cash",
+    "feature_cutoff": "21:00AsiaShanghai",
+    "execution": "next eligible open",
+    "holding_horizon": 5,
+    "cost_sensitivity_oneway_bps": [
+      5,
+      10,
+      20
+    ]
+  },
+  "required_validation": [
+    "dictionary_context_and_targets",
+    "token_denominator",
+    "negation_scope",
+    "source_and_platform_selection",
+    "frozen_chronological_ETF_comparators"
+  ],
+  "no_profitable_strategy_inferred": true
+}

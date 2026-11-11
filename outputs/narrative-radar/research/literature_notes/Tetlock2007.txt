@@ -1,0 +1,32 @@
+Giving Content to Investor Sentiment: The Role of Media in the Stock Market：待审原文方法笔记
+Tetlock2007；DOI：10.1111/j.1540-6261.2007.01232.x
+作者：['Paul C. Tetlock']；Journal of Finance62(3),June2007:1139–1168
+实际PDF：work/literature/goal_batch13/Tetlock2007_VOR.pdf；30页；SHA256：299278d85dad61e518be8753ce25f289112666cd4b31867ac4f68829798be7c2
+版本：Final typeset journal PDF on university-hosted archive；实际已读方法页：[1, 4, 6, 7, 9, 10, 11, 17, 19, 25, 26, 27, 28, 29]
+A限所列段落；waiting-review；human_accepted=false；未复现全篇。
+
+SOURCE CLAIM TM-CONSTRUCT，PDF[1, 4, 28]/I Theory;V Conclusion：The paper distinguishes news inducing/amplifying/reflecting interpretations. Noise-trader beliefs and noninformational liquidity/risk-aversion mechanisms can yield similar predictions; the media factor is a proxy interpretation.
+OUR INFERENCE：Keep financial language as a comparator and separate text tone from participant beliefs, expressed affect and required-return channels.
+不能推出：Media pessimism is not an observed investor mental state or a unique identified psychological mechanism; market text correlation does not validate narrative causality.
+
+SOURCE CLAIM TM-MEASURE，PDF[6, 7, 9, 29]/II;Appendix content analysis：GI counts77overlapping/nonexhaustive categories;weekday recentering and principal components identify a high-variance media factor, interpreted as pessimism. Its pure word counts can miss compositional negation.
+OUR INFERENCE：Specify exact dictionary/token/length/scaling/negation rules and audit context; any Chinese lexicon/LLM score is a separately named comparator.
+不能推出：Do not call Chinese labels a replication;PCA maximum variance does not define a psychological construct,positive/negative meanings are not economic relation signs. Exact scaling unresolved.
+
+SOURCE CLAIM TM-TIME，PDF[7, 9, 17]/II sequential factor construction;III.B timing：Loadings estimated in year t−1 are used for word counts in year t. The column is released after prior trading and reprinted next morning; robustness tests delay the return-window start to10a.m.
+OUR INFERENCE：Freeze training and fit transformations using past data;record writing,first release,reprint and first usable trading time separately.
+不能推出：Factor stability diagnostics computed across the full sample are not historical deployable estimates;US10a.m. and annual retraining not ETF default assumptions.
+
+SOURCE CLAIM TM-PREDICT，PDF[9, 10, 11, 19, 27]/III VAR and robustness;IV interpretation：The paper examines lead/lag links among returns,media pessimism and volume with lagged market controls;past market declines can precede more pessimistic language. Volume and return responses differ by window and measure.
+OUR INFERENCE：Compare added predictive content against market-only and text-tone baselines;test reverse timing and distinguish volume/volatility/return outcomes.
+不能推出：Granger/VAR forecast association is not intervention identification or a ChineseETF coefficient;five lags,HACfive and empirical US signs are not universal rules.
+
+SOURCE CLAIM TM-ECONOMIC，PDF[25, 26, 28, 29]/III hypothetical strategy;V：A prior-year-threshold hypothetical long/short benchmark is presented with financing/shorting assumptions;the paper explicitly leaves profitability after transaction,impact and tax costs uncertain.
+OUR INFERENCE：Separate predictive loss,simulated gross results,feasible implementation and net costs;retain benchmark assumptions.
+不能推出：Reported7.3% is not our return or demonstrated net profit;no borrowed/shorted Dow strategy transferred automatically toA-shareETF constraints.
+
+needs-verification：Selected passages checked,not a full reproduction；Chinese ETF transfer and independent annotation remain unvalidated；PCA covariance/correlation wording not silently harmonized;exact scaling needs source-code check；PDF11 prose five-lag joint p=.006 versus TableII Pessimism p=.001;not used as a project numerical result；Author51page version archived separately;not equivalent to30page final
+
+第25批：TM-CONSTRUCT,TM-MEASURE,TM-TIME,TM-ECONOMIC依用户自己判断自主范围复核。原正式JoF相关页重读；语气比例与理论/时点/成本边界可引用，LM a_j精确程序与Tetlock协方差/相关缩放仍未解决。当前契约见金融语气对照_v0.2候选.txt；未以他文效果代替中文ETF验证。
+
+{"batch": 40, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["TM-PREDICT"], "description": "原页实际重读/公式图核：CW调整不当原始MSPE改善，normal仅近似、fixedR均值未必0；原正则化/GW-ZT主方案保留。Tetlock先后/成交/收益不等因果；Bybee原月expanding、Maxloss最低单期非回撤，trailfullsample变换含义仍待代码核。见嵌套预测与金融语气收益关联_v0.2候选.txt。"}

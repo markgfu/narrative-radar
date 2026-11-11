@@ -1,0 +1,33 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_batch14",
+  "new_citekeys": [],
+  "new_claim_ids": [
+    "B15-S-SCREEN",
+    "B15-S-PRIMARY",
+    "B15-S-CONTEXT"
+  ],
+  "new_source_versions": [],
+  "new_candidates": [],
+  "rechecked_source": "KwonEtAl2025",
+  "source_pdf_pages": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "counting_contract": "outputs/narrative-radar/research/S_G候选计数契约.json",
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "model_run": false,
+  "real_labels_changed": false,
+  "real_indices_computed": false
+}

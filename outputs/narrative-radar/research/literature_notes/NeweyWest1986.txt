@@ -1,0 +1,12 @@
+Literature Note:NeweyWest1986
+Title:A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix
+Authors:Whitney K.Newey,Kenneth D.West
+Canonical_id:10.3386/t0055
+Actualversion:NBERTechnicalWP55,April1986cover/February1986innerrevision;14scannedPDFpages.
+source_level:A forvisualPDF1/3-9selectedpassages;status:waiting-review;human_accepted:false;fullpapercomprehensivelyreviewed:false.
+SOURCE CLAIM:NW-PSD originalEq5/Theorem1 PDF5-6;NW-RATE originalTheorem2/Eq8 PDF7-8;NW-SCOPE practicalchoice/dependence PDF8-9.
+CODEX INTERPRETATION:PSD solves sign problem of truncating unweighted autocovariances;consistency/rate conditions remain distinct anddo not guarantee nonzero LRvariance.
+OUR INFERENCE:Use same n denominator,centeredd scalar losses andfrozen slowlag rule;1/5 and c values are projectconfiguration,not authorrecommendation/optimalfinitechoice.
+Lineage:GMMmomentcovariance→weightedBartlett PSD→understrongregularity consistency;GWunconditional losscomparisonneeds consistent LRvariance,notjust forecast-horizonlag4.
+Unresolved:actualETFprocessedloss stationarity/mixing/highermoments/finite-sample inference;no final1987journaltext equivalence or fullproof replication claimed.
+ScopedAIreview:accepted_for_stated_scope peruser自己判断,reviewerCodex,humanreviewfalse,claim_ids NW-PSD/NW-RATE/NW-SCOPE.

@@ -1,0 +1,62 @@
+.etf-analytics{min-width:0}.etf-analytics-heading{display:flex;justify-content:space-between;align-items:start;gap:14px}.etf-analytics-heading h2{font-size:19px;margin:0 0 6px}.etf-analytics-heading small,.etf-analytics-update-hint,.etf-analytics-asof{color:#74806b;font-size:11px;line-height:1.7}.etf-analytics-heading button{font-size:12px;white-space:nowrap}.etf-analytics-update-hint{margin:10px 0 17px}.etf-analytics-tabs{display:flex;gap:5px;border-bottom:1px solid #dce5da;margin-bottom:18px}.etf-analytics-tabs button{border:0;border-radius:6px 6px 0 0;background:none;font-size:13px;padding:10px 14px;color:#718269}.etf-analytics-tabs button.active{color:#087b70;background:#e8f1e9}.etf-analytics-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.etf-analytics-metrics article{padding:15px 12px;background:#f4f7ef;border:1px solid #e2e9da;border-radius:8px;min-width:0}.etf-analytics-metrics article span{font-size:11px;color:#64755b;display:block;margin-bottom:8px}.etf-analytics-metrics strong{font-size:23px;font-weight:550;white-space:nowrap}.etf-analytics-window{font-size:12px;line-height:1.8;color:#52664a;margin:15px 0 8px}.etf-analytics-basis{font-size:12px;line-height:1.9;color:#718269;margin:8px 0 15px}.etf-analytics-explain{margin-top:17px;padding-top:12px;border-top:1px solid #e1e7db;font-size:12px;line-height:1.85;color:#67775d}.etf-analytics-explain>summary{cursor:pointer;font-size:12px;color:#4c6944}.etf-analytics-explain[open]>summary{margin-bottom:12px}.etf-analytics-citation{margin:14px 0}.etf-analytics-citation a{display:inline-block;margin-left:8px;font-size:11px}.etf-analytics-citation small{display:block;color:#798573;line-height:1.8}.etf-analytics-clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.etf-analytics-clocks div{min-width:0}.etf-analytics-clocks dt{font-size:11px;color:#7a8672}.etf-analytics-clocks dd{margin:5px 0;font-size:12px;overflow-wrap:anywhere}.etf-analytics-table-scroll{overflow-x:auto}.etf-analytics-table{width:100%;border-collapse:collapse;font-size:12px}.etf-analytics-table caption{text-align:left;padding:12px 0;font-weight:600}.etf-analytics-table th,.etf-analytics-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #e4e9df}.etf-analytics-table th:last-child,.etf-analytics-table td:last-child{text-align:right;white-space:nowrap}.etf-analytics-mechanism{display:grid;gap:8px;padding-left:24px;font-size:13px;line-height:1.8}.etf-analytics-gap-title{font-size:13px;font-weight:600;margin:18px 0 7px}.etf-analytics ul{padding-left:21px;line-height:1.9;font-size:12px;color:#6e7d64}.etf-analytics-asof{margin:18px 0 0}.etf-analytics-curves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.etf-analytics-curve{margin:8px 0;min-width:0}.etf-analytics-curve figcaption{font-size:12px}.etf-analytics-curve svg{width:100%;height:auto;display:block}.etf-analytics-curve text{font-size:10px;fill:#75816c}.etf-analytics :is(p,li,b,small){overflow-wrap:anywhere}
+@container(max-width:650px){.etf-analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.etf-analytics-curves{grid-template-columns:1fr}.etf-analytics-heading{flex-wrap:wrap}.etf-analytics-clocks{grid-template-columns:1fr}.etf-analytics-tabs button{padding:9px 10px;font-size:12px}}
+.etf-company-overview{display:flex;gap:16px;flex-wrap:wrap;padding:11px 0;font-size:12px;color:#64755b}.etf-company-overview b{margin-left:5px;color:#365847}.etf-company-scope{font-size:11px;color:#7a8671;line-height:1.9}.etf-company-list{display:grid;gap:12px}.etf-company-card{border:1px solid #dfe7d8;border-radius:8px;padding:15px 16px;min-width:0}.etf-company-card>header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.etf-company-source-kind{font-size:10px;color:#74836b}.etf-company-card h3{font-size:14px;margin:5px 0 8px;line-height:1.7}.etf-company-card h3 small{font-size:10px;font-weight:400;color:#829078}.etf-company-card header p{font-size:11px;color:#738269;margin:0;line-height:1.8}.etf-company-counts{display:flex;gap:14px;font-size:11px;color:#6c7e61}.etf-company-counts b{font-size:15px;font-weight:550;color:#3b6656;margin-left:3px}.etf-company-excerpt{padding:13px 0;border-bottom:1px solid #e5eadf}.etf-company-excerpt:last-child{border-bottom:0}.etf-company-excerpt h4{font-size:12px;font-weight:600;margin:7px 0 11px;line-height:1.8}.etf-company-excerpt blockquote,.etf-company-relation-proof blockquote{margin:8px 0;padding:11px 13px;font-size:12px;line-height:1.9;border-left:2px solid #a0bba6;overflow-wrap:anywhere}.etf-company-clocks{font-size:10px;line-height:1.85;color:#85907b}.etf-company-source-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.etf-company-source-actions button,.etf-company-source-actions a{font-size:11px}.etf-company-unmatched{display:flex;gap:8px;flex-wrap:wrap}.etf-company-unmatched span{padding:5px 8px;border:1px solid #e3e9dd;border-radius:6px;font-size:11px}.etf-company-relations{margin-top:19px;font-size:12px;line-height:1.8;color:#74836c}.etf-company-relations>b{font-weight:550;color:#526d45}.etf-company-relation-proof{margin-top:14px;font-size:11px}.etf-company-relation-proof small{display:block;margin-top:7px;color:#7b8873}
+.etf-company-overview .etf-company-evidence-count{padding:5px 9px;margin:-5px 0;border:1px solid #bdd1bf;border-radius:6px;background:#f1f6ee;color:#385f46}.etf-company-kind-overview{font-size:11px;color:#6c7e61;line-height:1.9;margin:4px 0 8px}.etf-company-counts{flex-wrap:wrap}
+
+/* Readable analysis, with source maintenance and research methods on demand. */
+.research-view .etf-analytics{color:#335543}
+.research-view .etf-analytics-heading{align-items:flex-start;margin-bottom:18px;gap:18px}
+.research-view .etf-analytics-heading h2{font-size:19px;line-height:1.7;margin:0 0 4px}
+.research-view .etf-analytics-heading small{font-size:12px;line-height:1.8;color:#64786a}
+.research-view .etf-analytics-maintenance{max-width:310px;font-size:12px;min-width:95px;text-align:right}
+.research-view .etf-analytics-maintenance>summary{cursor:pointer;font-size:13px;line-height:1.8;color:#4b6d59;white-space:nowrap}
+.research-view .etf-analytics-maintenance[open]{flex-basis:310px}
+.research-view .etf-analytics-maintenance>div{padding:12px 0 0;text-align:left}
+.research-view .etf-analytics-maintenance .etf-analytics-update-hint{font-size:12px;line-height:1.85;margin:0 0 10px;color:#607467}
+.research-view .etf-analytics-heading button{font-size:13px;min-height:38px}
+.research-view .etf-analytics-tabs{gap:8px;margin-bottom:22px;border-color:#dce5dd}
+.research-view .etf-analytics-tabs button{font-size:14px;padding:11px 14px;color:#5a7363;line-height:1.7;border-radius:6px 6px 0 0}
+.research-view .etf-analytics-tabs button.active{background:#edf4ee;color:#126d5a;box-shadow:inset 0 -2px #248476}
+.research-view .etf-analytics-metrics{gap:0;border-bottom:1px solid #e1e7df;padding-bottom:17px}
+.research-view .etf-analytics-metrics article{background:transparent;border:0;border-right:1px solid #e1e7df;border-radius:0;padding:6px 18px;min-width:0}
+.research-view .etf-analytics-metrics article:first-child{padding-left:0}
+.research-view .etf-analytics-metrics article:last-child{border-right:0}
+.research-view .etf-analytics-metrics article span{font-size:12px;color:#607467;line-height:1.7;margin-bottom:7px}
+.research-view .etf-analytics-metrics strong{font-size:25px;line-height:1.5;color:#345c48;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.research-view .etf-analytics-window{font-size:13px;line-height:1.85;color:#536f5c;margin:14px 0 8px}
+.research-view .etf-analytics-basis,.research-view .etf-analytics :is(p.small,ul){font-size:13px;line-height:1.9;color:#617567}
+.research-view .etf-analytics-explain{font-size:13px;line-height:1.95;color:#536f5c;margin-top:18px;padding-top:14px;border-color:#e1e7df}
+.research-view .etf-analytics-explain>summary{font-size:13px;line-height:1.85;color:#3b634d}
+.research-view .etf-analytics-explain[open]>summary{margin-bottom:16px}
+.research-view .etf-analytics-curves{gap:20px}
+.research-view .etf-analytics-curve figcaption{font-size:13px;line-height:1.8;color:#4a6a56}
+.research-view .etf-analytics-curve text{font-size:11px;fill:#657a6a}
+.research-view .etf-analytics-clocks{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 0;gap:14px 22px;border-bottom:1px solid #e1e7df}
+.research-view .etf-analytics-clocks dt{font-size:12px;line-height:1.75;color:#667d6d}
+.research-view .etf-analytics-clocks dd{font-size:13px;line-height:1.85;color:#3f604c;margin:3px 0}
+.research-view .etf-analytics-table{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.8}
+.research-view .etf-analytics-table caption{font-size:13px;color:#566f5e;padding:13px 0}
+.research-view .etf-analytics-table th{font-size:12px;font-weight:500;color:#65796b;background:#f8faf7}
+.research-view .etf-analytics-table :is(th,td){padding:12px 10px;border-color:#e4eae2}
+.research-view .etf-analytics-table td{color:#365a45}
+.research-view .etf-analytics-asof{font-size:11px;line-height:1.8;color:#6a7c6f;margin-top:20px}
+.research-view .etf-analytics-citation{font-size:13px;line-height:1.9}
+.research-view .etf-analytics-citation small,.research-view .etf-analytics-citation a{font-size:12px;line-height:1.85;color:#5f7867}
+.research-view .etf-company-overview{font-size:13px;gap:12px 20px;color:#506f5b;padding:6px 0 13px}
+.research-view .etf-company-overview b{font-size:17px;font-weight:600;color:#315b43;font-variant-numeric:tabular-nums}
+.research-view .etf-company-overview .etf-company-evidence-count{background:transparent;border:0;padding:0;margin:0;color:#315b43}
+.research-view .etf-company-kind-overview,.research-view .etf-company-scope{font-size:12px;line-height:1.9;color:#637b69}
+.research-view .etf-company-list{gap:0}
+.research-view .etf-company-card{border:0;border-top:1px solid #e0e7dd;border-radius:0;padding:20px 0;background:transparent}
+.research-view .etf-company-card h3{font-size:16px;line-height:1.8;color:#31563f}
+.research-view .etf-company-card h3 small{font-size:12px;color:#657b6b}
+.research-view .etf-company-card header p,.research-view .etf-company-source-kind,.research-view .etf-company-counts{font-size:12px;line-height:1.85;color:#607968}
+.research-view .etf-company-card .etf-analytics-explain{border:0;margin-top:12px;padding-top:0}
+.research-view .etf-company-excerpt h4{font-size:14px;line-height:1.85}
+.research-view .etf-company-excerpt blockquote,.research-view .etf-company-relation-proof blockquote{font-size:15px;line-height:2;color:#345b44;background:#f7faf6;border-color:#abc6b2;padding:14px 16px}
+.research-view .etf-company-clocks{font-size:12px;line-height:1.9;color:#667d6d}
+.research-view .etf-company-source-actions :is(a,button){font-size:13px;line-height:1.8}
+.research-view .etf-company-relations{font-size:13px;line-height:1.9;color:#627a68}
+.research-view .etf-company-unmatched span{font-size:12px;line-height:1.8;color:#586f5e}
+.research-view .etf-analytics :is(summary,button,a):focus-visible{outline:2px solid #248476;outline-offset:3px}
+@container(max-width:650px){.research-view .etf-analytics-metrics{grid-template-columns:1fr 1fr;gap:16px 0}.research-view .etf-analytics-metrics article{padding:0 14px}.research-view .etf-analytics-metrics article:nth-child(odd){padding-left:0}.research-view .etf-analytics-metrics article:nth-child(even){border-right:0}.research-view .etf-analytics-metrics strong{font-size:23px}.research-view .etf-analytics-clocks{grid-template-columns:1fr}.research-view .etf-analytics-curves{grid-template-columns:1fr}.research-view .etf-analytics-maintenance[open]{flex-basis:100%;max-width:none;text-align:left}.research-view .etf-analytics-table{font-size:13px}.research-view .etf-analytics-tabs{gap:3px}.research-view .etf-analytics-tabs button{padding:10px 11px;font-size:13px}.research-view .etf-company-card>header{display:block}.research-view .etf-company-counts{margin-top:10px}}

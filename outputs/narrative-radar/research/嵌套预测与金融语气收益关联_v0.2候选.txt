@@ -1,0 +1,39 @@
+限定嵌套预测比较、媒体语气时序与经济评价 v0.2（候选）
+2026-10-12；项目规则均OUR INFERENCE；enabled=false；未估计实际模型、CW统计或收益。
+
+1 本批实际版本
+Clark/West Approximately Normal Tests for Equal Predictive Accuracy in Nested Models：实际NBERTechnical326 August2006共41页，未声称2007最终期刊正文等价；本批重读PDF3–14，视觉核6/9/14。
+Tetlock Giving Content to Investor Sentiment：JoF2007正式正文，实际重读PDF9–11/19/27。Bybee JoF2024正式正文PDF36–38重读，视觉核37。全部仅本批指定用途范围接受，不是整篇/完整证明接受。
+
+2 CW原问题及公式（SOURCE CLAIM）
+较小模型X1与较大模型X2=(X1,Z)严格嵌套，额外系数为0时总体预测相同。原主环境为线性最小二乘；regressors在outcome前可知。多出来的估计参数在有限样本下会加入预测噪声，所以总体相等不意味着估计后实际MSPE也相等。
+原Eq2.1/3.9：e1=y−f1，e2=y−f2，d_raw=e1²−e2²，adj=(f1−f2)²，d_CW=d_raw+adj。CW比较d_CW均值，较大正值对应原单侧替代；Eq3.10同值可写−2e1(f1−f2)。调整试图处理嵌套估计噪声，不是已实现误差下降。
+作者主要技术路径R、P共同增长且P/R有限正时，Enc-t极限非标准；正态1.282/1.645是特定数值/模拟支持的实践近似，原文明确没有普适界限正式证明且有少量例外。不能写成所有n、重尾、异方差和多变量环境有精确N(0,1)。
+原理论还区分最小二乘、direct多步与iterated预测、rolling/recursive、Z维数和条件异方差；某些非线性扩展不自动成立。原modelbasedwildbootstrap模拟假定两方程DGP正确，作者指出这可能高估实践准确性；B999/原模拟size不是本项目证据。
+原fixedR、P增长的CLT分支可能围绕非零E(d_CW)；即使总体额外系数为0也不保证中心是0。正常均值CLT不因此提供同一populationnull检验；LRvariance甚至一步预测也会需要，forecast horizon不自动确定loss最大相关阶数。
+
+3 本项目如何使用这条方法（OUR INFERENCE）
+保持原价格/价格+金融语气/价格+A,S,少量G、简单正则化和5交易日目标；主问题是完整方法实际平均loss谁更低，按GW/ZT固定K块均值与HAC/搜索协议评价。不为了适配CW取消ridge/elasticnet或改用OLS。
+CW是明确条件下的另一个分析分支/解释估计噪声的参考。需登记estimator、严格nested_design、R/P/window、direct_horizon、regressor_available_at、追加Z维度、null_interpretation、依赖/方差和critical_method；不适用于默认正则化时标not_applicable，而不产生伪p值。
+如果后来另行采用符合原环境的固定维数nestedleast-squares比较，原估计与时点/条件都满足才开启相应统计；必须另定实验版本和实证验证，不称主方案已经被替换或CW批准任意调参/LLM两份答案。
+每个同origin的记录分列raw_y/f1/f2/e1²/e2²/d_raw/adj/d_CW、目标entry/exit、available_at、procedure/schema/split版本和缺失。保存真实MSPE，调整后pseudoMSPE可能为负，不把它展示为实际误差，更不用于给概率用户奖励或训练收益推荐。
+一个合成例：y=.01,f1=0,f2=.05，raw差=.0001−.0016=−.0015（较大模型此例更差），adj=.0025，d_CW=.001却为正。这只有代数示例，不是样本显著性、实际ETF或额外变量确有用。
+平均d_CW同损失单位可算，但t/单侧拒绝还要适用的SE/critical条件。原单侧.05对应近似1.645，不自动当我们的通用阈值；variance0、缺报/时间断点、条件不明→NA/not_executable，不加epsilon。多次模型搜索仍按全family协议，CW本身不校正筛选赢家。
+
+4 Tetlock：语言、市场和时间分别测
+SOURCE CLAIM：原WSJ专栏通常描述前日市场，下午DowJonesNewswires发布、下交易日早报再刊；只用报纸日期可能错配信息时点。原VAR/Granger回归控制市场/成交/波动滞后，五阶和NW五阶为其样本设定。
+原负语气/Weak词/PCApessimism与短期收益、反转和成交有关，市场下跌也可先于更悲观语言。原after-morning成交调整后直接语气/绝对语气结果不同；不能混成“负面新闻统一降低收益并增加所有成交”的单一规则。
+OUR INFERENCE：先画/登记文本制作、首次客户端可得、报纸/平台再刊、项目capture和forecastcutoff，再定义leadlag。ETF按原21:00 cutoff/下一eligibleopen执行，不移植美股2:30写稿或报纸晨刊为A股交易时点。
+在相同来源池/日历/版本下分别观察pastreturn→tone与tone→futuretarget的预测关联；同日目标如先发生后出文，不能称文本预知市场。共因/转载/经济新闻冲击与交易摩擦仍可能解释联系；Granger预测先后不识别发布语言的干预效应。
+收益、成交和波动是不同因变量。本文数据先后诊断保持research/exploratory；参数lag/window只在开发期选择，fullsamplePCA载荷/负词计数/对象语气不混；原语气预测结果不保证ChineseETF增益。
+
+5 Bybee：可借比较设计，不能借收益结果或未核变换
+SOURCE CLAIM：原monthlyLASSO取5回归量，半样本initial训练后逐月expanding预测，oLDA从1988burnin并得174testmonths；与buyandhold、Rword/EPU/GW及GWLasso等比较。位置随预测成比例，TableVI报Sharpe/IR/alpha等；Maxloss定义为最低单期return，不是maximumdrawdown。
+原PDF37称returns按过去12monthSD标准化，signals按“trailing full-sample standard deviation”处理，detrending/cost具体代码本批未核。该措辞的精确实现保持needs_verification，不擅自解释为确认从不使用未来；正式IA.3及原代码仍未获得。
+OUR INFERENCE：借用同目标/同origin/可比benchmarks的原则；我们每个文本/价格/标准化/选择阶段都按训练和可用时点冻结，保存完整程序版本。原expanding全历史不能替代当前有限memory方法比较的条件。主题attention与A_doc因果讨论是不同对象，不照搬“5topic、174months、Sharpe1.04”或原比例仓位。
+模拟经济评价沿已有ETF/现金0或30%、5/10/20bp费用、split/dividend/交易日与原目标规则。分开rawpredictionloss、CW检验量、净策略收益、最大回撤、换手、平均仓位与敞口匹配基准；最大回撤需净值峰到谷路径，不能用最差一周/月替代。宽基为行业背景而非自动合格交易benchmark。
+价格包含风险/折现率或基本面作用，即使可预测也不能因此证明市场无效、叙事因果或无风险套利。没有合格样本/模型时，研究卡先保留说明与未知，不显示虚构胜率、收益或p。
+
+6 本批状态与剩余
+CW4+TM1+BybeeOOS1共6用途范围复核后累计163；41/175/50/29不增，旧scope笔记v0.1-v0.3保留，新v0.4为163。主要候选仅个案/统计证据与记忆仍待核，但VOR-G-RETEST等support和已列版本的原口径核验尚保留；整体完成未证明。
+实际模型、预测loss/p、语气日序列或模拟收益仍0，全候选disabled。下一步复核记忆/证据形式及剩余原方法用途，合成统一手册后再按R1–R7/18方面/29候选核全范围。

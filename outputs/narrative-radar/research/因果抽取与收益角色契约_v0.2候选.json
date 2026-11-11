@@ -1,0 +1,77 @@
+{
+  "contract_id": "causal-extraction-return-role-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "B2-CMN-UNIT",
+    "MM-FRAME",
+    "MM-CODING",
+    "MM-FEATURE",
+    "MM-RISK",
+    "MM-LLM",
+    "MM-BOUND"
+  ],
+  "enabled": false,
+  "production_schema_changed": false,
+  "observation_assets": [
+    "159995.SZ",
+    "510300.SH"
+  ],
+  "sentence_target_not_always_ETF_return": true,
+  "eligibility_states": [
+    "target_mention",
+    "no_causal_explanation",
+    "causal_explanation",
+    "undetermined"
+  ],
+  "evidence_support": [
+    "explicit_relation",
+    "text_implied_relation",
+    "external_hypothesis",
+    "undetermined"
+  ],
+  "support_categories_are_project_extension": true,
+  "external_hypothesis_not_counted_as_text_edge": true,
+  "strict_and_implied_views_separate": true,
+  "counting_unit": "fixed eligible document pool;sentence evidence not denominator",
+  "economic_feature_labels": [
+    "investor_benefits",
+    "price_as_purchase_cost",
+    "price_as_value_signal",
+    "price_reference_other",
+    "priced_in_claim",
+    "underreaction_claim",
+    "overreaction_claim",
+    "risk_return_compensation",
+    "risk_reduces_expected_return",
+    "downside_state",
+    "social_cost"
+  ],
+  "feature_labels_multiselect": true,
+  "model_family_secondary_allows_mixed_unknown": true,
+  "unmentioned_feature_not_latent_inattention": true,
+  "prices_not_automatically_purchase_cost": true,
+  "company_earnings_not_automatically_investor_returns": true,
+  "model_family_not_population_adoption_or_causaltruth": true,
+  "actual_method_versions": [
+    "HeddayaEtAl2024_arxiv_v1",
+    "AndreSchirmerWohlfart2026_author20260623"
+  ],
+  "QJE_finalversion_equivalence_comprehensively_checked": false,
+  "original_LLM_validation_scope": "corefeatures_i-iv_only;200humancomparison vs separate200response10runstability",
+  "original_reported_alignment": {
+    "microF1_Dice": 0.77,
+    "precision": 0.78,
+    "recall": 0.76,
+    "repeatability_Dice": 0.96
+  },
+  "original_scores_not_local_accuracy": true,
+  "independent_Chinese_gold_count": 0,
+  "real_model_runs": 0,
+  "dependencies": [
+    "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+    "outputs/narrative-radar/research/来源与立场契约_v0.2候选.json",
+    "outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json",
+    "outputs/narrative-radar/research/ETF关联证据契约_v0.2候选.json"
+  ]
+}

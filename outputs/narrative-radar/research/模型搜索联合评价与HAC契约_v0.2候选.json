@@ -1,0 +1,87 @@
+{
+  "contract_id": "modelsearch-jointbootstrap-HAC-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "RC-SEARCH",
+    "RC-JOINT",
+    "RC-CONDITIONS",
+    "RC-SCOPE",
+    "NW-PSD",
+    "NW-RATE",
+    "NW-SCOPE"
+  ],
+  "existing_support": [
+    "GW-METHOD",
+    "GW-NULL",
+    "GW-UNC",
+    "GW-SCOPE",
+    "ZT-BLOCK"
+  ],
+  "search": {
+    "all_trials_and_failures_logged": true,
+    "finite_family_rule_and_member_versions_frozen": true,
+    "same_target_loss_benchmark_origins_required": true,
+    "primary_family": "allregistered candidates vsfixedpricebaseline",
+    "secondary_family": "ASGvariants vsfixedtonebaseline",
+    "both_families_confirmatory": "Bonferroni2families undervalidindividualtests",
+    "global_reject_not_member_winnerproof": true,
+    "unlogged_priorsearch_not_erased": true
+  },
+  "bootstrap": {
+    "method": "stationary geometric restart andcircular continuation",
+    "one_joint_index_matrix": true,
+    "observed": "max_j sqrt(n)*mean(D_j)",
+    "resampled": "max_j sqrt(n)*(mean(D[index,j])-mean(D_j))",
+    "center_columns_before_max": true,
+    "B": 4999,
+    "seed_frozen_before_results": true,
+    "expected_block_length": "max(5,ceil(c*n^(1/3)))",
+    "c_primary": 1,
+    "c_predeclared_sensitivity": [
+      0.5,
+      2
+    ],
+    "p_MC": "(1+count(Vstar>=V))/(B+1)",
+    "p_MC_is_project_ties/smoothing_convention_not_originalexactformula": true,
+    "finite_sample_exact_validity_not_claimed": true,
+    "degenerate_or_missing_not_executable": true
+  },
+  "HAC": {
+    "secondary": true,
+    "kernel": "Bartlett",
+    "h": "d-mean(d)",
+    "gamma_j": "sum_t h_t*h_(t-j)/n forALLj",
+    "Omega": "gamma0+2sum_j(1-j/(L+1))*gammaj",
+    "lag": "max(4,floor(c*n^(1/5)))",
+    "c_primary": 1,
+    "c_predeclared_sensitivity": [
+      0.5,
+      2
+    ],
+    "lag_rule_OUR_INFERENCE_not_authoroptimum": true,
+    "rate": "L diverges,L=o(n^(1/4));alsoL=o(n)",
+    "require_L_less_than_n": true,
+    "Omega_nonpositive_or_unknown": "NA",
+    "PSD_not_validpvalue": true,
+    "finite_dependence_andhighermoments_required": true
+  },
+  "applicability": {
+    "original_regularized_boundedmemory_preserved": true,
+    "White_fixedrolling_passage": "PDF12/printed1108",
+    "allstage_memory_versions_andavailability_required": true,
+    "stationarity_mixing_moments_nontrivial_jointlimit_required": true,
+    "arbitrary_crossvalidation_orupdatedmodel_not_certified": true,
+    "5day_overlap_not_maxlag4": true,
+    "original_ZT_blockmeans_primary_preserved": true
+  },
+  "source_versions": {
+    "White": "actualpublishedscan selectedvisualpagesplusuniversityprose;oldJSONarchivepreserved",
+    "NW": "1986NBERactual;notfinal1987journaltext"
+  },
+  "actual_model_searches": 0,
+  "real_loss_panel_rows": 0,
+  "actual_RC_HAC_pvalues": 0,
+  "reference_checks": "work/literature/goal_batch36/reference_checks.json"
+}

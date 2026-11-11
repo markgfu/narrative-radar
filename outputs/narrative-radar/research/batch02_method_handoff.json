@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-10-12T09:42:17.843264+08:00",
+  "previous_turn_classification": "progress",
+  "evidence": "Actual staged PDFs and prior method reads verified in this continuation",
+  "new_claim_ids": [
+    "B2-A-TERM",
+    "B2-A-PANEL",
+    "B2-G-REP",
+    "B2-G-FREQ",
+    "B2-G-DIST",
+    "B2-S-DIR",
+    "B2-S-AGG",
+    "B2-CMN-UNIT"
+  ],
+  "updated_canonical_notes": 4,
+  "method_spec_status": "waiting-review",
+  "annotation_cases": 20,
+  "accepted_gold_labels": 0,
+  "production_schema_modified": false,
+  "formal_pdf_comparison_complete": false,
+  "goal_complete": false
+}

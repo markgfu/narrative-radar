@@ -1,0 +1,384 @@
+{
+  "schema_version": "narrative-metric-evidence-registry-v1.1",
+  "frozen_at": "2026-10-15T19:20:12.300046+08:00",
+  "status": "candidate_evidence_registry_not_computation_permission",
+  "all_seven_are_project_adaptations": true,
+  "source_ledger": "artifacts/research-20261015-ai-work-direction-v01/literature_metric_contract.json",
+  "source_ledger_sha256": "f789479dedbf325a2ddad469fa73e3c4cb173283015728b2bf3f51993b15fed9",
+  "accepted_scopes_registry": "research/已接受范围文献笔记_v0.6.json",
+  "accepted_scopes_registry_sha256": "9d2dc2f340e08648a1fdab5938a9ca0910b245629926dae62f8a17e08e0441b7",
+  "new_source_acceptances": 0,
+  "independent_human_gold": false,
+  "source_catalog": {
+    "BybeeEtAl2024": {
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/jofi.13377",
+      "actual_source_path": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\user_supplied_20261012\\BybeeEtAl2024_VOR.pdf",
+      "source_sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "existing_accepted_note_ids": [
+        "SCOPED-VOR-A-ATTENTION",
+        "SCOPED-VOR-A-ONLINE"
+      ],
+      "checked_pdf_pages": [
+        7,
+        10,
+        13
+      ],
+      "checked_claim_and_scope": "Article topic mixture, monthly attention time series, and chronological online estimation. Our binary document share is an adaptation; final appendix IA.3 unavailable.",
+      "source_level": "A_scoped_only",
+      "source_claim_summaries_not_verbatim": [
+        {
+          "note_id": "SCOPED-VOR-A-ATTENTION",
+          "claim_id": "VOR-A-ATTENTION",
+          "summary": "Article theta is a topic mixture and monthly aggregation references separate appendix IA.3",
+          "accepted_scope": "Only the stated source claim and its labeled project interpretation;not missing supplement formulas, clustering implementation or Chinese validity",
+          "pdf_pages": [
+            7,
+            13
+          ]
+        },
+        {
+          "note_id": "SCOPED-VOR-A-ONLINE",
+          "claim_id": "VOR-A-ONLINE",
+          "summary": "Online LDA processes sequential batches using information through current time, unlike full-sample topic estimates",
+          "accepted_scope": "Original sequential topic measurement,chronological pretraining/vintage/probe/application and stated limits/resource scope only;not verified DeepSeekcutoff,Chinese ability,absenceofallleakage or actual predictive gain",
+          "pdf_pages": [
+            10,
+            28
+          ]
+        }
+      ]
+    },
+    "MohammadEtAl2016": {
+      "source_url": "https://aclanthology.org/S16-1003/",
+      "actual_source_path": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch12\\MohammadEtAl2016.pdf",
+      "source_sha256": "6edb610e8b1d157a8545a7c557eb1278ecf8b6fe20f2cb1a76c00f29edac1a40",
+      "existing_accepted_note_ids": [
+        "SCOPED-ST-TARGET",
+        "SCOPED-ST-NONE"
+      ],
+      "checked_pdf_pages": [
+        1,
+        2
+      ],
+      "checked_claim_and_scope": "Target-specific stance differs from sentiment; no evidence of favor or against does not establish neutrality. Five-class Chinese summary and formulas are project adaptations.",
+      "source_level": "A_scoped_only",
+      "source_claim_summaries_not_verbatim": [
+        {
+          "note_id": "SCOPED-ST-TARGET",
+          "claim_id": "ST-TARGET",
+          "summary": "Stance is toward a prechosen target, which may differ from the target of expressed opinion; target phrasing can reverse favor/against labels. The same stance can be conveyed by positive or negative text.",
+          "accepted_scope": "Original source-relative event factuality and target-specific stance definitions, sample/evaluation and reported human-agreement procedures only;not Chinese cause-edge endorsement accuracy, objective truth, latent beliefs or calibrated probabilities",
+          "pdf_pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "note_id": "SCOPED-ST-NONE",
+          "claim_id": "ST-NONE",
+          "summary": "Lack of favor/against evidence does not imply neutrality. The task merged explicit neutral and no-clue labels into neither because fewer than1% were explicitly neutral.",
+          "accepted_scope": "Original source-relative event factuality and target-specific stance definitions, sample/evaluation and reported human-agreement procedures only;not Chinese cause-edge endorsement accuracy, objective truth, latent beliefs or calibrated probabilities",
+          "pdf_pages": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "SauriPustejovsky2008": {
+      "source_url": "https://www.cs.brandeis.edu/~roser/pubs/sauriPustejovsky_lrec08_2.pdf",
+      "actual_source_path": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch12\\SauriPustejovsky2008.pdf",
+      "source_sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "existing_accepted_note_ids": [
+        "SCOPED-FB-SOURCE",
+        "SCOPED-FB-MODAL"
+      ],
+      "checked_pdf_pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked_claim_and_scope": "Source-relative commitments, distinct modality/polarity, and conditional clauses; quoted speaker endorsement need not be author endorsement. Actual 2008 workshop manuscript, not unsupplied 2009 journal article.",
+      "source_level": "A_scoped_only",
+      "source_claim_summaries_not_verbatim": [
+        {
+          "note_id": "SCOPED-FB-SOURCE",
+          "claim_id": "FB-SOURCE",
+          "summary": "An event can have multiple relevant nested discourse sources with different factuality assessments; a quoted source can assert while the author remains uncommitted.",
+          "accepted_scope": "Original source-relative event factuality and target-specific stance definitions, sample/evaluation and reported human-agreement procedures only;not Chinese cause-edge endorsement accuracy, objective truth, latent beliefs or calibrated probabilities",
+          "pdf_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "note_id": "SCOPED-FB-MODAL",
+          "claim_id": "FB-MODAL",
+          "summary": "Factuality separates epistemic commitment and positive/negative event polarity; local and nonlocal lexical and syntactic operators interact. Unknown/uncommitted values are represented.",
+          "accepted_scope": "Original source-relative event factuality and target-specific stance definitions, sample/evaluation and reported human-agreement procedures only;not Chinese cause-edge endorsement accuracy, objective truth, latent beliefs or calibrated probabilities",
+          "pdf_pages": [
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "metrics": [
+    {
+      "metric_id": "discussion_share",
+      "label": "叙事讨论占比",
+      "evidence_class": "literature_inspired_project_adaptation_candidate",
+      "direct_paper_formula_reproduction": false,
+      "formula": "T/N",
+      "unit": "one frozen document summary per source ID in declared sampling group and observation; claim-level details retained",
+      "denominator": "domain_N",
+      "source_references": [
+        "BybeeEtAl2024"
+      ],
+      "source_pages_and_notes": "see immutable source_catalog below",
+      "paper_original_formula_for_this_exact_metric": null,
+      "original_formula_status": "No one-to-one reproduction established in currently checked passages; do not infer absent from entire paper.",
+      "adaptation_explanation": "主题注意时间聚合启发；二值目标T、领域N和有界样本选择由项目定义。",
+      "interpretation_boundary": "source topic mixture/monthly aggregation != project binary document share",
+      "gate_M1_method": {
+        "status": "pending_per_metric_mapping_review",
+        "source_scope_verified": true,
+        "exact_definition_to_project_mapping_complete": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "gate_M2_data": "per_run_required_in_addition_to_literature_gate",
+      "gate_M3_Chinese_measurement": "not_independently_validated",
+      "gate_M4_ETF_research": "not_validated; association,forecast,causality separate",
+      "new_generic_computation_enabled": false,
+      "pending": [
+        "complete source original definition/operation card with precise anchors",
+        "justify target/domain and summary adaptation for this metric",
+        "review allowed claim and missing-value behavior",
+        "only then evaluate data gates for a specific run"
+      ],
+      "legacy_results": "preserve descriptive releases and actual metadata; not grandfathered into this new gate or relabeled paper-validated"
+    },
+    {
+      "metric_id": "support_share",
+      "label": "作者支持表达占比",
+      "evidence_class": "literature_inspired_project_adaptation_candidate",
+      "direct_paper_formula_reproduction": false,
+      "formula": "count(author_support among T)/T",
+      "unit": "one frozen document summary per source ID in declared sampling group and observation; claim-level details retained",
+      "denominator": "target_T",
+      "source_references": [
+        "MohammadEtAl2016",
+        "SauriPustejovsky2008"
+      ],
+      "source_pages_and_notes": "see immutable source_catalog below",
+      "paper_original_formula_for_this_exact_metric": null,
+      "original_formula_status": "No one-to-one reproduction established in currently checked passages; do not infer absent from entire paper.",
+      "adaptation_explanation": "目标立场/来源归属有依据，五类文档汇总与除以T为项目适配。",
+      "interpretation_boundary": "target stance != endorsement of all related subclaims or investment recommendation",
+      "gate_M1_method": {
+        "status": "pending_per_metric_mapping_review",
+        "source_scope_verified": true,
+        "exact_definition_to_project_mapping_complete": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "gate_M2_data": "per_run_required_in_addition_to_literature_gate",
+      "gate_M3_Chinese_measurement": "not_independently_validated",
+      "gate_M4_ETF_research": "not_validated; association,forecast,causality separate",
+      "new_generic_computation_enabled": false,
+      "pending": [
+        "complete source original definition/operation card with precise anchors",
+        "justify target/domain and summary adaptation for this metric",
+        "review allowed claim and missing-value behavior",
+        "only then evaluate data gates for a specific run"
+      ],
+      "legacy_results": "preserve descriptive releases and actual metadata; not grandfathered into this new gate or relabeled paper-validated"
+    },
+    {
+      "metric_id": "reject_share",
+      "label": "作者反驳表达占比",
+      "evidence_class": "literature_inspired_project_adaptation_candidate",
+      "direct_paper_formula_reproduction": false,
+      "formula": "count(author_reject among T)/T",
+      "unit": "one frozen document summary per source ID in declared sampling group and observation; claim-level details retained",
+      "denominator": "target_T",
+      "source_references": [
+        "MohammadEtAl2016",
+        "SauriPustejovsky2008"
+      ],
+      "source_pages_and_notes": "see immutable source_catalog below",
+      "paper_original_formula_for_this_exact_metric": null,
+      "original_formula_status": "No one-to-one reproduction established in currently checked passages; do not infer absent from entire paper.",
+      "adaptation_explanation": "需反驳同一具体命题；质疑、情绪和缺证据不能自动当反驳。",
+      "interpretation_boundary": "task-level rejection != rejection of economy-wide net employment loss, or vice versa",
+      "gate_M1_method": {
+        "status": "pending_per_metric_mapping_review",
+        "source_scope_verified": true,
+        "exact_definition_to_project_mapping_complete": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "gate_M2_data": "per_run_required_in_addition_to_literature_gate",
+      "gate_M3_Chinese_measurement": "not_independently_validated",
+      "gate_M4_ETF_research": "not_validated; association,forecast,causality separate",
+      "new_generic_computation_enabled": false,
+      "pending": [
+        "complete source original definition/operation card with precise anchors",
+        "justify target/domain and summary adaptation for this metric",
+        "review allowed claim and missing-value behavior",
+        "only then evaluate data gates for a specific run"
+      ],
+      "legacy_results": "preserve descriptive releases and actual metadata; not grandfathered into this new gate or relabeled paper-validated"
+    },
+    {
+      "metric_id": "mixed_share",
+      "label": "作者混合立场占比",
+      "evidence_class": "literature_inspired_project_adaptation_candidate",
+      "direct_paper_formula_reproduction": false,
+      "formula": "count(author_mixed among T)/T",
+      "unit": "one frozen document summary per source ID in declared sampling group and observation; claim-level details retained",
+      "denominator": "target_T",
+      "source_references": [
+        "MohammadEtAl2016",
+        "SauriPustejovsky2008"
+      ],
+      "source_pages_and_notes": "see immutable source_catalog below",
+      "paper_original_formula_for_this_exact_metric": null,
+      "original_formula_status": "No one-to-one reproduction established in currently checked passages; do not infer absent from entire paper.",
+      "adaptation_explanation": "mixed扩展和多命题文档汇总是项目定义；需保留子命题与判断规则。",
+      "interpretation_boundary": "quoted speakers disagree != author mixed; five-class expansion not directly validated",
+      "gate_M1_method": {
+        "status": "pending_per_metric_mapping_review",
+        "source_scope_verified": true,
+        "exact_definition_to_project_mapping_complete": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "gate_M2_data": "per_run_required_in_addition_to_literature_gate",
+      "gate_M3_Chinese_measurement": "not_independently_validated",
+      "gate_M4_ETF_research": "not_validated; association,forecast,causality separate",
+      "new_generic_computation_enabled": false,
+      "pending": [
+        "complete source original definition/operation card with precise anchors",
+        "justify target/domain and summary adaptation for this metric",
+        "review allowed claim and missing-value behavior",
+        "only then evaluate data gates for a specific run"
+      ],
+      "legacy_results": "preserve descriptive releases and actual metadata; not grandfathered into this new gate or relabeled paper-validated"
+    },
+    {
+      "metric_id": "reported_share",
+      "label": "作者仅转述占比",
+      "evidence_class": "literature_inspired_project_adaptation_candidate",
+      "direct_paper_formula_reproduction": false,
+      "formula": "count(author_reported among T)/T",
+      "unit": "one frozen document summary per source ID in declared sampling group and observation; claim-level details retained",
+      "denominator": "target_T",
+      "source_references": [
+        "SauriPustejovsky2008",
+        "MohammadEtAl2016"
+      ],
+      "source_pages_and_notes": "see immutable source_catalog below",
+      "paper_original_formula_for_this_exact_metric": null,
+      "original_formula_status": "No one-to-one reproduction established in currently checked passages; do not infer absent from entire paper.",
+      "adaptation_explanation": "作者与被引述者归属区分有依据；转述类别及其时间比例为项目操作化。",
+      "interpretation_boundary": "reported source commitment != author endorsement or true beliefs",
+      "gate_M1_method": {
+        "status": "pending_per_metric_mapping_review",
+        "source_scope_verified": true,
+        "exact_definition_to_project_mapping_complete": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "gate_M2_data": "per_run_required_in_addition_to_literature_gate",
+      "gate_M3_Chinese_measurement": "not_independently_validated",
+      "gate_M4_ETF_research": "not_validated; association,forecast,causality separate",
+      "new_generic_computation_enabled": false,
+      "pending": [
+        "complete source original definition/operation card with precise anchors",
+        "justify target/domain and summary adaptation for this metric",
+        "review allowed claim and missing-value behavior",
+        "only then evaluate data gates for a specific run"
+      ],
+      "legacy_results": "preserve descriptive releases and actual metadata; not grandfathered into this new gate or relabeled paper-validated"
+    },
+    {
+      "metric_id": "unclear_share",
+      "label": "作者立场不明确占比",
+      "evidence_class": "literature_inspired_project_adaptation_candidate",
+      "direct_paper_formula_reproduction": false,
+      "formula": "count(reviewed_author_unclear among T)/T",
+      "unit": "one frozen document summary per source ID in declared sampling group and observation; claim-level details retained",
+      "denominator": "target_T",
+      "source_references": [
+        "MohammadEtAl2016",
+        "SauriPustejovsky2008"
+      ],
+      "source_pages_and_notes": "see immutable source_catalog below",
+      "paper_original_formula_for_this_exact_metric": null,
+      "original_formula_status": "No one-to-one reproduction established in currently checked passages; do not infer absent from entire paper.",
+      "adaptation_explanation": "已读后语义不明确与未复核/失败分开；独立第五类及比例是项目操作化。",
+      "interpretation_boundary": "semantic unclear != operational missingness or investor neutrality",
+      "gate_M1_method": {
+        "status": "pending_per_metric_mapping_review",
+        "source_scope_verified": true,
+        "exact_definition_to_project_mapping_complete": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "gate_M2_data": "per_run_required_in_addition_to_literature_gate",
+      "gate_M3_Chinese_measurement": "not_independently_validated",
+      "gate_M4_ETF_research": "not_validated; association,forecast,causality separate",
+      "new_generic_computation_enabled": false,
+      "pending": [
+        "complete source original definition/operation card with precise anchors",
+        "justify target/domain and summary adaptation for this metric",
+        "review allowed claim and missing-value behavior",
+        "only then evaluate data gates for a specific run"
+      ],
+      "legacy_results": "preserve descriptive releases and actual metadata; not grandfathered into this new gate or relabeled paper-validated"
+    },
+    {
+      "metric_id": "conditional_share",
+      "label": "附条件讨论占比",
+      "evidence_class": "literature_inspired_project_adaptation_candidate",
+      "direct_paper_formula_reproduction": false,
+      "formula": "count(explicit_condition among T)/T",
+      "unit": "one frozen document summary per source ID in declared sampling group and observation; claim-level details retained",
+      "denominator": "target_T",
+      "source_references": [
+        "SauriPustejovsky2008"
+      ],
+      "source_pages_and_notes": "see immutable source_catalog below",
+      "paper_original_formula_for_this_exact_metric": null,
+      "original_formula_status": "No one-to-one reproduction established in currently checked passages; do not infer absent from entire paper.",
+      "adaptation_explanation": "条件/模态和归属区分启发，条件文档数/T是项目描述统计，需重核具体命题限制的原文映射。",
+      "interpretation_boundary": "conditional prevalence != weakness or lack of author support",
+      "gate_M1_method": {
+        "status": "pending_per_metric_mapping_review",
+        "source_scope_verified": true,
+        "exact_definition_to_project_mapping_complete": false,
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "gate_M2_data": "per_run_required_in_addition_to_literature_gate",
+      "gate_M3_Chinese_measurement": "not_independently_validated",
+      "gate_M4_ETF_research": "not_validated; association,forecast,causality separate",
+      "new_generic_computation_enabled": false,
+      "pending": [
+        "complete source original definition/operation card with precise anchors",
+        "justify target/domain and summary adaptation for this metric",
+        "review allowed claim and missing-value behavior",
+        "only then evaluate data gates for a specific run"
+      ],
+      "legacy_results": "preserve descriptive releases and actual metadata; not grandfathered into this new gate or relabeled paper-validated"
+    }
+  ],
+  "new_calculations_or_releases": 0,
+  "old_releases_modified": false,
+  "contract_sha256_excluding_this_field": "46b07045da90fb6560f6e32525def3f92b0c29a7d8ca44fcda0fa2e13d20d94b"
+}

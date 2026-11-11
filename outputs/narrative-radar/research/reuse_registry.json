@@ -1,0 +1,42 @@
+[
+  {
+    "component": "DeepPulse",
+    "commit": "7453bb8bd8dfac2b7e80d77f773e826d4f52454c",
+    "files": "server.py quote/kline/news/disclosure adapters; research_hypothesis.py; hypothesis_evidence.py",
+    "status": "read and API parameters referenced; lifecycle code not yet transplanted",
+    "license": "MIT",
+    "required_changes": "actual trading calendar; strict time; ETF benchmark; source versions"
+  },
+  {
+    "component": "AKShare",
+    "files": "akshare/news/news_stock.py",
+    "url": "https://github.com/akfamily/akshare/blob/main/akshare/news/news_stock.py",
+    "status": "public search request format inspected; package not installed or executed; main source snapshot hash in request log",
+    "adaptation": "read-only stdlib request; no copied cookies; returned URL used; article body independently extracted"
+  },
+  {
+    "component": "Defuddle",
+    "status": "one CLI extraction cross-check; generic output included navigation and not used as corpus body"
+  },
+  {
+    "component": "BettaFish",
+    "commit": "b67928ff1ce515dd7672408221fb1e9500d0972d",
+    "status": "interface design ideas only; no source copied or model installed",
+    "license": "repository GPL-2.0; default model weights CC-BY-NC-4.0 are separate",
+    "adaptation": "full body input, explicit not_run state, per-document outputs; not object polarity or narrative metrics"
+  },
+  {
+    "component": "FinChina-SA",
+    "commit": "33b71ac3e6df97825591f952796dc9298d1ee5eb",
+    "status": "entity-specific task design referenced; no weights or dataset downloaded",
+    "license": "Apache-2.0 repository; verify any future separately distributed data/weights",
+    "adaptation": "target-relative relation and separate object assessments; original evidence and ETF mappings are own code"
+  },
+  {
+    "component": "DeepSeek Harness",
+    "commit": "d743267388641bc76f17c45ce8b4c231aed1d32c",
+    "status": "official contracts statically inspected; own TypeScript adapter not installed, compiled or executed",
+    "license": "MIT",
+    "adaptation": "defineTool + ctx.tools.register + canonical object output; matching SDK/profile pending"
+  }
+]

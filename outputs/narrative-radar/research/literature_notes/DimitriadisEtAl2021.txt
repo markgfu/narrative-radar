@@ -1,0 +1,31 @@
+Stable reliability diagrams for probabilistic classifiers：专门方法待审笔记
+DimitriadisEtAl2021；ID 10.1073/pnas.2016191118
+PNAS118(8),e2016191118;publishedFebruary17,2021
+实际版本：FinaltypesetPNASmainarticle10pages inKITinstitutionalarchive;SI not acquired
+PDF：work/literature/goal_batch16/DimitriadisEtAl2021.pdf
+SHA256：c85abb01dab5679495a37ec01528c4299aeb7b133739528a0af117b77386b1de
+已读相关页：[1, 3, 4, 5, 6, 7, 8, 9]；A限这些段落，waiting-review，human_accepted=false；未复现全部证明。
+
+SOURCE CLAIM CORP-BINS，PDF [1, 3, 4]，Introduction;CORPapproach：Arbitrary bin choices can make reliability diagrams unstable. CORP uses isotonic regression via PAV to estimate conditional event probabilities with adaptive bins.
+OUR INFERENCE：Use calibration as a separate binary-event diagnostic and display forecast distributions and sample counts; fixed bins may remain a declared descriptive comparison.
+边界：CORP is neither a narrative index nor an automatic calibration certificate; monotone conditional event probabilities must not be assumed valid for every classifier.
+
+SOURCE CLAIM CORP-EST，PDF [3, 4, 7, 8]，PAV;AppendixB：PAV estimates nondecreasing conditional event probabilities. The theory assumes a simple random sample from a fixed population and a nondecreasing true conditional event probability; discrete and continuous asymptotics differ.
+OUR INFERENCE：Define the exact binary target and immutable probability/outcome pairs; group identical forecast values and separate actors, question types and cutoffs.
+边界：Guarantees do not automatically hold for regime changes or dependent overlapping ETF events. A fit on settled data is not a prediction available at the historical forecast time.
+
+SOURCE CLAIM CORP-BANDS，PDF [4, 5]，UncertaintyQuantification：Consistency bands are generated under a calibrated null around the diagonal, while confidence bands around the estimated conditional event probability have a different interpretation. The techniques assume independent or at least exchangeable cases.
+OUR INFERENCE：State the interval target and assumptions; keep bands disabled until the original algorithm and local dependence conditions are verified.
+边界：A null band is not a confidence band or a single-event truth probability. Repeated submissions and overlapping windows are not automatically independent cases.
+
+SOURCE CLAIM CORP-DECOMP，PDF [5, 6, 7, 9]，Eq2–4;AppendixCTheorem1：The mean proper score decomposes exactly as MCB - DSC + UNC using PAV fits and the sample marginal event frequency. Appropriate proper losses yield nonnegative MCB and DSC; Brier loss is strictly proper.
+OUR INFERENCE：Keep original Brier loss as the primary score and report optional same-sample CORP components with their input labels and sample definition.
+边界：The sample event-frequency reference belongs to the decomposition and is not a past-available forecasting baseline. A lower fitted PAV score is not out-of-sample improvement or profit.
+
+SOURCE CLAIM CORP-SCOPE，PDF [4, 5, 7, 8]，Implementationdefaults;Discussion;AppendixB：The paper gives software defaults, simulations and possible extensions while distinguishing calibration from discrimination and stating assumptions.
+OUR INFERENCE：Treat short event lists descriptively and report coverage; separate diagnostic fitting, recalibration training and prospective testing.
+边界：Published implementation defaults are not universal project thresholds. Mean-return forecasts and undefined model confidence require suitable target-specific evaluation.
+
+needs-verification：IndependentChinesecoding/forecastobservations absent；Selectedmethodpassages/formulaschecked,not all proofs reproduced；Independent/exchangeablecase assumption not verified forETFoverlappingevents；SIresampling/pseudocode/proofs unacquired;bands disabled；No prospective calibration oroutofsample recalibration measured
+
+第31批：CORP-BINS,CORP-EST,CORP-BANDS,CORP-DECOMP,CORP-SCOPE依自己判断自主范围复核，实际矩阵/度量/缺失与PAV/分解/假设重读并视觉核。指南非期刊；PNAS SI S3/S5未获，不声称全证明或依赖区间已验。17原例/合成核不是真实标注或校准；见标注可靠性与概率校准_v0.2候选.txt。

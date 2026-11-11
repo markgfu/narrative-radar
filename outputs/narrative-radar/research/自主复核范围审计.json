@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "checks": {
+    "four_exact_claim_ids": true,
+    "no_false_human_acceptance": true,
+    "full_note_states_preserved": true,
+    "all_candidate_methods_disabled": true,
+    "source_count_preserved": true,
+    "ledger_count_preserved": true
+  },
+  "scope": "User-delegated four-claim review, source hashes checked;not blanket synthesis approval or semantic/financial validation"
+}

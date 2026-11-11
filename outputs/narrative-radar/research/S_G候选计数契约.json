@@ -1,0 +1,160 @@
+{
+  "contract_id": "asg-counting-candidate-v0.1",
+  "client_date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "status": "waiting-review",
+  "human_accepted": false,
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "B2-S-DIR",
+    "B2-S-AGG",
+    "B15-S-SCREEN",
+    "B15-S-PRIMARY",
+    "B15-S-CONTEXT",
+    "VOR-A-SAMPLE",
+    "VOR-A-ATTENTION",
+    "VOR-G-REPRESENTATION",
+    "VOR-G-FREQUENCY",
+    "FB-SOURCE",
+    "FB-MODAL",
+    "ST-NONE",
+    "TD-FEATURE",
+    "TD-INFERENCE"
+  ],
+  "scope_keys": [
+    "ETF",
+    "variable",
+    "source_pool",
+    "window",
+    "as_of",
+    "horizon_bucket",
+    "perspective_view",
+    "taxonomy_version"
+  ],
+  "S": {
+    "aggregation_unit": [
+      "doc_version",
+      "variable",
+      "horizon_bucket",
+      "perspective_view",
+      "driver_leaf_id"
+    ],
+    "candidate_driver_taxonomy": {
+      "version": "semi-driver-coarse-v0.1-waiting-review",
+      "leaf_nodes": [
+        {
+          "id": "DEMAND",
+          "name": "终端/投资需求"
+        },
+        {
+          "id": "PRODUCTION",
+          "name": "生产/库存/供给"
+        },
+        {
+          "id": "POLICY_CONSTRAINT",
+          "name": "政策/替代约束"
+        },
+        {
+          "id": "FINANCIAL",
+          "name": "金融条件"
+        },
+        {
+          "id": "OTHER_RESOLVED",
+          "name": "原文有明确驱动但不适配前四类"
+        }
+      ],
+      "root_id": "ALL_SECTOR_DRIVERS",
+      "unresolved_not_a_leaf": true,
+      "not_same_as_narrative_N1_N4": true,
+      "semantic_validation": false
+    },
+    "contribution_states": {
+      "up": 1,
+      "down": -1,
+      "neutral_text_ambiguous": 0,
+      "neutral_offsetting": 0,
+      "negligible": 0,
+      "unchanged": 0,
+      "unrelated_or_leaf_absent": 0,
+      "undetermined": null,
+      "failed": null
+    },
+    "default_perspective": "document_reported_content_with_explicit_attribution",
+    "explicit_direction_modes": [
+      "affirmed",
+      "conditional",
+      "uncertain_but_direction_explicit"
+    ],
+    "negated_direction_not_automatically_reversed": true,
+    "source_author_conflict_requires_review": true,
+    "within_leaf_conflict": "use_textsupportedprimary;explicit offsetting/ambiguous=0;unresolved speaker/horizon conflict=unknown",
+    "root_formula": "sum(unique leaf contributions);never add root again to leaves",
+    "per_document_per_variable_per_scope_bound": [
+      -5,
+      5
+    ],
+    "bound_is_project_extension": true,
+    "output": "value only when complete with at least one relevant variable instance;otherwise NA/partial plus known sum and counts",
+    "unchanged_mapping_is_project_choice": true
+  },
+  "G": {
+    "edge_identity": [
+      "cause_event_node",
+      "effect_event_node",
+      "local_relation_sign",
+      "horizon_bucket",
+      "condition_signature",
+      "ontology_version"
+    ],
+    "reported_affirmed": "one per doc if at least one attributable speaker affirms edge;author rejection displayed separately",
+    "author_endorsed_affirmed": "separate view;explicit author endorsement required;unknownstance notzero",
+    "conditional": "separate view;not pooled into default affirmed",
+    "uncertain": "separate view;not pooled into default affirmed",
+    "negated": "separate view;not pooled into default affirmed",
+    "direction_sign_not_objective_causal_coefficient": true,
+    "reported_not_silent_author_endorsed": true
+  },
+  "A_G_missing": {
+    "eligible_pool": "predeclared ETF-relevant deduplicated fixed source pool independent of narrative/direction selection",
+    "eligible_count": "N_all",
+    "classified_count": "C_view",
+    "unknown_count": "U_view=N_all-C_view",
+    "known_positive": "P_view",
+    "complete_case": "P_view/C_view ifC_view>0,clearlypartial",
+    "full_pool_bounds": [
+      "P_view/N_all",
+      "(P_view+U_view)/N_all"
+    ],
+    "bound_type": "deterministic missing-label identification interval",
+    "bound_assumptions": [
+      "known labels correct",
+      "N_all and eligibility fixed and observed",
+      "unknown are only within this observed eligible pool"
+    ],
+    "not_confidence_interval": true,
+    "not_covering": [
+      "missed/unobserved source documents",
+      "wrong known labels",
+      "source representativeness",
+      "true mental belief/causaleffect"
+    ],
+    "zero_denominator": "NA"
+  },
+  "S_missing": {
+    "bound": "S_known-U_slots to S_known+U_slots only for fixed known number of leaf slots",
+    "unknown_leaf": "reserve all possibly affectedslots;never force OTHER",
+    "unknown_leaf_count_unbounded": "no numeric bound",
+    "not_statistical_interval": true
+  },
+  "completion_gates": [
+    "reviewed semantic/coding definitions",
+    "valid observed panel and unknown accounting",
+    "independent Chinese evaluation",
+    "formal original-method versions if asserting replication"
+  ],
+  "not_completion_conditions": [
+    "deploying interface",
+    "proving profitableETFstrategy"
+  ]
+}

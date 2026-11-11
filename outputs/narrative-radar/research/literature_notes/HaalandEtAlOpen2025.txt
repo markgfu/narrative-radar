@@ -1,0 +1,43 @@
+Understanding Economic Behavior Using Open-Ended Survey Data：待审方法笔记
+canonical citekey：HaalandEtAlOpen2025；DOI：10.1257/jel.20251780
+作者：Ingar Haaland；Christopher Roth；Stefanie Stantcheva；Johannes Wohlfart
+正式书目：Journal of Economic Literature63(4):1244-1280,December2025
+实际方法版本：37page final journal typeset PDF linked by author Social Economics Lab; DOI/page header checked; hosting folder2026/02 not publication year
+本地PDF：work/literature/goal_batch09/HaalandEtAlOpen2025.pdf
+SHA256：00afcc5ce8e31e3c748191cc40c0ba34f580326f42c9d05359ac78666abb1a7f
+已核对PDF页：[1, 2, 3, 6, 13, 14, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+source_level=A限所列段落；status=waiting-review；human_accepted=false。未全面复制证明、实证或正式版比较。
+
+SOURCE CLAIM OT-CONSTRUCT，PDF[2, 6, 13, 14]，Intro;Table1;3.1：Open-ended elicitation distinguishes reasoning, attention, recall and knowledge; ambiguity, heterogeneous effort and selective nonresponse create measurement error, and even an open question can change deliberation.
+OUR INFERENCE：Treat document reasoning as expressed content; preserve unknown/nonresponse and distinguish explanation, topic mention and recollection.
+边界：Survey measurements are not interchangeable with self-selected platform posts, latent beliefs, causal mechanisms or representative investor attention.
+
+SOURCE CLAIM OT-CODEBOOK，PDF[20, 21, 23, 24]，4.1.1;4.2.1：Inductive codes support discovery and deductive theory-based codes support testing; mixed schemes are possible. Clear definitions and positive/negative examples are needed; researchers should read responses and verify model-suggested themes.
+OUR INFERENCE：Use theory-based causal/return-role fields plus an exploratory Chinese driver vocabulary; freeze confirmatory labels before evaluation, record later discoveries separately.
+边界：A plausible AI-generated taxonomy does not demonstrate observed narratives or theory validity; fear of losses is not automatically a latent risk-aversion parameter.
+
+SOURCE CLAIM OT-HUMAN，PDF[21, 22, 24]，4.1.2;4.2.2：Training, independent double coding, blinded treatment/hypothesis and adjudication can reduce measurement error; human reference coding must remain independent of the LLM being evaluated.
+OUR INFERENCE：Build an independently reviewed annotation subset and retain original decisions before adjudication; blind future returns and model suggestions in first coding.
+边界：Two Codex outputs are not two human coders; one reviewer plus model is not human inter-coder reliability; no gold exists merely from synthetic examples.
+
+SOURCE CLAIM OT-ICR，PDF[22]，4.1.3：Chance-adjusted inter-coder reliability measures are distinguished from percent agreement. Appropriate thresholds depend on task; repeated convergence can suppress ambiguity and reduce validity.
+OUR INFERENCE：Report agreement with category counts/disagreements, retain hard cases and measure model stability separately.
+边界：Do not import80/90% or10-25% sample norms as a universal acceptance/power rule or optimize agreement by erasing economically meaningful distinctions.
+
+SOURCE CLAIM OT-LLM，PDF[24, 25]，4.2.2;4.2.3：The review recommends human alignment checks, aggregate and per-category F1, separate prompt-validation and final-test sets, and brief classification justifications. Complex codes can be handled separately at higher cost.
+OUR INFERENCE：Reserve independent Chinese test material; optimize prompts only on development data; produce original evidence spans and short label justification, not hidden reasoning transcripts.
+边界：Human alignment and repeated model agreement are different; human benchmark can also be wrong; no transfer of another paper/model accuracy.
+
+SOURCE CLAIM OT-REPRO，PDF[27, 28, 29]，4.6：Codebooks, decision logs and full coding prompts support reproducibility. Hypothesis tests can preregister categories; discovery may instead preregister procedures. Sharing raw personal text can risk reidentification.
+OUR INFERENCE：Version codebook, input hash, model identifier/parameters, output and codebook changes; separate discovery from frozen measurement; share metadata/evidence under applicable source access.
+边界：A fixed API model name alone does not prove immutable behavior; no automatic raw-corpus redistribution or mandatory external study registration for an exploratory prototype.
+
+SOURCE CLAIM OT-METHOD，PDF[26, 27]，4.3;4.4：Human/LLM/traditional text methods serve different richness, scale and cost needs; contextual reasoning differs from word-frequency patterns and complex APIs can be costly.
+OUR INFERENCE：Keep lexical/topic baselines for simple comparisons while using contextual annotation for causal links and return-role distinctions; record per-document cost/time and task quality separately.
+边界：Word/topic frequency does not alone recover subjective causal models; the review is not evidence that this agent is faster or better.
+
+needs-verification：Chinese ETF/news/social transfer and independent gold absent；Supplemental code/instructions not acquired or run；Review reports methods, not new project accuracy or population beliefs
+
+第23批：OT-CODEBOOK,OT-HUMAN,OT-ICR,OT-LLM,OT-REPRO,OT-METHOD按用户自己判断自主范围复核。接受原方法用途；不等于整篇/中文标签/预测效果获验。当前项目应用见文本编码与验证_v0.2候选.txt；独立标注、模型稳定性、格式与语义分开。
+
+{"batch": 38, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["OT-CONSTRUCT"], "description": "实际读原页和附录C.1/C.3；Eq47仅筛词，Eq48不重复tfidf加权，Eq33>=中位数而参考/LDA标签用>。原fullsample变换与Chinese训练冻结迁移分开；JEL解释/注意/回忆/知识及选择性不回答构念重核。详见参考词表金融乐观度与构念边界_v0.2候选.txt。"}

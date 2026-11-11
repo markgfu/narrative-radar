@@ -1,0 +1,169 @@
+{
+  "batch": 40,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 38,
+  "checks_total": 38,
+  "checks": [
+    {
+      "name": "41_175_50_29_inventory",
+      "pass": true
+    },
+    {
+      "name": "163_scoped_sourceuses",
+      "pass": true
+    },
+    {
+      "name": "CW-NEST_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "CW-NEST_acceptedA_not_human",
+      "pass": true
+    },
+    {
+      "name": "CW-NEST_actualpages",
+      "pass": true
+    },
+    {
+      "name": "CW-ADJUST_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "CW-ADJUST_acceptedA_not_human",
+      "pass": true
+    },
+    {
+      "name": "CW-ADJUST_actualpages",
+      "pass": true
+    },
+    {
+      "name": "CW-DEPEND_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "CW-DEPEND_acceptedA_not_human",
+      "pass": true
+    },
+    {
+      "name": "CW-DEPEND_actualpages",
+      "pass": true
+    },
+    {
+      "name": "CW-LIMIT_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "CW-LIMIT_acceptedA_not_human",
+      "pass": true
+    },
+    {
+      "name": "CW-LIMIT_actualpages",
+      "pass": true
+    },
+    {
+      "name": "TM-PREDICT_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "TM-PREDICT_acceptedA_not_human",
+      "pass": true
+    },
+    {
+      "name": "TM-PREDICT_actualpages",
+      "pass": true
+    },
+    {
+      "name": "VOR-A-OOS_sourcebytes",
+      "pass": true
+    },
+    {
+      "name": "VOR-A-OOS_acceptedA_not_human",
+      "pass": true
+    },
+    {
+      "name": "VOR-A-OOS_actualpages",
+      "pass": true
+    },
+    {
+      "name": "visual_CW_p6.png",
+      "pass": true
+    },
+    {
+      "name": "visual_CW_p9.png",
+      "pass": true
+    },
+    {
+      "name": "visual_CW_p14.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Bybee_p37.png",
+      "pass": true
+    },
+    {
+      "name": "163scope_bundle_unique",
+      "pass": true
+    },
+    {
+      "name": "earlier_bundles_preserved",
+      "pass": true
+    },
+    {
+      "name": "current_v04_pointer",
+      "pass": true
+    },
+    {
+      "name": "one_primary_memory_gap",
+      "pass": true
+    },
+    {
+      "name": "fullnotes_not_blanketaccepted",
+      "pass": true
+    },
+    {
+      "name": "regularized_primary_kept",
+      "pass": true
+    },
+    {
+      "name": "CW_not_pseudorealized_accuracy",
+      "pass": true
+    },
+    {
+      "name": "CW_conditional_no_universalnormal",
+      "pass": true
+    },
+    {
+      "name": "outcomes_and_reverse_time_distinct",
+      "pass": true
+    },
+    {
+      "name": "Bybee_Maxloss_not_MDD_andunverifiedtransform",
+      "pass": true
+    },
+    {
+      "name": "no_actualmodel_loss_statistics",
+      "pass": true
+    },
+    {
+      "name": "goal_unproven",
+      "pass": true
+    },
+    {
+      "name": "source_identity_two_equivalent_forms",
+      "pass": true
+    },
+    {
+      "name": "adjusted_positive_even_raw_accuracy_worse",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/嵌套预测与金融语气收益关联_v0.2候选.txt": "762683e7b62a366a031fa9a3e1eb434b77b235c33dc5ab17a0744ca533415706",
+    "outputs/narrative-radar/research/限定CW比较与收益语气时序契约_v0.2候选.json": "44fc46b9c6745bab43b9ca79bfe585a82ebc08af5b17f22aca97949e0569eb12",
+    "outputs/narrative-radar/research/限定预测比较与语气收益依据自主复核记录.json": "1219885380d348ab7a7820e09d5661183edd2fae4ec9f0bbf9276a467bea2000",
+    "outputs/narrative-radar/research/已接受范围文献笔记_v0.4.json": "b6b414d81e28e75c296203aa414d8583173cd233f9d020329eff8b15a026f8ac"
+  },
+  "scope": "6sourceidentity/anchor/scopeduses,163bundle links andCW exactsyntheticidentity;not CWsize/power,actualmarketprediction,causalmediatone or fulltheorygoalcompletion",
+  "actual_model_loss_or_statistics": 0
+}

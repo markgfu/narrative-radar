@@ -1,0 +1,170 @@
+{
+  "batch": 32,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 38,
+  "checks_total": 38,
+  "checks": [
+    {
+      "name": "ledger_unique172",
+      "pass": true
+    },
+    {
+      "name": "sources40_versions48_methods29",
+      "pass": true
+    },
+    {
+      "name": "accepted113_onlyscoped",
+      "pass": true
+    },
+    {
+      "name": "FS-DYN_scope_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "FS-DYN_originalhash",
+      "pass": true
+    },
+    {
+      "name": "ME-EFFECTS_scope_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "ME-EFFECTS_originalhash",
+      "pass": true
+    },
+    {
+      "name": "ME-REDUCED_scope_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "ME-REDUCED_originalhash",
+      "pass": true
+    },
+    {
+      "name": "ME-DYNAMIC_scope_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "ME-DYNAMIC_originalhash",
+      "pass": true
+    },
+    {
+      "name": "ME-DATA_scope_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "ME-DATA_originalhash",
+      "pass": true
+    },
+    {
+      "name": "ME-REF_scope_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "ME-REF_originalhash",
+      "pass": true
+    },
+    {
+      "name": "ME-SAMPLE_scope_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "ME-SAMPLE_originalhash",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage3",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage4",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage5",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage6",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage7",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage8",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage11",
+      "pass": true
+    },
+    {
+      "name": "scanned_visualpage12",
+      "pass": true
+    },
+    {
+      "name": "fullnotes_not_blanketaccepted",
+      "pass": true
+    },
+    {
+      "name": "all_candidates_disabled",
+      "pass": true
+    },
+    {
+      "name": "no_real_panel_exposure_belief",
+      "pass": true
+    },
+    {
+      "name": "notfullcompletion",
+      "pass": true
+    },
+    {
+      "name": "missing_not_zero",
+      "pass": true
+    },
+    {
+      "name": "expression_vs_exposure",
+      "pass": true
+    },
+    {
+      "name": "pastonly_not_copyfuturegrowth",
+      "pass": true
+    },
+    {
+      "name": "unreviewed_experiments_retained",
+      "pass": true
+    },
+    {
+      "name": "sourceEq5_synthetic_equivalence",
+      "pass": true
+    },
+    {
+      "name": "equivalence_not_empirical_IDproof",
+      "pass": true
+    },
+    {
+      "name": "D09linked_current_contract",
+      "pass": true
+    },
+    {
+      "name": "analysis_coverage.csv_18rows",
+      "pass": true
+    },
+    {
+      "name": "分析模块_文献与字段对应表_待审.csv_18rows",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/叙事持续与同伴影响识别_v0.2候选.txt": "26664218aa5094d45323a4e41589018da74d987227cb0ba23a99d8fa74e66377",
+    "outputs/narrative-radar/research/叙事持续与群体关联契约_v0.2候选.json": "c43e7910476cb8fcd0dd621faa9767c1c9c529a92dcf627fa1f029166f945072",
+    "outputs/narrative-radar/research/传播持续依据自主复核记录.json": "2e226454801619bbda553b790da0dfb319ed8904318aa09f741db5fda0ddae96",
+    "work/literature/goal_batch32/structural_equivalence_example.json": "f371b5e74315d28212590b795bb37264fcbc7fc2af9f782adec414faa1e0d168"
+  },
+  "scope": "New scoped review source identity/state links, disabled candidate contracts and one Eq5 synthetic illustration;not semantic validation, social influence identification, all-library audit or theory-goal completion",
+  "real_panel_rows": 0,
+  "real_exposure_or_belief_observations": 0
+}

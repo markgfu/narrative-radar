@@ -1,0 +1,73 @@
+.etf-workspace{min-width:0}.etf-related .section-title,.etf-link-editor .section-title{gap:12px;align-items:start;flex-wrap:wrap}.etf-narrative-picker{display:block;max-width:580px;margin:18px 0;font-size:12px;color:#526749}.etf-narrative-picker select{display:block;width:100%;margin-top:8px;min-height:42px;font-size:13px}.etf-related-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.etf-related-list>.empty{grid-column:1/-1}.etf-related-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:17px;border:1px solid #dce4d4;border-radius:8px;min-width:0;background:#fbfcf8}.etf-related-card.selected{border-color:#7a9868;background:#f0f5e9}.etf-related-card h3{font-size:14px;line-height:1.65;color:#445d3c}.etf-related-card p{font-size:12px;line-height:1.8;margin:8px 0;color:#617555;overflow-wrap:anywhere}.etf-related-card small{font-size:10px;line-height:1.8;color:#6d7f63}.etf-related-card .actions{margin:0;gap:8px;flex-wrap:wrap}.etf-related-card button,.etf-link-editor .section-title>button{font-size:11px}.etf-link-editor textarea{min-height:95px;font-size:13px;line-height:1.85}.etf-link-editor>p{line-height:1.8}.etf-research-clock{line-height:1.9;margin:17px 0;color:#65785a}.etf-workspace-fold>summary{cursor:pointer;color:#526d45;font-size:14px;font-weight:600;line-height:1.8}.etf-workspace-fold[open]>summary{margin-bottom:18px}.etf-fold-body{min-width:0}.etf-fold-body>.surface{margin:0 0 18px;padding:18px;background:#f7f9f2}.etf-workspace-fold form{max-width:550px}.etf-workspace-fold form label{font-size:12px;line-height:1.8}.etf-workspace-fold .timeline:empty{display:none}.etf-related .empty{padding:20px}.etf-workspace .notice>button{margin:8px;font-size:11px}.etf-workspace :is(h2,h3,p,b,small){overflow-wrap:anywhere}
+@container(max-width:700px){.etf-related-list{grid-template-columns:1fr}.etf-related .section-title,.etf-link-editor .section-title{display:flex;flex-direction:column;align-items:start}.etf-link-editor .section-title>button{align-self:start}.etf-narrative-picker{max-width:100%}}
+@media(max-width:760px){.etf-related-list{grid-template-columns:1fr}.etf-related-card{padding:14px}.etf-related-card .actions{display:flex;flex-direction:column;align-items:stretch}.etf-related-card button{text-align:left}.etf-workspace-fold .actions{flex-wrap:wrap}.etf-workspace-fold .seed-monitor-hint{flex-wrap:wrap}}
+.etf-materials-card{border-color:#c9d9bb;background:linear-gradient(115deg,#f1f6e9,#fbfcf8);min-width:0}.etf-materials-card .section-title{align-items:start;gap:14px;flex-wrap:wrap}.etf-materials-card h2{font-size:19px;line-height:1.6}.etf-materials-card>p{line-height:1.9;margin:10px 0;font-size:13px}.etf-materials-card>p.small{font-size:11px}.etf-materials-progress{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;margin:16px 0;padding:13px 16px;background:#eaf1e2;border-radius:6px;font-size:12px;line-height:1.8;color:#536e46}.etf-materials-progress b{font-weight:600}.etf-materials-progress span{font-size:11px}.etf-materials-card .actions{gap:9px;flex-wrap:wrap;margin:17px 0}.etf-materials-card button{font-size:12px}.etf-materials-card :is(h2,p,span){overflow-wrap:anywhere}
+@container(max-width:650px){.etf-materials-card .actions{display:grid;grid-template-columns:1fr}.etf-materials-card .actions button{width:100%;white-space:normal}.etf-materials-progress{display:grid;gap:5px}.etf-materials-card h2{font-size:17px}}
+.etf-link-editor>summary{line-height:1.7}.etf-link-editor>summary>b{font-size:14px}.etf-link-editor>summary>small{display:block;margin:5px 0 0;font-size:12px;font-weight:400;color:#65785a}.etf-link-fold-state{margin-left:12px;font-size:11px;font-weight:400;color:#74806b}.etf-link-objects{display:grid;gap:3px;font-size:13px;line-height:1.8}.etf-link-objects>span{color:#65785a}.etf-link-detail{margin-top:12px;font-size:11px}
+
+/* v47: one primary market/analysis surface, research and maintenance on demand. */
+.research-view .etf-watch-strip{gap:14px;padding:12px 24px;background:#f0f5ef;border-color:#dce5dd}
+.research-view .watch-strip-heading{width:105px;font-size:13px;color:#3e6253}
+.research-view .watch-strip-heading small{font-size:11px;line-height:1.6;color:#65766b}
+.research-view .watch-strip-item{min-width:224px;gap:5px 12px;padding:10px 13px;border-color:#dae4db;background:#fff;border-radius:8px}
+.research-view .watch-strip-item>span{font-size:13px;line-height:1.5;color:#3f6152}
+.research-view .watch-strip-item span small{font-size:11px;color:#687a6c}
+.research-view .watch-strip-item>b,.research-view .watch-strip-item>strong{font-size:15px;font-variant-numeric:tabular-nums}
+.research-view .watch-strip-item.quote-muted>b,.research-view .watch-strip-item.quote-muted>strong{color:#6c7d70}
+.research-view .watch-strip-item>small{font-size:10px;line-height:1.5;color:#65766b}
+.research-view .watch-strip-actions button{font-size:12px;line-height:1.5;padding:6px 10px;color:#42664f}
+.research-view .etf-main-workspace{min-width:0}
+.research-view .etf-main-workspace>.page-head{margin-bottom:22px;align-items:flex-start;gap:20px}
+.research-view .etf-main-workspace>.page-head .eyebrow{display:none}
+.research-view .etf-main-workspace>.page-head h1{font-size:26px;line-height:1.4;margin:0 0 8px;letter-spacing:0}
+.research-view .etf-main-workspace>.page-head p{font-size:14px;line-height:1.8;color:#607366;margin:0;max-width:50em}
+.research-view .etf-main-workspace .monitor-controls{padding-top:4px;gap:10px}
+.research-view .etf-main-workspace .monitor-controls label,.research-view .etf-main-workspace .monitor-controls>button{font-size:12px;color:#526d5c}
+.research-view .etf-main-workspace>.etf-page-toolbar{margin-bottom:18px;gap:12px}
+.research-view .etf-main-workspace>.etf-page-toolbar label{font-size:12px;color:#506b5b;flex:1;max-width:420px}
+.research-view .etf-main-workspace>.etf-page-toolbar select{font-size:14px;min-height:42px;width:100%;max-width:100%}
+.research-view .etf-main-workspace>.etf-page-toolbar button{font-size:13px;min-height:42px}
+.research-view .etf-main-workspace>.surface{margin:0 0 20px;border-color:#dfe6df;box-shadow:none;padding:22px 24px}
+.research-view .etf-main-workspace .etf-quote-detail .eyebrow{display:none}
+.research-view .etf-main-workspace .etf-quote-detail h2{font-size:20px;line-height:1.65}
+.research-view .etf-main-workspace .etf-quote-detail h2 small{font-size:12px;color:#697b6e;font-weight:400}
+.research-view .etf-main-workspace .etf-quote-detail .chip{font-size:11px;line-height:1.6}
+.research-view .etf-main-workspace .quote-big{gap:20px;padding:16px 0 20px}
+.research-view .etf-main-workspace .quote-big strong{font-size:42px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.research-view .etf-main-workspace .quote-big b{font-size:25px;font-weight:500;font-variant-numeric:tabular-nums}
+.research-view .etf-main-workspace .quote-big.quote-muted :is(strong,b){color:#6c7d70}
+.research-view .etf-main-workspace .quote-big span{font-size:12px;color:#63796b}
+.research-view .etf-main-workspace .quote-facts{gap:16px;padding:15px 0 10px}
+.research-view .etf-main-workspace .quote-facts>span{font-size:12px;color:#647a6b;line-height:1.7}
+.research-view .etf-main-workspace .quote-facts b{font-size:13px;color:#3d5e4d;line-height:1.8;margin-top:4px;font-variant-numeric:tabular-nums}
+.research-view .etf-main-workspace .etf-quote-detail>p{font-size:12px;line-height:1.85;color:#687a6b;margin:10px 0 0}
+.research-view .etf-alerts-surface{max-height:460px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scroll-padding-block:68px 18px}
+.research-view .etf-alerts-surface>.section-title{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 -24px 0 #fff;margin-bottom:10px;padding:2px 0 12px;border-bottom:1px solid #e2e8df;align-items:baseline;gap:10px;flex-wrap:wrap}
+.research-view .etf-alerts-surface h2{font-size:18px;line-height:1.7}
+.research-view .etf-unread-count{font-size:12px;font-weight:500;color:#996d32;margin-left:7px}
+.research-view .etf-alerts-empty{font-size:14px;color:#63776a;line-height:1.8;margin:8px 0 12px}
+.research-view .etf-alerts-surface .etf-alert{padding:15px 0;gap:12px}
+.research-view .etf-alerts-surface .etf-alert h3{font-size:14px;line-height:1.8}
+.research-view .etf-alerts-surface .etf-alert p{font-size:13px;line-height:1.85;color:#607468}
+.research-view .etf-alerts-surface .etf-alert button{font-size:12px;min-height:36px;padding:7px 11px}
+.research-view .etf-alert-history-fold{border-top:1px solid #e2e8df;padding-top:12px;margin-top:12px}
+.research-view .etf-alert-history-fold>summary{cursor:pointer;font-size:13px;line-height:1.8;color:#4b6955}
+.research-view .etf-alert-history-fold p{font-size:13px;line-height:1.9;color:#607468}
+.research-view .etf-secondary-workspace{display:grid;gap:12px;min-width:0;margin-top:24px}
+.research-view .etf-secondary-workspace>.etf-workspace-fold{margin:0;padding:17px 22px;box-shadow:none;border-color:#dfe6df;border-radius:9px;background:#fafcf9}
+.research-view .etf-secondary-workspace>.etf-workspace-fold>summary{font-size:14px;line-height:1.8;color:#325845;font-weight:600}
+.research-view .etf-secondary-workspace>.etf-workspace-fold>summary>small{display:block;margin:4px 0 0;font-size:12px;font-weight:400;color:#617668;line-height:1.7}
+.research-view .etf-secondary-workspace>.etf-workspace-fold[open]>summary{padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #e0e7df}
+.research-view .etf-secondary-workspace .etf-fold-body>.surface{background:transparent;border:0;border-radius:0;padding:0;margin-bottom:22px;box-shadow:none}
+.research-view .etf-secondary-workspace .etf-related-list{display:block}
+.research-view .etf-secondary-workspace .etf-related-card{border:0;border-bottom:1px solid #e0e7df;border-radius:0;padding:16px 0;background:transparent;gap:10px}
+.research-view .etf-secondary-workspace .etf-related-card.selected{border-color:#a2bdab;background:transparent}
+.research-view .etf-secondary-workspace .etf-related-card h3{font-size:15px;line-height:1.8;color:#345744}
+.research-view .etf-secondary-workspace .etf-related-card p{font-size:14px;line-height:1.9;color:#506e59}
+.research-view .etf-secondary-workspace .etf-related-card small{font-size:12px;line-height:1.8;color:#667b6b}
+.research-view .etf-secondary-workspace .etf-related-card button,.research-view .etf-secondary-workspace .actions button{font-size:12px}
+.research-view .etf-secondary-workspace .etf-narrative-picker{font-size:13px;color:#506b5b}
+.research-view .etf-secondary-workspace .etf-narrative-picker select{font-size:14px}
+.research-view .etf-main-workspace :is(button,select,textarea):focus-visible,.research-view .etf-secondary-workspace summary:focus-visible,.research-view .etf-alert-history-fold>summary:focus-visible{outline:2px solid #248476;outline-offset:3px}
+@container(max-width:700px){.research-view .etf-main-workspace>.page-head{display:block}.research-view .etf-main-workspace .monitor-controls{margin-top:14px}.research-view .etf-main-workspace>.surface{padding:19px}.research-view .etf-main-workspace .quote-facts{grid-template-columns:1fr 1fr}.research-view .etf-main-workspace .quote-big{gap:12px}.research-view .etf-main-workspace .quote-big span{flex-basis:100%}}
+@media(max-width:760px){.research-view .etf-watch-strip{padding:10px 16px;gap:10px}.research-view .watch-strip-heading{width:auto}.research-view .watch-strip-items{order:3;flex-basis:100%}.research-view .watch-strip-item{min-width:222px}.research-view .etf-secondary-workspace>.etf-workspace-fold{padding:16px}.research-view .etf-alerts-surface .etf-alert{flex-wrap:wrap}.research-view .etf-alerts-surface .etf-alert button{margin-left:19px}.research-view .etf-main-workspace>.surface{padding:18px}.research-view .etf-main-workspace>.page-head h1{font-size:24px}}

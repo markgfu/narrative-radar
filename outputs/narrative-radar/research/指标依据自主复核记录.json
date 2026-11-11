@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-12",
+  "batch": 20,
+  "user_instruction": "自己判断",
+  "reviewer": "Codex",
+  "human_review_claimed": false,
+  "reviewed_source_claim_ids": [
+    "VOR-A-SAMPLE",
+    "VOR-A-ATTENTION",
+    "VOR-G-REPRESENTATION",
+    "VOR-G-FREQUENCY",
+    "B2-S-DIR",
+    "B2-S-AGG",
+    "B15-S-SCREEN",
+    "B15-S-PRIMARY",
+    "B15-S-CONTEXT"
+  ],
+  "original_source_reading": {
+    "BybeeEtAl2024": "formal body relevant pages reread in immediately preceding scoped review",
+    "AndreEtAl2026": "formal body relevant pages reread in immediately preceding scoped review",
+    "KwonEtAl2025": "PDF8-12/35-39 reread this batch;Eq1-3 visually checked onPDF11/12"
+  },
+  "source_checks": [
+    {
+      "claim_id": "VOR-A-SAMPLE",
+      "source_version_id": "BybeeEtAl2024_VOR2024",
+      "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "VOR-A-ATTENTION",
+      "source_version_id": "BybeeEtAl2024_VOR2024",
+      "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "pdf_pages": [
+        7,
+        13
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "VOR-G-REPRESENTATION",
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "pdf_pages": [
+        5
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "VOR-G-FREQUENCY",
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "sha256": "5420de570490f79bd5d2026fe85d3d71999880be44996d3c087ae7a787d78136",
+      "pdf_pages": [
+        13,
+        16
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "B2-S-DIR",
+      "source_version_id": "KwonEtAl2025_BIS1294_202510",
+      "sha256": "f2839b47a73cd9d237ba2994cdee51d781aba41f2b3cf76ab768d8888562b229",
+      "pdf_pages": [
+        8,
+        9,
+        35,
+        36,
+        37,
+        38
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "B2-S-AGG",
+      "source_version_id": "KwonEtAl2025_BIS1294_202510",
+      "sha256": "f2839b47a73cd9d237ba2994cdee51d781aba41f2b3cf76ab768d8888562b229",
+      "pdf_pages": [
+        9,
+        10,
+        11,
+        12,
+        37,
+        38,
+        39
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "B15-S-SCREEN",
+      "source_version_id": "KwonEtAl2025_BIS1294_202510",
+      "sha256": "f2839b47a73cd9d237ba2994cdee51d781aba41f2b3cf76ab768d8888562b229",
+      "pdf_pages": [
+        8,
+        9,
+        35,
+        36
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "B15-S-PRIMARY",
+      "source_version_id": "KwonEtAl2025_BIS1294_202510",
+      "sha256": "f2839b47a73cd9d237ba2994cdee51d781aba41f2b3cf76ab768d8888562b229",
+      "pdf_pages": [
+        9,
+        11,
+        36,
+        37,
+        38
+      ],
+      "decision": "accepted_for_stated_scope"
+    },
+    {
+      "claim_id": "B15-S-CONTEXT",
+      "source_version_id": "KwonEtAl2025_BIS1294_202510",
+      "sha256": "f2839b47a73cd9d237ba2994cdee51d781aba41f2b3cf76ab768d8888562b229",
+      "pdf_pages": [
+        11,
+        37,
+        38
+      ],
+      "decision": "accepted_for_stated_scope"
+    }
+  ],
+  "accepted_project_status": "Definitions specified as candidate adaptation;semantic/data/financial validation pending",
+  "full_note_acceptance_claimed": false,
+  "production_metrics_enabled": false,
+  "missing_supplements": [
+    "finalIA.3",
+    "finalE"
+  ]
+}

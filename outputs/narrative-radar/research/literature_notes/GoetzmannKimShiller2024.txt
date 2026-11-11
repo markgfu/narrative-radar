@@ -1,0 +1,50 @@
+Crash Narratives：方法提取笔记
+canonical citekey：GoetzmannKimShiller2024
+作者：William N. Goetzmann；Dasol Kim；Robert J. Shiller
+版本：NBER Working Paper 30195，初版July 2022，修订November 2024。以本版本方法与页码为准。
+canonical ID：10.3386/w30195
+官方全文：https://www.nber.org/papers/w30195.pdf
+本地PDF：work/literature/goal_batch01/GoetzmannKimShiller2024.pdf，共64页。
+SHA256：c80ab4b12c279d7143e99c577319f0f4e74e53c7d49abfe98c5310848d10ea93
+日期：2026-10-12；source_level=A（已核对相关方法段落）；status=waiting-review；human_accepted=false。
+阅读范围：PDF15—16、20—21、24、27—28、31—32、57—58页。并非全文所有结果和附录均复核。
+
+SOURCE CLAIM：测量历史事件的叙事回响
+第2节，印刷13—14页/PDF15—16页：Doc2Vec文档向量用于比较当日新闻与1987崩盘后的参考报道，再减去相对崩盘前报道的相似程度，并按天取平均。
+公式是对原文步骤的CODEX INTERPRETATION记法，不是原文编号公式：
+c_event(d)=mean_{r∈post_event_reference}cos(v_d,v_r)
+c_control(d)=mean_{r∈pre_event_reference}cos(v_d,v_r)
+h(d)=log(1+c_event(d))-log(1+c_control(d))
+H_t=mean_{d∈day_t}h(d)
+原文参考窗口为1987年10月20—23日与10月5—9日；不得直接换成未来已知的A股事件结果再回填历史。
+OUR INFERENCE：可以研究某类历史解释在今日报道中是否重新出现；必须冻结独立事件/对照文本、向量模型、窗口与原文来源。相似度不是事件将重演的概率，不替代G的原文因果边。
+OUR INFERENCE：中文参考与对照须匹配题材、时间、文体、文本长度及来源；只有一个事件模板可能把一般负面语言误认为该叙事。若没有合格对照就不输出数值。
+OUR INFERENCE：log(1+c)要求c>-1，异常/无向量值要返回NA并报原因；不能悄悄截断或改函数后仍称原方法。
+
+SOURCE CLAIM：前视控制不是一句“旧事件模板”就完成
+第2节/PDF16页的基准模型使用1987—2020全样本训练；第4.2节，印刷25—26页/PDF27—28页另按时点训练仅截至上月的模型，并与全样本指标比较。附图A1、A2/PDF57—58页对应该比较。
+OUR INFERENCE：本项目须分别标记retrospective_full_sample与as_of_frozen模型。原型今天调用已有LLM提取旧新闻，即使工具没查未来，也不能声称已消除模型预训练的历史知识。
+OUR INFERENCE：实时优先前瞻留存正文/模型版本。严格回放训练数据截止与参考集截止均需校验；发布日期正确仅解决资料层的一部分前视问题。
+
+SOURCE CLAIM：风险结果与收益方向结果分开
+第3节/PDF20—21页用搜索注意力、滞后控制及交互作检验；第3节印刷22页/PDF24页指出该日频设定下没有显著收益关联，风险/注意力结果不能直接换成收益方向预测。
+OUR INFERENCE：本项目增加“未来风险研究”评价分支，比把所有叙事压成看涨/看跌更合理。优先测试拆分/分红正确处理的收益所构造的波动结果；仅作候选研究，尚未验证159995。
+OUR INFERENCE：媒体频率、Google/Baidu搜索注意、投资者调查概率、社交情绪和市场价格属于不同观测层，不混称“全市场情绪”。未来如果取得调查/明确概率提交，另存其样本身份和题目。
+
+SOURCE CLAIM：一般故事性还有另一种度量
+第5节，印刷29—30页/PDF31—32页，把格林童话母题语料与新闻的相似度经第一主成分聚合，构建FolkMotif。
+OUR INFERENCE：它测一般故事性，与本项目目标经济解释不同；中文迁移的文化/语体风险大，本轮保留为外围方法，不接入主要界面，不把它解释为因果叙事真实性。
+
+理论谱系候选
+前序定位：历史事件联想与叙事传播动机→受控参考文本相似度→注意/风险/投资者调查分层检验。
+与项目区别：美国长跨度WSJ/调查/市场变量→中文行业ETF和有限公开帖子；目标叙事参考文本、反向对照及数据覆盖均需自行验证。
+此为CODEX INTERPRETATION，不是已接受的跨论文综合。
+
+needs-verification/needs-search
+独立中文事件/对照库与许可；新闻来源同稿关系；可训练且截止可查的文档向量；风险评价的时间顺序和有效行情；全部模型/稳健性检验与正式发表版本；跨媒体关联能否排除共同冲击。
+
+提取结论
+可以准备：独立的历史叙事相似度候选、参考/对照库条款、模型截止记录、风险评价分支。
+暂不实现：叙事R0、崩盘概率、收益建议、FolkMotif中文分数或“纯故事性→真实因果”的结论。
+
+第22批按用户自己判断自主复核：CN-SIM,CN-TIME,CN-RISK,CN-FOLK。原文相关方法页重读，范围限定接受；不声称人类审阅、真实心理/收益效果、所有证明复现或中英文迁移。历史参考/对照与时点、结构差异与逻辑冲突、理论sigma与文本份额分别保留。

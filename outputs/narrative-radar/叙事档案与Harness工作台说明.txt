@@ -1,0 +1,48 @@
+叙事档案与 Harness 工作台 v0.1
+日期：2026-10-13，Asia/Shanghai
+
+已实现的流程
+已采正文 → Harness 第一轮关系类型筛选 → 第二轮原文因果关系抽取 → 精确引用校验 → 候选审核区 → 可编辑建档预览 → 逐项确认 → 稳定叙事档案 → 检查后续资料 → 新证据审核/关联/分支 → 版本与时间线 → Harness 读取档案及原文解释。
+
+使用
+项目目录中运行：
+  powershell -ExecutionPolicy Bypass -File ./启动叙事工作台.ps1
+浏览器访问 http://127.0.0.1:8770 。默认打开两篇真实历史新闻的演示档案。
+  powershell -ExecutionPolicy Bypass -File ./启动叙事工作台.ps1 -Blank
+打开独立空白档案库；不会清除演示或其他历史记录。
+
+页面中可以选择待审核候选，编辑名称、规范化原因/结果、条件与期限，核对原文和来源，预览后逐项确认。可新建档案、关联同一主张/反向解释/相关背景、建立分支、排除候选或修订旧档案。没有确认不会建档；失效预览需重新生成；重复确认返回原回执。
+“检查后续资料”核对当前已采正文和新增提取候选。首次建立基线，同样输入不追加重复检查事件；后续候选变化形成待审核事项。阅读推荐是检索线索，不是同一叙事的自动归类，也不代表独立信源。
+“阅读并发现候选”实际调用现有 DeepSeek Harness 两轮；输入是所选完整已采正文。返回后点击“放入待审核区”，再做语义复核。
+“请 Harness 解释档案”实际调用 Harness，并读取 get_narrative、get_narrative_timeline 与 get_passage。可以在输入框追问。返回须匹配冻结档案快照，并恢复可定位原文。模型不直接建档、合并、修改记录或开启持续服务。
+
+持续跟踪如何继续
+支持重复手动检查，且同一叙事可以跨后续本地语料批次继续积累证据。后续新正文应保存为保留所有旧原文的并集文件，配套新增 scope 和检索索引；不要覆盖旧105份正文、旧检索索引或旧方法时点。
+  .venv-harness/Scripts/python.exe -X utf8 narrative_cli.py --db <档案库> advance-corpus --new-corpus <原文并集.jsonl> --new-scope <新范围.json>
+此操作拒绝改写旧原文/时间/出处、倒退时点、未来时点及换ETF；文本修订须独立版本ID。以后调用CLI、工作台或Harness时用 --corpus、--scope、--index（Harness/工作台）明确选择新资料。历史目录查询继续使用当时的原文截止及目录事件，不把后来发现回填为当时已知。
+新增语料和检索索引的采集/构建遵循原数据契约；这个入口不负责网络采集，不会自动把AKShare摘要当正文。尚未启用定时采集或平台每日后台调度。
+
+命令行入口
+  .venv-harness/Scripts/python.exe -X utf8 harness/run_narrative.py discover --doc-id em:202610083889515953
+发现结果保存在独立 artifacts/narrative-lifecycle/harness-编号/candidate.json，不自动写档案。
+  .venv-harness/Scripts/python.exe -X utf8 narrative_cli.py import-candidates <candidate.json>
+  .venv-harness/Scripts/python.exe -X utf8 narrative_cli.py status
+  .venv-harness/Scripts/python.exe -X utf8 narrative_cli.py check <narrative_id>
+  .venv-harness/Scripts/python.exe -X utf8 harness/run_narrative.py analyze --db <档案库> --narrative-id <narrative_id>
+preview/confirm 子命令提供与网页相同的预览、四项确认与幂等回执。
+
+真实演示和评价范围
+旧的真实 Harness 提取与 Codex 复核提供方正证券转述的“存储、逻辑需求→设备需求”。本轮新增真实两步 Harness 阅读 em:202610083889515953；模型将AI基建解释与SEMI销售额预测合并，Codex单独复核为“AI基建→设备需求”，归属银河证券机械团队。原模型输出、精确引用和单独复核理由均保留。两篇报道经同一聚合入口，不能声称独立来源或实际因果。
+初始建档、基线、补充候选检查、证据关联、名称版本修订和无变化复查已经写入演示SQLite和事件记录。这是对固定历史新闻顺序执行的工程演示，不是已连续多日实采。Codex演示审核不是独立人工金标准；没有估计提取准确率。
+
+实现与边界
+backend/narratives/store.py：SQLite候选、档案、待确认计划、追加事件及历史投影。
+backend/narratives/discovery.py：独立两步关系候选契约，不改变旧抽取字段含义。
+narrative_server.py + frontend/narrative.html：本机单用户审核界面。
+harness/run_narrative.py：现有0.1.5rc1 SDK/runtime与金融profile集成。
+原检索profile仍只注册3工具；档案会话新增2个只读工具，共享每会话6次预算。模型终端/文件写入/订单权限保持关闭。全轮限时，失败不自动重发；会话完成后关闭所拥有服务与runtime。只有用户启动的本机工作台服务保留运行。
+
+活动状态、事实核验、预测兑现和资料覆盖分别保存。缺数据不等于休眠/消亡。生命周期阈值、日频A/S/G、实际ETF暴露与规范收益、收益贡献、定时多源采集及多用户部署尚未实现或验收。
+设计参考鲸小财的研究任务接力、冻结上下文、预览确认和变化回执：
+https://github.com/z595484296-dev/deeppulse/tree/7453bb8bd8dfac2b7e80d77f773e826d4f52454c
+本阶段为自主实现，没有复制其大型server.py、桌面壳或行情温度算法。

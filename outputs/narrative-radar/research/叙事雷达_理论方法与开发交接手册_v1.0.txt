@@ -1,0 +1,130 @@
+叙事雷达：理论、测量与开发交接手册 v1.0
+日期2026-10-12。适用对象159995.SZ半导体ETF；510300.SH作宽基背景对照。
+
+H00 读法、状态与版本优先级
+本手册把原v1.4开发计划、预测市场v0.2、18个分析方面和29项保留候选统一到同一套操作口径。研究主线是因果叙事，金融语气/情绪为辅助对照。文献审阅按用户“自己判断”委托由Codex完成，未声称人类审阅。
+41份canonical来源（36学术论文、2专门方法指南/报告、3官方文件），50个材料版本，175个已接受的A级用途范围。接受的是逐项实际核对的原文用途，不是41篇全部内容；完整笔记仍保留waiting-review。本手册实质主张只使用已接受范围笔记v0.6，括号中ID定位其版本/hash/PDF页/节/限定用途，全部见配套《统一方法交接索引_v1.0.json》。不以数目或归档检查声称科学/产品有效。
+来源层SOURCE CLAIM→跨文献比较CROSS-PAPER SYNTHESIS→项目字段/算法OUR INFERENCE→本地实证结果，四层分开。以下中文标签、数据模式、窗口/阈值/费用/软件方案均为OUR INFERENCE；凡称原文者有claim ID。理论/方法交接已成形，实际中文gold、模型调用、A/S/G连续序列、前瞻预测、用户实验和模拟收益仍为0；29候选全部enabled=false。
+当前有效顺序：本手册及统一交接索引规定组合/default/版本冲突的处理；具体算法细节由索引指定的v0.2契约补充；源主张以v0.6范围笔记及台账为准；旧规格里的批次计数、待人审/待复核队列只是该批历史。原18范围和候选不删除，尚未核的精确变体仍列H18。生产text-extraction-v0.1没有自动升级。
+
+H01 我们研究什么，文献怎样连接
+SOURCE CLAIM：Andre把经济叙事作为对事件的因果解释，以节点/连接表示；Flynn–Sastry将叙事表示为主观先验模型，并不要求DAG；记忆实验story定义为个案加定性细节。这三个构念不能互相替代。（VOR-G-REPRESENTATION、FS-DEF、MEM-FORM、OT-CONSTRUCT）
+CROSS-PAPER SYNTHESIS：把项目分为四条机制族：①原因如何被选择和解释（Andre图表示、Eliaz–Spiegler变量/角色与叙事—政策选择、媒体事实信号与归因渠道）；②信息如何被记忆和转述（cue-dependent记忆/干扰、GNR信息层次与可靠性转述）；③表达如何持续以及信念怎样影响行为（Flynn动态表达、Manski群体效应识别边界、Andre随机叙事/信息与RFS投资规则实验）；④怎样测量和评价（新闻attention、经济方向、经济学文本/语气、预测方法、适当评分）。这是按机制整理的比较，不宣称这些论文彼此构成未经作者确认的历史继承链。
+因果解释族共同区分客观信息和主观模型。AER理论用完整客观分布按选择图因子分解，需要行为/后果和假定偏好；媒体理论另分p_I状态信息与p_N原因解释。当前媒体文本没有完整p或被观测的理论效用，故只提取表达结构、同事实下的不同解释；不从G频率估反事实或均衡。（ES-GRAPH/FIT/HOPE/EQUIL、MS-CHANNELS/OBJECTIVE/EXTERNALITY/COMPETITION）
+记忆与传播族共同强调“传什么”和“记住/采纳什么”不同。记忆模型分子是目标cue相似、分母含其他记忆干扰；GNR把level与reliability分开测，转述存在/遗漏与听众敏感度损失是不同估计量。由此项目先做文本证据和原文—转述配对，不能把词频变成心理遗忘或传播因果。（MEM-CUE/MECHANISM/BOUND、TR-LEVEL/DESIGN/CODING/LOSS/SCOPE）
+动态与行为族的关键条件是测量单位、时序、参考群体和识别。公司年度乐观度的自我/群体滞后回归需要外生性；Manski区分内生、外生和共同环境效应，可信非均衡时序可提供机会但滞后本身不是识别；实验预期更新和投资交易反应均属于其处理/样本，不代表本ETF获利。（FS-DYN、ME-EFFECTS/REDUCED/DYNAMIC/REF/SAMPLE/DATA、EXP-UPDATING/BOUNDARY、INV-IDENTIFY/AVERAGE）
+项目操作定义：叙事是文本可定位的原因→结果解释子集；主题是共同研究问题，N1–N4是机制族，具体叙事主张要再指明目标/期限/条件。N1 AI需求、N2终端周期、N3替代与限制、N4产能与库存保留为开发标签，靠独立中文原文检验，不能说论文已提供这些中文分类。OTHER为有解释未适配，NONE为行业相关但没可定位解释，失败/歧义/缺正文为unknown。关键词提到半导体或报道涨2%不自动有叙事。（B2-CMN-UNIT、OT-CODEBOOK/CONSTRUCT、MM-BOUND）
+
+H02 数据先确定观察范围
+每个数据集冻结ETF、来源池/纳入规则、query/排序/路由、正文定义、去重、时间窗、版本及as_of；先按相关性确定合格文档，再看有没有叙事。新闻、公告、雪球、微博、小红书、X各分池，公告主要承担原子事实证据。转载/同上游来源用lineage与independence_group登记，不同域名不自动独立。（VOR-A-SAMPLE、B2-A-PANEL、SOC-POPULATION/ACCESS/COMPARISON、FV-EVIDENCE）
+当前105份captured bodies为100篇新闻候选、3条X、2条微博，104个不同正文；它们是可行性材料。100新闻为默认排名关键词候选，不是完整日频面板；小红书尚无正文。可见帖子/账号不是全部投资者或ETF持有人，不知道抽样概率不得造权重，点赞/转发只记录该次snapshot，不能回填历史互动。（SOC-POPULATION/ACCESS/BEHAVIOR、ST-SAMPLE、ME-SAMPLE）
+doc字段至少保留doc_id/version、body/hash、原URL/供应商/作者、source_chain、event/转载族、published/firstavailable/captured时间与精度/证据、ETF关联理由、eligible/coverage、可得时点。没有发布时间不自动当今天，没有正文不填NONE，只有日期按原计划延后到下一日21:00并标项目保守规则。实际平台权限、数据费用、来源连续性在开发阶段重新核；旧论文API不是当下访问政策。
+知道固定观察池N而部分标签缺失，与根本不知道漏抓多少/文档是否合格，是两种问题。前者可报告已知P/C及固定N缺失端点；后者不能算全池完整A/G。无发文、无叙事、采集故障、模型拒答各自编码，不画成同一条零线。
+
+H03 ETF关联和金融渠道
+SOURCE CLAIM：价格与预期折现支付/终值有关；价格变化可以涉及经营/支付、要求收益/风险补偿、行为或流动性。股利/现金流、当前价格和未来持有期收益不是同一目标。（DR-PV/TARGET/RISK/BEHAVIOR/LIQUIDITY/SCOPE）
+OUR INFERENCE：每个原span先标economic_target：订单、销售、成本、利润/EPS、经营现金流/股东支付、估值、要求收益、融资成本、交易便利/系统流动性、场内价格、未来持有回报。原文只说订单→收入就到这里；未写收入→ETF价格时不补成原作者叙事。公司融资利率与投资者要求收益分开，政策/风险关键词不足以判断渠道。
+ETF有index、fund/NAV、exchangeprice三层。index980017编制与报告持仓的对象/时点不同；官方披露权重按报告NAV分母/精度，不当当前每日成分或beta。关联分类direct_named_holding、indirect_business_link、sector_context、unresolved；直接要当时可得持仓行，间接要供应/客户/竞争业务证据与原文，背景没有权重不赋权。（EXP-INDEX/HOLDINGS/PRODUCT）
+映射保存entity_id/当时别名、business证据、报告期末、披露/首次可得/抓取、生效日期、weight/精度和来源版本。2026-06-30中期持仓到8月披露，不能回填6月已知；正价值但0.00%仍是显示精度问题，未知不0。可计算唯一关联企业的披露权重之和W_snapshot，保留未知子集、不能重新归一100%或当收益贡献；510300缺同口径资料时相对暴露unknown。
+主5日总收益标签：21:00 Asia/Shanghai研究截止后，下一个eligible交易日开盘入场（日1），第5交易日收盘退出。1初始份额且分红现金不再投资，gross_return=(split_adjusted_end_units*raw_exit+cash_distributions_per_initial_unit)/raw_entry−1；正式事件和权益资格决定份额/现金。不可交易开盘不假定成交。159995的1:2分拆必须改变单位；复权走势不是成交价。标签available_at按实际结果成熟/数据可得记录。（DR-TARGET；项目持有期算术及原v1.4配置）
+
+H04 文本编码、归属和验证
+最小解释unit=(doc_version,speaker,coherent_account,target,horizon,condition)。cause/effect必须有原span和quote偏移；节点的变量、增加/减少事件状态、relation_sign、因果地平和条件分别保存。strict explicit与text_implied分视图；externally_hypothesized只放系统分析，不加入原文边。短链不得跨不同作者/文档补齐；汇总有环不等于个人解释有环，不擅自删边。（B2-CMN-UNIT、VOR-G-CODING、OT-CODEBOOK/METHOD、MM-CODING）
+来源层按外作者→被引者→再被引者保存，并分别标事件承诺、目标立场、因果命题认可、模态/否定。‘作者报道甲声称P’不等于作者endorsesP；not believe P与believe not-P区分；对政策赞同不自动认可其盈利结果。author_stance endorses/rejects/reports/mixed/unknown为项目扩展，不说FactBank直接提供这些边标签。（FB-SOURCE/MODAL/LAYERS/VALID、ST-TARGET/NONE）
+方向、对象金融语气和情绪归属不共用一个positive。投资收益解释可单列benefits、purchasecost、priceasignal、pricedin/mispricing、风险补偿/下行风险等特征；未提及不推断心理忽视，公司经营成功不自动推股东收益。保留原C1优先模型族与C2多特征任务的不同用途，不拿原77%Dice或10轮96%稳定性当本地F1。（MM-FRAME/FEATURE/RISK/LLM/BOUND）
+先冻结codebook正/反/边界例、单位、本体/标签版本、开发/test事件族与时间，再独立人类编码和裁决；多次Codex/DeepSeek输出只是模型复现稳定性。原200条/150开发50test为规划，20–30链路问为演示规划，均未实际完成、不是充分power保证。（OT-HUMAN/ICR/LLM/REPRO、TD-PIPELINE/AUDIT/INFERENCE）
+验证分层：原文quote定位/hash/schema；逐类precision/recall/F1与支持数/混淆/拒答；经济构念和来源/条件语义；面板时点/覆盖；下游预测/用户任务。前一层通过不代替后一层。独立coder可靠性nominal-alpha按固定单位：m_u>=2的有序加权coincidences，o_ck=sum_u n_uc(n_uk−1[c=k])/(m_u−1)，n是pairable值总量；Do=sum o_ck1[c≠k]/n，De=sum n_c n_k1[c≠k]/[n(n−1)]，alpha=1−Do/De。缺失≠NONE；没有配对或De=0为NA，负alpha保留，99%rawagreement可仍低可靠性；alpha不是真值准确率。（KR-STRUCT/MISSING/METRIC/INTERPRET）
+
+H05 A：叙事讨论占比
+SOURCE CLAIM：Bybee测topicattention，2021稿Eq2–4按被分配词元聚合；正式2024正文支持主题混合/关注思想和逐批online方法。项目不称文档占比精确复刻LDA或未获正式IA.3。（VOR-A-SAMPLE/ATTENTION/ONLINE、B2-A-TERM/PANEL）
+OUR INFERENCE：A_doc(k,W)=含冻结因果叙事k的文档数P_k/N_all。每文档版本每k一次；重复句不多投票、有效NONE进N、多叙事并存各A之和可>1。讨论含引用、否认或条件解释时可计A，但须冻结其视图；不同平台/ETF/window不换分母。N=0或全池未知为NA；完整值要求该标签所有合格文档可判。
+已知固定N、完成C、未决U=N−C，可单列partial P/C及[P/N,(P+U)/N]。这是已知标签正确、固定池已知时的缺失端点，不是置信区间，不修复漏抓/错标/代表性。滚动均值/差分为描述变换，窗口训练前冻；A升高不是更多人认可或上涨概率。
+词表匹配对照C_REF_TFIDF单列：reference tf(w)*log(1/df(w))排序选词，原docscore为选词频数不加权求和，原top100/>median。项目训练期df/中文词表、K20与词频匹配，未知Dw0排除记录、rank0排除/tie词序/length比另版本均OUR INFERENCE；无fitted词表NA，完整无命中0。它是语言召回基线，不能给A原文因果标签。（FS-REF、TD-FEATURE/MODEL）
+
+H06 S：变量方向与驱动
+SOURCE CLAIM：BIS按目标growth/inflation的方向与主驱动/子类加总；我们的行业目标、五粗叶及主体/期限视图是迁移。（B2-S-DIR/AGG、B15-S-SCREEN/PRIMARY/CONTEXT）
+OUR INFERENCE：唯一slot=(document_version,target_variable,horizon,view,driver_leaf)，s∈{−1,0,+1}，sum得到S。五粗叶DEMAND/PRODUCTION/POLICY_CONSTRAINT/FINANCIAL/OTHER_RESOLVED，归主机制不重复算叶+父。每篇每变量/期限/视图最多±5，N完整篇窗口最多±5N；原BIS最多±2不能混。unknown不填0。
+up/down是变量增减，成本down仍为down而非为了利好翻为up；订单/成本/利润不相加成总情绪。可能上涨仍可up+uncertain，明确不变映0有理由；同叶不同说话者/期限冲突无法净化则unknown，不据后来ETF涨跌裁决。相关完整计数可S=0，全部无关主结果NA。sum随报道量变，同时报coverage/驱动次数，不叫作用弹性或盈亏。
+
+H07 G：有归属的因果边频率
+SOURCE CLAIM：Andre平均图边厚度为样本或簇内出现份额，编码显式/隐含解释有人工训练/冲突复核；并非因果效应估计。（VOR-G-REPRESENTATION/FREQUENCY/CODING、B2-G-REP/FREQ）
+OUR INFERENCE：G_view(e,W)=含该规范边的文档数P_e/N_all，每doc每边一次。reported_affirmed与author_endorsed分开，conditional/uncertain/negated留独立视图/查询，不静默合进无条件affirmed。A分子与G分子可不同。边身份含变量/事件状态/局部方向/期限/条件/本体版本，unspecified符号不补行业常识。
+完整0要求该视图每文档可判且确无边；reported完成不代表endorsement完成。不拼A→B与别人的B→C当单个主体完整解释，合图可有环。N/未知端点沿H05；clusterN、overallN、只含因果样本N分别显示。显示过滤不改变原分子。频率不是效应大小、正确概率或投资者信念占比。
+
+H08 历史呼应、结构差异与相反解释
+SOURCE CLAIM：CrashNarratives按事件/对照文本相似度跟踪呼应，研究attention/波动/return有不同结果，原日收益检验无显著关系；不引用为ETF预测成功。（CN-SIM/TIME/RISK）
+OUR INFERENCE：冻结事件参考和匹配对照语料，说明当时选择理由/结局知识已可得时间；模型/词表/语料/参照/标准化各自cutoff。对doc的r、c分别为与参考/对照平均cos，echo=ln(1+r)−ln(1+c)，然后等权mean_doc。不能交换mean和log、用cos比或转概率；零向量、空参照、r/c<=−1给NA，未知和成功subset单报。
+比较单位须同目标/可比条件/时期/本体/立场视图、非空已核边集，Jaccard D=1−|Ei∩Ej|/|Ei∪Ej|。空/未知/无解释为NA，不把无解释当敌对。average-linkage按跨簇个体pair平均；程序引用明确March2025作者E，而正式2026main k14/作者k15都不作为中文参数。开发期选k并报转载/事件/账号集中和稳定性。（VOR-G-DISTANCE、B2-G-DIST/FREQ）
+卡片分shared_edges、不同变量角色/条件、兼容渠道、预期分歧、直接同条件命题冲突。结构不同不自动逻辑矛盾，同结构也可方向相反；需求与利润/成本的不同渠道可并存。没有完整客观分布不估理论p_G；hope不是正面词，均衡sigma不是A、endorsement或社区P。旧AER纠错证明未核部分不调用。（ES-GRAPH/FIT/HOPE/EQUIL/CORRECTION）
+
+H09 持续、转述、信念与行为
+保留六种观察：固定池文本持续；同账号表达持续；可见引用链；具体曝光后回忆；直接调查预期/信念；行为/经济反馈。不能用前者取代后者。相似文本先后只候选链；确认引用/转发ID才confirmedrelay，仍不说明所有读者曝光/认可。（FS-DYN、ME-REF/SAMPLE/DATA、SOC-BEHAVIOR、MEM-BOUND）
+作者面板候选y_it=P_authorendorsed/N_authorwindow，N>0且判别全完成才入主面板；sourcefail/未发/立场未知NA。peer_lag先同组上一窗作者等权、排除本账号所有文本；组内应有成员任一未知则主peerNA，observed-subset另名。组由独立依据冻结，主题搜索池不自动参考群体。y滞后/peer滞后/已知共同事件回归先只叫association，不移植公司年doublecluster或用未来基本面预测。（FS-DYN、ME-EFFECTS/REDUCED/DYNAMIC）
+转述配对须已知original/relay两正文与来源关系，分别标目标方向/时间、归属/模态、条件、证据和新增主张。sourceabsent、被遗漏、未知原文、added要分；配对原文已含N个特征、确认保留P、未决U才有完整P/N或固定N缺失端点。转述保留比例不是记忆概率/真假。原listenerloss=−100*β3/β1是实验敏感度估计，β1=0NA/近零脆弱，不转成删除词百分比，不强裁0–100。（TR-LEVEL/DESIGN/CODING/LOSS/SCOPE）
+正式Andre复测同一人不同wave表达，含测量可靠性和真实稳定性；同snapshot重复抽取、独立coder一致、同人复测、变样本日序列四种结果分开。原PDF12的512首轮/384跟进与所写68%矛盾（384/512=75%），分母待核，原0.63不当本地精度。constantfactor相关NA。（VOR-G-RETEST）
+保留随机叙事×新信息2×2实验候选：同材料可比/随机分配、前后同尺度期望、直接检验交互，理解/信心/延迟表达和预期不同终点；结构ψ/ρ是主观贡献/驱动持续，不是G、LLMconfidence或文本频率。RFS继续/反转规则文本与直接六条件均值调查分层，gainloss为正组均值−负组均值（pp），非相关系数；原DAX历史/±4pp不移植，处理方向的预先belief交互/平均效应不同，叙事更新不自动提高准确或利润。（EXP-NARRATIVE/BOUNDARY/UPDATING/PERSISTENCE、INV-ELICIT/DIFF/IDENTIFY/AVERAGE）
+认知/同伴影响实证需要真实sameperson或独立曝光/参考群体、共同冲击与可信外生/时间设计；没有这些资料时解释卡可提供研究帮助，心理采用和因果反馈保持未识别，不给R0。上述原方法依据已审阅，实际参数/样本设计待具体研究开发。
+
+H10 证据形式与记忆
+案例、群体统计、单实体数值事实、定性群体说法可多选，因果解释另轴。百分比不自动总体统计；统计登记所称population/sample/period/metric/unit/N/denominator/method/source/uncertainty，未写unknown。reported形式、basis核实和事实verdict分开，真个案也可能不代表总体。（MEM-FORM、OT-CONSTRUCT）
+分author_explicit_analogy、systemretrievedcase、readermeasuredrecall；相似度只检索。记忆模型cue≠prompt文字≠embeddingcos，similarity既可助目标也可因相近非目标故事干扰。卡片展示事件/年份/目标/机制/条件与差异是一项项目设计，还未证明本Agent提高记忆。（MEM-CUE/MECHANISM）
+以后另行做延迟回忆研究，冻结本人曝光snapshot、即刻理解、自由回忆/有提示识别、belief变化各终点，记录新信息/再阅读/失访。自由回忆省略不证明完全忘记，原94%agreement非LLM准确率；原1日/50%prior/群体衰减约73%和32%不作ETF超参。探索性lambda=(b2−b1)/(prior−b1)须同人数据/合法prior，分母0NA、近零敏感/噪声与越界留档，不能从新闻频率算。PDF28/29机制样本627/670冲突待核，不引用为精确迁移规模。（MEM-DESIGN/RECALL/BOUND）
+
+H11 金融语气和表达情绪对照
+领域词义会影响词频语气量，英文报告词典不自动有效于中文新闻；Tetlock媒体悲观与市场先后、成交/波动是不同结果，market→tone也需看。所谓情绪是代理而非唯一心理机制。当前主对照用透明金融词频，对象语气/表达情绪另任务，不把它们等同S。（LM-DOMAIN/CATEGORIES/NOPRED；TM-CONSTRUCT/TIME/PREDICT/ECONOMIC）
+词频：固定中文分词/词典/正文，类别c_k/T，token每类别最多一次、跨类别可重叠；完整无命中0，T0/失败NA。equal-doc mean(c/T)与pooledtoken sumc/sumT分别命名。朴素匹配与上下文否定/归属修正各独立版本/评价，不能以会计“负债”、成本下降直接反推语气。uncertainty/modal措辞不等于actualrisk/API失败。（LM-MEASURE/NEGATION、TD-AUDIT）
+金融乐观变换候选：固定训练期μ/σ的z(pos)−z(neg)，再≥训练期median二值化；ddof0是项目规则，σ0/退化NA，禁止加epsilon或fulltestz。原FS为bigram关联词及fullsample转换，中文unigram与训练期转换明确改造，>median参考匹配与≥medianOPT不同。（FS-OPT、FS-REF）
+对象语气给已解析entity与具体对象/期限，financialfavorable/unfavorable/neutral/mixed/noevaluation/undetermined；企业与ETF不互串。FinChina给定企业任务非NER/心理分类，其强制非空prompt不复制，公开ZIP无可靠URL/time、label2/PriOrSec、正文重复和报告数目冲突保留，仅开发对照，不直接当日频面板/gold。（FC-TARGET/ANNOTATION/OUTPUT/DATAREPORT/EVAL）
+表达情绪保留experiencer/sourcechain/表达span与perspective；自述或推断作者、模型预计average-reader、真实读者感受不同。VA是愉快/唤醒，不是看多/看空，D是感知控制不是投资信心；无表达NA不填量表中性。VA连续标注报MAE/偏差/相关和覆盖，类别另报F1/支持数；轴概念不同不证明中文统计独立，不用VAD加市场温度。（AFF-DIM/MEAS/STYLE、EM-PERSPECTIVE/ANNOTATE/EVAL/MAPPING）
+
+H12 事实核验、假设与预测分开
+原子事实先确定subject/predicate/value/unit/period/accountingbasis/修订/asof与充分证据组。supported/refuted/NEI按可查证据；无证据不refuted，接口失败/unresolved/pending预测不是NEI的同义词。实体同名/集团子公司、不同季度/单位不凑同事实。核实收入端点不证明AI导致收入。（FV-LABELS/EVIDENCE/ENTITY、FB-MODAL）
+跨来源先匹配同事件事实口径与provenance，再比较归因结构/立场；数据事实不同不能叫“控制同事实只比frame”。点击/点赞不代表真实belief、理论anticipatoryutility或真伪，来源差异不识别故意操纵。（MS-CHANNELS/OBJECTIVE/EXTERNALITY/COMPETITION）
+研究hypothesis有baseline/falsifiers/review_due、supported/mixed/not_supported/invalid；未来forecast有targetwindow与pending；LMSR合约到期按规则Yes/No/void。三套状态独立存储。DeepPulse可借生命周期/证据追加，不能让candidateevidence自动成为支持或让研究复核替代市场结算。
+
+H13 时间边界和运行记录
+区分现在模型做历史描述；逐阶段有过去训练资料的后来时间重建；实际结果发生前冻结的事前预测。旧文本输入/asof工具不能删除预训练已知未来，hash只证明身份、不证明当时存在。（VOR-A-ONLINE、CN-TIME、CH-TIME/VINTAGE/PIPELINE/SCOPE）
+每阶段登记model/checkpoint/revision、pretraining/posttrainingcutoff、tokenizer/词表/embedding、translator/ranker、参考选择、分类本体/prompt、scaler/calibrator、下游训练/调参/标签可得截止、输入snapshot、output_frozen_at与targetwindowstart。unknown vendor revision如实报，不签“no leak”；冻结后更新建新record不覆盖。（CH-VINTAGE/MASK/RESOURCE）
+事件探针保留exact问题、未提供的futurefact、可得/可预测性与控制、原answer、errors/ambiguous/评分；0correct不证明零泄漏，提示mask/sessionclear不认证权重无未来。模型发布时间/成本/接口能力实施时核，不用论文英语vintage结果担保DeepSeek。历史结果exploratory，首版优先积累真实前瞻记录。（CH-PROBE/MASK/PIPELINE）
+
+H14 收益、风险与完整预测方法比较
+保留三组：价格（滞后return/vol/volume）、价格+同池金融语气、价格+A/S及少量预定G；证据过滤另列ablation。采用简单regularized、开发期选择复杂度；本体/特征/阈值/标准化/缺失处理与模型同是完整procedure，测试前冻结。主目标H03不改。只成熟且实际可得标签入训练，5日重叠跨边界purge；同origin/目标/split/source/modelcutoff和失败/覆盖记录。有限memory约束含全部学得阶段，不能只把OLS行窗设m却沿用fullhistoryscaler。（GW-METHOD/SCOPE、ZT-MDS/LRV、TD-INFERENCE、CH-PIPELINE）
+主问题是完整方法平均loss谁较低，d=L_baseline−L_candidate，正值候选好；平方误差主、绝对误差单独。主pairASGvsprice，tonevsprice/ASGvstone次要。ZT/GW方法不保证每一天条件最佳；原ZT对条件null限制不推翻此无条件问题。（GW-NULL/UNC、ZT-MDS）
+主候选fixedK：K4主/K2敏感性为项目配置，前floor(n/K)*K条连续等长块，余数另报；t=sqrtK*mean(blockmeans)/sampleSD(blockmeans),dfK−1、两侧.05。需要平稳/强mixing/有界r>2矩、长块和非退化；零方差/时点断裂/失效条件NA。不以5日重叠宣称只有lag4相关或短样本t必有效。（ZT-BLOCK）
+次要HAC以当前《模型搜索联合评价与HAC契约》为准，覆盖旧forecast契约中exactbandwidth/searchpending历史字段：h=d−dbar，γ_j=(1/n)sum h_t h_(t−j)，Ω=γ0+2sum_(j1..L)(1−j/(L+1))*γj，L=max(4,floor(c*n^(1/5)))、c1主/.5/2敏感性均项目配置。所有lag分母n，PSD不等strictpositive/充分检验，Ω<=0/L>=n/缺失NA、不eps。原NW1986强正则/矩/mixing/lagrate和LRV条件逐实证核；不用horizon−1当万能bandwidth。（GW-UNC、NW-PSD/RATE/SCOPE、ZT-LRV）
+CW保留明确条件分支：strictnested linearLS及原R/P/window/额外维度/依赖/critical适用才开启；默认regularized不自动适用，不能为它把主方案改OLS。dRaw=e1²−e2²，dCW=dRaw+(f1−f2)²=−2e1(f1−f2)。dCW正不等rawMSPE好，pseudoMSE可负不是实际误差/奖励/收益。R/P共同增长限非标准，normalcritical是近似非普适；fixedR中心可能非0，CLT不认证coeffnull。（CW-NEST/ADJUST/DEPEND/LIMIT）
+风险候选保留独立终点，原CN显示波动/attention/return不同；不能用收益损失下降宣称风险预测好。可选开发标签为同5个交易日内每session开盘到收盘、独立公司行动调整的日内grossreturns r_j之样本SD（ddof1、不年化），字段risk_target_id=intraday_return_dispersion_5sessions。五session齐全才给值，常数合法0；它只衡量日内离散程度，未含隔夜/全部持有风险、不是crash概率，也不替代5日主收益。此操作定义为OUR INFERENCE，可另设计其他风险终点但需提前冻结和重建比较family，当前未估计。（CN-RISK、DR-TARGET；项目算术定义）
+
+H15 搜索控制、策略及经济效果
+所有试过提示/本体/模型/参数/feature/window/cost/split记录trial及见过结果、失败/丢弃；预先有限family和基准/共同完整loss矩阵D冻结。White共同stationarybootstrap索引（均匀restart概率q，else逐步+1 wrap），列各自中心化后max；V=max sqrt(n)*dbar_j，V*=max sqrt(n)*(mean D[index,j]−dbar_j)。不能每模型独抽或只中心赢家。B4999、b=max(5,ceil(c*n^(1/3)))、q1/b、c1及.5/2和固定seed是项目配置；MC(1+countV*>=V)/(B+1)为透明数值约定，非原有限样本精确p定理。平稳/mixing/有限历史与搜索边界不满足not_executable。（RC-SEARCH/JOINT/CONDITIONS/SCOPE）
+主familypricebenchmark，ASGvstone另family；两者作确认结论需适当family校正，两有效family可Bonferroni2。globalreject只证明至少一个模型优于基准，不认证选出赢家/因果/利益。事后新family、新窗口和未记录搜索不能洗成独立test。常数loss/缺共同origin不能生成形式显著。（RC-SEARCH/SCOPE、TD-INFERENCE）
+模拟仍ETF/现金目标0或30%、21:00/下一eligibleopen、单边5/10/20bps按仓位变化扣费，项目配置不称最优/实际报价。冻结程序用预测与成本门槛产生动作，Agent只解释触发和失效；S>0/A↑不给买入逻辑。记录rawloss、检验量、净收益、净值peak-to-trough最大回撤、换手/敞口和同仓位/费用benchmark；510300是背景不自动交易基准。（DR-TARGET/RISK、TM-ECONOMIC、VOR-A-OOS）
+Bybee原USmonthlyexpandingLasso、比例仓位/结果不移入5日有限memory。原Maxloss为最低单期收益不是MDD，trailingfullsample signalstandardization精确代码含义未核；当前trainonly规则是项目选择。历史探索含模型已知未来风险，前瞻独立积累后再看净效益，未知不展示假收益/胜率。
+
+H16 让叙事开盘：命题、LMSR与概率评价
+一个叙事关联多项可结算二元命题；关注盘预测固定媒体池A是否达预先阈值，事实盘预测特定企业/季度/口径公开指标。阈值≥/＞、observationwindow、sourcepanel、ontology/model/cutoff、minimumN、来源修订/延期/void规则开盘前锁定，外部媒体结算不代表完全免操纵。缺数据/不达coverage延期/作废不No；事实现不确认整因果。研究假设/原子事实/预测三对象沿H12分开。
+免费不可购买/转让/兑现金积分；每盘独立Yes/No、固定b>0、q0=(0,0)、正确share支付1。C(q)=b*log(exp(qY/b)+exp(qN/b))，tradecost=C(q+Δq)−C(q)，p_j=exp(q_j/b)/sumexp(q/b)，uniformstart做市最坏损失b ln2仅机制界非总奖励/运营预算；不同合约可同真，不跨盘sumP=1。稳定logsumexp/差值精度及事务另工程验证。初始50%是机制不是社区共识；少量参与/集中、测试账号与真实用户分开。（CP-COST/PRICE/BOUND）
+Agent只读条款/报价/证据，不下单/批准/修改结算；用户网页确认独立订单API。报价P来自实际积分交易，和新闻A/S/G分开，首版P不入ETF仓位。数据窗口未结束显示pending，有真实交易才画价格/OHLC，不把A造K线。
+概率记录每actor/命题版本/类型/截止一条原p，和有效结算y∈{0,1}。rawBrier=(p−y)²主，可选logloss正确极端0/1为0、错极端∞，不事后clip改变奖励；pending/void/缺报不补No/.5。比较同命题集合/时间的human/model/market/baseline，同时报缺报/voidselection/覆盖；proper激励不保证实际校准/准确。（GR-PROPER/BINARY/CALIBRATION/COMPARE）
+CORP/PAV点诊断：p排序先exactties(groupcount/events)，blockrate=events/count，若前>后合并总计数/总事件向前复核，映回case；samefitBrier SC、原SX、r=meany、SR=r(1−r)，MCB=SX−SC、DSC=SR−SC、UNC=SR，SX=MCB−DSC+UNC。r是事后reference不实时baseline，samefit降低误差不未来增益，图插值不部署映射；总体CEP单调/simple randomsample保证不自动适用重叠盘。consistency/confidencebands不同且均disabled，SI及依赖区间未核，未来trainpastcalibrator/testfuture另做。（CORP-BINS/EST/DECOMP/SCOPE/BANDS）
+
+H17 研究任务评价与工程交接
+产品效果先比较同冻结材料包，随机分配“普通新闻阅读”与“证据卡+叙事工具包”，不是有信息vs无信息。主tasksuccess对独立冻结essentialcriteria：任何incorrect→0，全correct→1，否则NA；unknown如为正确证据判断可得分。blindassignment评分、同人/task/eventfamily依赖、carryover和新信息/失访记录；处理后挑愿用的人不能当随机效应。（INFO-BENCH/MULTI/CONTROL/CONFOUND、FV-EVIDENCE）
+时间/超时/系统fail单独，完成subset不代表全用户；Likertconfidence不概率，若问“本答案满足标准的概率”在反馈前提交另算Brier。任务质量、速度、信心、回忆、预期更新、ETF收益不同终点；同一组显著另组不显著不等组差异。原至少80%power/.15SD/700每arm建议是其设计背景，本地需试点方差/最小实际效应/重复单位/失访/多终点计算，200标注或20–30问不保证power；本次没有招募或研究数据。（INFO-POWER、TR-INVEST/FIELD/CUE、MEM-DESIGN/RECALL）
+工程字段：request/session/scope_hash/snapshot绑定ETF/theme/narrative/asof/dataset，晚到结果不回填新范围；所有工具有coverage/引用/版本/error，最多6calls、历史mode不补latest。quotehash验证定位不证明语义，网页/账本正确性属于软件契约，不需要伪造一篇经济理论替接口测试背书。LMSR数学与实现数值/事务仍分层。（CP-COST/PRICE/BOUND；原v1.4工程选择）
+复用DeepPulse的hypothesis生命周期/冻结baseline/追加observations/来源lineage、requestmatching思想；修复解析失败fallbacknow、工作日近似、missingtimestamp放行、candidateevidence当支持等风险。ETF映射、多源正文、因果/语气/立场标签、A/S/G、事实核验、中文工作台、Harness插件/网关、LMSR账本、比较/模拟自建。Percepta是研究体验参考，DeepPulse是工程参考，都不供经济指标理论；实际上游固定提交7453bb8b…及许可、移植测试登记。未运行上游/Harness，不编工具记录。
+下一轮开发顺序与验收：
+①先升级离线字段契约并建立固定可观察来源池：existing105正文可做开发，不能偷换dailyN；保留dateunknown及ETF关联，迁移新增driverleaf/variable/horizon/stance/sign/narrative/condition/eligibility字段。
+②20真实文本试抽并建立独立中文codebook/参考标签，原200计划按实际可得数执行；同事件不跨开发/test。先检验原文无因果/否定/引用/条件/多对象/unknown，不以schema通代替语义。
+③给定验证过标签，确定性A/S/G聚合，逐数字回溯分子/分母与引用；有连续池才画趋势。原文、语气、ETF对象/持仓、事实证据和相反解释同scope展示。
+④固定Harness/SDK/profile/插件跑一次真实search及历史asof问答，独立会话、引用、budget/error日志齐备，再接中文工作台/假设生命周期。未实现工具不注册伪接口。
+⑤先一个可结算关注盘、明确免费积分、actual测试交易标识，验证定价/并发/幂等/关闭/支付/void撤销和resolution证据；真实前瞻盘可以pending。
+⑥历史数据合格后冻结三完整预测程序、目标/有限memory/searchfamily，先事件复盘后样本外/前瞻，成本/拆分/分红/仓位另验。研究工具有效性按任务实验，不要求先赚钱才能展示研究版。
+这些为交接任务，不是本轮已完成软件。具体接口/部署价格/比赛当下截止及格式需实施时官方复核，本手册不重复承诺旧日程或自动购买。
+
+H18 未核精确用途、未来数据及完成范围
+未取得/未核且当前禁用的精确用途：Bybee2024正式IA.3/原代码的精确LDA聚合及trailingfullsample实现；Andre2026正式E与2025E完整程序对照；AER2022 Claim2纠正证明；Cochrane所列SDF协方差首式符号；LM加权a_j代码口径/Tetlock精确PCA缩放；FinChina最终版等价、label2/PriOrSec及公开数据数目/映射争议；CORP SI S3/S5及相关事件bands；NW1987最终版与所用1986稿精确等价；新发表版和全文未读段落的自动等价均不认证。Memory627/670、Andre512/384/68%的原数字分母冲突已记录，未用于项目参数。
+这些缺口不被改成已核，也不把它们借作当前算法证明。项目既定A_doc/明确2025作者版average-linkage、c/T词频、PAV点图/分解、1986Bartlett条件与边界等有自己已核来源；未采用精确变体继续禁用。若以后要复刻或开启这些变体，先补原版本、限定用途审阅及本地验证，不用改名绕过。
+未来需要的真实资料：有可靠可得时点/连续覆盖的新闻和各平台独立池、datedETF持仓/业务关系和宽基同口径暴露、真实交易日历/拆分/分红/价格、独立中文标注/人工答案、固定API版本与阶段时间证据、真实前瞻loss/事件概率、参与者曝光/回忆/行为和交易记录、账本/会话兼容验证。此处全部保留为具体开发/实证任务；文献交接不声称它们已满足。
+完成判据按原R1–R7、18方面及全部29候选：每项有直接相关已复核范围来源；构念/数据单位与可得性明确；默认算法/引用/版本/条件明确；工程配置和项目迁移标为OUR INFERENCE；未核精确变体与未来实证无偷换；统一交接和模块间状态/分母/目标衔接可查。配套范围终审逐项判定，而不从175条或allgreen自动推出结果。
+本次理论/方法准备可交付开发。项目是否提高理解、预测或净收益仍需实际评价；当前方法材料不能被宣传成已验证叙事交易系统。

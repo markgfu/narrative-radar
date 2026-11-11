@@ -1,0 +1,20 @@
+{
+  "version": "candidate-v0.1",
+  "status": "waiting-review",
+  "human_accepted": false,
+  "records": [],
+  "fields": [
+    "unit_id",
+    "doc_version",
+    "field_or_label_id",
+    "human_coder_id",
+    "label",
+    "codebook_version",
+    "independent_before_adjudication",
+    "evidence_spans",
+    "missing_reason",
+    "adjudication_version"
+  ],
+  "not_gold": true,
+  "independent_human_coders_recorded": 0
+}

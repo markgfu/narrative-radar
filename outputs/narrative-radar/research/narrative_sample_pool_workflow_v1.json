@@ -1,0 +1,511 @@
+{
+  "schema_version": "narrative-sample-pool-workflow-v1.0",
+  "status": "method_locked_for_implementation_not_runtime_collection_contract",
+  "frozen_at": "2026-10-15T19:06:45.450206+08:00",
+  "timezone": "Asia/Shanghai",
+  "claim_class": "OUR INFERENCE: project workflow and operationalization; not a paper formula or empirical validation",
+  "human_spec": "research/叙事样本池_流程与方法规格_v1.0.txt",
+  "human_spec_sha256": "6d691df6b8af3ae17003f8cd8628325d45bfc7228c90dc92f60e1e0e68cdc7bf",
+  "runtime_readable": false,
+  "generic_implementation_complete": false,
+  "this_turn": {
+    "source_requests": 0,
+    "project_model_API_calls": 0,
+    "new_literature_acceptances": 0,
+    "new_schedules": 0,
+    "runtime_changes": false,
+    "new_human_approval_requirement": false
+  },
+  "workflow": [
+    "define_claim_and_domain",
+    "draft_and_preview_sampling",
+    "freeze_plan",
+    "explicit_collect",
+    "review_each_saved_document",
+    "validate_counts_and_gaps",
+    "explicit_release",
+    "continue_same_plan_and_compare_ETF"
+  ],
+  "ui": {
+    "primary_navigation": [
+      "首页",
+      "叙事发现",
+      "叙事跟踪",
+      "我的ETF",
+      "知识库"
+    ],
+    "detail_tabs": [
+      "概览",
+      "样本池",
+      "传播",
+      "研究笔记"
+    ],
+    "sample_pool_replaces_evidence_tab": true,
+    "single_primary_next_action": true,
+    "overview_role": "state,latest_evidence,qualified_series,ETF_alignment; link into same pool rather than duplicate editors",
+    "sample_pool_role": "configure,freeze,collect,all_candidates,document_and_time,one_combined_review,gates,release,run_history",
+    "ETF_required_to_build_read_review_or_release_pool": false,
+    "selection_scope": [
+      "narrative",
+      "definition_revision",
+      "pool_mode",
+      "sampling_group",
+      "plan_revision",
+      "run",
+      "document_version"
+    ],
+    "stale_response_policy": "show loading/empty on selection change; late response cannot write another scope; preserve manual drafts",
+    "actor_rule": "Explicit product actions may be performed by the user or an already authorized agent; record actual actor. No additional chat or per-document human approval gate."
+  },
+  "objects_not_yet_generic": {
+    "NarrativeDefinition": [
+      "narrative_id",
+      "definition_revision",
+      "semantic_hash",
+      "proposition",
+      "subclaims",
+      "domain_boundary",
+      "object_and_region",
+      "conditions",
+      "horizon",
+      "inclusion_and_exclusion_examples"
+    ],
+    "SamplePool": [
+      "pool_id",
+      "narrative_id",
+      "purpose",
+      "observation_mode",
+      "sampling_groups",
+      "unit_definition",
+      "current_plan_revision",
+      "measurement_revision"
+    ],
+    "CollectionPlan": [
+      "pool_id",
+      "plan_revision",
+      "plan_hash",
+      "registry_snapshot",
+      "source_slots",
+      "queries_accounts_feeds",
+      "time_basis",
+      "period_range_or_window",
+      "sort",
+      "page_or_cursor_rules",
+      "quotas",
+      "selection_boundary",
+      "stop_shortfall_rules",
+      "identity_and_dedup",
+      "budget",
+      "frozen_at"
+    ],
+    "AcquisitionRun": [
+      "run_id",
+      "pool_id",
+      "plan_hash",
+      "intended_observation_slot",
+      "attempt_class",
+      "idempotency_key",
+      "state",
+      "actual_started_completed",
+      "requests",
+      "raw_artifacts",
+      "interruption_or_failure",
+      "parent_repair_run"
+    ],
+    "SamplingCell": [
+      "run_id",
+      "source_id",
+      "query_id",
+      "time_bin",
+      "stratum",
+      "expected_selection",
+      "observed_prefix",
+      "boundary_and_order_proofs",
+      "selected_IDs",
+      "complete_truncated_missing_status"
+    ],
+    "CandidateRow": [
+      "response_hash",
+      "row_position",
+      "source_and_rank",
+      "raw_row",
+      "provider_id",
+      "reported_url_publisher_time",
+      "selection_reason",
+      "mapped_document_version"
+    ],
+    "DocumentVersion": [
+      "source_document_key",
+      "text_hash",
+      "raw_proofs",
+      "observed_original_final_URL",
+      "identity_and_reprint_family",
+      "body_or_missing",
+      "content_kind_and_scope",
+      "published_and_precision",
+      "edited_or_unknown",
+      "actual_capture_and_available"
+    ],
+    "ReviewRecord": [
+      "pool_and_definition_codebook",
+      "document_version",
+      "revision",
+      "previous_revision",
+      "membership",
+      "claim_level_targets",
+      "document_author_stance",
+      "speaker_attribution",
+      "condition",
+      "horizon",
+      "exact_quotes",
+      "reason",
+      "full_saved_text_read",
+      "reviewer_kind",
+      "actual_reviewed_at"
+    ],
+    "MetricRelease": [
+      "pool_mode_group",
+      "plan_hash",
+      "measurement_hash",
+      "period",
+      "candidate_and_review_snapshot",
+      "eligible_document_IDs",
+      "known_counts",
+      "unknowns",
+      "gates",
+      "values_or_null",
+      "release_version",
+      "actual_released_at",
+      "feature_available_at",
+      "supersedes_without_overwrite"
+    ]
+  },
+  "material_roles": {
+    "discovery": "personal notes,clips,temporary topic searches,podcast paraphrases; no automatic denominator admission",
+    "targeted_supplement": "target-specific/counterevidence searches and context; no automatic denominator admission",
+    "reference": "all preselected records from immutable research sampling rules, including out-of-domain and unknown",
+    "overlap_rule": "same source ID independently selected under reference gets one reference vote with all discovery/collection paths retained"
+  },
+  "sampling_rules": {
+    "plan_required_before_execution": true,
+    "registry_description_is_not_executable_adapter": true,
+    "preview_is_readonly_saved_capabilities_and_budget": true,
+    "unknown_capability_is_not_ready": true,
+    "all_reference_units_declared_before_capture": true,
+    "all_returned_rows_and_selection_reasons_retained": true,
+    "no_rank_replacement_in_v1": true,
+    "no_outcome_based_query_source_or_quota_changes": true,
+    "query_neutrality_does_not_prove_representativeness": true,
+    "unit_groups": "news/report documents,platform main posts,comments,feed text or program descriptions must declare units; heterogeneous groups not pooled in v1",
+    "dedup": "stable source ID within same pool/observation; retain query overlap, revisions, redirect aliases and reprint/event families separately",
+    "reprints": "different IDs may still be same event; not independent facts or believers; content/event-unit metric requires a new version",
+    "RSS": "may be predeclared reference in a new independent plan; personal selection alone cannot qualify; old AI source exclusions unchanged",
+    "podcasts": "description,text transcript,audio and user hearing paraphrase remain different content kinds; no invented spoken quotes",
+    "hot_posts": "discovery by default; if frozen for research,name the ranking/threshold sample and retain interaction capture time; never infer platform overall adoption",
+    "denominator_not_from": [
+      "supplier_hitsTotal",
+      "estimated_web_total",
+      "LLM_generated_counts",
+      "personal_saved_item_count"
+    ],
+    "unavailable_source_before_freeze": "explicitly resolve whether excluded from this plan or listed in discovery; do not silently mark ready",
+    "frozen_reference_failure": "retain planned unit and failure; cannot disable after capture to make merged panel complete"
+  },
+  "mode_contracts": {
+    "retrospective": {
+      "range_and_equal_period_design_required": true,
+      "period_time": "verified source publication day/period",
+      "actual_feature_time": "current capture/repair/review/measurement/release availability",
+      "text_version_at_publication_verified_default": false,
+      "layout_timestamp_is_not_asof": true,
+      "latest_once_then_date_bins": "date distribution/scatter unless comparable period sampling is demonstrated",
+      "eligible_prospective_daily": false
+    },
+    "prospective": {
+      "fixed_manual_window_and_sampling_object_required": true,
+      "observed_date_not_publication_date": true,
+      "snapshot_prefix_not_full_publication_day": true,
+      "repeat_old_ID_next_day": "reobserved snapshot member, not new publication or new adoption",
+      "feature_time": "max actual document/repair/review/current measurement availability/release",
+      "backdating": false,
+      "schedule_created_by_configuration": false
+    },
+    "separation": [
+      "server-side pool mode identity",
+      "different dataset and release series",
+      "no merged valid-point counts",
+      "no curve splice",
+      "no retrospective forecast evaluation as ex-ante"
+    ],
+    "legacy_AI_formal_window": "21:00–21:30 Asia/Shanghai manual only; unchanged",
+    "legacy_AI_snapshot_vs_history": "4 queries each first2pages x10 at observation window vs latest5 per query/publication day are distinct designs"
+  },
+  "review_contract": {
+    "membership_values": [
+      "target_discussion",
+      "adjacent_only",
+      "outside_domain",
+      "unknown"
+    ],
+    "document_author_stance_values": [
+      "support",
+      "reject",
+      "mixed",
+      "reported",
+      "unclear"
+    ],
+    "unclear": "completed semantic assessment; not missing fields or extraction failure",
+    "condition_values": [
+      true,
+      false,
+      null
+    ],
+    "condition_orthogonal_to_stance": true,
+    "true_condition_needs": "explicit quote and restriction scope tied to exact target claim",
+    "false_condition_means": "full saved text read and no applicable explicit condition found, not proof real-world unconditionality",
+    "claim_level_details": [
+      "specific subclaim",
+      "object and strength",
+      "speaker",
+      "condition",
+      "horizon",
+      "attribution",
+      "exact evidence"
+    ],
+    "multiple_speakers": "preserve separately; one document summary vote; quoted disagreement alone not author mixed",
+    "reviewer_kinds": [
+      "model_proposal",
+      "codex_saved_text_review",
+      "local_user_review",
+      "independent_human_gold_if_actually_established"
+    ],
+    "model_proposal_eligible": false,
+    "codex_development_review_allowed_with_disclosure": true,
+    "full_saved_text_read_is_not_complete_original_article": true,
+    "exact_quote_match_is_not_external_fact_validation": true,
+    "new_body_version_requires_rebinding": true,
+    "quotes": "exact Unicode spans and body hash, checked by host",
+    "no_automatic_promotions": [
+      "sentiment_to_stance",
+      "price_move_to_stance",
+      "task_delegation_to_net_job_loss",
+      "reported_speaker_to_author_endorsement",
+      "user_confirmation_to_independent_gold"
+    ]
+  },
+  "measurement": {
+    "C": "known immutable preselected unique candidate set under each declared reference sampling group",
+    "N": "fully reviewed substantive domain documents in C: target_discussion plus adjacent_only",
+    "T": "documents in N discussing exact frozen target claim including rejection,question,conditional or reporting",
+    "formulas": {
+      "discussion_share": "T/N",
+      "support_share": "count_support/T",
+      "reject_share": "count_reject/T",
+      "mixed_share": "count_mixed/T",
+      "reported_share": "count_reported/T",
+      "unclear_share": "count_unclear/T",
+      "conditional_share": "count_explicit_condition/T"
+    },
+    "v1_release_policy": "strict_common_gate_for_all_seven; immutable explicit release after all planned required source/selection/body/identity/time/membership plus target stance/condition checks; N>0",
+    "zero_and_missing": {
+      "N_zero": "all ratios null, reviewed_but_no_domain_denominator",
+      "N_positive_T_zero": "discussion=0; six direction/condition ratios null",
+      "candidate_unknown_affects_membership": "known partial counts only; full N/T and ratios null",
+      "unknown_stance_or_condition": "no v1 release even if known T/N; display known counts and gates"
+    },
+    "unknown_period_rule": "block every period possibly affected; if publication range cannot narrow within historical interval, cannot silently remove candidate from all bins",
+    "coverage": "report planned-cell completion and B/C only for known selected C, never whole-web historical coverage; C may be known lower bound",
+    "subpanel_rule": "predefined group complete does not repair merged group; show all declared groups; post-coverage groups explicitly exploratory with creation timestamp",
+    "small_N": "show numerator denominator and composition near chart; no invented literature minimum; no automatic strengthening/weakening",
+    "weekly": "not implemented by this spec freeze; requires period-unit dedup rule; ratio of recomputed counts, never mean of daily percentages",
+    "releases": "append-only; bind inputs,review snapshot and actual time; correction new revision preserving old values"
+  },
+  "job_and_repair": {
+    "idempotency_scope": [
+      "pool_id",
+      "plan_hash",
+      "intended_slot",
+      "attempt_class"
+    ],
+    "read_view_job_refresh_no_external_requests": true,
+    "capture_does_not_auto_model_review_release_or_KB": true,
+    "unknown_job_state": "read original receipt and verify owner; no automatic duplicate whole batch",
+    "explicit_repair": "original candidates/allowed failed units plus parent receipt and actual later timestamps; no overwrite",
+    "requery_dynamic_prefix_later": "new observation, not reconstruction of old prefix",
+    "refusal": "follow connector holds; no automatic account or proxy switching"
+  },
+  "ui_states": [
+    {
+      "id": "definition_draft",
+      "primary": "明确命题与领域",
+      "blocks": [
+        "metric_release"
+      ]
+    },
+    {
+      "id": "pool_unconfigured",
+      "primary": "配置采集清单",
+      "blocks": [
+        "collect",
+        "metric_release"
+      ]
+    },
+    {
+      "id": "plan_draft",
+      "primary": "预览并冻结清单",
+      "blocks": [
+        "collect",
+        "metric_release"
+      ]
+    },
+    {
+      "id": "ready_to_collect",
+      "primary": "一键收集材料"
+    },
+    {
+      "id": "collecting",
+      "primary": "查看本批进度",
+      "blocks": [
+        "duplicate_collect",
+        "metric_release"
+      ]
+    },
+    {
+      "id": "run_state_uncertain",
+      "primary": "核对原任务回执",
+      "blocks": [
+        "automatic_restart"
+      ]
+    },
+    {
+      "id": "awaiting_review",
+      "primary": "开始逐篇复核"
+    },
+    {
+      "id": "missing_or_unknown",
+      "primary": "查看缺口与待核材料",
+      "blocks": [
+        "release_affected_group_period"
+      ]
+    },
+    {
+      "id": "reviewed_no_denominator",
+      "primary": "查看样本构成",
+      "blocks": [
+        "ratio_release"
+      ]
+    },
+    {
+      "id": "eligible_not_released",
+      "primary": "发布本版指标"
+    },
+    {
+      "id": "released",
+      "primary": "查看曲线及原文",
+      "future_action": "按同版清单手动采下一观察；规则变化另版"
+    }
+  ],
+  "version_rules": {
+    "new_segment": [
+      "proposition/domain/inclusion rule changes",
+      "source selection/filter/stratum changes",
+      "sampling quota/sort/window changes",
+      "document unit or dedup method changes",
+      "codebook/measurement semantics changes"
+    ],
+    "display_only_no_recompute": [
+      "title display",
+      "personal note",
+      "ETF display relation unless affects sampling"
+    ],
+    "same_plan_revision_release_correction": "new body/review release version with supersedes lineage; never overwrite prior published result",
+    "model_or_prompt_changes": "record extraction profile/version; label/codebook changes require review compatibility; do not silently relabel old results"
+  },
+  "ETF_and_agent": {
+    "ETF_optional": true,
+    "ETF_selection_not_denominator": true,
+    "common_time_axis_separate_units": true,
+    "price": "verified OHLC for candles,close-only line otherwise; disclose units and corporate-action/return basis; keep gaps",
+    "narrative_daily_point": "line/scatter, no fabricated narrative OHLC",
+    "compare_width": "broad ETF is comparison not assumed unaffected causal control",
+    "disabled_claims": [
+      "automated_strength_decay_score",
+      "causal_ETF_effect",
+      "validated_forecast_probability",
+      "trade_win_rate"
+    ],
+    "knowledge_import": "explicit personal save only, not automatic on capture",
+    "agent_scope": "frozen pool/document/review/release versions with original citations; answers never change N/T",
+    "harness": "reuse official DeepSeek Harness for explicit bounded suggestion action; no pretraining or new RAG architecture required for this workflow integration"
+  },
+  "implementation_order": [
+    "generic_pool_version_and_narrative_scoped_plan_preview_without_ETF",
+    "persistent_connector_runs_all_candidates_and_failures",
+    "one_combined_review_with_original_time_and_quotes",
+    "generic_strict_release_separate_history_prospective_and_ETF_alignment"
+  ],
+  "legacy_preservation": {
+    "existing_raw_reviews_releases_immutable": true,
+    "no_migration_by_relabeling": true,
+    "legacy_adapter_can_read_without_upgrading_semantics": true,
+    "AI_history_group_points_at_freeze": {
+      "all": 0,
+      "history-1": 1,
+      "history-2": 3,
+      "history-3": 6,
+      "history-4": 0
+    },
+    "AI_formal_daily_points_at_freeze": 0,
+    "old_11_over_24_retrospective_baseline_not_daily": true
+  },
+  "evidence_basis": {
+    "prior_contract": "artifacts/research-20261015-ai-work-direction-v01/literature_metric_contract.json",
+    "prior_contract_sha256": "f789479dedbf325a2ddad469fa73e3c4cb173283015728b2bf3f51993b15fed9",
+    "predicate": "existing accepted scoped note AND level A; no new paper acceptance",
+    "papers_scoped": [
+      "BybeeEtAl2024: checked PDF7,10,13; topic aggregation and chronological estimation",
+      "AndreEtAl2026: checked PDF5; subjective causal representation",
+      "MohammadEtAl2016: PDF1–2; target stance versus sentiment",
+      "SauriPustejovsky2008: workshop PDF2–5; attribution,modality,conditions",
+      "GoetzmannKimShiller2024: existing accepted time-series scope only"
+    ],
+    "project_adaptations": [
+      "binary_document_T/N",
+      "five_class_document_summary",
+      "orthogonal_condition_share",
+      "manual_window_and_quota",
+      "strict_release_gates",
+      "versioning_and_visual_encoding"
+    ],
+    "not_established": [
+      "Chinese extraction/stance accuracy",
+      "independent human agreement",
+      "representative historical source coverage",
+      "true narrative origin",
+      "ETF exposure",
+      "strengthening/weakening threshold",
+      "predictive gain or causal effect"
+    ]
+  },
+  "acceptance_cases": [
+    "new narrative without ETF can use pool",
+    "personal/targeted materials not auto denominator",
+    "failed frozen reference source retained",
+    "duplicate/uncertain jobs not auto recaptured",
+    "missing candidate blocks affected group periods",
+    "N0 null,T0 discussion0 and directionsnull",
+    "sameID overlap dedup and multi-speaker single vote",
+    "publication/edit/availability precision and late repair",
+    "selection semantic changes new segment",
+    "mode/group/ETF late-response scope plus drafts",
+    "read-only no collection/model/KB write and no auto publication",
+    "legacy AI all0 formal0 and subgroup counts/oldbaseline preserved",
+    "date-unknown candidate blocks all possibly affected historical periods",
+    "non-AI narrative isolation validates generic code rather than AI-only alias"
+  ],
+  "spec_review_artifacts": {
+    "method_spec_review.json": "7f19084906d84c4b8f17a5a79b07049e64a1ab341792b69e168cc75b02698c25",
+    "ui_spec_review.json": "33d043e4a9ee2875a6cdddd63ba4b8f289046e4543b53d9691d39f71816929c3"
+  },
+  "contract_sha256_excluding_this_field": "cdbbcac8fa66e0fa3910e696599d26617d2349e4e78f30be770ae00fbfa5c81b"
+}

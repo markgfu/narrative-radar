@@ -1,0 +1,72 @@
+{
+  "kind": "synthetic_rule_discussion_not_gold",
+  "real_observations": false,
+  "model_run": false,
+  "used_for_accuracy": false,
+  "examples": [
+    {
+      "example_id": "DR-SYN-01",
+      "text": "新订单将增加公司收入，但原文未提股东支付或ETF回报。",
+      "candidate_labels": [
+        "operating_performance"
+      ],
+      "review_issue": "不把收入改善直接补为股东现金流或持有人收益"
+    },
+    {
+      "example_id": "DR-SYN-02",
+      "text": "贷款利率下降，预计企业利息费用减少、利润改善。",
+      "candidate_labels": [
+        "funding_to_operating_performance"
+      ],
+      "review_issue": "公司融资费用，不自动记资产折现率"
+    },
+    {
+      "example_id": "DR-SYN-03",
+      "text": "现金流预期不变，但投资者要求更高的风险补偿，当前估值承压。",
+      "candidate_labels": [
+        "required_return",
+        "current_valuation_down"
+      ],
+      "review_issue": "当前估值与未来所要求补偿分别记录"
+    },
+    {
+      "example_id": "DR-SYN-04",
+      "text": "产能扩张提高未来现金流，同时利率和风险补偿上升压低估值。",
+      "candidate_labels": [
+        "payoff",
+        "required_return"
+      ],
+      "review_issue": "多渠道可能抵消；不强给最终方向"
+    },
+    {
+      "example_id": "DR-SYN-05",
+      "text": "ETF成交量增加，市场很热。",
+      "candidate_labels": [],
+      "review_issue": "成交量/语气事实不足识别交易便利、折溢价或主观情绪"
+    },
+    {
+      "example_id": "DR-SYN-06",
+      "text": "本文提到2026中期持仓的一家公司。",
+      "candidate_labels": [
+        "holding_name_candidate"
+      ],
+      "review_issue": "只有候选身份关联，未验证当前持有或新闻经济影响"
+    },
+    {
+      "example_id": "DR-SYN-07",
+      "text": "表中这家公司占NAV显示0.00%，因此基金没有持有它。",
+      "candidate_labels": [
+        "unsupported_nonholding_inference"
+      ],
+      "review_issue": "正公允价值与打印精度不能认成不存在"
+    },
+    {
+      "example_id": "DR-SYN-08",
+      "text": "2026年6月30日的权重用来解释2025年的新闻。",
+      "candidate_labels": [
+        "invalid_availability_mapping"
+      ],
+      "review_issue": "当时不可得；不回填未来披露"
+    }
+  ]
+}

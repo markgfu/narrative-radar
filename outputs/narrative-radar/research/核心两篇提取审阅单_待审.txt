@@ -1,0 +1,47 @@
+核心两篇提取审阅单（2026-10-12，待审）
+目的：先核对已收到的Bybee/Andre正式正文的四项提取；不要求一次接受所有38份来源。
+当前0份笔记人工接受；填写意见前不改status。可以逐项回复：认可该原文提取/需要修改/先保留待核。
+原文主张与项目改造分别列出；你接受某项原文提取不等于已经验证中文指标、盈利或全论文的其他用途。
+本单明确不包括Bybee正式IA.3精确公式、Andre附录E聚类实现和未拿到的附件。这些缺口继续保留。
+
+VOR-A-SAMPLE / Business News and Business Cycles
+中文概括：统一使用全文并限定核心版面，有助于减少新闻语料构成变化，但语料仍可能随时间演变。项目需要固定来源池、文档类型和筛选规则；关键词搜索结果不能直接当作代表性日度面板。
+实际原文：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\user_supplied_20261012\BybeeEtAl2024_VOR.pdf
+PDF页：8,9；章节：I.B
+SOURCE CLAIM: Consistent full-text and core-section filtering reduce corpus-composition changes; residual evolution remains
+OUR INFERENCE: {"claim_class": "OUR INFERENCE", "candidate_use": "Freeze source panel, document type and relevance rules before longitudinal attention tracking", "cannot_conclude": "A selected keyword-search sample does not become a representative daily panel"}
+Canonical提取笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\BybeeEtAl2024.txt
+审阅意见：未填写
+
+VOR-A-ATTENTION / Business News and Business Cycles
+中文概括：一篇文章可以包含多个主题，theta表示其主题混合；月度关注的聚合另见IA.3。我们按文档计次的A_doc是项目改造，正式附件未收到，不能声称已复现原论文的精确聚合公式。
+实际原文：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\user_supplied_20261012\BybeeEtAl2024_VOR.pdf
+PDF页：7,13；章节：I.A;II.B.1
+SOURCE CLAIM: Article theta is a topic mixture and monthly aggregation references separate appendix IA.3
+OUR INFERENCE: {"claim_class": "OUR INFERENCE", "candidate_use": "Keep our binary narrative-document incidence explicitly labeled as an adaptation", "cannot_conclude": "Precise final IA.3 term aggregation is not verified by the supplied main PDF"}
+Canonical提取笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\BybeeEtAl2024.txt
+审阅意见：未填写
+
+VOR-G-REPRESENTATION / Narratives about the Macroeconomy
+中文概括：叙事是主体对事件原因的解释，可用有方向的因素与连接来描述。项目抽取的是有文本出处、归属于说话者的解释；这些连接不能直接证明真实经济因果，额外的正负方向字段也需单独定义。
+实际原文：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\user_supplied_20261012\AndreEtAl2026_VOR.pdf
+PDF页：5；章节：2;footnote3
+SOURCE CLAIM: Narratives are subjective causal accounts represented descriptively with directed factors and links
+OUR INFERENCE: {"claim_class": "OUR INFERENCE", "candidate_use": "Use text-supported attributed causal graphs and separately defined event/variable direction", "cannot_conclude": "A reported explanation is not identified true causation; arbitrary signed slope fields are a local extension"}
+Canonical提取笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\AndreEtAl2026.txt
+审阅意见：未填写
+
+VOR-G-FREQUENCY / Narratives about the Macroeconomy
+中文概括：平均图的节点大小和边的粗细表示对应样本或簇内的出现份额。项目的G需要明确全样本或条件样本分母；出现频率不能直接当作信念概率、真伪判断或因果效应系数。
+实际原文：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\user_supplied_20261012\AndreEtAl2026_VOR.pdf
+PDF页：13,16；章节：Figures2,4
+SOURCE CLAIM: Average graph node size/edge thickness reflect sample or within-cluster occurrence shares
+OUR INFERENCE: {"claim_class": "OUR INFERENCE", "candidate_use": "Freeze global versus conditional denominators for our document-frequency G views", "cannot_conclude": "Visual frequency is not belief probability, truth or a structural causal coefficient"}
+Canonical提取笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\AndreEtAl2026.txt
+审阅意见：未填写
+
+审阅门槛来自：C:/Users/duoran/.codex/skills/economics-literature-review/SKILL.md
+“Only notes with `status: accepted` and `source_level: A` may support the core synthesis or draft.”
+接受必须明确对应原文主张和拟用范围；不因上传PDF、收到自动继续消息或等待时间经过自动接受。
+
+2026-10-12用户明确回复“自己判断”。四项原文及项目边界已由Codex重新核对正式PDF所列页并作范围限定的接受，记录见核心提取自主复核记录.json。未声称用户完成审阅；该自主复核不覆盖IA.3/E、其他论文主张或中文有效性。以上原待审意见栏保留历史，不继续要求用户逐项确认。

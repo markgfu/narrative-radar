@@ -1,0 +1,45 @@
+{
+  "schema_version": "candidate-relay-reference-v0.1",
+  "status": "waiting-review",
+  "enabled": false,
+  "records": [],
+  "confirmed_real_chains": 0,
+  "exposure_or_belief_records": 0,
+  "not_gold": true,
+  "node_fields": [
+    "doc_id",
+    "doc_version",
+    "author_account_id",
+    "platform",
+    "published_at",
+    "first_available_at",
+    "captured_at",
+    "source_pool_id",
+    "body_hash",
+    "narrative_id",
+    "ontology_version"
+  ],
+  "edge_fields": [
+    "source_node_version",
+    "relay_node_version",
+    "source_chain_evidence",
+    "link_status",
+    "direction_time_verification",
+    "target",
+    "horizon",
+    "source_attribution",
+    "author_stance",
+    "qualifier_comparison",
+    "review_status"
+  ],
+  "group_fields": [
+    "reference_group_definition",
+    "sampling_frame_definition",
+    "group_evidence",
+    "exposure_measurement",
+    "exposure_before_outcome",
+    "common_event_id",
+    "observation_window"
+  ],
+  "missing_handling": "unknown reasons and NA;no guessed parents/exposure/person identity/adoption"
+}

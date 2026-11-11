@@ -1,0 +1,193 @@
+{
+  "batch": 39,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 44,
+  "checks_total": 44,
+  "checks": [
+    {
+      "name": "41_175_50_29",
+      "pass": true
+    },
+    {
+      "name": "157_scoped_uses",
+      "pass": true
+    },
+    {
+      "name": "MS-CHANNELS_identity",
+      "pass": true
+    },
+    {
+      "name": "MS-CHANNELS_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "MS-CHANNELS_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "MS-OBJECTIVE_identity",
+      "pass": true
+    },
+    {
+      "name": "MS-OBJECTIVE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "MS-OBJECTIVE_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "MS-EXTERNALITY_identity",
+      "pass": true
+    },
+    {
+      "name": "MS-EXTERNALITY_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "MS-EXTERNALITY_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "MS-COMPETITION_identity",
+      "pass": true
+    },
+    {
+      "name": "MS-COMPETITION_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "MS-COMPETITION_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "INV-ELICIT_identity",
+      "pass": true
+    },
+    {
+      "name": "INV-ELICIT_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "INV-ELICIT_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "INV-DIFF_identity",
+      "pass": true
+    },
+    {
+      "name": "INV-DIFF_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "INV-DIFF_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "INV-IDENTIFY_identity",
+      "pass": true
+    },
+    {
+      "name": "INV-IDENTIFY_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "INV-IDENTIFY_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "INV-AVERAGE_identity",
+      "pass": true
+    },
+    {
+      "name": "INV-AVERAGE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "INV-AVERAGE_actual_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "visual_Media_p9.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Media_p30.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Investor_p11.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Investor_p31.png",
+      "pass": true
+    },
+    {
+      "name": "bundle157_no_duplicates",
+      "pass": true
+    },
+    {
+      "name": "older145_149_bundles_preserved",
+      "pass": true
+    },
+    {
+      "name": "current_bundle_pointer",
+      "pass": true
+    },
+    {
+      "name": "fullnotes_not_autoaccepted",
+      "pass": true
+    },
+    {
+      "name": "two_primary_gaps_retained",
+      "pass": true
+    },
+    {
+      "name": "facts_not_causaltruth",
+      "pass": true
+    },
+    {
+      "name": "self_expression_not_survey_numeric",
+      "pass": true
+    },
+    {
+      "name": "missing_any_mean_not_zero",
+      "pass": true
+    },
+    {
+      "name": "DDD_difference_correct_object",
+      "pass": true
+    },
+    {
+      "name": "actual_version_not_final",
+      "pass": true
+    },
+    {
+      "name": "disabled_no_pairs_survey_transactions",
+      "pass": true
+    },
+    {
+      "name": "goal_unproven",
+      "pass": true
+    },
+    {
+      "name": "synthetic_meancontrast_decimal_to_pp",
+      "pass": true
+    },
+    {
+      "name": "synthetic_opposite_subgroup_effects_can_cancel",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/跨来源事实归因与投资者预测规则_v0.2候选.txt": "f5c6512a60ba7be2bda087d8e85a9e2106e3d1f9668ff60622bf880aa8907de4",
+    "outputs/narrative-radar/research/来源框架与收益规则观测契约_v0.2候选.json": "8e7db18349eacc3f432aba6bdc261bb963621dfe0e81eb835f2eeb4f6ec372d8",
+    "outputs/narrative-radar/research/来源框架与收益规则依据自主复核记录.json": "7c1dfc484d67713e9dc68470ffef111d5e8509724f7c6ed226e01e44aa4e7ee8",
+    "outputs/narrative-radar/research/已接受范围文献笔记_v0.3.json": "a3d2019fa18f4b235c4d13af76ca778d9a7c7288ce5ad64f54259a1075958165"
+  },
+  "scope": "8source identities/pages/scopedreviews,157notebundle links andtwo arithmetic illustrations;not observedsourcepair truth,surveyvalidity,causalmodelidentification or actual tradeeffects",
+  "actual_model_or_survey_data": 0
+}

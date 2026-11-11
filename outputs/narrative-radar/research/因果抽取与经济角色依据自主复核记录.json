@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-12",
+  "batch": 27,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "B2-CMN-UNIT",
+    "MM-FRAME",
+    "MM-CODING",
+    "MM-FEATURE",
+    "MM-RISK",
+    "MM-LLM",
+    "MM-BOUND"
+  ],
+  "passages": [
+    {
+      "claim_id": "B2-CMN-UNIT",
+      "source_version_id": "HeddayaEtAl2024_arxiv_v1",
+      "sha256": "7e350494e00b6e26244f351a55a5a25f424e20fa268aa0ccea0dbfd550edcc0b",
+      "pdf_pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "claim_id": "MM-FRAME",
+      "source_version_id": "AndreSchirmerWohlfart2026_author20260623",
+      "sha256": "5b34ea8efe1ef288d5d7aceccc6cd343f9e28b7ae34b4e7784ab1a6b7f535607",
+      "pdf_pages": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "claim_id": "MM-CODING",
+      "source_version_id": "AndreSchirmerWohlfart2026_author20260623",
+      "sha256": "5b34ea8efe1ef288d5d7aceccc6cd343f9e28b7ae34b4e7784ab1a6b7f535607",
+      "pdf_pages": [
+        19,
+        20,
+        58,
+        60
+      ]
+    },
+    {
+      "claim_id": "MM-FEATURE",
+      "source_version_id": "AndreSchirmerWohlfart2026_author20260623",
+      "sha256": "5b34ea8efe1ef288d5d7aceccc6cd343f9e28b7ae34b4e7784ab1a6b7f535607",
+      "pdf_pages": [
+        26,
+        27,
+        58,
+        61
+      ]
+    },
+    {
+      "claim_id": "MM-RISK",
+      "source_version_id": "AndreSchirmerWohlfart2026_author20260623",
+      "sha256": "5b34ea8efe1ef288d5d7aceccc6cd343f9e28b7ae34b4e7784ab1a6b7f535607",
+      "pdf_pages": [
+        58,
+        61
+      ]
+    },
+    {
+      "claim_id": "MM-LLM",
+      "source_version_id": "AndreSchirmerWohlfart2026_author20260623",
+      "sha256": "5b34ea8efe1ef288d5d7aceccc6cd343f9e28b7ae34b4e7784ab1a6b7f535607",
+      "pdf_pages": [
+        27,
+        59
+      ]
+    },
+    {
+      "claim_id": "MM-BOUND",
+      "source_version_id": "AndreSchirmerWohlfart2026_author20260623",
+      "sha256": "5b34ea8efe1ef288d5d7aceccc6cd343f9e28b7ae34b4e7784ab1a6b7f535607",
+      "pdf_pages": [
+        8,
+        10,
+        20
+      ]
+    }
+  ],
+  "actual_reread_pages": {
+    "HeddayaEtAl2024": [
+      3,
+      4
+    ],
+    "AndreSchirmerWohlfart2026": [
+      8,
+      9,
+      10,
+      19,
+      20,
+      26,
+      27,
+      58,
+      59,
+      60,
+      61
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch27/MicroNarratives_p3.png",
+    "work/literature/goal_batch27/MentalModels_p61.png",
+    "work/literature/goal_batch27/MentalModels_p59.png"
+  ],
+  "models_called": 0,
+  "human_gold_created": 0
+}

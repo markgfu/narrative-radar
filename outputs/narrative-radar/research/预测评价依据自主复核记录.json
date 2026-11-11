@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-12",
+  "batch": 28,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "GW-METHOD",
+    "GW-NULL",
+    "GW-UNC",
+    "GW-SCOPE",
+    "ZT-MDS",
+    "ZT-LRV",
+    "ZT-BLOCK"
+  ],
+  "actual_reread_pages": {
+    "GiacominiWhite2006": [
+      1,
+      5,
+      6,
+      7,
+      8,
+      12,
+      13,
+      14,
+      31
+    ],
+    "ZhuTimmermann2022": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      13,
+      14,
+      15
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch28/GW_p13.png",
+    "work/literature/goal_batch28/ZT_p5.png",
+    "work/literature/goal_batch28/ZT_p14.png",
+    "work/literature/goal_batch28/ZT_p15.png"
+  ],
+  "full_proof_or_MonteCarlo_reproduction": false,
+  "conditional_null_critique_not_unconditional_test_rejection": true,
+  "real_model_runs": 0
+}

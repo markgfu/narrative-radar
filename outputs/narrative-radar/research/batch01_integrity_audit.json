@@ -1,0 +1,206 @@
+{
+  "audited_at": "2026-10-12T09:20:54.662743+08:00",
+  "checks": [
+    {
+      "check": "canonical source IDs unique",
+      "passed": true
+    },
+    {
+      "check": "canonical citekeys unique",
+      "passed": true
+    },
+    {
+      "check": "canonical notes all exist",
+      "passed": true
+    },
+    {
+      "check": "Shiller2017 PDF hash",
+      "passed": true
+    },
+    {
+      "check": "HeddayaEtAl2024 PDF hash",
+      "passed": true
+    },
+    {
+      "check": "KwonEtAl2025 PDF hash",
+      "passed": true
+    },
+    {
+      "check": "GuetaEtAl2025 PDF hash",
+      "passed": true
+    },
+    {
+      "check": "FlynnSastry2024 PDF hash",
+      "passed": true
+    },
+    {
+      "check": "FlynnSastry2024 page count",
+      "passed": true
+    },
+    {
+      "check": "FlynnSastry2024 anchored pages in range",
+      "passed": true
+    },
+    {
+      "check": "FlynnSastry2024 note records source hash",
+      "passed": true
+    },
+    {
+      "check": "GoetzmannKimShiller2024 PDF hash",
+      "passed": true
+    },
+    {
+      "check": "GoetzmannKimShiller2024 page count",
+      "passed": true
+    },
+    {
+      "check": "GoetzmannKimShiller2024 anchored pages in range",
+      "passed": true
+    },
+    {
+      "check": "GoetzmannKimShiller2024 note records source hash",
+      "passed": true
+    },
+    {
+      "check": "FS-DEF source hash matches",
+      "passed": true
+    },
+    {
+      "check": "FS-DEF page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "FS-DEF project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "FS-OPT source hash matches",
+      "passed": true
+    },
+    {
+      "check": "FS-OPT page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "FS-OPT project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "FS-DYN source hash matches",
+      "passed": true
+    },
+    {
+      "check": "FS-DYN page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "FS-DYN project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "FS-REF source hash matches",
+      "passed": true
+    },
+    {
+      "check": "FS-REF page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "FS-REF project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "CN-SIM source hash matches",
+      "passed": true
+    },
+    {
+      "check": "CN-SIM page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "CN-SIM project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "CN-TIME source hash matches",
+      "passed": true
+    },
+    {
+      "check": "CN-TIME page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "CN-TIME project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "CN-RISK source hash matches",
+      "passed": true
+    },
+    {
+      "check": "CN-RISK page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "CN-RISK project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "CN-FOLK source hash matches",
+      "passed": true
+    },
+    {
+      "check": "CN-FOLK page text contains expected method markers",
+      "passed": true
+    },
+    {
+      "check": "CN-FOLK project inference distinguished",
+      "passed": true
+    },
+    {
+      "check": "methods point to actual claim IDs",
+      "passed": true
+    },
+    {
+      "check": "all new methods disabled and unvalidated",
+      "passed": true
+    },
+    {
+      "check": "no notes auto-accepted",
+      "passed": true
+    },
+    {
+      "check": "functional coverage IDs unique and 18 rows",
+      "passed": true
+    },
+    {
+      "check": "each functional aspect records unresolved gap and next action",
+      "passed": true
+    },
+    {
+      "check": "existing A/S/G still disabled",
+      "passed": true
+    },
+    {
+      "check": "search candidate export hash \"The Macroeconomics of Narratives\" Flynn Sastry pdf",
+      "passed": true
+    },
+    {
+      "check": "search candidate export hash \"Crash Narratives\" Goetzmann Kim Shiller pdf",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "checks_passed": 47,
+  "checks_total": 47,
+  "pdf_files_with_hash_verified": 6,
+  "new_method_notes": 2,
+  "new_anchored_source_claims": 8,
+  "candidate_designs": 5,
+  "human_accepted": 0,
+  "formal_core_synthesis_allowed": false,
+  "artifact_integrity_status": "pass",
+  "research_gate": "waiting-review",
+  "scope_of_check": "File integrity, existing page text anchors, reference links and pending-status invariants only; not full argument, empirical replication or Chinese-ETF validation",
+  "goal_complete": false
+}

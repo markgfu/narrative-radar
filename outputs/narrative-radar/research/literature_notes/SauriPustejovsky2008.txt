@@ -1,0 +1,27 @@
+From structure to interpretation: A double-layered annotation for event factuality：原始方法待审笔记
+canonical citekey：SauriPustejovsky2008；ID：SauriPustejovsky2008_double_layered_factuality
+作者：['Roser Saurí', 'James Pustejovsky']；正式来源：2nd Linguistic Annotation Workshop at LREC2008;author-listed1–8
+用途：NLP专门方法，不作经济机制或交易收益证据；不是经济金融顶刊主线。
+实际版本：Author-hosted2008workshop PDF;not2009journalarticle
+PDF：work/literature/goal_batch12/SauriPustejovsky2008.pdf；SHA256：06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490
+实际已读相关页：[1, 2, 3, 4, 5, 6, 7]；A限这些段落，waiting-review，human_accepted=false。
+
+SOURCE CLAIM FB-SOURCE，PDF[4, 5]，3.2 Relevant sources：An event can have multiple relevant nested discourse sources with different factuality assessments; a quoted source can assert while the author remains uncommitted.
+OUR INFERENCE：Keep author and attributed source perspectives separately with a declared nesting convention and clause scope.
+不能推出：Source reported by the author is not direct access to the quoted persons actual beliefs; event factuality is not objective truth or causal-edge endorsement.
+
+SOURCE CLAIM FB-MODAL，PDF[2, 3, 4]，2.1–2.4;3.1：Factuality separates epistemic commitment and positive/negative event polarity; local and nonlocal lexical and syntactic operators interact. Unknown/uncommitted values are represented.
+OUR INFERENCE：Keep negation scope, commitment, condition, horizon and relation sign separate; record uncertain and uncommitted text rather than forcing binary labels.
+不能推出：Event negation is not negative sentiment or a negative economic causal coefficient; categories are linguistic labels not numerical probabilities.
+
+SOURCE CLAIM FB-LAYERS，PDF[5, 6]，5.1–5.2：The early FactBank adds an interpretive factuality layer to TimeML structure; annotation separates source-introducing predicates, source selection and event-source factuality judgments.
+OUR INFERENCE：Use staged source-span and claim interpretation checks instead of treating a matched speech verb as sufficient endorsement.
+不能推出：208documents/8837events describe this2008paper, not automatically the later journal/released corpus; English syntactic heuristics do not transfer unchanged.
+
+SOURCE CLAIM FB-VALID，PDF[6, 7]，6 Evaluation：Pairs of annotators and adjudicators were used; the three tasks report kappa.88/.95/.82 on40%/40%/30% of the corpus, with true ambiguity among analyzed disagreements.
+OUR INFERENCE：Validate source scope and commitment independently and preserve ambiguous cases, rather than forcing agreement.
+不能推出：Human agreement is not model accuracy; these proportions/kappas are not mandatory Chinese validation thresholds.
+
+needs-verification：中文来源/否定/指代/反讽规则与独立标签；原论文数据和模型未复现。
+
+第24批按用户自己判断自主复核：FB-SOURCE,FB-MODAL,FB-LAYERS,FB-VALID，原始相关页已重读且方法表视觉核验。范围接受原定义和方法，不声称2009期刊全文已收到、中文因果命题认可算法有效或人类审阅。项目改造见来源归属与命题立场_v0.2候选.txt。

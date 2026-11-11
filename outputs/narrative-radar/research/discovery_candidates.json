@@ -1,0 +1,418 @@
+{
+  "selection_is_nonexhaustive": true,
+  "records": [
+    {
+      "id": "10.3386/w32602",
+      "title": "The Macroeconomics of Narratives",
+      "year": 2024,
+      "url": "https://www.nber.org/system/files/working_papers/w32602/w32602.pdf",
+      "decision": "include",
+      "reason": "official full text; broad prior definition, dynamics and measurement"
+    },
+    {
+      "id": "10.3386/w30195",
+      "title": "Crash Narratives",
+      "year": 2022,
+      "revision": "November 2024",
+      "url": "https://www.nber.org/papers/w30195.pdf",
+      "decision": "include",
+      "reason": "controlled reference similarity and time-restricted model checks"
+    },
+    {
+      "id": "FlynnSastry2022_old_version",
+      "title": "The Macroeconomics of Narratives",
+      "year": 2022,
+      "url": "https://economics.mit.edu/sites/default/files/inline-files/Narratives_web.pdf",
+      "decision": "excluded_version",
+      "reason": "older version; canonicalize to NBER 2024; keep record, no mixing equations"
+    },
+    {
+      "id": "FlynnSastry2024_columbia_mirror",
+      "title": "The Macroeconomics of Narratives",
+      "year": 2024,
+      "url": "https://politicaleconomy.columbia.edu/sites/default/files/content/Narratives_June2024.pdf",
+      "decision": "potential_mirror_not_downloaded",
+      "reason": "same title/version family; no duplicate canonical note"
+    },
+    {
+      "id": "FlynnSastry2025_author_summary",
+      "title": "How Animal Spirits Affect the Economy",
+      "year": 2025,
+      "url": "https://www.imf.org/en/publications/fandd/issues/2025/03/how-animal-spirits-affect-the-economy-karthik-sastry",
+      "decision": "peripheral_unread",
+      "reason": "authors interpretation for future product communication; not replacement for equations"
+    },
+    {
+      "id": "CrashNarratives_OFR_blog",
+      "title": "Economic Narratives Shape How Investors Perceive Risks",
+      "year": 2023,
+      "url": "https://dmtenrspjuuhr.cloudfront.net/the-ofr-blog/2023/12/28/economic-narratives-shape-how-investors-perceive-risks/",
+      "decision": "peripheral_unread",
+      "reason": "author blog, earlier than fixed revised PDF; not method source"
+    },
+    {
+      "id": "traffic_crash_narratives",
+      "title": "Crash Narrative-Guided Countermeasure Recommendation Using Large Language Models",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2609.15997",
+      "decision": "excluded",
+      "reason": "traffic safety, unrelated financial crash topic"
+    },
+    {
+      "id": "10.1257/aer.20191099",
+      "title": "A Model of Competing Narratives",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20191099",
+      "decision": "include",
+      "reason": "Final public institutional PDF supports causal roles and selection model"
+    },
+    {
+      "id": "EliazSpiegler2020_2019draft",
+      "title": "A Model of Competing Narratives",
+      "url": "https://econ.tau.ac.il/sites/economy.tau.ac.il/files/media_server/Economics/foerder/papers/papers%202019/10-2019%20Krif%20EliazRanSpiegler.pdf",
+      "decision": "excluded_version_not_acquired",
+      "reason": "Use 31-page final UCL PDF; avoid mixing numbering"
+    },
+    {
+      "id": "10.1111/j.1540-6261.2010.01625.x",
+      "title": "When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2010.01625.x",
+      "decision": "include",
+      "reason": "Final public institutional PDF; English financial language baseline and limits"
+    },
+    {
+      "id": "LM2010_SSRN_draft",
+      "title": "When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1331573",
+      "decision": "excluded_version_not_acquired",
+      "reason": "SSRN March2010 46-page draft; not mixed with final 31-page PDF"
+    },
+    {
+      "id": "10.2139/ssrn.2554656",
+      "title": "When Is a Liability Not a Liability Revisited: Should Financial Text Analysis Abandon General Lexicons?",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2554656",
+      "decision": "screened_full_text_pending",
+      "reason": "Counterpoint on word-sense disambiguation; abstract only, not used for method claims",
+      "source_level": "B"
+    },
+    {
+      "id": "10.48550/arXiv.2403.09155",
+      "title": "News Media as Suppliers of Narratives (and Information)",
+      "url": "https://arxiv.org/abs/2403.09155",
+      "decision": "superseded_version_not_acquired",
+      "reason": "2024 version has additional model extensions; January2026 AAM chosen, formal DOI10.3982/TE6424; no equations mixed",
+      "source_level": "C"
+    },
+    {
+      "id": "10.3982/TE6424",
+      "title": "News Media as Suppliers of Narratives (and Information)",
+      "url": "https://onlinelibrary.wiley.com/doi/10.3982/TE6424",
+      "decision": "include_AAM_final_comparison_pending",
+      "reason": "2026AAM public PDF acquired; final Wiley and KCL routes403"
+    },
+    {
+      "id": "10.1007/s00521-024-10603-6",
+      "title": "Chinese Fine-Grained Financial Sentiment Analysis with Large Language Models",
+      "url": "https://link.springer.com/article/10.1007/s00521-024-10603-6",
+      "decision": "include_preprint_final_comparison_pending",
+      "reason": "2023v5 fulltext plus pinned dataset acquired; formal abstract/metadata only"
+    },
+    {
+      "id": "10.18653/v1/2020.lrec-1.620",
+      "title": "Target-based Sentiment Annotation in Chinese Financial News",
+      "url": "https://aclanthology.org/2020.lrec-1.620.pdf",
+      "decision": "screened_acquisition_pending",
+      "reason": "Potential complementary annotation rules; not read this batch",
+      "source_level": "C"
+    },
+    {
+      "id": "10.1007/s10579-021-09555-3",
+      "title": "A multi-source entity-level sentiment corpus for the financial domain: the FinLin corpus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8817059/",
+      "decision": "screened_acquisition_pending",
+      "reason": "Potential multi-source and relevance annotation design; not read this batch",
+      "source_level": "C"
+    },
+    {
+      "id": "10.1198/016214506000001437",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "decision": "include_selected_methods_waiting_review",
+      "reason": "20-page final journal typeset PDF in author institutional archive"
+    },
+    {
+      "id": "UAI-P-2007-PG-49-56",
+      "title": "A Utility Framework for Bounded-Loss Market Makers",
+      "url": "https://arxiv.org/abs/1206.5252",
+      "decision": "include_selected_methods_waiting_review",
+      "reason": "Undated11page author long manuscript from Harvard;2025URL directory is not publication year; final proceedings byte-equivalence not checked"
+    },
+    {
+      "id": "10.5750/jpm.v1i1.417",
+      "title": "Logarithmic Market Scoring Rules for Modular Combinatorial Information Aggregation",
+      "url": "https://hanson.gmu.edu/mktscore.pdf",
+      "decision": "discovery_prior_plan_reference_not_acquired_this_batch",
+      "reason": "Author Jan2002 draft and2007publication must be separate; concrete LMSR costs checked in ChenPennock author version",
+      "source_level": "C"
+    },
+    {
+      "id": "10.1126/science.346.6213.1063",
+      "title": "Social media for large studies of behavior",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25430759/",
+      "decision": "include_methods_waiting_review",
+      "reason": "Two-page fulltext read; explicit source/population boundary; DOIfooter discrepancy retained"
+    },
+    {
+      "id": "RuthsPfeffer2014_footer_DOI1257756",
+      "title": "Social media for large studies of behavior",
+      "url": "https://doi.org/10.1126/science.1257756",
+      "decision": "excluded_as_canonical_identifier_pending_publisher_resolution",
+      "reason": "PDFfooter prints this DOI but Crossref title is1976insect paper; not confirmed alias"
+    },
+    {
+      "id": "Andre2023_CESifo10535",
+      "title": "Narratives about the Macroeconomy",
+      "url": "https://www.ifo.de/DocDL/cesifo1_wp10535.pdf",
+      "decision": "excluded_version_not_acquired_this_batch",
+      "reason": "Old version includes media-experiment description; use supplied2026formal body for experiment claims, no version mixing"
+    },
+    {
+      "id": "10.1037/h0077714",
+      "title": "A Circumplex Model of Affect",
+      "url": "https://doi.org/10.1037/h0077714",
+      "decision": "include_methods_waiting_review",
+      "reason": "18page final journal scan in UVM institutional archive; OCR imperfections remain"
+    },
+    {
+      "id": "10.1257/jel.20211658",
+      "title": "Designing Information Provision Experiments",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/jel.20211658",
+      "decision": "include_methods_waiting_review",
+      "reason": "Author-linked77page May6,2021 manuscript, not2023 final journal typeset version"
+    },
+    {
+      "id": "10.18653/v1/E17-2092",
+      "title": "EmoBank: Studying the Impact of Annotation Perspective and Representation Format on Dimensional Emotion Analysis",
+      "url": "https://aclanthology.org/E17-2092/",
+      "decision": "include_original_annotation_method_waiting_review",
+      "reason": "specialist_original_annotation_method_not_economic_mechanism_or_trading_effect",
+      "source_level": "A",
+      "active_method_source_version": "EmoBank2017_original_proceedings"
+    },
+    {
+      "id": "Haaland2020oldWP",
+      "title": "Designing Information Provision Experiments",
+      "url": "https://warwick.ac.uk/fac/soc/economics/research/workingpapers/2020/twerp_1275_-_roth.pdf",
+      "decision": "excluded_version_not_acquired",
+      "reason": "Use author2021snapshot; formal2023comparison remains pending"
+    },
+    {
+      "id": "10.1093/qje/qjag039",
+      "title": "Mental Models of the Stock Market",
+      "authors": [
+        "Peter Andre",
+        "Philipp Schirmer",
+        "Johannes Wohlfart"
+      ],
+      "venue": "The Quarterly Journal of Economics",
+      "published_online": "2026-07-25",
+      "corrected_typeset": "2026-08-31",
+      "url": "https://academic.oup.com/qje/advance-article/doi/10.1093/qje/qjag039/8741817",
+      "priority": 1,
+      "decision": "include_methods_waiting_review",
+      "source_level": "A",
+      "reason": "126page author-linked June23,2026 manuscript including its appendices; not final publisher PDF",
+      "active_method_source_version": "AndreSchirmerWohlfart2026_author20260623"
+    },
+    {
+      "id": "10.1093/rfs/hhae063",
+      "title": "Beliefs about the Stock Market and Investment Choices: Evidence from a Survey and a Field Experiment",
+      "authors": [
+        "Christine Laudenbach",
+        "Annika Weber",
+        "Rüdiger Weber",
+        "Johannes Wohlfart"
+      ],
+      "venue": "The Review of Financial Studies",
+      "published_online": "2024-10-09",
+      "issue": "39(6), June 2026, 1654-1699",
+      "url": "https://academic.oup.com/rfs/article-abstract/39/6/1654/7816264",
+      "priority": 2,
+      "decision": "include_methods_waiting_review",
+      "source_level": "A",
+      "reason": "119page CESifo9427 September2023 revision including appendices; not2024/2026 formal journal body",
+      "active_method_source_version": "LaudenbachEtAl2026_CESifo202309"
+    },
+    {
+      "id": "10.1257/jel.20251780",
+      "title": "Understanding Economic Behavior Using Open-Ended Survey Data",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/jel.20251780",
+      "decision": "include_methods_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "HaalandEtAlOpen2025_JEL_final",
+      "reason": "37page final journal typeset PDF linked by author Social Economics Lab; DOI/page header checked; hosting folder2026/02 not publication year"
+    },
+    {
+      "id": "10.1016/j.jeconom.2006.05.023",
+      "title": "Approximately normal tests for equal predictive accuracy in nested models",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0304407606000960",
+      "decision": "include_methods_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "ClarkWest2007_NBER200608",
+      "reason": "41page NBER Technical Working Paper326,August2006; actual cover has singular TEST; not final21page journal PDF"
+    },
+    {
+      "id": "10.1093/qje/qjae020",
+      "title": "Stories, Statistics, and Memory",
+      "url": "https://academic.oup.com/qje/article/139/4/2181/7691253",
+      "decision": "include_selected_methods_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "GraeberRothZimmermann2024_ECONtribute202406",
+      "reason": "ECONtribute208 public86page author manuscript and appendices; outer coverJune2024 updated, inner titleMay22,2024; not final45page journal PDF"
+    },
+    {
+      "id": "10.1111/1468-0262.00152",
+      "title": "A Reality Check for Data Snooping",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/1468-0262.00152",
+      "decision": "include_selected_methods_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "White2000_final_web_prose20261012",
+      "reason": "Primary typeset article prose passages read via web PDF extraction from university archive; local PDF download failed; excerpt JSON archived, not a PDF copy"
+    },
+    {
+      "id": "10.1111/j.1540-6261.2011.01671.x",
+      "title": "Presidential Address: Discount Rates",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2011.01671.x",
+      "decision": "include_selected_methods_or_official_facts_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "Cochrane2011_JF_author_archive",
+      "reason": "Final journal typeset PDF on author website;63pages include portrait cover, printed1047 beginsPDF2"
+    },
+    {
+      "id": "https://www.cnindex.com.cn/docs/gz_980017.pdf",
+      "title": "国证半导体芯片指数编制方案",
+      "url": "https://www.cnindex.com.cn/docs/gz_980017.pdf",
+      "decision": "include_selected_methods_or_official_facts_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "CNI980017Methodology_capture20261011",
+      "reason": "Index methodology snapshot captured2026-10-11;publication/effective date not supplied in PDF; not historical component weights"
+    },
+    {
+      "id": "https://www.chinaamc.com/upload/resources/file/2026/08/31/a8d37f58173a43c1a595d9794ff0137b.pdf",
+      "title": "华夏国证半导体芯片ETF2026年中期报告",
+      "url": "https://www.chinaamc.com/upload/resources/file/2026/08/31/a8d37f58173a43c1a595d9794ff0137b.pdf",
+      "decision": "include_selected_methods_or_official_facts_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "ChinaAMC159995Interim2026_20260831",
+      "reason": "Official2026-06-30period holdings;report sent2026-08-31;not current daily holdings"
+    },
+    {
+      "id": "https://www.chinaamc.com/upload/resources/file/2026/05/29/c1381721297543fd900c05c426587f03.pdf",
+      "title": "华夏国证半导体芯片ETF基金产品资料概要更新",
+      "url": "https://www.chinaamc.com/upload/resources/file/2026/05/29/c1381721297543fd900c05c426587f03.pdf",
+      "decision": "include_selected_methods_or_official_facts_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "ChinaAMC159995ProductSummary20260529",
+      "reason": "Official compiled2026-05-28/sent2026-05-29summary;factual contract/product disclosure,not economic experiment"
+    },
+    {
+      "id": "SauriPustejovsky2008_double_layered_factuality",
+      "title": "From structure to interpretation: A double-layered annotation for event factuality",
+      "url": "https://www.cs.brandeis.edu/~roser/publications.html",
+      "decision": "include_original_annotation_method_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "SauriPustejovsky2008_original_proceedings",
+      "reason": "specialist_original_annotation_method_not_economic_mechanism_or_trading_effect"
+    },
+    {
+      "id": "10.18653/v1/S16-1003",
+      "title": "SemEval-2016 Task 6: Detecting Stance in Tweets",
+      "url": "https://aclanthology.org/S16-1003/",
+      "decision": "include_original_annotation_method_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "MohammadEtAl2016_original_proceedings",
+      "reason": "specialist_original_annotation_method_not_economic_mechanism_or_trading_effect"
+    },
+    {
+      "id": "10.1007/s10579-009-9089-9",
+      "title": "FactBank: a corpus annotated with event factuality",
+      "url": "https://link.springer.com/article/10.1007/s10579-009-9089-9",
+      "decision": "formal_journal_fulltext_optional_pending",
+      "source_level": "B",
+      "reason": "Official abstract and metadata checked;subscription preview only;2008paper is separate original source, no version equivalence"
+    },
+    {
+      "id": "10.1111/j.1540-6261.2007.01232.x",
+      "title": "Giving Content to Investor Sentiment: The Role of Media in the Stock Market",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2007.01232.x",
+      "decision": "include_selected_methods_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "Tetlock2007_JF_UTS_final",
+      "reason": "leading_finance_journal_sentiment_comparator"
+    },
+    {
+      "id": "10.1257/jel.20181020",
+      "title": "Text as Data",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/jel.20181020",
+      "decision": "include_selected_methods_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "GentzkowKellyTaddy2019_JEL_author_final",
+      "reason": "authoritative_economics_methods_review"
+    },
+    {
+      "id": "10.1093/qje/qjag037",
+      "title": "Transmission of Reliable and Unreliable Information",
+      "previous_title": "Lost in Transmission",
+      "url": "https://academic.oup.com/qje/advance-article/doi/10.1093/qje/qjag037/8741820",
+      "decision": "include_selected_transmission_methods_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "GraeberNoyRoth2026_author20260710",
+      "reason": "QJE formalmetadata verified;July10author methods read;not2024LostinTransmissionresults or final-version equivalence"
+    },
+    {
+      "id": "Krippendorff2011_alpha20110125",
+      "title": "Computing Krippendorff’s Alpha-Reliability",
+      "url": "https://repository.upenn.edu/bitstreams/0421f871-f005-4322-b06a-a66bec328e3b/download",
+      "decision": "include_original_specialist_method_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "Krippendorff2011_guide20110125",
+      "reason": "Originalauthor20110125computationalguide"
+    },
+    {
+      "id": "10.1073/pnas.2016191118",
+      "title": "Stable reliability diagrams for probabilistic classifiers",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.2016191118",
+      "decision": "include_original_specialist_method_waiting_review",
+      "source_level": "A",
+      "active_method_source_version": "DimitriadisEtAl2021_PNAS_KIT_final",
+      "reason": "FinaltypesetPNASmainarticle10pages inKITinstitutionalarchive;SI not acquired"
+    },
+    {
+      "id": "10.1016/j.jfineco.2026.104374",
+      "title": "Chronologically Consistent Large Language Models",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2502.21206v3",
+      "decision": "include_method_passages_waiting_review",
+      "reason": "Direct existing D12/D15 temporal-model gap;actual July2025 arXivv3 read, final JFE metadata separately checked",
+      "search_id": "B18-TEMPORAL"
+    },
+    {
+      "id": "AndreEtAl2026_Restud20260128_body_discovery",
+      "title": "Narratives about the Macroeconomy",
+      "year": 2026,
+      "url": "https://www.restud.com/wp-content/uploads/2026/02/MS32326manuscript.pdf",
+      "decision": "discovered_version_not_acquired_not_supplement",
+      "reason": "46-page January28 manuscript does not substitute for formal appendix E",
+      "source_level": "C",
+      "search_id": "B18-TEMPORAL"
+    },
+    {
+      "id": "10.2307/2298123",
+      "title": "Identification of Endogenous Social Effects: The Reflection Problem",
+      "year": 1993,
+      "url": "https://academic.oup.com/restud/article-abstract/60/3/531/1570385",
+      "decision": "include_selected_original_methods_waiting_review",
+      "reason": "ExistingD09/D11/D15 identification gap;no general literature expansion",
+      "search_id": "B19-PEER"
+    }
+  ]
+}

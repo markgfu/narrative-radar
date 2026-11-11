@@ -1,0 +1,197 @@
+{
+  "batch": 34,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 45,
+  "checks_total": 45,
+  "checks": [
+    {
+      "name": "inventories_stable",
+      "pass": true
+    },
+    {
+      "name": "130_scoped_records",
+      "pass": true
+    },
+    {
+      "name": "eight_source_uses_agree",
+      "pass": true
+    },
+    {
+      "name": "VOR-A-ONLINE_identity",
+      "pass": true
+    },
+    {
+      "name": "VOR-A-ONLINE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "VOR-A-ONLINE_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "CH-TIME_identity",
+      "pass": true
+    },
+    {
+      "name": "CH-TIME_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "CH-TIME_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "CH-VINTAGE_identity",
+      "pass": true
+    },
+    {
+      "name": "CH-VINTAGE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "CH-VINTAGE_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "CH-PROBE_identity",
+      "pass": true
+    },
+    {
+      "name": "CH-PROBE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "CH-PROBE_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "CH-PIPELINE_identity",
+      "pass": true
+    },
+    {
+      "name": "CH-PIPELINE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "CH-PIPELINE_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "CH-SCOPE_identity",
+      "pass": true
+    },
+    {
+      "name": "CH-SCOPE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "CH-SCOPE_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "CH-MASK_identity",
+      "pass": true
+    },
+    {
+      "name": "CH-MASK_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "CH-MASK_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "CH-RESOURCE_identity",
+      "pass": true
+    },
+    {
+      "name": "CH-RESOURCE_scoped_A_not_human",
+      "pass": true
+    },
+    {
+      "name": "CH-RESOURCE_anchor_read",
+      "pass": true
+    },
+    {
+      "name": "visual_Chrono_p10.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Chrono_p24.png",
+      "pass": true
+    },
+    {
+      "name": "visual_Bybee_p10.png",
+      "pass": true
+    },
+    {
+      "name": "fullnotes_not_autoaccepted",
+      "pass": true
+    },
+    {
+      "name": "structured_Bybee_valid",
+      "pass": true
+    },
+    {
+      "name": "all_candidates_disabled",
+      "pass": true
+    },
+    {
+      "name": "three_modes",
+      "pass": true
+    },
+    {
+      "name": "knowledge_unknown_disclosed",
+      "pass": true
+    },
+    {
+      "name": "input_training_and_freeze_separate",
+      "pass": true
+    },
+    {
+      "name": "hash_not_temporal_proof",
+      "pass": true
+    },
+    {
+      "name": "zero_actual_model_probe_forecast",
+      "pass": true
+    },
+    {
+      "name": "empty_template_not_record",
+      "pass": true
+    },
+    {
+      "name": "original_prediction_preserved",
+      "pass": true
+    },
+    {
+      "name": "probe_not_guarantee",
+      "pass": true
+    },
+    {
+      "name": "D12_link_current",
+      "pass": true
+    },
+    {
+      "name": "notcomplete_goal",
+      "pass": true
+    },
+    {
+      "name": "analysis_coverage.csv_18scope",
+      "pass": true
+    },
+    {
+      "name": "分析模块_文献与字段对应表_待审.csv_18scope",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/历史模型信息与事前预测_v0.2候选.txt": "0fa4c20a2b9817d0638d33f2e2ea8940a9bee4cf591d5900836103e5fc67e333",
+    "outputs/narrative-radar/research/时间信息边界与预测记录契约_v0.2候选.json": "112f027643538e35a941fba3e5f0e28ebdf6ca3a17f7c3de2affbf14af91cf36",
+    "outputs/narrative-radar/research/时间信息依据自主复核记录.json": "97a5ac3a318fa57e573025420f78cfccb3e7ee39c9f8b2ec3faa0bbac7cd4206",
+    "outputs/narrative-radar/research/时间边界运行记录模板_v0.2候选.json": "e566e980feaaea0a0da20c5e7250872c3222f4c13a4b5a59cfe5ea9746a00aa9"
+  },
+  "scope": "New source identity/anchor/review state and temporal contract links;not actualmodelknowledgecutoff,APIrevision,probeperformance,prospectiveforecast or all18theory-completion verification",
+  "real_model_or_prediction_runs": 0
+}

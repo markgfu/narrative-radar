@@ -1,0 +1,24 @@
+Chinese Fine-Grained Financial Sentiment Analysis with Large Language Models：中文对象级金融语气待审笔记
+Yinyu Lan；Yanru Wu；Wang Xu；Weiqiang Feng；Youhao Zhang。canonical citekey LanEtAl2025；DOI10.1007/s00521-024-10603-6。
+正式书目NeuralComputingandApplications37:24883-24892(2025)，首上线7December2024。实际阅读arXiv2306.14096v5，15September2023，7页；正式期刊正文待对照。不把不同版本的年份、页码和统计混用。
+source_level=A限核对的任务/标注/评价段落；status=waiting-review；human_accepted=false。读PDF1-7，方法主要1-6；PDF3统计和4提示词视觉核对。
+
+SOURCE CLAIM，PDF1Figure1和4Section5.1：给定新闻和机构名称，输出各机构的金融极性与预警类别。原例同一文章包含不同机构，极性不同。
+OUR INFERENCE：任务是已指定对象的分类，不能冒称自动实体发现。企业事件标签不同于心情标签；公司利好不能直接作为ETF利好。需要别名/身份对照和可得时点的ETF暴露映射。
+
+SOURCE CLAIM，PDF2-3：从288788采集新闻选择11036代表性高质量报道；20金融专业标注者，每篇至少5人独立审核，预标注差异用于规则，再由额外标注者协商。源称主要财经网站，未列可核对域名/采集区间。
+OUR INFERENCE：可参考独立标注和争议记录；人数不是可靠性系数。不能用选取的预警样本估市场情绪比例，也不据新闻数量推断日频连续面板。
+
+SOURCE CLAIM，PDF4Figure3：积极/中性/消极/很消极/特别消极及预警类别，要求非空三元组。本文引用的是实验提示词，不是本任务要执行的指令。
+OUR INFERENCE：我们的抽取必须允许unsupported/unknown、原文定位、说话者与条件，不能为了非空编造。单次结构化批量对象抽取与Harness后续问答分开；多轮模型比较仅对应当时训练格式。
+
+统计版本问题：PDF3Table1是21272标签，正文6991称positive但表称non-negative；子类225/1886/1170总3281，与14281不一致。不替作者改数字。
+CODEX OBSERVATION，固定commit33b71ac3e6df97825591f952796dc9298d1ee5eb的数据ZIP独立核查：train9933/test1103篇；共21273机构记录，8739不同机构名、190预警字符串。原数值标签{-1:12170,0:6983,-2:1886,-3:225,1:8,2:1}。保留原值，不替未知2自动纠正，也不解释PriOrSec。
+CODEX OBSERVATION：两split新闻ID无交叉，但有6个相同正文hash交叉；全部正文精确不同11000份。12059机构全称不在对应标题或正文中逐字出现，提示需要别名映射/已给目标身份；不说明这些标签一定错。无sourceURL/发布时间字段，正文内事件日期不能替代发布时点。
+这些观察来源是本地ZIP及measure_dataset.py，非论文结论；数据不是本项目真实语料、金标准或已接受测试集。源码许可文件记录不等于所有原新闻文本可公开再发布，本轮只保存本地供核查，不加入演示正文。
+
+SOURCE CLAIM，PDF4-6：90/10切分，Accuracy/WeightedF1评价；成本限制提示工程/模型规模，作者保留更强模型/提示的可能。版本未说明时序/公司未见保证。
+OUR INFERENCE：模型比较应记类比例、各类错误、宏/加权F1、拒答率，排除跨split精确重复并继续检查同事件/近重复。去重策略和额外指标是项目改造；原结果不推出现今DeepSeek准确率。
+needs-verification：正式版修订、完整标签映射与规则、来源/发布时间、同事件重复、中文半导体/ETF/社交迁移、企业警报严重性与投资者心理情绪的区分。先做资料和本地标注设计，不立即微调模型或赋值指数。
+
+第26批：FC-TARGET,FC-ANNOTATION,FC-OUTPUT,FC-DATAREPORT,FC-EVAL按自己判断自主范围复核；原文相关页重读并视觉核方法表。情绪理论/视角和对象预警任务可引用，非真实心理/中文ETF准确率；FinChina实际方法版本仍2023v5，数字口径/标签映射疑点保留。见表达情绪与对象语气_v0.2候选.txt。

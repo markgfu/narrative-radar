@@ -1,0 +1,51 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_batch08_artifacts",
+  "new_citekeys": [
+    "HaalandEtAlOpen2025",
+    "ClarkWest2007"
+  ],
+  "new_claim_ids": [
+    "OT-CONSTRUCT",
+    "OT-CODEBOOK",
+    "OT-HUMAN",
+    "OT-ICR",
+    "OT-LLM",
+    "OT-REPRO",
+    "OT-METHOD",
+    "CW-NEST",
+    "CW-ADJUST",
+    "CW-DEPEND",
+    "CW-LIMIT"
+  ],
+  "new_candidate_ids": [
+    "C_TEXT_ANNOTATION_VALIDATION",
+    "C_NESTED_FORECAST_COMPARISON"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "model_run": false,
+  "actual_gold_labels_created": false,
+  "real_forecasts": false,
+  "inference_run": false,
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "CW_final_local_pdf_acquired": false,
+  "CW_full_version_equivalence_checked": false,
+  "visual_pages": [
+    {
+      "citekey": "HaalandEtAlOpen2025",
+      "pdf_page": 24
+    },
+    {
+      "citekey": "ClarkWest2007",
+      "pdf_page": 6
+    }
+  ],
+  "remaining": [
+    "multiple-model selection/dependence inference",
+    "Chinese text-specific attribution/affect validation",
+    "full formal appendices and needed version comparisons",
+    "human acceptance"
+  ]
+}

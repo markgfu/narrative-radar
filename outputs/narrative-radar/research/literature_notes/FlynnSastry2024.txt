@@ -1,0 +1,50 @@
+The Macroeconomics of Narratives：方法提取笔记
+canonical citekey：FlynnSastry2024
+作者：Joel P. Flynn；Karthik Sastry
+版本：NBER Working Paper 32602，封面June 2024；first posted June 19, 2022。仅引用本次下载版本，不混入2022旧稿或未来期刊版。
+canonical ID：10.3386/w32602
+官方全文：https://www.nber.org/system/files/working_papers/w32602/w32602.pdf
+本地PDF：work/literature/goal_batch01/FlynnSastry2024.pdf，共136页，含附录。
+SHA256：8e1e41e1830bc35c91f6772fcb47d02b2947f215da4b8433b084dafb84702de7
+日期：2026-10-12；source_level=A（仅已核对的相关方法段落）；status=waiting-review；human_accepted=false。
+阅读范围：PDF3、9—10、27—29、33—35、41—46页的相关段落。并非整篇136页全部精读。
+
+SOURCE CLAIM：定义与理论位置
+第2.1节，印刷7—8页/PDF9—10页，将叙事形式化为关于状态的先验分布；不要求所有叙事都具有DAG形式。该框架区分叙事的流行程度反馈与经济活动反馈。
+CODEX INTERPRETATION：这是信念动态谱系，而非给每条新闻识别因果图的同一种理论定义。
+OUR INFERENCE：项目可以继续研究可引用的因果叙事，但应标明选择了一个便于抽取的子集，不能把没有因果边的文本判为“所有叙事经济学意义下都没有叙事”。
+
+SOURCE CLAIM：可解释的文本乐观度基准
+第4.2节，印刷25—26页/PDF27—28页，式(32)—(33)：金融词典正负词频分别统计，经跨样本z标准化取差，再以全样本中位数分为乐观/悲观。输入是企业10-K与业绩电话会议，经济行为结果包括招聘。
+原公式索引：pos_it=Σ_{w∈W_P}tf(w)_it；neg_it=Σ_{w∈W_N}tf(w)_it；sentiment_it=z(pos_it)-z(neg_it)；opt_it=1[sentiment_it≥median(sentiment)]。
+OUR INFERENCE：可作财务语言基准候选，不能把微博开心/恐惧分类、BIS变量方向S和该乐观度混称。中文ETF迁移需自建或核验金融词表；否定、文本长度、转载和平台语体均需测试。
+OUR INFERENCE：实时/样本外应用应仅在训练窗口拟合均值、标准差、中位数并冻结。这是防前视的项目改造；不得声称论文原公式已经采用此口径。
+
+SOURCE CLAIM：叙事持续、传播与经济反馈的分解
+第5.3节，印刷31—33页/PDF33—35页，式(38)—(40)：自身滞后乐观度、群体滞后乐观度、经济增长分别对应stubbornness、contagiousness、associativeness；行业版本采用leave-one-out均值与时间固定效应。
+原式(39)结构：opt_it=u_ind·opt_i,t-1+s_ind·mean_(-i,industry,t-1)(opt)+r_ind·ΔlogY_ind,t-1+firm_FE+time_FE+error。
+OUR INFERENCE：数据要求是反复观察同一主体的面板与经济变量，而非一条聚合新闻曲线。媒体之间相似文本先后出现，只能先叫领先滞后关联；共同公告、市场行情和同稿转载可能同时驱动它们。
+OUR INFERENCE：需分开“提到”“认同”“转述”“反对”，才能讨论采用/信念代理；匿名帖子数量不能自动成为人口中的信念份额。
+
+SOURCE CLAIM：细分叙事的两种测量
+第7.2节，印刷42—44页/PDF44—46页，式(47)—(50)：参考章节的TF-IDF筛出叙事词，再计文档词频；另用LDA的文档主题后验，两者经样本中位数二值化。原文用后续变量选择/校准处理细分叙事。
+公式索引：tfidf_k(w)=tf_k(w)·log(1/df(w))；score_k(d)=Σ_{w∈top100_k}tf_d(w)。df是背景文档中含词比例。
+OUR INFERENCE：给N1—N4建立人工审阅的参考文本，可形成“词表匹配”和“因果抽取”两个可比较通道。词频/LDA主题后验不提供因果边证据，也不是目标ETF上涨概率。
+OUR INFERENCE：引用书籍章节建立语料需核对使用许可；当前未下载或复用书籍全文。我们的中文参考文本可用公开原文片段与自行编写、明确标注的定义；训练期之外的新定义应产生新版本。
+
+理论谱系候选
+前序定位：Shiller叙事传播动机→本研究关于先验、社会传播及宏观活动反馈的模型。
+与项目区别：企业年频/真实行为/宏观一般均衡→中文新闻和社交帖子/ETF研究工具；我们的A、S、G是描述性文本测量，尚无对应宏观校准。
+谱系整理为CODEX INTERPRETATION候选，未形成已验收跨论文综合。
+
+needs-verification/needs-search
+中文金融词典的独立人工金标准；文本乐观度与真实信念的测量有效性；稳定主体面板和披露时点；否定/反讽与营销语体；全文与可能正式发表版差异；收益/波动预测在A股样本外是否有增益。
+第6.3节/PDF41页的阈值涉及该结构模型的校准参数，不是现有样本可估的叙事传播率，暂不移入指标注册表。
+
+提取结论
+可以准备：定义范围说明、可解释的金融语言基准、反复主体面板设计和参考文本匹配对照。
+暂不实现：传播系数、叙事R0、总体信念份额、中文ETF收益因子或一般均衡校准。所有建议先入disabled候选登记。
+
+第32批自主范围复核：FS-DYN；原页实际重读，原模型/限制和项目迁移分开。Flynn原文解释需外生性；Eq40未来增长为回顾机制核，不作预测输入。Manski扫描3-8/11-12视觉核，公式5复算结构参数等价，非真实数据。详见叙事持续与同伴影响识别_v0.2候选.txt。
+
+{"batch": 38, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["FS-DEF", "FS-OPT", "FS-REF"], "description": "实际读原页和附录C.1/C.3；Eq47仅筛词，Eq48不重复tfidf加权，Eq33>=中位数而参考/LDA标签用>。原fullsample变换与Chinese训练冻结迁移分开；JEL解释/注意/回忆/知识及选择性不回答构念重核。详见参考词表金融乐观度与构念边界_v0.2候选.txt。"}

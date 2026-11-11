@@ -1,0 +1,1358 @@
+{
+  "batch": 37,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 335,
+  "checks_total": 335,
+  "checks": [
+    {
+      "name": "18_original_aspects",
+      "pass": true
+    },
+    {
+      "name": "29_candidates_retained",
+      "pass": true
+    },
+    {
+      "name": "six_unreviewed_primary_not_waived",
+      "pass": true
+    },
+    {
+      "name": "145_sections_no_new_acceptance",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FS-DYN_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FS-DYN_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-SIM_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-SIM_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-TIME_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-TIME_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-RISK_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-RISK_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-FOLK_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CN-FOLK_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-G-DIST_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-G-DIST_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-S-DIR_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-S-DIR_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-S-AGG_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-S-AGG_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-CMN-UNIT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B2-CMN-UNIT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-A-SAMPLE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-A-SAMPLE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-A-ATTENTION_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-A-ATTENTION_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-A-ONLINE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-A-ONLINE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-G-REPRESENTATION_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-G-REPRESENTATION_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-G-FREQUENCY_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-G-FREQUENCY_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-G-DISTANCE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-VOR-G-DISTANCE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-GRAPH_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-GRAPH_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-FIT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-FIT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-HOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-HOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-EQUIL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-EQUIL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-CORRECTION_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ES-CORRECTION_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-DOMAIN_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-DOMAIN_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-CATEGORIES_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-CATEGORIES_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-MEASURE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-MEASURE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-NEGATION_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-NEGATION_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-NOPRED_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-LM-NOPRED_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-TARGET_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-TARGET_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-ANNOTATION_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-ANNOTATION_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-OUTPUT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-OUTPUT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-DATAREPORT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-DATAREPORT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-EVAL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FC-EVAL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FV-LABELS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FV-LABELS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FV-EVIDENCE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FV-EVIDENCE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FV-ENTITY_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FV-ENTITY_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-PROPER_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-PROPER_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-BINARY_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-BINARY_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-CALIBRATION_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-CALIBRATION_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-COMPARE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GR-COMPARE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CP-COST_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CP-COST_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CP-BOUND_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CP-BOUND_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CP-PRICE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CP-PRICE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-NARRATIVE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-NARRATIVE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-UPDATING_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-UPDATING_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-BOUNDARY_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-BOUNDARY_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-PERSISTENCE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-PERSISTENCE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-POPULATION_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-POPULATION_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-ACCESS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-ACCESS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-BEHAVIOR_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-BEHAVIOR_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-COMPARISON_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-SOC-COMPARISON_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-AFF-DIM_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-AFF-DIM_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-AFF-MEAS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-AFF-MEAS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-AFF-STYLE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-AFF-STYLE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-BENCH_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-BENCH_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-MULTI_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-MULTI_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-CONTROL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-CONTROL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-CONFOUND_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-CONFOUND_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-POWER_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-INFO-POWER_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-FRAME_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-FRAME_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-CODING_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-CODING_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-FEATURE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-FEATURE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-RISK_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-RISK_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-LLM_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-LLM_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-BOUND_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-MM-BOUND_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-CODEBOOK_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-CODEBOOK_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-HUMAN_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-HUMAN_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-ICR_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-ICR_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-LLM_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-LLM_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-REPRO_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-REPRO_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-METHOD_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-OT-METHOD_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-SEARCH_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-SEARCH_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-JOINT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-JOINT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-CONDITIONS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-CONDITIONS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-SCOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-RC-SCOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-PV_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-PV_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-TARGET_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-TARGET_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-RISK_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-RISK_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-BEHAVIOR_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-BEHAVIOR_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-LIQUIDITY_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-LIQUIDITY_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-SCOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-DR-SCOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-INDEX_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-INDEX_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-HOLDINGS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-HOLDINGS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-PRODUCT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EXP-PRODUCT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-SOURCE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-SOURCE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-MODAL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-MODAL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-LAYERS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-LAYERS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-VALID_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-FB-VALID_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-TARGET_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-TARGET_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-NONE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-NONE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-SAMPLE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-SAMPLE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-EVAL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ST-EVAL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-PERSPECTIVE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-PERSPECTIVE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-ANNOTATE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-ANNOTATE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-EVAL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-EVAL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-MAPPING_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-EM-MAPPING_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-CONSTRUCT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-CONSTRUCT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-MEASURE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-MEASURE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-TIME_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-TIME_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-ECONOMIC_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TM-ECONOMIC_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-PIPELINE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-PIPELINE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-FEATURE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-FEATURE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-AUDIT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-AUDIT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-INFERENCE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-INFERENCE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-MODEL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TD-MODEL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-LEVEL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-LEVEL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-DESIGN_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-DESIGN_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-CODING_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-CODING_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-LOSS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-LOSS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-CUE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-CUE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-FIELD_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-FIELD_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-INVEST_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-INVEST_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-SCOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-TR-SCOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B15-S-SCREEN_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B15-S-SCREEN_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B15-S-PRIMARY_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B15-S-PRIMARY_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B15-S-CONTEXT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-B15-S-CONTEXT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-STRUCT_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-STRUCT_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-MISSING_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-MISSING_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-METRIC_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-METRIC_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-INTERPRET_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-KR-INTERPRET_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-BINS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-BINS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-EST_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-EST_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-BANDS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-BANDS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-DECOMP_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-DECOMP_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-SCOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CORP-SCOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-TIME_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-TIME_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-VINTAGE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-VINTAGE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-PROBE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-PROBE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-PIPELINE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-PIPELINE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-SCOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-SCOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-MASK_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-MASK_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-RESOURCE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-CH-RESOURCE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-EFFECTS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-EFFECTS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-REF_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-REF_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-REDUCED_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-REDUCED_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-SAMPLE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-SAMPLE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-DYNAMIC_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-DYNAMIC_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-DATA_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ME-DATA_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-METHOD_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-METHOD_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-NULL_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-NULL_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-UNC_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-UNC_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-SCOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-GW-SCOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ZT-MDS_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ZT-MDS_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ZT-LRV_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ZT-LRV_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ZT-BLOCK_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-ZT-BLOCK_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-NW-PSD_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-NW-PSD_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-NW-RATE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-NW-RATE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-NW-SCOPE_same_accepted_scope",
+      "pass": true
+    },
+    {
+      "name": "SCOPED-NW-SCOPE_source_identity",
+      "pass": true
+    },
+    {
+      "name": "D01_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D01_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D02_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D02_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D03_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D03_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D04_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D04_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D05_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D05_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D06_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D06_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D07_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D07_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D08_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D08_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D09_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D09_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D10_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D10_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D11_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D11_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D12_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D12_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D13_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D13_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D14_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D14_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D15_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D15_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D16_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D16_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D17_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D17_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "D18_default_refs_acceptedA",
+      "pass": true
+    },
+    {
+      "name": "D18_actual_methodfiles",
+      "pass": true
+    },
+    {
+      "name": "seven_requirement_verdicts",
+      "pass": true
+    },
+    {
+      "name": "fullnotes_unchanged",
+      "pass": true
+    },
+    {
+      "name": "historical_snapshot_preserved",
+      "pass": true
+    },
+    {
+      "name": "default_not_allbranches_complete",
+      "pass": true
+    },
+    {
+      "name": "not_called_empirical_success",
+      "pass": true
+    }
+  ],
+  "artifact_hashes": {
+    "outputs/narrative-radar/research/原18方面_理论方法收口审计_v0.2_20261012.json": "1ee6ed3a13f1511ab2bbba3027a5adc53d5df41169e6b91d891eafdcc0828b41",
+    "outputs/narrative-radar/research/原18方面_理论方法收口审计_v0.2_20261012.txt": "2689dc483b9df4a87d8c86aaacc5bc108a309c889a347a19a05a562773b58fdd",
+    "outputs/narrative-radar/research/已接受范围文献笔记_v0.1.json": "941a6e756a3d895df480ad1fbf6f83a39648cd868be9f9b5caa5d66f0781136e",
+    "outputs/narrative-radar/research/叙事雷达_文献与方法统一入口_v0.1.txt": "47ff98ca48e7626e411ad4131450838824e9b44d257c8bdd898eebe647ce6be6"
+  },
+  "scope": "Identity/state preservation of145 alreadyreviewed sectionnotes,current18/all29 mapping andnamed pendingbranches;scientificmethodcomplete verdict remainsfalse;not localgold/model/experimental success",
+  "new_scientific_acceptances": 0,
+  "completion_proven": false
+}

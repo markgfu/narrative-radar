@@ -1,0 +1,63 @@
+{
+  "contract_id": "forecast-procedure-comparison-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "GW-METHOD",
+    "GW-NULL",
+    "GW-UNC",
+    "GW-SCOPE",
+    "ZT-MDS",
+    "ZT-LRV",
+    "ZT-BLOCK"
+  ],
+  "enabled": false,
+  "production_schema_changed": false,
+  "model_plan": "simple regularized;devselectedcomplexity;notchangedtoOLS",
+  "primary_question": "equal average loss of complete forecast procedures;not conditional equality eachdate",
+  "pairs": [
+    "price_ASG_vs_price_primary",
+    "price_tone_vs_price_secondary",
+    "price_ASG_vs_price_tone_secondary"
+  ],
+  "loss": "squared_error_primary;absolute_error_separate",
+  "differential_sign": "baseline_loss-minus-candidate_loss;positivecandidatebetter",
+  "training_labels": "only matured andactuallyavailable_at_asof",
+  "finite_memory_manifest_required": true,
+  "expanding_unweighted_not_auto_valid": true,
+  "primary_candidate_statistic": {
+    "name": "fixedKcontiguousblockmean_t",
+    "K": 4,
+    "K_is_project_configuration_notoptimal": true,
+    "sensitivity_K": [
+      2
+    ],
+    "alpha": 0.05,
+    "sides": 2,
+    "formula": "sqrt(K)*mean(block_means)/sample_std(block_means)",
+    "df": "K-1",
+    "equal_block_trim": "firstfloor(n/K)*Kchronologicalrecords;remainderretainedforrawreports",
+    "assumptions": [
+      "stationary_lossdifferential",
+      "strongmixing_requiredrate",
+      "boundedmoment_rgt2",
+      "nondegenerateblockvariance",
+      "fixedKwithlongblocks"
+    ],
+    "undefined": "zero_variance,missing_blocks,unresolvedtimegap/memory/selectionconditions -> NA"
+  },
+  "HAC_sensitivity": {
+    "enabled": false,
+    "exact_bandwidth_rule_finalized": false,
+    "horizon_minus1_not_universal": true,
+    "consistent_LRV_conditions_required": true
+  },
+  "current_forecasts_or_statistic_results": 0,
+  "loss_comparison_not_causal_or_net_profit": true,
+  "multiple_search_control_pending": true,
+  "dependencies": [
+    "outputs/narrative-radar/research/ETF关联证据契约_v0.2候选.json",
+    "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+    "outputs/narrative-radar/research/金融语气测量契约_v0.2候选.json"
+  ]
+}

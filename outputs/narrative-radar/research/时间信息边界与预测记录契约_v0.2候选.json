@@ -1,0 +1,105 @@
+{
+  "contract_id": "temporal-information-and-prospective-records-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "VOR-A-ONLINE",
+    "CH-TIME",
+    "CH-VINTAGE",
+    "CH-PROBE",
+    "CH-PIPELINE",
+    "CH-SCOPE",
+    "CH-MASK",
+    "CH-RESOURCE"
+  ],
+  "modes": {
+    "historical_descriptive_reconstruction": "present-day retrospective analysis;not contemporary tradable prediction",
+    "historical_temporal_reconstruction": "all-used learnedstages,input/fits/selection constrained;actualhistoricalavailability separately recorded",
+    "prospective_forecast_record": "actuallygenerated/frozen before event and targetwindow;laterresolution separate"
+  },
+  "timestamps": [
+    "published_at",
+    "first_available_at",
+    "captured_at",
+    "feature_cutoff",
+    "run_started_at",
+    "output_frozen_at",
+    "forecast_first_visible_at",
+    "target_window_start",
+    "target_window_end",
+    "outcome_first_available_at"
+  ],
+  "source_availability": {
+    "capture_proves_possession_from_capture_only": true,
+    "date_unknown_not_now": true,
+    "versions_and_evidence_required": true
+  },
+  "learned_stage_fields": [
+    "stage_id",
+    "role",
+    "provider",
+    "model_id",
+    "observed_revision",
+    "weights_hash_if_available",
+    "training_text_cutoff",
+    "posttraining_cutoff",
+    "fit_data_latest_available_at",
+    "cutoff_evidence_type",
+    "cutoff_evidence_uri",
+    "cutoff_evidence_hash",
+    "revision_first_available_at",
+    "execution_time",
+    "stage_status"
+  ],
+  "all_used_stages": [
+    "tokenizer",
+    "encoder",
+    "baseLLM",
+    "translator",
+    "retriever_ranker",
+    "clusterer",
+    "calibrator",
+    "predictor"
+  ],
+  "unknown_training_history_not_certificate": true,
+  "not_used_vs_unknown_separate": true,
+  "freeze_failure_disclosed": true,
+  "historical_model_constructed_later_not_historical_deployment": true,
+  "record_integrity": {
+    "raw_inputs_outputs_versions_hashes_required": true,
+    "rerun_new_record_not_replacement": true,
+    "hash_not_proof_of_historical_existence": true,
+    "timeevidence_separate": true,
+    "service_implemented": false
+  },
+  "probe": {
+    "fixed_questions_control_and_scoring": true,
+    "first_available_dates_required": true,
+    "inputhint_and_predictability_review": true,
+    "results": [
+      "correct",
+      "incorrect",
+      "ambiguous",
+      "failed",
+      "not_applicable"
+    ],
+    "zero_correct_future_not_proof": true,
+    "no_calibrated_leakage_probability": true
+  },
+  "comparators": {
+    "original_price_tone_ASG_regularized_preserved": true,
+    "ChronoUSdeciles_not_twoETF_replication": true,
+    "original_expanding_monthaverage_not_our_boundedmemory_protocol": true,
+    "not_significant_not_equivalence": true
+  },
+  "matured_label_requirement": true,
+  "calibration_trainpast_not_rewritepast": true,
+  "primary_feature_cutoff": "21:00Asia/Shanghai peroriginalspec",
+  "target": "nexteligibleopen/5tradingdays perETFcontract",
+  "model_calls": 0,
+  "actual_probe_runs": 0,
+  "actual_prospective_predictions": 0,
+  "DeepSeek_training_cutoff": "unknown",
+  "verified_API_revision": null
+}

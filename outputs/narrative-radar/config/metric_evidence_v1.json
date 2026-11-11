@@ -1,0 +1,133 @@
+{
+  "schema_version": "metric-evidence-runtime-v1",
+  "registry_version": "2026-10-15-v1",
+  "measurement_version": "narrative-literature-adapted-v2",
+  "frozen_at": "2026-10-15T19:48:54.162535+08:00",
+  "sources": {
+    "bybee2024_vor": {
+      "path": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\user_supplied_20261012\\BybeeEtAl2024_VOR.pdf",
+      "sha256": "58068a263af20b116e3e5b275ffa42ec2edb0dfe68585d9e6fa44427b9dc7c2a",
+      "citation": "Bybee, L., Kelly, B., Manela, A., & Xiu, D. (2024). Business News and Business Cycles. The Journal of Finance, 79(5), 3105–3147.",
+      "source_type": "金融顶刊正式发表版本",
+      "source_version": "2024 Journal of Finance VOR；44页PDF",
+      "doi": "10.1111/jofi.13377",
+      "source_url": "https://doi.org/10.1111/jofi.13377",
+      "accepted_scope": "沿用已接受的狭义新闻主题关注范围；本轮重读PDF7、10、13，核对LDA、月度关注与前视限制。未取得最终附录IA.3，不声称完整复现其公式。"
+    },
+    "bbd2015_wp21633": {
+      "path": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\outputs\\narrative-radar\\artifacts\\research-20261015-metric-evidence-implementation-v01\\literature_attention\\BakerBloomDavis_NBER21633_2015.pdf",
+      "sha256": "f065337d4e72e6f2020e0e506c192fc71273ec01e1a15c4664abad8789b6486b",
+      "citation": "Baker, S. R., Bloom, N., & Davis, S. J. (2015). Measuring Economic Policy Uncertainty. NBER Working Paper 21633, October 2015.",
+      "source_type": "权威经济学工作论文；非2016年QJE最终版PDF",
+      "source_version": "NBER Working Paper 21633, October 2015；75页PDF",
+      "doi": "10.3386/w21633",
+      "source_url": "https://www.policyuncertainty.com/media/BakerBloomDavis.pdf",
+      "accepted_scope": "本轮在用户“自己判断”的既有授权下新增Codex狭义复核：仅PDF7/印刷5页第2.1节的同报同月计数分母操作；PDF9说明语言和档案适配风险。不接受整篇、不冒充人工金标准或QJE最终版本。"
+    },
+    "mohammad2016_semeval": {
+      "path": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch12\\MohammadEtAl2016.pdf",
+      "sha256": "6edb610e8b1d157a8545a7c557eb1278ecf8b6fe20f2cb1a76c00f29edac1a40",
+      "citation": "Mohammad, S., Kiritchenko, S., Sobhani, P., Zhu, X., & Cherry, C. (2016). SemEval-2016 Task 6: Detecting Stance in Tweets. Proceedings of SemEval-2016, 31–41.",
+      "source_type": "NLP评测会议原始方法论文；非经济学或金融顶刊",
+      "source_version": "SemEval-2016 proceedings；11页PDF",
+      "doi": "10.18653/v1/S16-1003",
+      "source_url": "https://aclanthology.org/S16-1003/",
+      "accepted_scope": "沿用SCOPED-ST-TARGET/NONE/SAMPLE/EVAL：目标相关立场、neither边界、样本选择和分类评估；本轮重读原文页1、2、4、5。未接受中文金融有效性。"
+    },
+    "sauri2008_workshop": {
+      "path": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\work\\literature\\goal_batch12\\SauriPustejovsky2008.pdf",
+      "sha256": "06f83be2fb4956e344a21e1a7173fde9b815c3f095a938bfd95feee404e77490",
+      "citation": "Saurí, R., & Pustejovsky, J. (2008). From structure to interpretation: A double-layered annotation for event factuality. 2nd Linguistic Annotation Workshop at LREC 2008.",
+      "source_type": "语言标注研讨会原始方法论文；非2009年期刊文章",
+      "source_version": "作者稿；8页PDF，无印刷页码",
+      "source_url": "https://www.cs.brandeis.edu/~roser/pubs/sauriPustejovsky_lrec08_2.pdf",
+      "accepted_scope": "沿用SCOPED-FB-SOURCE/MODAL的消息源归因与事实性范围；本轮重读PDF2、4、5的表1、条件例22、来源例25。不把事实性等同作者支持，不接受未经区分的宽泛附条件比例。"
+    }
+  },
+  "metrics": {
+    "discussion_share": {
+      "enabled": true,
+      "card_path": "research/metric_evidence_cards_v2/discussion_share.json",
+      "card_sha256": "201ef3c934b2f4b48eceb7f9b6ff4338f77ea807727202110918903c2d3be7ed",
+      "source_ids": [
+        "bybee2024_vor",
+        "bbd2015_wp21633"
+      ],
+      "formula": "T/N",
+      "reason": "原文支持有界新闻关注及同域计数份额操作；项目二元中文领域内T/N明确列为适配，仅允许探索性讨论构成描述。",
+      "allowed_claim": "只描述本采样组AI—劳动材料中目标讨论的相对份额，展示T、N和覆盖情况；反驳增加也可能提高该值。"
+    },
+    "support_share": {
+      "enabled": true,
+      "card_path": "research/metric_evidence_cards_v2/support_share.json",
+      "card_sha256": "f855570ed00316b57c6bfc7cc09f733079f01aa7365fc936cab3cc8da454071d",
+      "source_ids": [
+        "mohammad2016_semeval",
+        "sauri2008_workshop"
+      ],
+      "formula": "support/T",
+      "reason": "目标相关favor概念与消息源归因有原文依据；将类别计数转成中文日级文档份额是项目适配，可作限定样本的表达描述。",
+      "allowed_claim": "描述目标讨论材料里作者对各篇已定位子命题表达支持的份额；比较时保留子叙事、地域、条件与期限。"
+    },
+    "reject_share": {
+      "enabled": true,
+      "card_path": "research/metric_evidence_cards_v2/reject_share.json",
+      "card_sha256": "e9e5d43ab84950f0c093cfc27254cf9411cd41840d4c9dabdc5c79b57bea7970",
+      "source_ids": [
+        "mohammad2016_semeval",
+        "sauri2008_workshop"
+      ],
+      "formula": "reject/T",
+      "reason": "目标相关against概念与来源归因有原文依据；中文文档日级比例为项目适配，仅限描述已表达反驳。",
+      "allowed_claim": "描述样本中作者针对各篇已定位子命题的反驳表达份额；反驳占比升高本身不能判定叙事弱化或ETF将下跌。"
+    },
+    "mixed_share": {
+      "enabled": false,
+      "card_path": "research/metric_evidence_cards_v2/mixed_share.json",
+      "card_sha256": "30879685c844d9cb07864f8396e431c8b2e41d2e1461d1d0e05d0ad05584b591",
+      "source_ids": [
+        "mohammad2016_semeval",
+        "sauri2008_workshop"
+      ],
+      "formula": "mixed/T",
+      "reason": "SemEval没有独立mixed类；事实性论文的不同消息源冲突不等于同作者同目标混合。现有宽标签可能混合不同子命题、层次或期限，依据不足，暂不启用。",
+      "allowed_claim": "只读保留旧值、原始标签与审计计数；新版本mixed比例为NA并显示停用原因。"
+    },
+    "reported_share": {
+      "enabled": true,
+      "card_path": "research/metric_evidence_cards_v2/reported_share.json",
+      "card_sha256": "1862d7787429368ce6179aa0f8ee68ee173ea944432a6194cb4fa5f767efcad8",
+      "source_ids": [
+        "sauri2008_workshop",
+        "mohammad2016_semeval"
+      ],
+      "formula": "reported/T",
+      "reason": "来源相关事实性及作者未承诺支持区分引用与作者；reported/T是五类码本的显式项目适配，限作者归因诊断，不能视为中立信念。",
+      "allowed_claim": "描述目标讨论中可识别引述、而作者未表态的份额，用于检查讨论来源构成。"
+    },
+    "unclear_share": {
+      "enabled": true,
+      "card_path": "research/metric_evidence_cards_v2/unclear_share.json",
+      "card_sha256": "540e3292b9b8f7cabfcf78ed0a232d95a5d1d207cf743e8fb95562f224477993",
+      "source_ids": [
+        "mohammad2016_semeval",
+        "sauri2008_workshop"
+      ],
+      "formula": "unclear/T",
+      "reason": "原文反对把无支持/反对线索当成中立，也允许作者未承诺。项目拆出仅转述后剩余的unclear是可解释性诊断适配，不能当叙事强弱或中立率。",
+      "allowed_claim": "作为已复核文本的作者立场可解释性/信息质量诊断；单独报告比例与原文原因。"
+    },
+    "conditional_share": {
+      "enabled": false,
+      "card_path": "research/metric_evidence_cards_v2/conditional_share.json",
+      "card_sha256": "36503fddf185bb4396e5748d3a61839539961684e28e3798c8cf71a2a8aff15f",
+      "source_ids": [
+        "sauri2008_workshop"
+      ],
+      "formula": "conditional_present/T",
+      "reason": "原文事件发生前提不等于成果采用前的人工审核义务；旧C未区分事件前提与规范性采用/交付限制。先修订条件类型、作用域与消息源归因并重审，范围与期限独立保留，当前比例暂不启用。",
+      "allowed_claim": "只展示原始条件摘录、旧标签与待调整原因；不输出新条件占比或据其判断叙事强弱。"
+    }
+  },
+  "contract_sha256_excluding_this_field": "fa9ac8373e3a303da6f47a86a951abfceb702d7279356896814ac85ad69c0989"
+}

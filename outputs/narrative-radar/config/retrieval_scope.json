@@ -1,0 +1,16 @@
+{
+  "etf": "159995.SZ",
+  "benchmark": "510300.SH",
+  "as_of": "2026-10-11T13:40:00+08:00",
+  "dataset_id": "text-probe-news100-social5-20261011-v1",
+  "taxonomy_version": "semi-narrative-v0.1-waiting-review",
+  "source_panel_version": "keyword-news-and-selected-public-posts-audit-only",
+  "mode": "offline_lexical_retrieval_no_model",
+  "availability_basis": "first_successful_capture_conservative_not_historical_publication",
+  "A_S_G_enabled": false,
+  "live_trading_enabled": false,
+  "method_as_of": "2026-10-12T16:01:43.411149+00:00",
+  "retrieval_schema_version": "offline-retrieval-v0.1",
+  "index_payload_hash": "fe8d79b0d489a422e902b8fb97df214b2be61558f4afe1d1ad746fb2722c8f5f",
+  "metric_eligible": false
+}

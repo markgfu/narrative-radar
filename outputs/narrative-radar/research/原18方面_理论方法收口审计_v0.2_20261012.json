@@ -1,0 +1,1266 @@
+{
+  "objective": "持续整理叙事经济及辅助情绪金融资料，转成项目可用指标/文本/跟踪方法，使所有涉及分析都有理论与方法依据",
+  "batch": 37,
+  "date": "2026-10-12",
+  "prior_turn_classification": "progress:batch36 acquiredWhitepublishedscan/NBERHACoriginal,7usesreviewed,reference8checks and54integritychecks persisted;verifiedactual145/175/50/41state",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "持续整理叙事经济文献及其他材料，叙事经济为主",
+      "proof": "Canonical sources,versioned notes and current worklog",
+      "state": "progress_verified_not_terminal",
+      "evidence": [
+        "source_manifest.json",
+        "source_versions.json",
+        "RESEARCH_WORKLOG.txt"
+      ]
+    },
+    {
+      "id": "R2",
+      "requirement": "提取可用部分并转成指标、文本分析、叙事跟踪材料",
+      "proof": "Anchored source→project inference→field/metric specification",
+      "state": "current18methodspecs and145scopednotesdelivered;sixnamedprimarycandidatebranches andunifiedhandoffremaining",
+      "evidence": [
+        "claim_evidence_ledger.json",
+        "candidate_methods.json",
+        "分析模块_文献与字段依据总表_待审.txt",
+        "核心指标规格_v0.2候选.json",
+        "事实证据与社交样本契约_v0.2候选.json",
+        "预测过程比较契约_v0.2候选.json",
+        "已接受范围文献笔记_v0.1.json",
+        "叙事雷达_文献与方法统一入口_v0.1.txt"
+      ]
+    },
+    {
+      "id": "R3",
+      "requirement": "情绪金融作为辅助内容",
+      "proof": "Distinct finance tone/affect comparator and narrative主线",
+      "state": "scoped_finance_tone_target_affect_candidate_basis_reviewed;Chinesevalidation_future",
+      "evidence": [
+        "文本测量分层与金融语气对照规范_待审.txt",
+        "来源立场与情绪视角编码规范_待审.txt",
+        "金融语气测量契约_v0.2候选.json",
+        "表达情绪与对象语气契约_v0.2候选.json"
+      ]
+    },
+    {
+      "id": "R4",
+      "requirement": "项目涉及分析方面背后都有理论/方法支撑",
+      "proof": "Requirement-by-requirement directly relevant fulltext and usable reviewed definitions",
+      "state": "incomplete:sixretainedcandidateprimaryuses/supportreviewandunifiedmethodhandoffremain;notblockedbydeployment",
+      "evidence": [
+        "analysis_requirement_audit.json",
+        "analysis_coverage.csv",
+        "原18方面_理论方法收口审计_v0.2_20261012.json"
+      ]
+    },
+    {
+      "id": "R5",
+      "requirement": "尽量权威期刊、顶刊及好的工作论文",
+      "proof": "Primary source/version and field-relative quality role,not reputation alone",
+      "state": "selection_policy_applied_not_all_sources_called_top_journal",
+      "evidence": [
+        "source_quality_registry.json",
+        "文献选择与主次依据.txt"
+      ]
+    },
+    {
+      "id": "R6",
+      "requirement": "指标一定基于文献，ETF主要观察对象，原范围不缩减",
+      "proof": "A/S/G methods and adaptations with ETF159995/510300scope;prediction/agent extensions retained",
+      "state": "original18/all29/ETF159995and510300scopepreserved;defaultASG/market/search/propagationmethodsreviewed;remainingnamedbranchesretained",
+      "evidence": [
+        "metric_registry.json",
+        "A_S_G_与文本字段对应规范_待审.txt",
+        "金融渠道与ETF叙事映射规范_待审.txt",
+        "预测命题与评分规范_待审.txt",
+        "核心指标规格_v0.2候选.json",
+        "ETF关联证据契约_v0.2候选.json"
+      ]
+    },
+    {
+      "id": "R7",
+      "requirement": "正式核心综述仅使用accepted且A的笔记（适用技能门槛）",
+      "proof": "Actual source passage/hash and scoped Codex decisions per user instruction自己判断;remaining source uses reviewed individually",
+      "state": "145alreadyreviewedaccepted_A_scopednotesmaterialized;nohumanapprovalgate;noblanketfullnoteacceptance",
+      "evidence": [
+        "coverage_status.json",
+        "核心提取自主复核记录.json",
+        "指标依据自主复核记录.json",
+        "ETF机制依据自主复核记录.json",
+        "历史比较依据自主复核记录.json",
+        "文本方法依据自主复核记录.json",
+        "来源立场依据自主复核记录.json",
+        "金融语气依据自主复核记录.json",
+        "情绪与对象语气依据自主复核记录.json",
+        "因果抽取与经济角色依据自主复核记录.json",
+        "预测评价依据自主复核记录.json",
+        "事实与社交依据自主复核记录.json",
+        "市场定价与评分依据自主复核记录.json",
+        "可靠性与校准依据自主复核记录.json",
+        "传播持续依据自主复核记录.json",
+        "转述与预期实验依据自主复核记录.json",
+        "时间信息依据自主复核记录.json",
+        "研究任务与实验控制依据自主复核记录.json",
+        "模型搜索与HAC依据自主复核记录.json",
+        "已接受范围文献笔记_v0.1.json"
+      ],
+      "source": "C:/Users/duoran/.codex/skills/economics-literature-review/SKILL.md",
+      "user_override": "自己判断",
+      "original_skill_requirement": "正式核心综述仅使用accepted且A的笔记（适用技能门槛）",
+      "effective_requirement": "User-delegated scientific review of exact A-level source uses;do not fabricate human review or blanket acceptance"
+    }
+  ],
+  "scope_sources": [
+    {
+      "path": "outputs/叙事雷达_开发计划与项目框架.txt",
+      "sha256": "c5db29664498e688560bcda3ba5179d7e67a35f0b1d7fec453028c71460af61d"
+    },
+    {
+      "path": "outputs/narrative-radar/research/RESEARCH_SCOPE.txt",
+      "sha256": "38e2a200fcb84135c23b2be32de5a61654f38f3d67c9f893564102d34aeefa71"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect_id": "D01",
+      "aspect_zh": "叙事定义与行为机制",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/因果抽取与收益角色契约_v0.2候选.json",
+          "sha256": "7cae9358c4f743688477d807126360ccdc3b11fdbc18000b1e3b662782520340"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "VOR-G-REPRESENTATION",
+        "B2-CMN-UNIT",
+        "MM-FRAME",
+        "ES-GRAPH"
+      ],
+      "method_reading_assessment": "原文因果解释→目标/原因/结果/条件，属于操作化子集，不宣称穷尽所有经济叙事。",
+      "unreviewed_named_candidate_branches": [
+        "C_REF_TFIDF",
+        "C_EVIDENCE_FORM_PROFILE"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D02",
+      "aspect_zh": "ETF关联与经济暴露",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/ETF关联证据契约_v0.2候选.json",
+          "sha256": "4475fb147875f58ba836a264fe23c2b784da9ba82580c54b7b8b876444bf3693"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "DR-PV",
+        "DR-TARGET",
+        "EXP-INDEX",
+        "EXP-HOLDINGS",
+        "EXP-PRODUCT"
+      ],
+      "method_reading_assessment": "现金流/估值/风险/流动性区分；ETF/指数/交易价和披露权重/可得时点分开，关系不估因果impact。",
+      "unreviewed_named_candidate_branches": [
+        "C_RETURN_RULE_ELICITATION"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D03",
+      "aspect_zh": "因果关系和短链抽取",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/因果抽取与收益角色契约_v0.2候选.json",
+          "sha256": "7cae9358c4f743688477d807126360ccdc3b11fdbc18000b1e3b662782520340"
+        },
+        {
+          "path": "outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json",
+          "sha256": "40fe19f0d98eecc39abe63f67915840bcaaad848c66d9bd2a92a742c6a92c171"
+        },
+        {
+          "path": "outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json",
+          "sha256": "fe7cab78be47b0fc79d01a01ed80d6c4fe8fe69c40ece02538fc15c9699d489e"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "B2-CMN-UNIT",
+        "MM-CODING",
+        "TD-PIPELINE",
+        "OT-CODEBOOK",
+        "OT-HUMAN",
+        "KR-STRUCT",
+        "KR-MISSING",
+        "KR-METRIC"
+      ],
+      "method_reading_assessment": "可定位短链和主体单位；训练/冻结独立标签与alpha名义一致性分开；结构/quote正确不等于语义正确。",
+      "unreviewed_named_candidate_branches": [
+        "C_REF_TFIDF"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D04",
+      "aspect_zh": "说话者归属与作者立场",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/来源与立场契约_v0.2候选.json",
+          "sha256": "35be194879fd2be6224989fe35a75b1e0966ccc94ba7793448a059ed3cb2b5bb"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "FB-SOURCE",
+        "FB-MODAL",
+        "FB-LAYERS",
+        "ST-TARGET",
+        "ST-NONE"
+      ],
+      "method_reading_assessment": "嵌套来源、变量方向、命题认可、条件与表达确定性各自记录；报告不等于认同。",
+      "unreviewed_named_candidate_branches": [],
+      "all_branches_closed": true,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D05",
+      "aspect_zh": "经济方向和驱动分解S",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+          "sha256": "0123936104f33f346c257df105c9fb886412b3b13524b7f2b4931df263f8fa35"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "B2-S-DIR",
+        "B2-S-AGG",
+        "B15-S-PRIMARY",
+        "B15-S-CONTEXT"
+      ],
+      "method_reading_assessment": "同变量/期限/视角唯一叶实例方向加总；五叶为项目迁移，未知不作0，窗口界±5N不是±5。",
+      "unreviewed_named_candidate_branches": [],
+      "all_branches_closed": true,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D06",
+      "aspect_zh": "叙事关注A及来源分母",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+          "sha256": "0123936104f33f346c257df105c9fb886412b3b13524b7f2b4931df263f8fa35"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "VOR-A-SAMPLE",
+        "VOR-A-ATTENTION"
+      ],
+      "method_reading_assessment": "冻结来源池的文档出现份额P/N；Bybee原主题词项法与A_doc迁移分开，未知分母不伪造完整日频。",
+      "unreviewed_named_candidate_branches": [
+        "C_REF_TFIDF"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D07",
+      "aspect_zh": "因果边频率G及方向",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+          "sha256": "0123936104f33f346c257df105c9fb886412b3b13524b7f2b4931df263f8fa35"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "VOR-G-REPRESENTATION",
+        "VOR-G-FREQUENCY",
+        "FB-SOURCE",
+        "FB-MODAL"
+      ],
+      "method_reading_assessment": "被某主体肯定的边按文档出现份额；作者认可/条件/否定分视图，不合并不同人链或当客观因果。",
+      "unreviewed_named_candidate_branches": [],
+      "all_branches_closed": true,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D08",
+      "aspect_zh": "历史叙事相似度跟踪",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json",
+          "sha256": "e755709ad429202a9aa5548a1aa0083e90947339efb88bc8fbaa3f157156c761"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "CN-SIM",
+        "CN-TIME",
+        "CN-RISK",
+        "TR-CUE"
+      ],
+      "method_reading_assessment": "冻结参考/对照的相对log余弦和原文类比卡；Jaccard结构距离不等于认知/逻辑距离。记忆证据形式分支尚待复核。",
+      "unreviewed_named_candidate_branches": [
+        "C_EVIDENCE_FORM_PROFILE"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D09",
+      "aspect_zh": "传播、持续与经济反馈",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/叙事持续与群体关联契约_v0.2候选.json",
+          "sha256": "c43e7910476cb8fcd0dd621faa9767c1c9c529a92dcf627fa1f029166f945072"
+        },
+        {
+          "path": "outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json",
+          "sha256": "1a44209ed8b20b24e8b73af7ae1b59534fbab1b7b2bea987c38231a1fd7c9bd3"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "FS-DYN",
+        "ME-EFFECTS",
+        "ME-REF",
+        "ME-SAMPLE",
+        "ME-DYNAMIC",
+        "TR-DESIGN",
+        "TR-CODING",
+        "TR-LOSS",
+        "EXP-NARRATIVE",
+        "EXP-PERSISTENCE",
+        "EXP-UPDATING"
+      ],
+      "method_reading_assessment": "作者表达面板/排除自身群体滞后、确认引用链、读者消息理解、预期与驱动持续各自测量，文本重复不识别采纳。",
+      "unreviewed_named_candidate_branches": [
+        "C_RETURN_RULE_ELICITATION"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D10",
+      "aspect_zh": "多叙事竞争、分歧和组合",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json",
+          "sha256": "e755709ad429202a9aa5548a1aa0083e90947339efb88bc8fbaa3f157156c761"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "ES-GRAPH",
+        "ES-FIT",
+        "ES-EQUIL",
+        "VOR-G-DISTANCE",
+        "B2-G-DIST"
+      ],
+      "method_reading_assessment": "同目标/期限/条件比较结构、经济角色及命题分歧；允许多机制并存，均衡sigma/主观pG不以帖量替代。",
+      "unreviewed_named_candidate_branches": [
+        "C_SOURCE_FACT_FRAME_COMPARE"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D11",
+      "aspect_zh": "社交平台叙事与样本偏差",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json",
+          "sha256": "34a841c43b6ce96f55d7c03e63bf00eeb627fa946a2d03844b7c66dd2c181ecc"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "SOC-POPULATION",
+        "SOC-ACCESS",
+        "SOC-BEHAVIOR",
+        "SOC-COMPARISON",
+        "ME-REF",
+        "ME-SAMPLE"
+      ],
+      "method_reading_assessment": "新闻/各平台独立可见池与采集/截断记录；账号不当投资者，相似不当曝光，未知采样概率不造权重。",
+      "unreviewed_named_candidate_branches": [
+        "C_SOURCE_FACT_FRAME_COMPARE"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D12",
+      "aspect_zh": "历史时点与模型知识泄漏",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/时间信息边界与预测记录契约_v0.2候选.json",
+          "sha256": "112f027643538e35a941fba3e5f0e28ebdf6ca3a17f7c3de2affbf14af91cf36"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "VOR-A-ONLINE",
+        "CH-TIME",
+        "CH-VINTAGE",
+        "CH-PROBE",
+        "CH-MASK",
+        "CH-SCOPE"
+      ],
+      "method_reading_assessment": "输入可得性、全部学习/选择阶段与真实冻结时点三层审计；复盘/时间重建/事前记录分开，探针不证明全无泄漏。",
+      "unreviewed_named_candidate_branches": [],
+      "all_branches_closed": true,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D13",
+      "aspect_zh": "事实核验、未来预测与证据",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json",
+          "sha256": "34a841c43b6ce96f55d7c03e63bf00eeb627fa946a2d03844b7c66dd2c181ecc"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "FV-LABELS",
+        "FV-EVIDENCE",
+        "FV-ENTITY",
+        "FB-MODAL"
+      ],
+      "method_reading_assessment": "原子事实和充分证据集、身份/期间/单位版本；事实/解释假设/未来命题/合约结算状态不同。",
+      "unreviewed_named_candidate_branches": [
+        "C_SOURCE_FACT_FRAME_COMPARE"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D14",
+      "aspect_zh": "普通金融语言情绪基准",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/表达情绪与对象语气契约_v0.2候选.json",
+          "sha256": "3dbbe3cb0605f93fb694935c893ef4c55792676451f7b479b1b52e03421c6bd8"
+        },
+        {
+          "path": "outputs/narrative-radar/research/金融语气测量契约_v0.2候选.json",
+          "sha256": "cc08c47b58f8bec9aa9c00f2177adce2286b7e9c03ca307947e3962ea95aee17"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "LM-DOMAIN",
+        "LM-MEASURE",
+        "LM-NEGATION",
+        "TM-CONSTRUCT",
+        "TM-MEASURE",
+        "AFF-DIM",
+        "EM-PERSPECTIVE",
+        "FC-TARGET",
+        "FC-EVAL"
+      ],
+      "method_reading_assessment": "经济方向、对象金融语气和表达情绪分层；领域词频基线/作者读者视角各验，不推断全市场心理。",
+      "unreviewed_named_candidate_branches": [
+        "C_FIN_LANGUAGE"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D15",
+      "aspect_zh": "叙事与收益/风险的增量评价",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/模型搜索联合评价与HAC契约_v0.2候选.json",
+          "sha256": "e5eb2791c8e137586529c319fbb9330caef23af574b71c04aa5238ca059b5c9b"
+        },
+        {
+          "path": "outputs/narrative-radar/research/预测过程比较契约_v0.2候选.json",
+          "sha256": "5796665ead506027dafeffa0104e62909ee9bd83d5e1bcca6ac02d78e489ca32"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "GW-METHOD",
+        "GW-NULL",
+        "GW-UNC",
+        "GW-SCOPE",
+        "ZT-BLOCK",
+        "RC-SEARCH",
+        "RC-JOINT",
+        "RC-CONDITIONS",
+        "NW-PSD",
+        "NW-RATE"
+      ],
+      "method_reading_assessment": "保留正则化价格/语气/ASG与5交易日目标；固定K块均值主比较、HAC次比较、全搜索family共同重采样，推断有条件。",
+      "unreviewed_named_candidate_branches": [
+        "C_FIN_LANGUAGE",
+        "C_NESTED_FORECAST_COMPARISON"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D16",
+      "aspect_zh": "概率预测、LMSR和校准",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/LMSR与概率评分契约_v0.2候选.json",
+          "sha256": "b7fc52d2bb8ffbd4a29a113ea488958b987370809a56740b30bdff698f9e7c3d"
+        },
+        {
+          "path": "outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json",
+          "sha256": "fe7cab78be47b0fc79d01a01ed80d6c4fe8fe69c40ece02538fc15c9699d489e"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "GR-PROPER",
+        "GR-BINARY",
+        "GR-COMPARE",
+        "CP-COST",
+        "CP-PRICE",
+        "CP-BOUND",
+        "CORP-EST",
+        "CORP-DECOMP",
+        "CORP-SCOPE"
+      ],
+      "method_reading_assessment": "Brier适当评分、固定bLMSR成本/边际价格/补贴界；PAV点诊断和分解，SI及相关事件不确定带仍禁用。",
+      "unreviewed_named_candidate_branches": [],
+      "all_branches_closed": true,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D17",
+      "aspect_zh": "建议、风险提示与研究效率",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json",
+          "sha256": "fe7cab78be47b0fc79d01a01ed80d6c4fe8fe69c40ece02538fc15c9699d489e"
+        },
+        {
+          "path": "outputs/narrative-radar/research/研究任务评价与实验控制契约_v0.2候选.json",
+          "sha256": "866e22029b42481e69769434746bc2fa6c935b47b1fb40d6f8ec1594ff35f4ba"
+        },
+        {
+          "path": "outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json",
+          "sha256": "1a44209ed8b20b24e8b73af7ae1b59534fbab1b7b2bea987c38231a1fd7c9bd3"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "INFO-BENCH",
+        "INFO-MULTI",
+        "INFO-CONTROL",
+        "INFO-CONFOUND",
+        "INFO-POWER",
+        "TR-CUE",
+        "TR-INVEST",
+        "KR-STRUCT"
+      ],
+      "method_reading_assessment": "工具包随机分配与固定任务正确性/用时/信心分开，失访/注意/多信念变化/功效另核，不许用理解变化当收益。",
+      "unreviewed_named_candidate_branches": [
+        "C_RETURN_RULE_ELICITATION",
+        "C_EVIDENCE_FORM_PROFILE"
+      ],
+      "all_branches_closed": false,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D18",
+      "aspect_zh": "Agent会话、哈希与账本",
+      "original_scope_preserved": true,
+      "current_method_refs": [
+        {
+          "path": "outputs/narrative-radar/research/LMSR与概率评分契约_v0.2候选.json",
+          "sha256": "b7fc52d2bb8ffbd4a29a113ea488958b987370809a56740b30bdff698f9e7c3d"
+        }
+      ],
+      "reviewed_default_source_use_ids": [
+        "CP-COST",
+        "CP-PRICE",
+        "CP-BOUND"
+      ],
+      "method_reading_assessment": "LMSR数学以外的会话scope/hash/事务/并发属于工程契约；工程测试不冒称经济因果或理论论文。",
+      "unreviewed_named_candidate_branches": [],
+      "all_branches_closed": true,
+      "empirical_data_not_claimed": "IndependentChinese labels/fixedpanel/exposure/realforecasts/users/transactions as relevant remainfutureimplementation",
+      "not_required_to_finish_theory_goal": [
+        "deployment",
+        "profitable_actual_strategy",
+        "executed_userstudy"
+      ],
+      "explicit_boundaries_not_waived": true,
+      "complete_goal_proven": false
+    }
+  ],
+  "all29_candidates": [
+    {
+      "candidate_id": "C_REF_TFIDF",
+      "name_zh": "叙事参考词表匹配对照",
+      "primary_source_use": "FS-REF",
+      "primary_reviewed": false,
+      "supporting_source_uses_pending": [
+        "FS-REF"
+      ],
+      "interpretation_guard": "Reference matching describes language, not a causal edge or ETF return probability",
+      "enabled": false,
+      "science_state": "primary_source_use_unreviewed",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_FIN_LANGUAGE",
+      "name_zh": "金融语言乐观度对照",
+      "primary_source_use": "FS-OPT",
+      "primary_reviewed": false,
+      "supporting_source_uses_pending": [
+        "FS-OPT",
+        "TM-PREDICT"
+      ],
+      "interpretation_guard": "Word-tone and object-tone are different baselines; neither is S, psychological emotion or a proven ETF signal.",
+      "enabled": false,
+      "science_state": "primary_source_use_unreviewed",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_HIST_ECHO",
+      "name_zh": "历史叙事回响候选",
+      "primary_source_use": "CN-SIM",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [
+        "MEM-CUE",
+        "MEM-MECHANISM",
+        "MEM-BOUND"
+      ],
+      "interpretation_guard": "Similarity not recurrence probability; c<=-1 or missing vector => NA; N=0=>NA",
+      "enabled": false,
+      "science_state": "primary_reviewed_support_branches_pending",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_PANEL_DYNAMICS",
+      "name_zh": "叙事持续与群体关联检验",
+      "primary_source_use": "FS-DYN",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [
+        "VOR-G-RETEST"
+      ],
+      "interpretation_guard": "Not an index, not R0; observed lag coefficients do not by themselves identify social contagion",
+      "enabled": false,
+      "science_state": "primary_reviewed_support_branches_pending",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_RISK_EVALUATION",
+      "name_zh": "叙事的未来风险评价分支",
+      "primary_source_use": "CN-RISK",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Research target, not a validated trading signal or a crash probability; loss/benefit tests required",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_EDGE_STRUCTURE_DISTANCE",
+      "name_zh": "解释结构差异（边集Jaccard距离）",
+      "primary_source_use": "VOR-G-DISTANCE",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Structure difference, not population belief disagreement, narrative truth, or ETF return. Unknown or empty explanatory graphs => NA for pair comparison.",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_NARRATIVE_PAIR_COMPARISON",
+      "name_zh": "同目标叙事解释比较卡",
+      "primary_source_use": "ES-GRAPH",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Descriptive comparison is not estimated theoretical equilibrium, investor adoption, logical contradiction from graph distance, or ETF action instruction",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_FIN_UNCERTAINTY_LANGUAGE",
+      "name_zh": "不确定性与情态措辞辅助通道",
+      "primary_source_use": "LM-CATEGORIES",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Language uncertainty not actual market risk, return probability, classifier failure or psychological fear; word categories need not sum to one",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_SOURCE_FACT_FRAME_COMPARE",
+      "name_zh": "同事件跨来源事实与归因对照",
+      "primary_source_use": "MS-CHANNELS",
+      "primary_reviewed": false,
+      "supporting_source_uses_pending": [
+        "MS-CHANNELS",
+        "MS-OBJECTIVE",
+        "MS-EXTERNALITY",
+        "MS-COMPETITION"
+      ],
+      "interpretation_guard": "Source difference is not causal misinformation, reader exposure, adoption or strategic intent; interaction counts not anticipatory utility",
+      "enabled": false,
+      "science_state": "primary_source_use_unreviewed",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_TARGET_FIN_TONE",
+      "name_zh": "对象级金融极性分类对照",
+      "primary_source_use": "FC-TARGET",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Financial tone is not variable direction S, psychological fear/joy or ETF price prediction; raw archive label2 and PriOrSec unresolved",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_ATOMIC_FACT_VERIFICATION",
+      "name_zh": "原子金融事实与充分证据核验",
+      "primary_source_use": "FV-LABELS",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [
+        "MS-CHANNELS"
+      ],
+      "interpretation_guard": "No evidence not refuted; verifying revenue figure does not identify narrative causality; valid hash not semantic proof",
+      "enabled": false,
+      "science_state": "primary_reviewed_support_branches_pending",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_BINARY_FORECAST_SCORING",
+      "name_zh": "已结算二元命题概率评价",
+      "primary_source_use": "GR-BINARY",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Expected scoring incentive not empirical calibration guarantee; no scoring void/pending asNo; no post-result clipping or skill-score reward",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_VIRTUAL_LMSR",
+      "name_zh": "固定b二元虚拟积分做市",
+      "primary_source_use": "CP-COST",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "No invented trades; initial0.5 not community consensus; price not proven objective probability/ETF signal; theoretical loss bound not total incentive/operation budget",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_NARRATIVE_INFORMATION_EXPERIMENT",
+      "name_zh": "叙事解释与新信息的预期更新实验",
+      "primary_source_use": "EXP-UPDATING",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Expectation shift not accuracy, welfare, ETF return or trading effect; cannot estimate structural psi/rho from attention counts",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_SOCIAL_SAMPLE_AUDIT",
+      "name_zh": "社交来源池与可见样本审计",
+      "primary_source_use": "SOC-POPULATION",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "No all-investor representativeness, unknown sampling weights or inferred bots; fiveposts remain feasibility examples",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_TEXT_EXPRESSED_AFFECT",
+      "name_zh": "有证据的情绪表达辅助通道",
+      "primary_source_use": "AFF-DIM",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "No latent mental state/clinical diagnosis/investor population inference; financial polarity and economic direction remain separate; missing arousal stays unknown",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_RESEARCH_TASK_EVALUATION",
+      "name_zh": "同材料研究任务的质量与时间评价",
+      "primary_source_use": "INFO-BENCH",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [
+        "MEM-DESIGN",
+        "MEM-RECALL"
+      ],
+      "interpretation_guard": "Confidence or changed forecast not proven benefit; no claimed efficiency percentage or ETF trading utility before actual study",
+      "enabled": false,
+      "science_state": "primary_reviewed_support_branches_pending",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_RETURN_REASONING_FEATURES",
+      "name_zh": "投资收益解释的经济角色标注",
+      "primary_source_use": "MM-FEATURE",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "No automatic investor psychological type, adoption share, profit or relevance from keyword alone",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_RETURN_RULE_ELICITATION",
+      "name_zh": "收益预测规则的文本与问卷分层",
+      "primary_source_use": "INV-ELICIT",
+      "primary_reviewed": false,
+      "supporting_source_uses_pending": [
+        "INV-ELICIT",
+        "INV-DIFF",
+        "INV-IDENTIFY",
+        "INV-AVERAGE"
+      ],
+      "interpretation_guard": "Text labels are not elicited gain-loss values, observed autocorrelation or representative beliefs; no imported DAX thresholds/returns",
+      "enabled": false,
+      "science_state": "primary_source_use_unreviewed",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_TEXT_ANNOTATION_VALIDATION",
+      "name_zh": "经济学文本编码与独立验证",
+      "primary_source_use": "OT-CODEBOOK",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [
+        "OT-CONSTRUCT"
+      ],
+      "interpretation_guard": "No synthetic gold, no multiple LLM passes as independent humans or inferred representative mental states",
+      "enabled": false,
+      "science_state": "primary_reviewed_support_branches_pending",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_NESTED_FORECAST_COMPARISON",
+      "name_zh": "加入叙事变量的嵌套样本外比较",
+      "primary_source_use": "CW-NEST",
+      "primary_reviewed": false,
+      "supporting_source_uses_pending": [
+        "CW-NEST",
+        "CW-ADJUST",
+        "CW-DEPEND",
+        "CW-LIMIT",
+        "VOR-A-OOS",
+        "TM-PREDICT"
+      ],
+      "interpretation_guard": "No universal p-value or real improvement from adjusted score alone; not for arbitrary LLM/non-nested forecasts",
+      "enabled": false,
+      "science_state": "primary_source_use_unreviewed",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_EVIDENCE_FORM_PROFILE",
+      "name_zh": "叙事的个案与统计证据结构",
+      "primary_source_use": "MEM-FORM",
+      "primary_reviewed": false,
+      "supporting_source_uses_pending": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-DESIGN",
+        "MEM-RECALL",
+        "MEM-MECHANISM",
+        "MEM-BOUND",
+        "OT-CONSTRUCT"
+      ],
+      "interpretation_guard": "No cosine-to-memory probability, anecdote-to-population claim, proof of remembered belief or imported forgetting coefficient",
+      "enabled": false,
+      "science_state": "primary_source_use_unreviewed",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_MODEL_SEARCH_PROTOCOL",
+      "name_zh": "全模型尝试登记与共同评价范围",
+      "primary_source_use": "RC-SEARCH",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [
+        "CW-LIMIT"
+      ],
+      "interpretation_guard": "No bootstrap run, current corrected p-value, per-model winner proof or automatic combination with CW adjustment",
+      "enabled": false,
+      "science_state": "primary_reviewed_support_branches_pending",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_ETF_FINANCIAL_CHANNEL_EXPOSURE",
+      "name_zh": "金融作用渠道与披露时点ETF关联",
+      "primary_source_use": "DR-PV",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Descriptive holdings relevance is not beta, causal effect, current holdings or expected return; rounded0.00is not nonholding",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_SOURCE_COMMITMENT",
+      "name_zh": "来源层级、目标立场与表达确定性",
+      "primary_source_use": "FB-SOURCE",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "No quoted assertion→author belief; event factuality/target approval not causal truth or subjective probability",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_TRANSMISSION_FIDELITY",
+      "name_zh": "原文与转述的方向/限定语保留对照",
+      "primary_source_use": "TR-CODING",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Not objective sourcecredibility,cognitive memory loss,population adoption or causal platform contagion",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_CALIBRATION_DIAGNOSTIC",
+      "name_zh": "二元命题概率校准的CORP诊断",
+      "primary_source_use": "CORP-BINS",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Same-samplePAVreduction not prospectivegain;monotonicity/dependence conditions andSIalgorithmnotverifiedlocally;bandsdisabled",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_TEMPORAL_MODEL_AUDIT",
+      "name_zh": "语言模型与全流程历史信息可得性审计",
+      "primary_source_use": "CH-TIME",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Audit status is not a narrative signal, a calibrated leakage probability, a historical deployment claim or ETF performance proof.",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    },
+    {
+      "candidate_id": "C_FORECAST_PROCEDURE_COMPARISON",
+      "name_zh": "正则化预测过程的平均损失比较",
+      "primary_source_use": "GW-METHOD",
+      "primary_reviewed": true,
+      "supporting_source_uses_pending": [],
+      "interpretation_guard": "Averageforecastprocedure performance not truecoefficients,conditionalbestforecast,causalnarrativeeffect ornetprofit",
+      "enabled": false,
+      "science_state": "source_uses_reviewed_local_empirical_validation_separate",
+      "no_method_removed_to_close_goal": true
+    }
+  ],
+  "remaining": {
+    "primary_candidate_branches_pending": [
+      {
+        "candidate_id": "C_REF_TFIDF",
+        "name_zh": "叙事参考词表匹配对照",
+        "primary_source_use": "FS-REF",
+        "primary_reviewed": false,
+        "supporting_source_uses_pending": [
+          "FS-REF"
+        ],
+        "interpretation_guard": "Reference matching describes language, not a causal edge or ETF return probability",
+        "enabled": false,
+        "science_state": "primary_source_use_unreviewed",
+        "no_method_removed_to_close_goal": true
+      },
+      {
+        "candidate_id": "C_FIN_LANGUAGE",
+        "name_zh": "金融语言乐观度对照",
+        "primary_source_use": "FS-OPT",
+        "primary_reviewed": false,
+        "supporting_source_uses_pending": [
+          "FS-OPT",
+          "TM-PREDICT"
+        ],
+        "interpretation_guard": "Word-tone and object-tone are different baselines; neither is S, psychological emotion or a proven ETF signal.",
+        "enabled": false,
+        "science_state": "primary_source_use_unreviewed",
+        "no_method_removed_to_close_goal": true
+      },
+      {
+        "candidate_id": "C_SOURCE_FACT_FRAME_COMPARE",
+        "name_zh": "同事件跨来源事实与归因对照",
+        "primary_source_use": "MS-CHANNELS",
+        "primary_reviewed": false,
+        "supporting_source_uses_pending": [
+          "MS-CHANNELS",
+          "MS-OBJECTIVE",
+          "MS-EXTERNALITY",
+          "MS-COMPETITION"
+        ],
+        "interpretation_guard": "Source difference is not causal misinformation, reader exposure, adoption or strategic intent; interaction counts not anticipatory utility",
+        "enabled": false,
+        "science_state": "primary_source_use_unreviewed",
+        "no_method_removed_to_close_goal": true
+      },
+      {
+        "candidate_id": "C_RETURN_RULE_ELICITATION",
+        "name_zh": "收益预测规则的文本与问卷分层",
+        "primary_source_use": "INV-ELICIT",
+        "primary_reviewed": false,
+        "supporting_source_uses_pending": [
+          "INV-ELICIT",
+          "INV-DIFF",
+          "INV-IDENTIFY",
+          "INV-AVERAGE"
+        ],
+        "interpretation_guard": "Text labels are not elicited gain-loss values, observed autocorrelation or representative beliefs; no imported DAX thresholds/returns",
+        "enabled": false,
+        "science_state": "primary_source_use_unreviewed",
+        "no_method_removed_to_close_goal": true
+      },
+      {
+        "candidate_id": "C_NESTED_FORECAST_COMPARISON",
+        "name_zh": "加入叙事变量的嵌套样本外比较",
+        "primary_source_use": "CW-NEST",
+        "primary_reviewed": false,
+        "supporting_source_uses_pending": [
+          "CW-NEST",
+          "CW-ADJUST",
+          "CW-DEPEND",
+          "CW-LIMIT",
+          "VOR-A-OOS",
+          "TM-PREDICT"
+        ],
+        "interpretation_guard": "No universal p-value or real improvement from adjusted score alone; not for arbitrary LLM/non-nested forecasts",
+        "enabled": false,
+        "science_state": "primary_source_use_unreviewed",
+        "no_method_removed_to_close_goal": true
+      },
+      {
+        "candidate_id": "C_EVIDENCE_FORM_PROFILE",
+        "name_zh": "叙事的个案与统计证据结构",
+        "primary_source_use": "MEM-FORM",
+        "primary_reviewed": false,
+        "supporting_source_uses_pending": [
+          "MEM-FORM",
+          "MEM-CUE",
+          "MEM-DESIGN",
+          "MEM-RECALL",
+          "MEM-MECHANISM",
+          "MEM-BOUND",
+          "OT-CONSTRUCT"
+        ],
+        "interpretation_guard": "No cosine-to-memory probability, anecdote-to-population claim, proof of remembered belief or imported forgetting coefficient",
+        "enabled": false,
+        "science_state": "primary_source_use_unreviewed",
+        "no_method_removed_to_close_goal": true
+      }
+    ],
+    "support_uses_pending": [
+      "CW-ADJUST",
+      "CW-DEPEND",
+      "CW-LIMIT",
+      "CW-NEST",
+      "FS-OPT",
+      "FS-REF",
+      "INV-AVERAGE",
+      "INV-DIFF",
+      "INV-ELICIT",
+      "INV-IDENTIFY",
+      "MEM-BOUND",
+      "MEM-CUE",
+      "MEM-DESIGN",
+      "MEM-FORM",
+      "MEM-MECHANISM",
+      "MEM-RECALL",
+      "MS-CHANNELS",
+      "MS-COMPETITION",
+      "MS-EXTERNALITY",
+      "MS-OBJECTIVE",
+      "OT-CONSTRUCT",
+      "TM-PREDICT",
+      "VOR-A-OOS",
+      "VOR-G-RETEST"
+    ],
+    "definition_use_pending": [
+      "FS-DEF"
+    ],
+    "full_handoff_remaining": [
+      "Review six named primary method branches and relevant support uses",
+      "Write consolidated source→construct→algorithm→conditions→development handoff",
+      "Verify unified handoff against all18 aspects/all29 retained candidates andR1-R7"
+    ],
+    "exact_variants_separate": {
+      "exact_versions_or_unadopted_replications": [
+        "BybeeformalIA.3exactLDAaggregation",
+        "AndreformalAppendixElinkage/versioncomparison",
+        "FinChina2025finaltext/rawlabel2mapping",
+        "Chronofinaljournaltext",
+        "NeweyWest1987finaltext",
+        "LMexacta_j/PCAimplementation",
+        "CochraneexactSDFcovarianceequality"
+      ],
+      "inference_branch_unavailable": [
+        "CORPSI_S3/S5 anddependentcalibrationbands",
+        "AERClaim2correctionfullproof"
+      ],
+      "not_misrepresented_as_ready": [
+        "Bands remain disabled",
+        "No quantitativeSDFformula used",
+        "No exactofficialLDA/clusterreplication claim",
+        "No unverifiedFinChinalabel imported"
+      ]
+    },
+    "future_empirical_validation_not_theory_completion_substitute": true
+  },
+  "accepted_scoped_notes": {
+    "path": "outputs/narrative-radar/research/已接受范围文献笔记_v0.1.json",
+    "sha256": "941a6e756a3d895df480ad1fbf6f83a39648cd868be9f9b5caa5d66f0781136e",
+    "count": 145,
+    "new_scientific_acceptance": false,
+    "fullcanonicalnotes_not_promoted": true
+  },
+  "completion_proven": false,
+  "goal_status": "active",
+  "method_readiness_not_counts_or_greenchecks": true,
+  "actual_model_or_gold_outcomes": 0,
+  "requirement_verdicts": {
+    "R1": "Documented source organization/worklog,currentversion_andnamedfollowup verified;terminalgoal notachieved",
+    "R2": "Concrete scopedmethodfiles andacceptedsectionnotes delivered;unifiedmethodhandoff andsixcandidateuses incomplete",
+    "R3": "Finance tone/affect kept auxiliary anddistinct;originaloptimismbranch pendinginretainedframework",
+    "R4": "Unproven while sixnamedprimarymethodbranches/supportuses andunifiedhandoff remaining",
+    "R5": "Field-relativequalitypolicy applied;originalversion/workingpaper/officialroles distinct;no topvenue automaticA promotion",
+    "R6": "Original18/all29/ETFscope preserved,defaultASGanddownstreammethods have scopeduses;remainingnamedbranches retained",
+    "R7": "Alreadyreviewedaccepted Asections materialized;no humanapprovalgate or fullpaperacceptance fabrication;finalhandoff must use onlyreviewedsections"
+  }
+}

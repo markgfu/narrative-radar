@@ -1,0 +1,29 @@
+A Reality Check for Data Snooping：待审方法笔记
+canonical citekey：White2000；DOI：10.1111/1468-0262.00152
+作者：Halbert White
+正式书目：Econometrica68(5),September2000:1097-1126; Wiley issue online2003 is archival online date
+实际来源：Primary typeset article prose passages read via web PDF extraction from university archive; local PDF download failed; excerpt JSON archived, not a PDF copy
+归档：work/literature/goal_batch10/White2000_web_method_excerpts.json
+SHA256：2308469f30b62a7356276b15a5b88e06b26d356f7ea8bbec68971a829b409e5d；hash对象：web_tool_primary_pdf_text_excerpt_archive_not_pdf_bytes
+已读相关段落PDF页：[1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14]
+source_level=A仅所列实际原文段落；status=waiting-review；human_accepted=false。未复现全部证明或实证；White数学公式未经视觉核验，不在本轮导出其可执行公式。
+
+SOURCE CLAIM RC-SEARCH，PDF[1, 2, 3, 4, 5]，Intro;2.a：Reusing data for model selection can find lucky winners. The null concerns whether the best among the considered models beats a benchmark.
+OUR INFERENCE：Record all tried specifications and define the comparison family.
+边界：A best reported model is not independently proven superior; the family test is not an individual-model ranking guarantee.
+
+SOURCE CLAIM RC-JOINT，PDF[8, 13, 14]，Stationary bootstrap;3 implementation：The implementation fixes performance criteria and resampling indexes, then jointly updates observed and centered-resample maxima as models enter the search.
+OUR INFERENCE：Keep a common outcome panel, resampling setup and full trial log.
+边界：Independent per-model resampling or dropping failures does not reproduce this comparison.
+
+SOURCE CLAIM RC-CONDITIONS，PDF[3, 8, 9, 12]，2 theory and qualifications：The framework imposes dependence, stationarity/mixing and parameter-estimation conditions; cross-validation extensions are not established generally.
+OUR INFERENCE：Audit assumptions for the actual forecast procedure before inference.
+边界：No universal bootstrap validity for arbitrary nested pipelines, regime shifts or adaptive text labels.
+
+SOURCE CLAIM RC-SCOPE，PDF[7, 12, 13, 14]，2.c;3：Past model-search information and common settings are needed to combine searches; later specifications can change conclusions about the current best.
+OUR INFERENCE：Retain unsuccessful trials and identify unlogged selection as a limitation.
+边界：A new holdout name or a single corrected p-value cannot erase unknown prior searches.
+
+needs-verification：Local journal PDF archive and formula/diagram visual checks missing；Only selected primary prose passages read; no theorem proof independently verified；No implemented RC/bootstrap, covariance/parameter uncertainty or finite-sample ETF validity；No individual-model significance claimed from global best-of-family test
+
+第36批：已实际取得30页原刊扫描copy，公式/算法/有限滚动及假设页视觉核。RC4用途范围接受，旧大学web excerpt作为历史材料保留（原hash是JSON）；不称两个PDF字节相同。原刊1108页明确有限rolling归入mixing，crossvalidation/generalestimatedparameters另有限制。详见模型搜索与联合重采样及HAC_v0.2候选.txt。

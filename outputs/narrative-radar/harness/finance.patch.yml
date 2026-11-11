@@ -1,0 +1,31 @@
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: terminal-bash
+  disabled: true
+- id: terminal-pwsh
+  disabled: true
+- id: sandbox-policy
+  config:
+    mode: read-only
+- id: llm-deepseek
+  config:
+    streamIdleTimeoutMs: 60000
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: !!js process.env.DSH_SYSTEM_PROMPT
+- insert:
+    - id: narrative-radar-retrieval
+      name: __PLUGIN_PATH__
+      config:
+        endpoint: !!js process.env.NARRATIVE_TOOL_ENDPOINT
+        tracePath: !!js process.env.NARRATIVE_TRACE_PATH
+        inventoryPath: !!js process.env.NARRATIVE_INVENTORY_PATH
+        preflightPath: !!js process.env.NARRATIVE_PREFLIGHT_PATH
+        narrativeEnabled: !!js process.env.NARRATIVE_CATALOG_ENABLED === '1'
+        marketEnabled: !!js process.env.NARRATIVE_MARKET_ENABLED === '1'
+        knowledgeEnabled: !!js process.env.NARRATIVE_KNOWLEDGE_ENABLED === '1'
+        readerEnabled: !!js process.env.NARRATIVE_READER_ENABLED === '1'

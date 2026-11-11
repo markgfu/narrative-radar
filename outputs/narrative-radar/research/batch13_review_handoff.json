@@ -1,0 +1,45 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_batch12",
+  "new_citekeys": [
+    "Tetlock2007",
+    "GentzkowKellyTaddy2019"
+  ],
+  "new_claim_ids": [
+    "TM-CONSTRUCT",
+    "TM-MEASURE",
+    "TM-TIME",
+    "TM-PREDICT",
+    "TM-ECONOMIC",
+    "TD-PIPELINE",
+    "TD-FEATURE",
+    "TD-AUDIT",
+    "TD-INFERENCE",
+    "TD-MODEL"
+  ],
+  "new_candidate_ids": [],
+  "extended_candidate_ids": [
+    "C_FIN_LANGUAGE",
+    "C_REF_TFIDF",
+    "C_TEXT_ANNOTATION_VALIDATION",
+    "C_NESTED_FORECAST_COMPARISON",
+    "C_MODEL_SEARCH_PROTOCOL"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "model_run": false,
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "visual_pages": [
+    {
+      "citekey": "Tetlock2007",
+      "pdf_page": 11,
+      "file": "Tetlock2007_VOR_p11.png"
+    },
+    {
+      "citekey": "GentzkowKellyTaddy2019",
+      "pdf_page": 8,
+      "file": "GentzkowKellyTaddy2019_p8.png"
+    }
+  ]
+}

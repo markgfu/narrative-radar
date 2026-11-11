@@ -1,0 +1,81 @@
+{
+  "contract_id": "narrative-persistence-peer-association-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "source_claim_ids": [
+    "FS-DYN",
+    "ME-EFFECTS",
+    "ME-REDUCED",
+    "ME-DYNAMIC",
+    "ME-DATA",
+    "ME-REF",
+    "ME-SAMPLE"
+  ],
+  "production_schema_changed": false,
+  "unit": [
+    "platform",
+    "account_id",
+    "window_id",
+    "narrative_id",
+    "target",
+    "horizon",
+    "view",
+    "ontology_version"
+  ],
+  "outcome": {
+    "meaning": "observed author-document endorsement share;not latent belief",
+    "numerator": "unique eligible document versions explicitly endorsing narrative",
+    "denominator": "eligible observed author-window documents",
+    "complete_only": "N>0 and C=N",
+    "unknown_or_no_documents": "NA with reason"
+  },
+  "peer": {
+    "author_equal_weights": true,
+    "exclude_all_own_documents": true,
+    "group_frozen_before_outcome": true,
+    "lagged_window_only": true,
+    "strict_missing_member": "NA",
+    "observed_subset_mean_separate": true,
+    "sampling_frame_not_reference_group": true,
+    "not_actual_exposure": true
+  },
+  "panel": {
+    "formula": "authorFE+timeFE+b*ownlag+c*peerlag+theta*knownpastcontrols",
+    "coefficient_interpretation": "descriptive association until timing/exogeneity/identification established",
+    "future_controls_forbidden_in_prediction": true,
+    "companyannual_cluster_not_transferred": true,
+    "dynamicpanel_bias_and_dependence_protocol_pending": true
+  },
+  "evidence_layers": [
+    "observed_document",
+    "explicit_endorsement",
+    "confirmed_relay",
+    "actual_exposure",
+    "measured_belief",
+    "measured_expectation",
+    "recorded_choice"
+  ],
+  "prohibited_substitutions": [
+    "similarity_for_confirmedrelay",
+    "lag_for_identifiedsocialeffect",
+    "repost_for_endorsement",
+    "textshare_for_beliefadoption",
+    "capturedaccounts_for_fullreferencegroup",
+    "missing_for_zero"
+  ],
+  "original_sources": {
+    "Flynn": "NBERJune2024 Eq38-40;annualcompanyoptimism",
+    "Manski": "ReStud1993 Eq1-7/13;linearstructuralconditions"
+  },
+  "unreviewed_remaining": [
+    "TR-DESIGN",
+    "TR-LOSS",
+    "TR-SCOPE",
+    "EXP-PERSISTENCE",
+    "EXP-BOUNDARY"
+  ],
+  "actual_panel_rows": 0,
+  "actual_exposures": 0,
+  "actual_belief_observations": 0,
+  "actual_model_calls": 0
+}

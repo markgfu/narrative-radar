@@ -1,0 +1,1445 @@
+{
+  "client_date": "2026-10-12",
+  "passed": true,
+  "checks_total": 359,
+  "checks_passed": 359,
+  "scope": "Source/ref/hash and new BIS page anchors;candidate contract/unknown/version boundaries;current requirement snapshots and disabled/noempiricalstates. Separate20 synthetic arithmetic checks and2source images. Not text semantics,confidence interval validity,source-panel representativeness,method calibration or human acceptance.",
+  "checks": [
+    {
+      "check": "sourcesunique",
+      "passed": true
+    },
+    {
+      "check": "versionsunique",
+      "passed": true
+    },
+    {
+      "check": "claimsunique",
+      "passed": true
+    },
+    {
+      "check": "candidatesunique",
+      "passed": true
+    },
+    {
+      "check": "note exists Shiller2017",
+      "passed": true
+    },
+    {
+      "check": "note exists AndreEtAl2026",
+      "passed": true
+    },
+    {
+      "check": "note exists HeddayaEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "note exists BybeeEtAl2024",
+      "passed": true
+    },
+    {
+      "check": "note exists KwonEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "note exists ThorneEtAl2018",
+      "passed": true
+    },
+    {
+      "check": "note exists GuetaEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "note exists FlynnSastry2024",
+      "passed": true
+    },
+    {
+      "check": "note exists GoetzmannKimShiller2024",
+      "passed": true
+    },
+    {
+      "check": "note exists EliazSpiegler2020",
+      "passed": true
+    },
+    {
+      "check": "note exists LoughranMcDonald2011",
+      "passed": true
+    },
+    {
+      "check": "note exists EliazSpieglerMedia2026",
+      "passed": true
+    },
+    {
+      "check": "note exists LanEtAl2025",
+      "passed": true
+    },
+    {
+      "check": "note exists GneitingRaftery2007",
+      "passed": true
+    },
+    {
+      "check": "note exists ChenPennock2007",
+      "passed": true
+    },
+    {
+      "check": "note exists RuthsPfeffer2014",
+      "passed": true
+    },
+    {
+      "check": "note exists Russell1980",
+      "passed": true
+    },
+    {
+      "check": "note exists HaalandEtAl2023",
+      "passed": true
+    },
+    {
+      "check": "note exists AndreSchirmerWohlfart2026",
+      "passed": true
+    },
+    {
+      "check": "note exists LaudenbachEtAl2026",
+      "passed": true
+    },
+    {
+      "check": "note exists HaalandEtAlOpen2025",
+      "passed": true
+    },
+    {
+      "check": "note exists ClarkWest2007",
+      "passed": true
+    },
+    {
+      "check": "note exists GraeberRothZimmermann2024",
+      "passed": true
+    },
+    {
+      "check": "note exists White2000",
+      "passed": true
+    },
+    {
+      "check": "note exists Cochrane2011",
+      "passed": true
+    },
+    {
+      "check": "note exists CNI980017Methodology",
+      "passed": true
+    },
+    {
+      "check": "note exists ChinaAMC159995Interim2026",
+      "passed": true
+    },
+    {
+      "check": "note exists ChinaAMC159995ProductSummary",
+      "passed": true
+    },
+    {
+      "check": "note exists SauriPustejovsky2008",
+      "passed": true
+    },
+    {
+      "check": "note exists MohammadEtAl2016",
+      "passed": true
+    },
+    {
+      "check": "note exists EmoBank2017",
+      "passed": true
+    },
+    {
+      "check": "note exists Tetlock2007",
+      "passed": true
+    },
+    {
+      "check": "note exists GentzkowKellyTaddy2019",
+      "passed": true
+    },
+    {
+      "check": "note exists GraeberNoyRoth2026",
+      "passed": true
+    },
+    {
+      "check": "version hash FlynnSastry2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "version hash GoetzmannKimShiller2024_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "version hash Shiller2017_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "version hash GuetaEtAl2025_local_snapshot",
+      "passed": true
+    },
+    {
+      "check": "version hash BybeeEtAl2024_NBER2021",
+      "passed": true
+    },
+    {
+      "check": "version hash AndreEtAl2026_author20250317",
+      "passed": true
+    },
+    {
+      "check": "version hash KwonEtAl2025_BIS1294_202510",
+      "passed": true
+    },
+    {
+      "check": "version hash HeddayaEtAl2024_arxiv_v1",
+      "passed": true
+    },
+    {
+      "check": "version hash Andre_survey_instructions_20220703",
+      "passed": true
+    },
+    {
+      "check": "version hash AndreEtAl2026_publisher_cluster_HTML",
+      "passed": true
+    },
+    {
+      "check": "version hash BybeeEtAl2024_VOR2024",
+      "passed": true
+    },
+    {
+      "check": "version hash AndreEtAl2026_VOR20260218",
+      "passed": true
+    },
+    {
+      "check": "version hash EliazSpiegler2020_AER_UCL",
+      "passed": true
+    },
+    {
+      "check": "version hash LoughranMcDonald2011_JOF_UTS",
+      "passed": true
+    },
+    {
+      "check": "version hash EliazSpiegler2020_Claim2Correction20220609",
+      "passed": true
+    },
+    {
+      "check": "version hash EliazSpieglerMedia2026_UCL_AAM20260126",
+      "passed": true
+    },
+    {
+      "check": "version hash LanEtAl2025_arxiv230614096v5_20230915",
+      "passed": true
+    },
+    {
+      "check": "version hash LanEtAl2025_FinChinaSA_repo_33b71ac",
+      "passed": true
+    },
+    {
+      "check": "version hash GneitingRaftery2007_JASA_author",
+      "passed": true
+    },
+    {
+      "check": "version hash ChenPennock2007_author_long_undated",
+      "passed": true
+    },
+    {
+      "check": "version hash ThorneEtAl2018_ACL_final",
+      "passed": true
+    },
+    {
+      "check": "version hash RuthsPfeffer2014_Science_UMass",
+      "passed": true
+    },
+    {
+      "check": "version hash Russell1980_JPSP_UVM",
+      "passed": true
+    },
+    {
+      "check": "version hash HaalandEtAl2023_author20210506",
+      "passed": true
+    },
+    {
+      "check": "version hash AndreSchirmerWohlfart2026_author20260623",
+      "passed": true
+    },
+    {
+      "check": "version hash LaudenbachEtAl2026_CESifo202309",
+      "passed": true
+    },
+    {
+      "check": "version hash HaalandEtAlOpen2025_JEL_final",
+      "passed": true
+    },
+    {
+      "check": "version hash ClarkWest2007_NBER200608",
+      "passed": true
+    },
+    {
+      "check": "version hash GraeberRothZimmermann2024_ECONtribute202406",
+      "passed": true
+    },
+    {
+      "check": "version hash White2000_final_web_prose20261012",
+      "passed": true
+    },
+    {
+      "check": "version hash Cochrane2011_JF_author_archive",
+      "passed": true
+    },
+    {
+      "check": "version hash CNI980017Methodology_capture20261011",
+      "passed": true
+    },
+    {
+      "check": "version hash ChinaAMC159995Interim2026_20260831",
+      "passed": true
+    },
+    {
+      "check": "version hash ChinaAMC159995ProductSummary20260529",
+      "passed": true
+    },
+    {
+      "check": "version hash SauriPustejovsky2008_original_proceedings",
+      "passed": true
+    },
+    {
+      "check": "version hash MohammadEtAl2016_original_proceedings",
+      "passed": true
+    },
+    {
+      "check": "version hash EmoBank2017_original_proceedings",
+      "passed": true
+    },
+    {
+      "check": "version hash Tetlock2007_JF_UTS_final",
+      "passed": true
+    },
+    {
+      "check": "version hash GentzkowKellyTaddy2019_JEL_author_final",
+      "passed": true
+    },
+    {
+      "check": "version hash Tetlock2007_author51page_unreviewed",
+      "passed": true
+    },
+    {
+      "check": "version hash GraeberNoyRoth2026_author20260710",
+      "passed": true
+    },
+    {
+      "check": "claim link FS-DEF",
+      "passed": true
+    },
+    {
+      "check": "claim link FS-OPT",
+      "passed": true
+    },
+    {
+      "check": "claim link FS-DYN",
+      "passed": true
+    },
+    {
+      "check": "claim link FS-REF",
+      "passed": true
+    },
+    {
+      "check": "claim link CN-SIM",
+      "passed": true
+    },
+    {
+      "check": "claim link CN-TIME",
+      "passed": true
+    },
+    {
+      "check": "claim link CN-RISK",
+      "passed": true
+    },
+    {
+      "check": "claim link CN-FOLK",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-A-TERM",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-A-PANEL",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-G-REP",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-G-FREQ",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-G-DIST",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-S-DIR",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-S-AGG",
+      "passed": true
+    },
+    {
+      "check": "claim link B2-CMN-UNIT",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-A-SAMPLE",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-A-ATTENTION",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-A-ONLINE",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-A-OOS",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-G-REPRESENTATION",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-G-CODING",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-G-FREQUENCY",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-G-DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "claim link VOR-G-RETEST",
+      "passed": true
+    },
+    {
+      "check": "claim link ES-GRAPH",
+      "passed": true
+    },
+    {
+      "check": "claim link ES-FIT",
+      "passed": true
+    },
+    {
+      "check": "claim link ES-HOPE",
+      "passed": true
+    },
+    {
+      "check": "claim link ES-EQUIL",
+      "passed": true
+    },
+    {
+      "check": "claim link ES-CORRECTION",
+      "passed": true
+    },
+    {
+      "check": "claim link LM-DOMAIN",
+      "passed": true
+    },
+    {
+      "check": "claim link LM-CATEGORIES",
+      "passed": true
+    },
+    {
+      "check": "claim link LM-MEASURE",
+      "passed": true
+    },
+    {
+      "check": "claim link LM-NEGATION",
+      "passed": true
+    },
+    {
+      "check": "claim link LM-NOPRED",
+      "passed": true
+    },
+    {
+      "check": "claim link MS-CHANNELS",
+      "passed": true
+    },
+    {
+      "check": "claim link MS-OBJECTIVE",
+      "passed": true
+    },
+    {
+      "check": "claim link MS-EXTERNALITY",
+      "passed": true
+    },
+    {
+      "check": "claim link MS-COMPETITION",
+      "passed": true
+    },
+    {
+      "check": "claim link FC-TARGET",
+      "passed": true
+    },
+    {
+      "check": "claim link FC-ANNOTATION",
+      "passed": true
+    },
+    {
+      "check": "claim link FC-OUTPUT",
+      "passed": true
+    },
+    {
+      "check": "claim link FC-DATAREPORT",
+      "passed": true
+    },
+    {
+      "check": "claim link FC-EVAL",
+      "passed": true
+    },
+    {
+      "check": "claim link FV-LABELS",
+      "passed": true
+    },
+    {
+      "check": "claim link FV-EVIDENCE",
+      "passed": true
+    },
+    {
+      "check": "claim link FV-ENTITY",
+      "passed": true
+    },
+    {
+      "check": "claim link GR-PROPER",
+      "passed": true
+    },
+    {
+      "check": "claim link GR-BINARY",
+      "passed": true
+    },
+    {
+      "check": "claim link GR-CALIBRATION",
+      "passed": true
+    },
+    {
+      "check": "claim link GR-COMPARE",
+      "passed": true
+    },
+    {
+      "check": "claim link CP-COST",
+      "passed": true
+    },
+    {
+      "check": "claim link CP-BOUND",
+      "passed": true
+    },
+    {
+      "check": "claim link CP-PRICE",
+      "passed": true
+    },
+    {
+      "check": "claim link EXP-NARRATIVE",
+      "passed": true
+    },
+    {
+      "check": "claim link EXP-UPDATING",
+      "passed": true
+    },
+    {
+      "check": "claim link EXP-BOUNDARY",
+      "passed": true
+    },
+    {
+      "check": "claim link EXP-PERSISTENCE",
+      "passed": true
+    },
+    {
+      "check": "claim link SOC-POPULATION",
+      "passed": true
+    },
+    {
+      "check": "claim link SOC-ACCESS",
+      "passed": true
+    },
+    {
+      "check": "claim link SOC-BEHAVIOR",
+      "passed": true
+    },
+    {
+      "check": "claim link SOC-COMPARISON",
+      "passed": true
+    },
+    {
+      "check": "claim link AFF-DIM",
+      "passed": true
+    },
+    {
+      "check": "claim link AFF-MEAS",
+      "passed": true
+    },
+    {
+      "check": "claim link AFF-STYLE",
+      "passed": true
+    },
+    {
+      "check": "claim link INFO-BENCH",
+      "passed": true
+    },
+    {
+      "check": "claim link INFO-MULTI",
+      "passed": true
+    },
+    {
+      "check": "claim link INFO-CONTROL",
+      "passed": true
+    },
+    {
+      "check": "claim link INFO-CONFOUND",
+      "passed": true
+    },
+    {
+      "check": "claim link INFO-POWER",
+      "passed": true
+    },
+    {
+      "check": "claim link MM-FRAME",
+      "passed": true
+    },
+    {
+      "check": "claim link MM-CODING",
+      "passed": true
+    },
+    {
+      "check": "claim link MM-FEATURE",
+      "passed": true
+    },
+    {
+      "check": "claim link MM-RISK",
+      "passed": true
+    },
+    {
+      "check": "claim link MM-LLM",
+      "passed": true
+    },
+    {
+      "check": "claim link MM-BOUND",
+      "passed": true
+    },
+    {
+      "check": "claim link INV-ELICIT",
+      "passed": true
+    },
+    {
+      "check": "claim link INV-DIFF",
+      "passed": true
+    },
+    {
+      "check": "claim link INV-IDENTIFY",
+      "passed": true
+    },
+    {
+      "check": "claim link INV-AVERAGE",
+      "passed": true
+    },
+    {
+      "check": "claim link OT-CONSTRUCT",
+      "passed": true
+    },
+    {
+      "check": "claim link OT-CODEBOOK",
+      "passed": true
+    },
+    {
+      "check": "claim link OT-HUMAN",
+      "passed": true
+    },
+    {
+      "check": "claim link OT-ICR",
+      "passed": true
+    },
+    {
+      "check": "claim link OT-LLM",
+      "passed": true
+    },
+    {
+      "check": "claim link OT-REPRO",
+      "passed": true
+    },
+    {
+      "check": "claim link OT-METHOD",
+      "passed": true
+    },
+    {
+      "check": "claim link CW-NEST",
+      "passed": true
+    },
+    {
+      "check": "claim link CW-ADJUST",
+      "passed": true
+    },
+    {
+      "check": "claim link CW-DEPEND",
+      "passed": true
+    },
+    {
+      "check": "claim link CW-LIMIT",
+      "passed": true
+    },
+    {
+      "check": "claim link MEM-FORM",
+      "passed": true
+    },
+    {
+      "check": "claim link MEM-CUE",
+      "passed": true
+    },
+    {
+      "check": "claim link MEM-DESIGN",
+      "passed": true
+    },
+    {
+      "check": "claim link MEM-RECALL",
+      "passed": true
+    },
+    {
+      "check": "claim link MEM-MECHANISM",
+      "passed": true
+    },
+    {
+      "check": "claim link MEM-BOUND",
+      "passed": true
+    },
+    {
+      "check": "claim link RC-SEARCH",
+      "passed": true
+    },
+    {
+      "check": "claim link RC-JOINT",
+      "passed": true
+    },
+    {
+      "check": "claim link RC-CONDITIONS",
+      "passed": true
+    },
+    {
+      "check": "claim link RC-SCOPE",
+      "passed": true
+    },
+    {
+      "check": "claim link DR-PV",
+      "passed": true
+    },
+    {
+      "check": "claim link DR-TARGET",
+      "passed": true
+    },
+    {
+      "check": "claim link DR-RISK",
+      "passed": true
+    },
+    {
+      "check": "claim link DR-BEHAVIOR",
+      "passed": true
+    },
+    {
+      "check": "claim link DR-LIQUIDITY",
+      "passed": true
+    },
+    {
+      "check": "claim link DR-SCOPE",
+      "passed": true
+    },
+    {
+      "check": "claim link EXP-INDEX",
+      "passed": true
+    },
+    {
+      "check": "claim link EXP-HOLDINGS",
+      "passed": true
+    },
+    {
+      "check": "claim link EXP-PRODUCT",
+      "passed": true
+    },
+    {
+      "check": "claim link FB-SOURCE",
+      "passed": true
+    },
+    {
+      "check": "claim link FB-MODAL",
+      "passed": true
+    },
+    {
+      "check": "claim link FB-LAYERS",
+      "passed": true
+    },
+    {
+      "check": "claim link FB-VALID",
+      "passed": true
+    },
+    {
+      "check": "claim link ST-TARGET",
+      "passed": true
+    },
+    {
+      "check": "claim link ST-NONE",
+      "passed": true
+    },
+    {
+      "check": "claim link ST-SAMPLE",
+      "passed": true
+    },
+    {
+      "check": "claim link ST-EVAL",
+      "passed": true
+    },
+    {
+      "check": "claim link EM-PERSPECTIVE",
+      "passed": true
+    },
+    {
+      "check": "claim link EM-ANNOTATE",
+      "passed": true
+    },
+    {
+      "check": "claim link EM-EVAL",
+      "passed": true
+    },
+    {
+      "check": "claim link EM-MAPPING",
+      "passed": true
+    },
+    {
+      "check": "claim link TM-CONSTRUCT",
+      "passed": true
+    },
+    {
+      "check": "claim link TM-MEASURE",
+      "passed": true
+    },
+    {
+      "check": "claim link TM-TIME",
+      "passed": true
+    },
+    {
+      "check": "claim link TM-PREDICT",
+      "passed": true
+    },
+    {
+      "check": "claim link TM-ECONOMIC",
+      "passed": true
+    },
+    {
+      "check": "claim link TD-PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "claim link TD-FEATURE",
+      "passed": true
+    },
+    {
+      "check": "claim link TD-AUDIT",
+      "passed": true
+    },
+    {
+      "check": "claim link TD-INFERENCE",
+      "passed": true
+    },
+    {
+      "check": "claim link TD-MODEL",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-LEVEL",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-DESIGN",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-CODING",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-LOSS",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-CUE",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-FIELD",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-INVEST",
+      "passed": true
+    },
+    {
+      "check": "claim link TR-SCOPE",
+      "passed": true
+    },
+    {
+      "check": "claim link B15-S-SCREEN",
+      "passed": true
+    },
+    {
+      "check": "claim link B15-S-PRIMARY",
+      "passed": true
+    },
+    {
+      "check": "claim link B15-S-CONTEXT",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_REF_TFIDF",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_REF_TFIDF",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_FIN_LANGUAGE",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_FIN_LANGUAGE",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_HIST_ECHO",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_HIST_ECHO",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_PANEL_DYNAMICS",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_PANEL_DYNAMICS",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_RISK_EVALUATION",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_RISK_EVALUATION",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_EDGE_STRUCTURE_DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_EDGE_STRUCTURE_DISTANCE",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_NARRATIVE_PAIR_COMPARISON",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_NARRATIVE_PAIR_COMPARISON",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_FIN_UNCERTAINTY_LANGUAGE",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_FIN_UNCERTAINTY_LANGUAGE",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_SOURCE_FACT_FRAME_COMPARE",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_SOURCE_FACT_FRAME_COMPARE",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_TARGET_FIN_TONE",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_TARGET_FIN_TONE",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_ATOMIC_FACT_VERIFICATION",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_ATOMIC_FACT_VERIFICATION",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_BINARY_FORECAST_SCORING",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_BINARY_FORECAST_SCORING",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_VIRTUAL_LMSR",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_VIRTUAL_LMSR",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_NARRATIVE_INFORMATION_EXPERIMENT",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_NARRATIVE_INFORMATION_EXPERIMENT",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_SOCIAL_SAMPLE_AUDIT",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_SOCIAL_SAMPLE_AUDIT",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_TEXT_EXPRESSED_AFFECT",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_TEXT_EXPRESSED_AFFECT",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_RESEARCH_TASK_EVALUATION",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_RESEARCH_TASK_EVALUATION",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_RETURN_REASONING_FEATURES",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_RETURN_REASONING_FEATURES",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_RETURN_RULE_ELICITATION",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_RETURN_RULE_ELICITATION",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_TEXT_ANNOTATION_VALIDATION",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_TEXT_ANNOTATION_VALIDATION",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_NESTED_FORECAST_COMPARISON",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_NESTED_FORECAST_COMPARISON",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_EVIDENCE_FORM_PROFILE",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_EVIDENCE_FORM_PROFILE",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_MODEL_SEARCH_PROTOCOL",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_MODEL_SEARCH_PROTOCOL",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_ETF_FINANCIAL_CHANNEL_EXPOSURE",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_ETF_FINANCIAL_CHANNEL_EXPOSURE",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_SOURCE_COMMITMENT",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_SOURCE_COMMITMENT",
+      "passed": true
+    },
+    {
+      "check": "candidate disabled C_TRANSMISSION_FIDELITY",
+      "passed": true
+    },
+    {
+      "check": "candidate refs C_TRANSMISSION_FIDELITY",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 8/pre-screening",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 8/47,000",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 8/28,000",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 9/Neutral or Null",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 9/primary development",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 9/removed",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 11/separate sessions",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 11/300",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 11/92%",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 11/API call failures",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 11/at most one per article per driver",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 12/between −2 and +2",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 37/equally dominant",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 37/Undeterminable",
+      "passed": true
+    },
+    {
+      "check": "BIS marker 37/confidence",
+      "passed": true
+    },
+    {
+      "check": "new claim gate B15-S-SCREEN",
+      "passed": true
+    },
+    {
+      "check": "new claim read pages B15-S-SCREEN",
+      "passed": true
+    },
+    {
+      "check": "new claim gate B15-S-PRIMARY",
+      "passed": true
+    },
+    {
+      "check": "new claim read pages B15-S-PRIMARY",
+      "passed": true
+    },
+    {
+      "check": "new claim gate B15-S-CONTEXT",
+      "passed": true
+    },
+    {
+      "check": "new claim read pages B15-S-CONTEXT",
+      "passed": true
+    },
+    {
+      "check": "canonical note retained and extended",
+      "passed": true
+    },
+    {
+      "check": "source image 11",
+      "passed": true
+    },
+    {
+      "check": "source image 12",
+      "passed": true
+    },
+    {
+      "check": "contract own inference disabled",
+      "passed": true
+    },
+    {
+      "check": "contract source refs",
+      "passed": true
+    },
+    {
+      "check": "four core+resolvedother not unknown",
+      "passed": true
+    },
+    {
+      "check": "not silent original bound",
+      "passed": true
+    },
+    {
+      "check": "unknown and zero separate",
+      "passed": true
+    },
+    {
+      "check": "bounds not confidence",
+      "passed": true
+    },
+    {
+      "check": "research registry reference only",
+      "passed": true
+    },
+    {
+      "check": "toy contract bound",
+      "passed": true
+    },
+    {
+      "check": "13cases and20mathchecks",
+      "passed": true
+    },
+    {
+      "check": "toy no empirical claims",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/叙事雷达_开发计划与项目框架.txt",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/叙事雷达_指标口径与文献依据.txt",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/ETF观察对象与叙事数据方案.txt",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/Percepta参考分析与方案调整.txt",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/叙事预测市场模块设计.txt",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/DeepPulse参考分析与复用建议.txt",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/narrative-radar/PLAN.txt",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/narrative-radar/config/text_scope.json",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/narrative-radar/backend/text/contracts.py",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/narrative-radar/artifacts/text_validation_report.json",
+      "passed": true
+    },
+    {
+      "check": "current input hash outputs/narrative-radar/research/metric_registry.json",
+      "passed": true
+    },
+    {
+      "check": "aspect source D01",
+      "passed": true
+    },
+    {
+      "check": "aspect source D02",
+      "passed": true
+    },
+    {
+      "check": "aspect source D03",
+      "passed": true
+    },
+    {
+      "check": "aspect source D04",
+      "passed": true
+    },
+    {
+      "check": "aspect source D05",
+      "passed": true
+    },
+    {
+      "check": "aspect source D06",
+      "passed": true
+    },
+    {
+      "check": "aspect source D07",
+      "passed": true
+    },
+    {
+      "check": "aspect source D08",
+      "passed": true
+    },
+    {
+      "check": "aspect source D09",
+      "passed": true
+    },
+    {
+      "check": "aspect source D10",
+      "passed": true
+    },
+    {
+      "check": "aspect source D11",
+      "passed": true
+    },
+    {
+      "check": "aspect source D12",
+      "passed": true
+    },
+    {
+      "check": "aspect source D13",
+      "passed": true
+    },
+    {
+      "check": "aspect source D14",
+      "passed": true
+    },
+    {
+      "check": "aspect source D15",
+      "passed": true
+    },
+    {
+      "check": "aspect source D16",
+      "passed": true
+    },
+    {
+      "check": "aspect source D17",
+      "passed": true
+    },
+    {
+      "check": "aspect source D18",
+      "passed": true
+    },
+    {
+      "check": "18scope no completion",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D01",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D02",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D03",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D04",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D05",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D06",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D07",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D08",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D09",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D10",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D11",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D12",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D13",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D14",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D15",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D16",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D17",
+      "passed": true
+    },
+    {
+      "check": "coverage claim D18",
+      "passed": true
+    },
+    {
+      "check": "counts34/143/26/41",
+      "passed": true
+    },
+    {
+      "check": "no production execution",
+      "passed": true
+    },
+    {
+      "check": "gates preserved",
+      "passed": true
+    }
+  ]
+}

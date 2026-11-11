@@ -1,0 +1,49 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_batch09",
+  "new_citekeys": [
+    "GraeberRothZimmermann2024",
+    "White2000"
+  ],
+  "new_claim_ids": [
+    "MEM-FORM",
+    "MEM-CUE",
+    "MEM-DESIGN",
+    "MEM-RECALL",
+    "MEM-MECHANISM",
+    "MEM-BOUND",
+    "RC-SEARCH",
+    "RC-JOINT",
+    "RC-CONDITIONS",
+    "RC-SCOPE"
+  ],
+  "new_candidate_ids": [
+    "C_EVIDENCE_FORM_PROFILE",
+    "C_MODEL_SEARCH_PROTOCOL"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "model_run": false,
+  "real_memory_observations": false,
+  "real_forecasts": false,
+  "bootstrap_run": false,
+  "actual_model_trials": 0,
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "new_pdf_downloads": 1,
+  "new_web_excerpt_archives": 1,
+  "White_local_pdf_acquired": false,
+  "White_formulas_visually_verified": false,
+  "visual_pages": [
+    {
+      "citekey": "GraeberRothZimmermann2024",
+      "pdf_page": 8
+    }
+  ],
+  "remaining": [
+    "ETF cash-flow/discount-rate exposure theory",
+    "Chinese attribution/stance and affect validation",
+    "needed statistical design/formulas and archival supplements",
+    "human review"
+  ]
+}

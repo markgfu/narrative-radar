@@ -1,0 +1,46 @@
+因果微叙事抽取与投资收益解释规范 v0.2（候选）
+2026-10-12；OUR INFERENCE；enabled=false；未改生产schema/调用模型/运行指标；ETF观察159995、宽基对照510300。
+
+1. 原文依据和实际版本
+Heddaya等Causal Micro-Narratives实际arxiv2410.05252v1，PDF3–4本批重读并视觉核定义。B2-CMN-UNIT接受限定用途：选择目标→定义特定原因/结果本体→句子叙事检测与多标签原因/结果分类。原目标inflation，关键词筛选后仍有大量非叙事；包含显式/隐式表述，不证明中文隐含关系正确。
+Andre/Schirmer/Wohlfart, Mental Models of the Stock Market，QJE书目；实际June23,2026作者126页稿。PDF8–10/19–20/26–27/58–61重读，视觉核C2/PDF61和验证/PDF59。MM-FRAME/CODING/FEATURE/RISK/LLM/BOUND用途范围接受；正式出版社版/完整证明或结果等价未全面核。
+专门抽取定义和顶刊投资解释方法互补；技术分类不是因果识别，调查场景/参数和别人模型表现不能当中国ETF结果。
+
+2. 观察对象、目标和证据单位
+观察ETF不意味着每条原文必须提ETF价格。ETF关联依已有时点/持仓/业务证据契约；句内目标可为订单、产能、供给限制、成本、利润、价格、预期收益等明确变量/事件。
+单纯“半导体很热”“ETF涨了”或公司名不是因果解释。原文表达目标的原因或后果，可有多条微叙事；不要求每句话完整故事，不因缺少买卖行动排除。先判target_mention/no_causal_explanation/causal_explanation/undetermined，再抽原因/结果。项目只选因果解释子集，无边不等于没有广义故事/信念。
+句子/从句及必要相邻上下文为证据单位，保存原文span/偏移。比较单位仍是doc_version/speaker/coherent_account/target/horizon/condition_scope。原因/结果本体按中文开发文本和理论定义，原inflation的8原因11结果不搬作半导体本体。
+每条关系记录原文cause/effect、规范变量/事件状态、局部方向、模态/否定、条件、来源、命题认可、支持类别和本体版本。事件极性与变量方向分开。关键词只筛候选，不决定边。
+同文档同一允许视图下的边/驱动重复按G/S去重；A/G使用固定文档池，不换成句子分母。相邻句组合须来源/指代/时期/条件一致，跨多人文档的汇总图不能冒称个人DAG。词频/对象语气/情绪附在旁边，不补因果关系。
+
+3. 显式、语境隐含与知识补全
+evidence_support={explicit_relation,text_implied_relation,external_hypothesis,undetermined}为项目扩展，不冒称原文同款四分类。explicit须原文明示关系/端点，允许同上下文可核指代；text_implied须原文端点/语境足以表达解释，保留支持跨度、判定理由/替代读法并单独评价；external_hypothesis靠经济知识提出机制，放研究假设，不计表达的边。
+保留strict和implied-inclusive两候选视图的coverage/unknown及版本，不混成一个指数。中文implicit判定标准仍需独立真实测试。只见订单增加/ETF上涨不能补订单→利润→ETF，“宣布扩产”不能凭常识补供过于求；有歧义保留undetermined。
+关系否认保留rejected_claim，不自动反转负斜率。未说方向/中间变量/期限保持缺省；不以后验行情或我们的五日预测目标补作者期限。来源归属、认可/条件和运行失败沿已写契约，不强填NONE。
+
+4. 主存经济角色，多标签框架作为辅助视图
+同一解释可多选investor_benefits、price_as_purchase_cost、price_as_value_signal、price_reference_other；C2还支持risk_return_compensation、risk_reduces_expected_return、downside_state、social_cost。priced_in_claim/underreaction_claim/overreaction_claim结合正文与C1形成项目框架连接。
+benefits保存未来现金流/公司盈利/投资前景，不自动等于投资者未来收益。price_as_purchase_cost要求当前价格作为获得同一股权的成本/份额约束；price_as_value_signal要求价格被用作前景/价值或继续涨的信号。企业经营成本与证券买入成本分开，“价格涨5%”仅引用价格不能任意归入二者。
+风险补偿须明确风险–收益补偿推理；风险损害收益是另一表达方向；specific downside为某坏状态的可能性，不是对称波动或已估风险溢价。社会伦理负面可以和投资收益有利共存，不折算成一个情绪分数。
+解释卡展示消息首发/可得、价格角色、未来收益主张/期限、风险条件和证据缺项，不由模型自行判市场已充分priced-in；专家身份也不是事实SUPPORTED。
+
+5. 理论解释与文本归类边界
+原旧盈利消息实验：价格反映公共信息且风险状态不变时，盈利好消息不必提高从当前价格买入后的预期收益；欠/过反应的结论取决于入场和反转时间；EER把公司成功与投资成功直接等同。它提供比较维度，不证明A股ETF效率/错价或某一框架正确。4周消息/12月收益属于原设计，本项目21:00/次日开盘/5日目标保留。
+C1为调查回答唯一框架类别，效率/错价优先于收益/outlook；C2为多标签经济特征。新闻多说话者/混合机制主存多标签，次级model_family允许mixed/multiple/undetermined；不强套唯一优先规则。做原协议复现时另列原规则结果。
+短帖没提价格不证明作者心理忽视成本或固定属于某类型；同样看涨可有不同理由。observed_feature_absent不升级latent_inattention，框架份额不是总体信念采用或预测技能；观点/理由/预期主张分别留档。多标签比例不要求加总100%。
+
+6. 编码与验证证据
+作者基线两人独立编码第三人裁决，正文73%为条件协议不是kappa，多数冲突在residual边界。不能用裁决后一致标签代替独立人类协议。
+原gpt-5.2温度0、Feb2026、带代码本和例子、每批20：200人类回复对齐microF1/Dice77%（precision78/recall76）只核核心i–iv四特征，不能推广全部风险/伦理标签或DeepSeek。另200回复重复10次的pairwise Dice96%只表示稳定性；温度0不证明不会稳定地错。
+本地沿文本编码与验证v0.2，评价目标/来源/作用域、显式vs隐含支持、原因/结果多标签、价格角色/经营vs买入成本、收益期限、否定/条件及unknown。字段F1/支持数和端到端联合边分别报；单步指标不等于完整短链准确。
+保留框架概括与基础边差异。例如订单→利润可正确，而利润→投资收益未表达；模型不能为合理化框架标签补关系。独立中文参考、时间泄漏、样本选择与ETF预测另核，当前均不声称实证通过。
+
+7. 合成边界例（规则说明，不是gold）
+“订单增多，所以利润改善”：订单→利润，未提价格/未来收益不补投资成功。
+“盈利更好，但涨价已经反映消息”：benefits与priced_in_claim可共存，未来收益未说就缺省。
+“股价越涨说明公司前景越好，之后还会涨”：价格信号/外推，不是purchase_cost，亦不证明预测真。
+“价格已涨，同样钱买到更少份额，可能抵消盈利改善”：benefits/purchase_cost可共存，条件和模态保留。
+“不确定性更高，所以投资者要求更多补偿”：risk_return_compensation明确，不等于ETF风险溢价数值。
+“订单增加，ETF今天上涨”：并列事实未给完整原因链，不补利润中间步；若语境隐含有争议，按独立视图留痕。
+
+本批7项用途限定复核，累计76；38/165/45/28不增，全候选禁用。下一步优先regularized预测比较/相关5日损失推断，再按原18方面查来源/实施规则/识别条件，不以归档检查或文献数量宣布目标完成。

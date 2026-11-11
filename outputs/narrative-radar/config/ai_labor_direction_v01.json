@@ -1,0 +1,41 @@
+{
+  "version": "ai-labor-direction-composition-v1",
+  "frozen_at": "2026-10-15T15:19:57.675902+08:00",
+  "scope": "same_fixed_supplier_ID_sample_explicit_substitution_discussion_captured_text_author_stance_to_each_specific_claim_not_common_parent_vote",
+  "source_contract_sha256": "22e0cf47e2ec15ae2ac075730d3644704708bb1f39fdff9d25d915043e94248a",
+  "denominator": "T=all_target_discussion_documents_once_each",
+  "stance_classes": [
+    "support",
+    "reject",
+    "mixed",
+    "reported",
+    "unclear"
+  ],
+  "conditional": "independent_explicit_premise_or_limitation_not_just_horizon_true_false_unknown",
+  "ratios": {
+    "support_share": "support/T",
+    "reject_share": "reject/T",
+    "mixed_share": "mixed/T",
+    "reported_share": "reported/T",
+    "unclear_share": "unclear/T",
+    "conditional_share": "conditional_present/T"
+  },
+  "missing": "retain_unknown_review_and_condition; suppress_ratios_if_any_target_unreviewed; T0_is_NA",
+  "net_balance_all": null,
+  "net_balance_clear": null,
+  "auto_strength_label": false,
+  "forecast": false,
+  "subclaims": [
+    "task_substitution",
+    "labor_demand_reduction",
+    "aggregate_net_job_loss",
+    "multiple",
+    "unclear"
+  ],
+  "time_basis": "max_actual_capture_supplement_review_measurement_and_explicit_release_no_backfill",
+  "release": "actual_in_window_daily_capture_complete_source_classification_and_direction_review; diagnostic_never_daily",
+  "source_supplement": "exact_user_authorized_append_only_parent_bound_saved_body_proof_with_later_availability",
+  "independent_human_gold": false,
+  "literature_status": "documented_source_methods_plus_explicit_project_descriptive_extension_not_paper_replication",
+  "contract_sha256_excluding_this_field": "804fa5795f19f1040d631eb93f0a39ff4cc82e1b923e8ee0f3e8f557631b3f81"
+}

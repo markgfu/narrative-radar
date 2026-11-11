@@ -1,0 +1,10 @@
+{
+  "account_label": "owner",
+  "cookie": "",
+  "local_http_proxy": "",
+  "search_queries": ["(半导体 OR 存储) ETF lang:zh -is:retweet"],
+  "author_handles": ["xiaomustock"],
+  "known_post_id": "2041453577189929148",
+  "max_platform_requests": 6,
+  "max_records_per_operation": 10
+}

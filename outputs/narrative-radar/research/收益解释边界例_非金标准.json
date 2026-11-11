@@ -1,0 +1,132 @@
+{
+  "kind": "synthetic_rule_discussion_not_gold",
+  "real_project_observations": false,
+  "model_run": false,
+  "used_for_accuracy": false,
+  "examples": [
+    {
+      "example_id": "MM-SYN-01",
+      "text": "订单增加，所以芯片企业利润会改善；我预计这个ETF未来半年回报更高。",
+      "candidate_labels": [
+        "benefits"
+      ],
+      "review_issue": "订单→企业利润→持有人回报，ETF暴露仍需独立核对",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-02",
+      "text": "订单增加是好事，但相关成分股已经涨了很多，同样资金只能买更少的股份。",
+      "candidate_labels": [
+        "benefits",
+        "price_as_purchase_cost"
+      ],
+      "review_issue": "明确买入成本角色；不能因有成本论据判定最终看跌",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-03",
+      "text": "价格连涨说明市场认可行业，接下来三个月还会继续涨。",
+      "candidate_labels": [
+        "price_as_signal",
+        "past_return_continuation"
+      ],
+      "review_issue": "价格作信号和未来延续理由",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-04",
+      "text": "芯片ETF今天上涨2%。",
+      "candidate_labels": [],
+      "review_issue": "行情事实；未表达未来收益解释",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-05",
+      "text": "消息早已反映到价格中，在风险不变的条件下，我不因此上调未来回报。",
+      "candidate_labels": [
+        "priced_in"
+      ],
+      "review_issue": "条件和收益目标须保留",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-06",
+      "text": "市场还没有消化新增订单，因此我预计价格会继续调整向上。",
+      "candidate_labels": [
+        "benefits",
+        "underreaction"
+      ],
+      "review_issue": "不是只有盈利论据，不压成唯一EER",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-07",
+      "text": "价格跌过头了，预计接下来一个月回到合理水平。",
+      "candidate_labels": [
+        "overreaction",
+        "past_return_reversal"
+      ],
+      "review_issue": "错价修复；未表达具体购买成本则不补",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-08",
+      "text": "承担更高系统性风险，因此投资者要求更高预期收益。",
+      "candidate_labels": [
+        "risk_raising_returns"
+      ],
+      "review_issue": "明确风险补偿，非客观风险溢价估值",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-09",
+      "text": "波动太大，可能遇到不利情景造成亏损。",
+      "candidate_labels": [
+        "downside_risk"
+      ],
+      "review_issue": "不能只凭波动太大自动判风险降低期望值",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    },
+    {
+      "example_id": "MM-SYN-10",
+      "text": "券商称利润改善一定提高回报，我不赞同，价格已经反映了。",
+      "candidate_labels": [
+        "quoted_benefits",
+        "author_rejects_quote",
+        "priced_in"
+      ],
+      "review_issue": "引用与作者立场分开；不能把引用视为作者采用",
+      "claim_ids": [
+        "MM-FEATURE",
+        "MM-BOUND"
+      ]
+    }
+  ]
+}

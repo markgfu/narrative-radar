@@ -1,0 +1,83 @@
+{
+  "contract_id": "source-frame-returnrule-observation-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "source_claim_ids": [
+    "MS-CHANNELS",
+    "MS-OBJECTIVE",
+    "MS-EXTERNALITY",
+    "MS-COMPETITION",
+    "INV-ELICIT",
+    "INV-DIFF",
+    "INV-IDENTIFY",
+    "INV-AVERAGE"
+  ],
+  "production_schema_changed": false,
+  "source_compare": {
+    "event_entity_metric_unit_period_basis_revision_asof_match": true,
+    "facts_and_causalframes_separate": true,
+    "samefacts_differentframes_view": true,
+    "incomparable_facts_not_controlled_framecomparison": true,
+    "not_expressed_not_disbelieved": true,
+    "missingtext_unknown": true,
+    "syndication_not_independent_sources": true,
+    "popularity_not_truecausality_or_utility": true
+  },
+  "model_guard": {
+    "I_vsN_different": true,
+    "p_I_p_N_not_observedfrom_mentions": true,
+    "known_DGP_required_for_theory_falseN": true,
+    "noninstrumental_demand_not_assumed_Chinafinance": true,
+    "Prop7_restrictedprimitives": true,
+    "engagement_not_welfare": true
+  },
+  "text_rules": {
+    "labels": [
+      "continuation",
+      "reversal",
+      "no_expected_dependence",
+      "conditional",
+      "undetermined",
+      "no_rule"
+    ],
+    "quote_speaker_stance_required": true,
+    "past_return_window_andforecast_horizon_separate": true,
+    "rule_may_be_noncausal": true,
+    "not_six_elicited_means_or_populationtype": true
+  },
+  "optional_survey": {
+    "source_horizon": "past12month→future12month historical50yearDAX",
+    "project_config": "past20tradingdays→future5tradingdays,OURadaptation",
+    "bins": "3negative+3nonnegative,trainingwithin-sign tercile boundaries;zero in nonnegative;degenerate/unavailable→notconfigured",
+    "all6_same_unit_finite_required": true,
+    "Delta": "mean(r4,r5,r6)-mean(r1,r2,r3)",
+    "Delta_unit": "returnpercentagepoints after100*decimalcontrast",
+    "not_correlation_or_probability": true,
+    "missing_any": "NA",
+    "no_copied_DAXreturn_or4ppthreshold": true,
+    "actual_historicalmeans_separatefrom_subjective": true,
+    "current_directforecast_not_impliedhistoricalforecast": true
+  },
+  "identification": {
+    "original_Eq4": "observational",
+    "original_Eq5": "randomizedtreatment×period×pre-measuredprior-direction",
+    "subgroup_effects": [
+      "beta1",
+      "beta1+beta2"
+    ],
+    "difference": "beta2",
+    "no_posttreatment_grouping": true,
+    "sideeffectconditions_not_certified": true,
+    "pooled_nonsignificance_not_zero_or_equivalence": true,
+    "elasticity_not_positionrule": true
+  },
+  "actual_source_versions": [
+    "EliazSpieglerMedia2026_UCL_AAM20260126",
+    "LaudenbachEtAl2026_CESifo202309"
+  ],
+  "version_equivalence_to_final_not_claimed": true,
+  "real_confirmed_pairs": 0,
+  "survey_participants": 0,
+  "personal_transactions": 0,
+  "model_calls": 0
+}

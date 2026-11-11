@@ -1,0 +1,2 @@
+# Independent environment; source normalizer does not depend on SDK Tweet models.
+twscrape==0.20.1

@@ -1,0 +1,16 @@
+华夏国证半导体芯片ETF2026年中期报告：待审来源笔记
+canonical citekey：ChinaAMC159995Interim2026；ID：https://www.chinaamc.com/upload/resources/file/2026/08/31/a8d37f58173a43c1a595d9794ff0137b.pdf
+来源类型：official_document；官方对象/产品事实，不作顶刊机制论文
+实际版本：Official2026-06-30period holdings;report sent2026-08-31;not current daily holdings
+本地PDF：work/literature/goal_batch11/official_sources/chinaamc_159995_half.pdf
+SHA256：a935d5793c8bed00aeec0b563decd8aacdc852ed224e0b64f298ad20573551b1
+已读PDF页：[1, 4, 44, 45, 46]
+source_level=A限所列实际段落；status=waiting-review；human_accepted=false；未复现全篇。
+
+SOURCE CLAIM EXP-HOLDINGS，PDF[1, 44, 45, 46]，Cover;7.3.1：The report describes June30,2026holdings and has anAugust31,2026sending date; stock rows state quantity, fair value and percent of fund NAV, including positive fair values with displayed0.00percent.
+OUR INFERENCE：Keep report period and known availability separate; retain rounding precision and positive holdings instead of interpreting printed0.00as absence.
+边界：Past report weights are not current daily weights; conservativeSeptember1cutoff is our prior sampling policy, not an official intraday disclosure timestamp.
+
+needs-verification：Official descriptive source, not academic mechanism evidence；Historical weights/business aliases and then-available disclosures not complete；No actual narrative-to-return effect established
+
+第21批范围复核：按用户自己判断由Codex重新读取所列原文页，EXP-HOLDINGS接受用于既有主张的限定用途；不声称人类审阅或整篇所有用途已核。经营/支付、要求收益、价格变化、基金/指数/场内对象分别记录。

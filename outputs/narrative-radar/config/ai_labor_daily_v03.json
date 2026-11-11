@@ -1,0 +1,132 @@
+{
+  "schema_version": "ai-labor-daily-snapshot-v0.3",
+  "panel_id": "ai-labor-daily-neutral-snapshot-v03",
+  "frozen_at": "2026-10-15T12:36:01.518369+08:00",
+  "execution": "manual_only",
+  "kind": "one_observation_per_day_of_fixed_query_prefix_not_publication_flow",
+  "queries": [
+    {
+      "query_id": "daily-1",
+      "keyword": "人工智能",
+      "pages": [
+        1,
+        2
+      ],
+      "page_size": 10,
+      "sort": "time"
+    },
+    {
+      "query_id": "daily-2",
+      "keyword": "就业",
+      "pages": [
+        1,
+        2
+      ],
+      "page_size": 10,
+      "sort": "time"
+    },
+    {
+      "query_id": "daily-3",
+      "keyword": "招聘",
+      "pages": [
+        1,
+        2
+      ],
+      "page_size": 10,
+      "sort": "time"
+    },
+    {
+      "query_id": "daily-4",
+      "keyword": "岗位",
+      "pages": [
+        1,
+        2
+      ],
+      "page_size": 10,
+      "sort": "time"
+    }
+  ],
+  "publisher_policy": "no_mediaName_postfilter_all_reported_labels_retained_unverified",
+  "allowed_article_hosts": [
+    "finance.eastmoney.com",
+    "stock.eastmoney.com",
+    "biz.eastmoney.com",
+    "hk.eastmoney.com",
+    "bank.eastmoney.com",
+    "insurance.eastmoney.com"
+  ],
+  "redirect_policy": {
+    "max_hops": 2,
+    "only_observed_Location_under_fixed_article_hosts_and_routes": true,
+    "changing_article_code_keeps_listing_and_destination_identity_times_separate": true
+  },
+  "bounds": {
+    "search": 8,
+    "body_documents": 80,
+    "body_requests_with_redirects": 240,
+    "total": 248
+  },
+  "timing": {
+    "timezone": "Asia/Shanghai",
+    "planned_local_time": "21:00:00",
+    "accepted_start_minutes_after_target": 30,
+    "tolerance_basis": "engineering_operational_window_not_literature_measure_or_market_time_equivalence",
+    "schedule_created": false,
+    "before_or_late_default": "zero_requests_timing_not_in_window",
+    "explicit_off_target_option": "capture_diagnostic_only_no_daily_point",
+    "actual_started_and_completed_clocks_required": true,
+    "observation_date_is_target_day_not_article_publication_day": true,
+    "next_same_target_day": "same_target_day_and_same_class_daily_or_diagnostic_returns_prior_receipt_without_fetch_no_chasing_outcomes",
+    "retry_after_failure": "retain_missing_day_receipt; explicit_separate_repair_is_later_revision_never_overwrites_or_silent_retry",
+    "off_target_never_reserves_formal_daily_slot": true,
+    "off_target_class_max": "one_explicit_diagnostic_attempt_per_target_date_reused_separately_never_eligible_daily_point"
+  },
+  "sampling": {
+    "publication_filter": null,
+    "prefix_is_not_full_day": true,
+    "each_query_age_span_reported": true,
+    "per_query_stop_after_structurally_valid_empty": true,
+    "cap_is_design_of_snapshot_not_claim_of_exhausting_history": true,
+    "all_rows_including_malformed_unknown_NONE_retained": true
+  },
+  "denominator": {
+    "unit": "original_stable_supplier_listing_document_ID_query_overlap_removed; canonical_redirect_alias_and_reprint_families_separate_not_independence",
+    "N": "known_substantive_AI_work_task_hiring_jobs_skills_labor_relation_in_reference_including_augmentation_new_jobs_uncertain_and_rejected_links",
+    "T": "N_with_explicit_task_delegation_work_substitution_job_or_hiring_reduction_or_aggregate_net_job_loss_discussion_including_rejection_or_question",
+    "not_T": "pure_augmentation_or_direction_unspecified_hiring_adjustment_without_explicit_substitution_claim; retain_actual_direction_unknown",
+    "unknown": "missing_key_text_identity_unresolved_target_or_time_mismatch_suppresses_scalar_never_delete_or_zero",
+    "targeted_RSS_social_official_supplement": "excluded",
+    "N_zero": "NA",
+    "released_name": "本次固定检索前缀内AI—劳动文字样本的替代叙事讨论占比（供应商记录ID口径）",
+    "reobserved_document_is_new_publication_or_adoption": false
+  },
+  "time_metadata": {
+    "source_listing_reported_seconds": "retain_separately",
+    "destination_publication_minute": "retain_separately",
+    "redirect_listing_time_not_source_original_publication_time": "explicit",
+    "edited_time": "unknown_unless_explicit",
+    "feature_available_at": "max(actual_source_body_availability,explicit_label_release,measurement_version_availability)"
+  },
+  "codebook_parent": "artifacts/research-20261015-ai-work-review-v01/coding_codebook_v01_adjudicated.json",
+  "measurement_note": "v03_adjudication_clarifies_non_directional_hiring_adjustment_as_adjacent_not_unknown_when_full_text_itself_has_no_explicit_target; actual_effect_remains_unknown",
+  "old_repair": "v02_repair_is_retrospective_revised_candidate_composition_only_not_new_daily_v03_point",
+  "first_valid_daily_point": "only_after_actual_in_window_new_v03_capture_and_separate_text_time_identity_label_review",
+  "not_enabled": [
+    "complete_publication_day_market_attention",
+    "A_main",
+    "B",
+    "R",
+    "causal_ETF_effect",
+    "forecast_probability"
+  ],
+  "shared_refusal_hold": ".private-social/ai-labor-probe/refusal_hold.json",
+  "model_calls": 0,
+  "production_writes": 0,
+  "metrics_auto_computed": false,
+  "pre_execution_clarification": {
+    "initial_contract": "bd6e7b665ad89275f7b0d8d60fb37f3cd274acb268c3fb30b5e501fb5b51508f",
+    "network_runs_under_initial": 0,
+    "change": "diagnostic_slot_does_not_block_real21h_observation"
+  },
+  "contract_sha256_excluding_this_field": "22e0cf47e2ec15ae2ac075730d3644704708bb1f39fdff9d25d915043e94248a"
+}

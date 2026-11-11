@@ -1,0 +1,55 @@
+{
+  "batch_id": "xueqiu-development-6-v0.1",
+  "recorded_at": "2026-10-13T04:12:41.121340+00:00",
+  "allowed_platforms": [
+    "xueqiu"
+  ],
+  "selection_method": "purposive boundary coverage before model output;not representative or held-out",
+  "corpus": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\outputs\\narrative-radar\\data\\text\\snapshots\\union-xueqiu-20261013-fa13cef9b8-v1\\documents.jsonl",
+  "scope": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\outputs\\narrative-radar\\data\\text\\snapshots\\union-xueqiu-20261013-fa13cef9b8-v1\\scope.json",
+  "index": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\outputs\\narrative-radar\\data\\text\\snapshots\\union-xueqiu-20261013-fa13cef9b8-v1\\knowledge.sqlite",
+  "documents": [
+    {
+      "doc_id": "xueqiu:411920867",
+      "body_hash": "a078282ed4bfc603450c44df7e064de2b9a1b9f0229069024604961cd9502b03",
+      "title": "",
+      "body_chars": 71,
+      "reason": "坐等暴涨式观点；不自动当喜悦或个人投资者总体情绪"
+    },
+    {
+      "doc_id": "xueqiu:411911803",
+      "body_hash": "cc2fc0b8ac723bb0a9c564e3cba2464600d06d4a3df7fc9f5e9bdf43006a6fba",
+      "title": "",
+      "body_chars": 453,
+      "reason": "景气周期解释、潜在多驱动、个人高度谨慎是否误作担忧"
+    },
+    {
+      "doc_id": "xueqiu:411903096",
+      "body_hash": "3fece012dfb7aa7e7cdd44cfbac521877893a6df678dcdde75cbe8c2d84576d7",
+      "title": "千亿美元涌入之后：AI芯片融资潮背后的供应链真相",
+      "body_chars": 3228,
+      "reason": "AI需求/供应链长文夹产品宣传；来源归属与经济范围"
+    },
+    {
+      "doc_id": "xueqiu:411823376",
+      "body_hash": "7ea123ae3c2965e538b0fa213518d31329e275d9763ee725bfdcfe8c27a2ef00",
+      "title": "资金净流入TOP20榜单，半导体方向4只产品包揽行业主题上榜席位",
+      "body_chars": 600,
+      "reason": "资金排名与资金流事实控制；不能自动当因果或情绪"
+    },
+    {
+      "doc_id": "xueqiu:411545608",
+      "body_hash": "fd80c091a8c88d67a51994d6195baee571735bcbc332e18d94016cb69d896319",
+      "title": "",
+      "body_chars": 121,
+      "reason": "跨ETF亏损体验；惨与价格事实、具体目标归属"
+    },
+    {
+      "doc_id": "xueqiu:411052394",
+      "body_hash": "36833ca9cd17a96a3e3093dcfb13ed7b358e496c3668043767fc62ca106918b6",
+      "title": "",
+      "body_chars": 38,
+      "reason": "明确可怕表达与原因未知；不能用跌幅补因果"
+    }
+  ]
+}

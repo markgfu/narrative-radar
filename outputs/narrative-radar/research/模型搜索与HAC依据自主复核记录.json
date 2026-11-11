@@ -1,0 +1,54 @@
+{
+  "batch": 36,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "RC-SEARCH",
+    "RC-JOINT",
+    "RC-CONDITIONS",
+    "RC-SCOPE",
+    "NW-PSD",
+    "NW-RATE",
+    "NW-SCOPE"
+  ],
+  "actual_visual_pages": {
+    "White2000": [
+      5,
+      8,
+      9,
+      12,
+      13,
+      14,
+      21,
+      22,
+      23
+    ],
+    "NeweyWest1986": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "actual_additional_text_reread": {
+    "GiacominiWhite2006": [
+      12,
+      13,
+      14,
+      31
+    ]
+  },
+  "White_primary_prose_route": "https://users.ssc.wisc.edu/~behansen/718/White2000.pdf",
+  "White_local_copy_route": "https://raw.githubusercontent.com/Dekalog/Data-Snooping-Tests/master/White%20-%20A%20reality%20check%20for%20data-snooping.pdf",
+  "university_download_result": "curlordinaryTLSconnectionfailed;noTLSbypass;publicscan acquiredandselectedpagescompared",
+  "web_screenshot_limitation": "webwrapperreturnedcitationtextonly,no imageinspect claimed for those calls;actuallocalrendersused",
+  "full_proof_reproduction": false,
+  "real_loss_or_model_runs": 0,
+  "new_contract": "outputs/narrative-radar/research/模型搜索联合评价与HAC契约_v0.2候选.json"
+}

@@ -1,0 +1,19 @@
+Can Two Forecasts Have the Same Conditional Expected Accuracy?
+Working paper;author currently lists underWorkingPapers;not a verified journal publication
+实际版本：arxivv2header19Aug2022,innerdate22Aug2022;30pages;not2020v1
+PDF：work/literature/goal_batch28/ZhuTimmermann2022_arxiv_v2.pdf；SHA256：afed636754ac03ae88f1f0cf3459619db367004868f2b5b158aa4cdf52e24cea
+A仅所读段落；fullnote waiting-review/humanfalse；selectedsourceuses acceptedbyCodex依用户自己判断。
+
+SOURCE CLAIM ZT-MDS PDF[3, 4, 5, 6, 7] 2.1–2.3;Propositions1–2: For squared loss and forecasts unequal almost surely,the full-information conditional equal-loss null is equivalent to the outcome conditional mean equaling the average of the two forecasts. The revised paper gives cases where this holds as well as limitations;its critique does not apply to unconditional mean-zero tests.
+OUR INFERENCE: Do not invoke a no-autocorrelation or conditional forecast superiority null merely because two regularized models use rolling windows.
+Cannotconclude: Not proof that every GW procedure is invalid;equal forecasts and different conditioning sets require separate treatment.
+
+SOURCE CLAIM ZT-LRV PDF[13, 14, 15] 4.1;Remarks1,3;simulation context: Even iid outcome noise can produce loss autocorrelation for at leastm lags in the stated rolling-window example. HAC can address the unconditional-null variance but long dependence/bandwidth can harm finite-sample performance.
+OUR INFERENCE: Audit dependence beyond return overlap and display prespecified sensitivity rather than pick the smallest p-value.
+Cannotconclude: m-lag result is for the example,not a universal exactlag or guarantee from a particular bandwidth.
+
+SOURCE CLAIM ZT-BLOCK PDF[14, 15] Eq13;Proposition7: The fixed-K subsample t-statistic uses contiguous block loss means. Proposition7 gives a Studentt(K−1) limit under stationary mean-zero losses,strong mixing and boundedr>2 moments;it permits nonlinear/general rolling-window estimators.
+OUR INFERENCE: Provide a fixed-K block-mean candidate for regularized procedure comparison,with stationarity/finite-memory conditions explicit.
+Cannotconclude: Remark3 broader nonstationary discussion is not a proof that Proposition7 covers arbitrary breaks;K=2 simulations not an optimal project choice or short-block guarantee.
+
+未复现完整证明/MonteCarlo或项目实证；当前候选规则见预测方法比较与相关损失推断_v0.2候选.txt。

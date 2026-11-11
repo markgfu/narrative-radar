@@ -1,0 +1,76 @@
+{
+  "batch": 43,
+  "date": "2026-10-12",
+  "status": "pass",
+  "checks_passed": 17,
+  "checks_total": 17,
+  "checks": {
+    "unchanged_original_scope_sources": true,
+    "all18_original_aspects": true,
+    "all29_original_candidates": true,
+    "175acceptedA_scope_notes_not_human_or_fullpaper": true,
+    "handbook_and_bundle_identities": true,
+    "source_bytes_and_status_for_all_indexed_uses": true,
+    "all18_actual_sourceanchors": true,
+    "all29_primary_and_supportanchors": true,
+    "all_contract_links_currentbytes": true,
+    "all_required_handbook_locations": true,
+    "all_explicit_handbook_claimIDs_resolve": true,
+    "all29_have_data_recipe_boundary_and_disabledstatus": true,
+    "original_ASG_ETF_P_scope": true,
+    "algorithm_resolution_defaults": true,
+    "future_and_exact_conditions_not_erased": true,
+    "actual_zero_state_preserved": true,
+    "all7_requirement_verdicts_present": true
+  },
+  "source_identity_failures": [],
+  "unique_actual_source_materials_checked": 42,
+  "handbook_explicit_scoped_useIDs": 172,
+  "manual_scientific_coherence_review": {
+    "reviewer": "Codex",
+    "human_review_claimed": false,
+    "review_basis": "User自己判断;reviewed finalhandbook against actual originalv1.4/marketv0.2 and per-sourceuse decisions in batches20–42;no new sourceacceptance by synthesis",
+    "judgments": [
+      {
+        "question": "构念与原方法是否互换",
+        "verdict": "resolved",
+        "reason": "因果account/先验/个案、词元与docshare、A/S/G/语气/情绪/P、事实/假设/预测、文本/回忆/信念/行为各有独立对象和字段。"
+      },
+      {
+        "question": "理论到当前算法是否借未读附录",
+        "verdict": "resolved_for_stated_use",
+        "reason": "A_doc明确改造，Jaccard明确作者2025平均连接，透明c/T与trainOPT明确迁移；正式IA.3/E/精确PCA与SDF/bands未开启。"
+      },
+      {
+        "question": "正则化/依赖/搜索的适用性是否成立即宣称有效",
+        "verdict": "conditions_explicit",
+        "reason": "主GW/ZT有限memory无条件loss不改OLS；fixedK/HAC/White假设与NA明确；CW为另一个合格LS分支，统计/raw误差/收益独立。"
+      },
+      {
+        "question": "社交叙事与ETF建议是否偷换因果/收益",
+        "verdict": "resolved",
+        "reason": "样本/参考群体/曝光/时序明确，文本持续和心理采用分别需对应数据；datedETF支付/折现机制只解释渠道，交易/费用是冻结项目规则须实际评价。"
+      },
+      {
+        "question": "全文源版本、数字矛盾与未知是否被补齐",
+        "verdict": "preserved",
+        "reason": "范围笔记保留actualauthor/final版本和hash锚，627/670与512/384/68%未核分母列出，不移原参数，未知/0/NONE/拒答分开。"
+      },
+      {
+        "question": "原全部项目分析是否被缩减以完成",
+        "verdict": "preserved_and_handed_off",
+        "reason": "18aspect+29保留候选逐项directsource/recipe/data/guard，研究任务、历史比较、动态/信息实验、风险/收益、虚拟市场和模拟均保留；工程验证与真实效果不假装已完成。"
+      }
+    ],
+    "accepted_synthesis_scope": "Theoretical/method preparation and auditable development handoff for the original specifiedproject analyses only. Not scientific validation of Chineseindices,latentcausality,profit,unread exactreplication or workingsoftware.",
+    "required_theory_handoff_work_remaining": [],
+    "external_version_precisions_and_empirical_tasks_remain_as_recorded": true,
+    "goal_completion_recommended": true
+  },
+  "completion_not_inferred_from_checks_alone": true,
+  "audit_input_hashes": {
+    "handbook": "c4676d15c76a37d0fa28aaa6747723e7d537b9c44f5626b3faf190ddf2b214d6",
+    "index": "31dca4dc4eeda0170966e1b9c9d5bc2b1e0f0fce4abc9302516f3af9df595c10"
+  },
+  "scope": "Link/identity/scope/status archive checks supplement the statedmanualconstruct/method coherence review;not actualChinese measurement or ETFperformance tests."
+}

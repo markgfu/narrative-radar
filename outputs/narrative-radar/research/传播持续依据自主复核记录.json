@@ -1,0 +1,47 @@
+{
+  "batch": 32,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "FS-DYN",
+    "ME-EFFECTS",
+    "ME-REDUCED",
+    "ME-DYNAMIC",
+    "ME-DATA",
+    "ME-REF",
+    "ME-SAMPLE"
+  ],
+  "actual_reread": {
+    "FlynnSastry2024": {
+      "text_pdf_pages": [
+        33,
+        34,
+        35
+      ]
+    },
+    "Manski1993": {
+      "visual_pdf_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12
+      ],
+      "scanned_no_OCR": true
+    }
+  },
+  "lineage_comparison": {
+    "source_method": "Flynnlaggedmodel-basedpanelinterpretation",
+    "identification_boundary": "Manski contemporaneous/refgroup/sample-network/dynamictimingconditions",
+    "OUR_INFERENCE": "Descriptiveauthorpanel until own evidence supports temporal/exogeneity/refgroup assumptions;not assertion that two papers share same DGP"
+  },
+  "version_claim": "No finalpublication equivalence claimed for Flynn2024",
+  "new_contract": "outputs/narrative-radar/research/叙事持续与群体关联契约_v0.2候选.json",
+  "synthetic_example": "work/literature/goal_batch32/structural_equivalence_example.json",
+  "real_panel_rows": 0
+}

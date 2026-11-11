@@ -1,0 +1,48 @@
+/* ETF news uses the same quiet list/reading grammar as personal sources. */
+.research-view .sector-news-discovery{padding:0;background:transparent;border:0;margin:0}
+.discovery-news-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 9px}
+.discovery-news-toolbar label{margin:0;min-width:0}
+.discovery-news-toolbar select{font-size:13px;min-height:39px;background:#fff;max-width:100%;margin:0}
+.discovery-news-etf{flex:1 1 235px;max-width:390px}.discovery-news-etf select{width:100%}
+.discovery-news-edition{flex:0 1 205px}.discovery-news-edition select{width:100%}
+.research-view .discovery-news-toolbar button{font-size:12px;min-height:39px;white-space:nowrap;padding:7px 12px}
+.discovery-news-meta-line,.discovery-news-job{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#5a6e60;font-size:12px;line-height:1.8;min-height:30px;margin:0 0 7px}
+.discovery-news-meta-line>span:empty{display:none}
+.discovery-news-meta-line>button{margin-left:auto;background:transparent;border:0;padding:4px 0;color:#32684c;font-size:12px}
+.discovery-news-job{padding:8px 12px;border:1px solid #dce6de;border-radius:5px;background:#f4f8f2}
+.discovery-news-job>button{margin-left:auto;font-size:12px;padding:4px 8px;min-height:30px;color:#275f45}
+.discovery-news-workspace{display:grid;grid-template-columns:minmax(225px,1fr) minmax(0,2fr);border:1px solid #dce5df;border-radius:8px;overflow:hidden;background:#fff;isolation:isolate}
+.discovery-news-list{background:#fafcf9;border-right:1px solid #e0e8e2;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c4d3c8 transparent;padding:0}
+.research-view .discovery-news-list-item{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:0;padding:18px 18px 17px;min-height:0;border-bottom:1px solid #e5ece6;color:#263e30;white-space:normal}
+.research-view .discovery-news-list-item:hover{background:#f0f5ee}
+.research-view .discovery-news-list-item.is-selected{border-left:3px solid #287758;padding-left:15px;background:#eaf2eb}
+.discovery-news-list-item strong{display:block;font-size:14px;font-weight:500;line-height:1.75;color:#243e32;overflow-wrap:anywhere}
+.discovery-news-list-item small,.discovery-news-list-item time{display:block;font-size:11px;line-height:1.85;color:#5b6d60;margin-top:7px}
+.discovery-news-list-item time{margin-top:2px}
+.discovery-news-list-kicker{display:block;color:#317051;font-size:11px;margin-bottom:7px}
+.research-view .discovery-news-group>h3{display:flex;justify-content:space-between;padding:12px 18px;margin:0;font-size:12px!important;font-weight:600;color:#5a715f;border-block:1px solid #e4ebe4;background:#f6f9f3}
+.discovery-news-group>h3 span{font-weight:400}.discovery-news-list-empty{padding:20px 18px;color:#5b6d60;font-size:13px;line-height:1.9}
+.discovery-news-reading{padding:30px clamp(23px,3cqw,54px) 42px;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c4d3c8 transparent;background:#fff}
+.discovery-news-reading>article{width:100%;max-width:42em;margin:0 auto}
+.discovery-news-reader-kicker{font-size:12px;color:#35644b;line-height:1.8;margin:0 0 13px}
+.research-view .discovery-news-reading h2{font-size:clamp(21px,2.3cqw,28px)!important;line-height:1.6;font-weight:600;letter-spacing:0;color:#233d30;margin:8px 0 14px}
+.discovery-news-reader-date{font-size:12px;color:#5a7060;line-height:1.9;margin:0 0 22px}
+.discovery-news-reader-headline{font-size:17px;color:#2c4a37;line-height:1.9;margin:0 0 15px}
+.research-view .discovery-news-reader-summary{font-size:16px;color:#2d4335;line-height:2;white-space:pre-wrap;margin:0 0 24px;overflow-wrap:anywhere}
+.discovery-news-reader-summary>small{display:block;color:#647764;font-size:12px;margin-bottom:6px}
+.discovery-news-reader-actions{display:flex;gap:17px;align-items:center;flex-wrap:wrap;padding:0 0 20px;border-bottom:1px solid #e1e9e3;margin-bottom:22px}
+.discovery-news-reader-actions>a{font-size:12px;color:#235c43;text-decoration:underline;text-underline-offset:4px}
+.discovery-news-reader-actions>button{font-size:12px;min-height:33px;padding:6px 10px;color:#315c43;border-color:#d7e4d9;background:#fff}
+.research-view .discovery-news-overview-group>h3{font-size:13px!important;color:#506b55;margin:27px 0 8px}
+.research-view .discovery-news-overview-group>button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;font-size:14px;line-height:1.85;background:transparent;padding:12px 0;border:0;border-bottom:1px solid #e7ede7;border-radius:0;color:#315c43}
+.discovery-news-overview-group>button>span{color:#6c8a73}
+.discovery-news-reader-disclosure{font-size:12px;line-height:1.9;color:#5e7262;margin:30px 0 0;padding-top:18px;border-top:1px solid #e1e9e3}
+.discovery-news-source .sector-news-reader{padding:0;border:0;background:none}
+.discovery-news-source .sector-news-reader>h3,.discovery-news-source .sector-news-reader>p.small.muted,.discovery-news-source .sector-news-reader>a{display:none}
+.discovery-news-source .sector-news-original{font-size:16px;line-height:2;background:none;padding:0;max-height:none;overflow:visible;border:0}
+.discovery-news-source .sector-news-fold{font-size:12px;margin-top:24px;border-color:#e1e9e3}
+.discovery-news-source .sector-news-meta{font-size:12px;line-height:1.85}
+.discovery-news-source .sector-news-boundary{font-size:12px;line-height:1.9;color:#5e7262}
+.discovery-news-source mark{background:#e2edcf;color:#27432c}
+.sector-news-management{min-width:0;overflow-wrap:anywhere}.sector-news-management .sector-news-online{margin-top:0}
+@media(max-width:650px){.discovery-news-toolbar{gap:8px}.discovery-news-etf{flex:1 1 100%;max-width:none}.discovery-news-edition{flex:1 1 160px}.research-view .discovery-news-toolbar button{padding-inline:10px}.discovery-news-meta-line{gap:5px 10px}.discovery-news-meta-line>span:nth-child(2){display:none}.discovery-news-reading{padding:23px 21px 34px}.discovery-news-reader-summary{font-size:15px}}

@@ -1,0 +1,46 @@
+需要协助下载的正式版与附录（2026-10-12）
+
+更新：两篇正式正文已由用户提供并核对（Bybee44页，Andre40页）。下面正文入口保留为记录；当前还需要两份独立附录。最新核验见正式版文献核验与方案更新.txt。
+
+优先1：Business News and Business Cycles
+Leland Bybee、Bryan Kelly、Asaf Manela、Dacheng Xiu（2024）
+The Journal of Finance 79(5):3105—3147
+DOI：10.1111/jofi.13377
+论文入口：https://onlinelibrary.wiley.com/doi/10.1111/jofi.13377
+正式PDF：https://onlinelibrary.wiley.com/doi/pdf/10.1111/jofi.13377
+需要文件：正式论文PDF；页面Supporting Information中的jofi13377-sup-0001-InternetAppendix.pdf。
+附录入口：https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fjofi.13377&file=jofi13377-sup-0001-InternetAppendix.pdf
+用途：核对新闻关注的正式聚合公式IA.3、样本处理与顺序估计方法。
+现有材料：已获得NBER WP29344 October2021，共66页。旧稿式(4)按模型词项数加权，不能直接视为一篇文档一票。正式版附录用于核对版本差异。
+
+优先2：Narratives about the Macroeconomy
+Peter Andre、Ingar Haaland、Christopher Roth、Mirko Wiederholt、Johannes Wohlfart（2026）
+The Review of Economic Studies；文章编号rdag014
+DOI：10.1093/restud/rdag014
+论文入口：https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag014/8489219
+正式PDF：https://academic.oup.com/restud/advance-article-pdf/doi/10.1093/restud/rdag014/66967771/rdag014.pdf
+需要文件：正式论文PDF；页面Supplementary data中的rdag014_Supplementary_Data PDF。
+附录通过页面链接下载即可；不保存或转发临时签名下载地址。
+用途：核对因果图编码、边频率、叙事距离与聚类。作者稿与正式版的聚类数已有差异，需使用各版本自身的结果。
+现有材料：已获得March17,2025作者稿，共124页；另有July3,2022 Survey Instructions，104页，属于更早版本，不当成2026编码手册。
+
+原请求为4个文件；目前待补的是2篇附录。BIS WP1294、Shiller2017、Causal Micro-Narratives和Gueta2025已有本地PDF。
+下载后可直接把PDF发到这段对话；若出版社需要权限，可经学校图书馆检索DOI。收到后将识别版本、计算哈希并补正式版核对，不以文件名自动认定版本。
+
+第4批可选版本对照（不影响继续研究，优先级低于前面的两份独立附录）
+3. News media as suppliers of narratives (and information)，Eliaz/Spiegler，TheoreticalEconomics21(3):928-972(2026)，DOI10.3982/TE6424。
+入口：https://onlinelibrary.wiley.com/doi/10.3982/TE6424
+现有January26,2026作者接受稿57页；可选补最终正式PDF45页以核对版式/模型最终变化。公共Wiley/KCLPDF路径403，不绕过访问控制。
+4. Chinese fine-grained financial sentiment analysis with large language models，Lan等，NeuralComputingandApplications37:24883-24892(2025)，7December2024先上线，DOI10.1007/s00521-024-10603-6。
+入口：https://link.springer.com/article/10.1007/s00521-024-10603-6
+现有2023arXivv5稿7页与作者ZIP；可选补正式期刊PDF，尤其核对标签统计和标注细节修订。未购买或尝试绕过订阅。
+
+第10批可选本机归档（不影响其余文献研究）
+5. A Reality Check for Data Snooping，Halbert White，Econometrica68(5):1097-1126(2000)，DOI10.1111/1468-0262.00152。
+入口：https://onlinelibrary.wiley.com/doi/10.1111/1468-0262.00152
+大学公开PDF：https://users.ssc.wisc.edu/~behansen/718/White2000.pdf
+已通过web读取原文相关程序/条件段落并归档摘录JSON；本机PDF连接/证书失败，未关闭证书校验，也未假装得到PDF。若能下载正式30页PDF，可补本机归档和公式视觉核验。主张限定于已读原文，尚未实现统计检验。
+前两篇用户正式正文已经收到；其独立附录仍未收到。本轮记忆论文已获作者86页稿，无需再次寻找同一稿。
+第14批下载状态更新（2026-10-12）
+优先仍为第1项Bybee2024 InternetAppendix（IA.3）和第2项Andre2026 rdag014_Supplementary_Data（E等）。本轮Wiley公共路径403；Oxford工具附录链接误返回SVG，未得到PDF；论文指向的Zenodo复现ZIP公开记录可见，但本机下载403。没有得到这些文件，不以旧工作稿顶替。
+Transmission of Reliable and Unreliable Information，Graeber/Noy/Roth，QJE2026 qjag037，DOI10.1093/qje/qjag037，已获July10,2026作者稿101页，不需要你重复下载这份稿。原题Lost in Transmission，正式online25July2026、typeset12August2026；作者网站Accepted标签与正式发布有时差。方法引用本作者稿并标版本，最终正式刊版可选作后续对照，不列为本轮新增必需下载。

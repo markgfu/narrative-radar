@@ -1,0 +1,42 @@
+{
+  "batch_id": "x-etf-development-4-v0.1",
+  "recorded_at": "2026-10-13T11:05:15.464968+00:00",
+  "allowed_platforms": [
+    "x"
+  ],
+  "private_outputs_required": true,
+  "selection_method": "Four pre-reviewed ETF field candidates selected before model output, including one attention-only control; not random/held-out/representative",
+  "corpus": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\outputs\\narrative-radar\\.private-social\\unified-development-20261013-v01\\documents.jsonl",
+  "scope": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\outputs\\narrative-radar\\.private-social\\unified-development-20261013-v01\\scope.json",
+  "index": "C:\\Users\\duoran\\Documents\\ChatGPT\\叙事金融\\outputs\\narrative-radar\\.private-social\\unified-development-20261013-v01\\knowledge.sqlite",
+  "documents": [
+    {
+      "doc_id": "x:2094755151903166814",
+      "body_hash": "940ea65bf49de97ce8a5b3a836570392278298498f5d6e4c5a18497e5d9dd38e",
+      "body_chars": 457,
+      "title": "",
+      "reason": "条件性配置建议与AI需求判断；不把信心自动当心理乐观"
+    },
+    {
+      "doc_id": "x:2075769944051184070",
+      "body_hash": "a00cc5a25a78bb2aeefc72b088fdd7d2faf2738853f87b2fb2808eb864404956",
+      "body_chars": 2011,
+      "title": "",
+      "reason": "材料供需长文与基金推广混合；限制至两条原因结果，不认证数据"
+    },
+    {
+      "doc_id": "x:2075197981767438529",
+      "body_hash": "4d3e20e9fe583a7285d92c66a4055c4cb798b4a0f08688c8cd093faea2679419",
+      "body_chars": 253,
+      "title": "",
+      "reason": "上涨解释、多个催化、真假反转与风险提示；语气与情绪分开"
+    },
+    {
+      "doc_id": "x:2071783922791514428",
+      "body_hash": "963ffed94ea6af8e722a265362b5b684a788d48d28aed6dd57e019f5d82bd7ec",
+      "body_chars": 16,
+      "title": "",
+      "reason": "只有ETF关注建议的负例，不能编造因果或情绪"
+    }
+  ]
+}

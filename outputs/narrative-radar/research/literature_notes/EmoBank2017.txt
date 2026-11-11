@@ -1,0 +1,27 @@
+EmoBank: Studying the Impact of Annotation Perspective and Representation Format on Dimensional Emotion Analysis：原始方法待审笔记
+canonical citekey：EmoBank2017；ID：10.18653/v1/E17-2092
+作者：['Sven Buechel', 'Udo Hahn']；正式来源：EACL2017 Volume2 Short Papers578–585
+用途：NLP专门方法，不作经济机制或交易收益证据；不是经济金融顶刊主线。
+实际版本：Official ACL Anthology proceedings PDF
+PDF：work/literature/goal_batch12/EmoBank2017.pdf；SHA256：d4fcec9b2f67273cd17f89cea0fc83ef2d83a0b4e08352c01022f2a5ca426652
+实际已读相关页：[1, 2, 3, 4, 5]；A限这些段落，waiting-review，human_accepted=false。
+
+SOURCE CLAIM EM-PERSPECTIVE，PDF[1, 2, 3]，2;3：EmoBank distinguishes perceived writer emotion from emotion predicted for an average reader; the reader task was not the annotators personal feeling. VAD represents valence, arousal and perceived dominance/control.
+OUR INFERENCE：Label emotion experiencer, text evidence and annotation perspective. Keep reader-evoked rating as a separate optional annotation task.
+不能推出：Estimated average-reader affect is not observed reader response, investor population emotion, or a subjects latent state; dominance is not trading confidence/risk appetite.
+
+SOURCE CLAIM EM-ANNOTATE，PDF[3, 4]，3 Corpus design：The English multi-genre corpus collected five ratings per dimension per perspective using modified five-point scales. Final annotations averaged remaining ratings after the authors removed overrepresented(1,1,1) ratings.
+OUR INFERENCE：Specify scale/perspective, retain individual labels and disagreement, and document all filtering rules before any local trial.
+不能推出：The authors judged this pattern potentially fraudulent but could remove honest outliers; do not automatically discard negative/calm/low-control Chinese ratings or use its worker/cost choices as current recommendations.
+
+SOURCE CLAIM EM-EVAL，PDF[4, 5]，4 Analysis;Table2;Eq1：The paper uses Pearson correlation and MAE for continuous annotations. Reader ratings have higher correlation and larger raw MAE; emotionality differences co-vary with error differences.
+OUR INFERENCE：Use appropriate continuous-rating metrics alongside bias and per-dimension errors, not categorical F1 on arbitrary continuous scales.
+不能推出：Higher correlation need not imply lower error; the neutral-anchor emotionality statistic is an annotation property, not a market sentiment temperature. Aggregated gold includes ratings and is not our independent test design.
+
+SOURCE CLAIM EM-MAPPING，PDF[5]，5 Mapping;Table3：KNN models map human VAD ratings to existing categorical emotion ratings on the dual-annotated news-headline subset using ten-fold cross-validation.
+OUR INFERENCE：If emotion formats are compared, disclose actual input annotations, representation, subset and validation splits.
+不能推出：Near-human mapping is not raw-text classifier performance, Chinese generalization or DeepSeek accuracy; English rating-to-rating mapping not automatically executable on our corpus.
+
+needs-verification：中文来源/否定/指代/反讽规则与独立标签；原论文数据和模型未复现。
+
+第26批：EM-PERSPECTIVE,EM-ANNOTATE,EM-EVAL,EM-MAPPING按自己判断自主范围复核；原文相关页重读并视觉核方法表。情绪理论/视角和对象预警任务可引用，非真实心理/中文ETF准确率；FinChina实际方法版本仍2023v5，数字口径/标签映射疑点保留。见表达情绪与对象语气_v0.2候选.txt。

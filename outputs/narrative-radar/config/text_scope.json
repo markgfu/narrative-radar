@@ -1,0 +1,12 @@
+{
+  "etf": "159995.SZ",
+  "benchmark": "510300.SH",
+  "as_of": "2026-10-11T13:40:00+08:00",
+  "dataset_id": "text-probe-news100-social5-20261011-v1",
+  "taxonomy_version": "semi-narrative-v0.1-waiting-review",
+  "source_panel_version": "keyword-news-and-selected-public-posts-audit-only",
+  "mode": "offline_text_prototype",
+  "availability_basis": "first_successful_capture_conservative_not_historical_publication",
+  "A_S_G_enabled": false,
+  "live_trading_enabled": false
+}

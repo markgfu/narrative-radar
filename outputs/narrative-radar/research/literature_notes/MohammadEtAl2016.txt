@@ -1,0 +1,27 @@
+SemEval-2016 Task 6: Detecting Stance in Tweets：原始方法待审笔记
+canonical citekey：MohammadEtAl2016；ID：10.18653/v1/S16-1003
+作者：['Saif Mohammad', 'Svetlana Kiritchenko', 'Parinaz Sobhani', 'Xiaodan Zhu', 'Colin Cherry']；正式来源：SemEval2016 workshop proceedings31–41
+用途：NLP专门方法，不作经济机制或交易收益证据；不是经济金融顶刊主线。
+实际版本：Official ACL Anthology proceedings PDF
+PDF：work/literature/goal_batch12/MohammadEtAl2016.pdf；SHA256：6edb610e8b1d157a8545a7c557eb1278ecf8b6fe20f2cb1a76c00f29edac1a40
+实际已读相关页：[1, 2, 3, 4, 5, 6, 9]；A限这些段落，waiting-review，human_accepted=false。
+
+SOURCE CLAIM ST-TARGET，PDF[1, 2]，1;2.2：Stance is toward a prechosen target, which may differ from the target of expressed opinion; target phrasing can reverse favor/against labels. The same stance can be conveyed by positive or negative text.
+OUR INFERENCE：Give every stance label an exact target and type; distinguish approval of a policy/entity from acceptance of an economic proposition.
+不能推出：Favoring a subsidy policy does not imply endorsing subsidy→profit→ETFreturn; political target inference is not verified financial claim extraction.
+
+SOURCE CLAIM ST-NONE，PDF[2, 4]，2.1;3.3;4：Lack of favor/against evidence does not imply neutrality. The task merged explicit neutral and no-clue labels into neither because fewer than1% were explicitly neutral.
+OUR INFERENCE：Keep explicit neutrality, no expressed stance, semantic ambiguity and technical extraction failure as different project states.
+不能推出：Do not interpret their neither category as investor neutrality or use it to turn missing/failed text into a zero score.
+
+SOURCE CLAIM ST-SAMPLE，PDF[3, 4]，3.1–3.3：Tweets were selected using favor/against/ambiguous query hashtags, retweets/URLs removed, terminal query tags removed then texts manually labeled. Training/testing were divided chronologically70/30 after an agreement filter.
+OUR INFERENCE：Log candidate retrieval and transformations separately; use time-aware and target-aware evaluation in addition to sampling coverage.
+不能推出：Hashtag presence is not guaranteed stance; balanced query classes and post-filter annotations do not estimate market stance prevalence; arbitrary60% agreement cutoff not a project standard.
+
+SOURCE CLAIM ST-EVAL，PDF[5, 6, 9]，4.3;5.1;6：The official metric averages favor and against F1 across pooled targets; neither mistakes still affect precision/recall. Per-target evaluation and target-of-opinion versus other subsets reveal different difficulty.
+OUR INFERENCE：Report exact metric/target pooling, per-label confusion/coverage and error on opinion target mismatches.
+不能推出：67.82/56.28 are task Favg scores, not accuracies or our model results; not full three-class macroF1 or evidence of current model performance.
+
+needs-verification：中文来源/否定/指代/反讽规则与独立标签；原论文数据和模型未复现。
+
+第24批按用户自己判断自主复核：ST-TARGET,ST-NONE,ST-SAMPLE,ST-EVAL，原始相关页已重读且方法表视觉核验。范围接受原定义和方法，不声称2009期刊全文已收到、中文因果命题认可算法有效或人类审阅。项目改造见来源归属与命题立场_v0.2候选.txt。

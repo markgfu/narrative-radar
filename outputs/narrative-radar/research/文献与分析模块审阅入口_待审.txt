@@ -1,0 +1,323 @@
+叙事雷达：文献与分析模块当前审阅入口（2026-10-12，第17批，待审）
+
+这是一份来源与候选设计的审阅索引，不是已经接受的跨论文核心综述。
+当前36份canonical来源：33份学术来源（含1份技术计算指南）及3份官方文件；152条锚定主张，27个禁用候选方法，43份版本记录；人工接受0。
+研究对象仍为159995半导体ETF，对照510300沪深300ETF；保留叙事、情绪对照、传播与预测市场范围。
+
+一、怎样落实期刊和工作论文偏好
+经济金融主线优先直接相关的AER、QJE、Econometrica、ReStud、JoF、RFS研究；JEL和Theoretical Economics承担其适用的方法或理论依据。未为凑齐刊名加入不直接相关的JPE或JFE论文。
+NBER、BIS等工作论文分别登记实际版本、识别和测量条件；系列名称本身不是质量证明。正式发表元数据与当前实际读取的工作稿不能混为同一版本。
+标注、统计、心理学和NLP问题采用各自领域的原始方法来源。Krippendorff指南不称为期刊；GitHub/DeepPulse/Percepta不作为经济金融机制证据。
+
+二、先审阅两个核心指标来源（均保留附录缺口）
+1. BybeeEtAl2024：商业新闻关注、固定新闻样本与顺序估计。正文已收到；正式IA.3仍缺。我们的文档出现份额A_doc是项目改造，不声称完全复现其词项加权关注指标。
+   笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\BybeeEtAl2024.txt
+2. AndreEtAl2026：因果叙事表征、边频率与结构比较。正文已收到；正式附录E仍缺。新闻文本中说出的因果边不是被识别的客观经济因果，也不是投资者信念采纳率。
+   笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\AndreEtAl2026.txt
+下一组可审阅KwonEtAl2025的方向S、Cochrane2011的价格渠道及S/G候选计数契约；然后检查中文文本编码、样本与下游评价。
+
+三、18个分析方面的现有证据与缺口
+
+D01 叙事定义与行为机制
+候选用途：因果叙事子集的操作定义
+项目候选字段：cause/effect,target,condition,horizon,narrative versus topic
+来源主张ID：FS-DEF; VOR-G-REPRESENTATION; ES-GRAPH; EXP-PERSISTENCE; MM-FRAME; MM-BOUND; MEM-FORM
+剩余工作：因果解释、故事个案与统计信息形式不同，需冻结主线定义与中文单位；人工接受仍缺
+
+D02 ETF关联与经济暴露
+候选用途：渠道/对象/时期与披露持仓关联分别留痕
+项目候选字段：entity,financial_channel,exposure_snapshot,available_at
+来源主张ID：DR-PV; DR-TARGET; DR-RISK; EXP-INDEX; EXP-HOLDINGS; EXP-PRODUCT; FC-TARGET
+剩余工作：有金融机制与官方对象事实；没有历史每日权重、宽基同口径持仓/业务别名金标准及因果效应
+
+D03 因果关系和短链抽取
+候选用途：因果边与目标本体
+项目候选字段：causal_span,cause,effect,relation_sign,semantic_status
+来源主张ID：VOR-G-REPRESENTATION; MM-FEATURE; MM-RISK; MM-CODING; OT-CODEBOOK; OT-HUMAN; OT-LLM; TD-PIPELINE; TD-FEATURE; TD-AUDIT; KR-STRUCT; KR-MISSING; KR-METRIC
+剩余工作：固定单位/名义alpha及missing配对计算有原始指南；真实独立中文标签/单位边界一致性未验证
+
+D04 说话者归属与作者立场
+候选用途：作者/转引分别记录
+项目候选字段：source_chain,attributed_span,stance_target_type,author_stance
+来源主张ID：FB-SOURCE; FB-MODAL; FB-LAYERS; FB-VALID; ST-TARGET; ST-NONE; OT-HUMAN; TR-LEVEL; TR-CODING; KR-INTERPRET
+剩余工作：归因/事件承诺/目标立场原始方法已读；因果命题认可为项目扩展，中文作用域/指代/否定标签仍缺
+
+D05 经济方向和驱动分解S
+候选用途：变量方向按驱动加总
+项目候选字段：variable,direction,driver_leaf,instance_id,neutral_reason
+来源主张ID：B2-S-DIR; B2-S-AGG; MM-FRAME; MM-FEATURE; MM-RISK; DR-PV; DR-TARGET; DR-RISK; DR-LIQUIDITY; B15-S-SCREEN; B15-S-PRIMARY; B15-S-CONTEXT
+剩余工作：候选计数单位/五粗叶类上限、原文模态/技术失败区分已具体化；中文叶类/语义和人工接受仍待验
+
+D06 叙事关注A及来源分母
+候选用途：文档出现份额是项目改造
+项目候选字段：document_presence,N,source_panel_version,coverage
+来源主张ID：VOR-A-SAMPLE; VOR-A-ATTENTION; B2-A-TERM
+剩余工作：A_doc、完成样本比例与已观察池缺失边界分别具化；正式IA.3仍缺，固定面板/分类正确未验证
+
+D07 因果边频率G及方向
+候选用途：原文肯定边按文档计次
+项目候选字段：edge_id,relation_sign,speaker,mode,author_stance,N
+来源主张ID：VOR-G-REPRESENTATION; VOR-G-FREQUENCY; FB-SOURCE; FB-MODAL; ST-TARGET; ST-NONE
+剩余工作：reported与作者认可/条件/不确定/否定视图及unknown分开；候选计数契约已具化，独立语义/生产字段仍缺
+
+D08 历史叙事相似度跟踪
+候选用途：独立事件/对照文档向量
+项目候选字段：reference_event,first_public_at,similarity,conditions
+来源主张ID：CN-SIM; CN-TIME; MEM-CUE; MEM-MECHANISM; MEM-BOUND; TR-CUE
+剩余工作：相似匹配和心理回忆有不同理论口径；中文历史库/时间/条件差异与独立事件判断仍缺
+
+D09 传播、持续与经济反馈
+候选用途：确认配对的方向/限定语保留卡；文本持续/实验敏感度/采用分别测
+项目候选字段：topic_persistence,driver_persistence,belief_persistence,source_lineage,source_doc_version,relay_doc_version,pair_selection,qualifier_spans,semantic_retention
+来源主张ID：FS-DYN; EXP-NARRATIVE; EXP-BOUNDARY; EXP-PERSISTENCE; INFO-CONTROL; INFO-CONFOUND; INV-ELICIT; INV-IDENTIFY; INV-AVERAGE; MM-BOUND; MEM-CUE; MEM-DESIGN; MEM-MECHANISM; MEM-BOUND; TR-DESIGN; TR-LOSS; TR-CUE; TR-FIELD; TR-SCOPE
+剩余工作：有一段口头传播与信念/投资任务依据；中文多阶段网络扩散和真实采用仍不可由文本频率识别
+
+D10 多叙事竞争、分歧和组合
+候选用途：同目标解释比较卡与已登记结构距离
+项目候选字段：comparable_target,edge_set,stance_view,graph_distance
+来源主张ID：ES-GRAPH; ES-HOPE; ES-EQUIL; MS-CHANNELS; MS-EXTERNALITY; VOR-G-DISTANCE; EXP-UPDATING; MM-FRAME; MM-BOUND; INV-DIFF; MEM-CUE; MEM-MECHANISM; MEM-BOUND
+剩余工作：不同现金流/折现解释可同存且相抵；结构竞争、同主题重复、心理干扰和真实定价机制不能互代
+
+D11 社交平台叙事与样本偏差
+候选用途：源/查询/排序/截断审计与平台分池
+项目候选字段：platform,query,sort,coverage,selection,origin_source
+来源主张ID：MS-OBJECTIVE; FC-ANNOTATION; SOC-POPULATION; SOC-ACCESS; SOC-BEHAVIOR; SOC-COMPARISON; TR-FIELD; TR-SCOPE
+剩余工作：社交选择与文本非回应偏差分别有依据；实际采样概率/可见性、跨平台标注与代表性未验证
+
+D12 历史时点与模型知识泄漏
+候选用途：训练/参考/正文/互动截止分别登记
+项目候选字段：as_of,first_release,training_cutoff,disclosure_available_at
+来源主张ID：CN-TIME; VOR-A-ONLINE; MS-OBJECTIVE; FC-EVAL; CW-NEST; OT-REPRO; EXP-HOLDINGS; EXP-INDEX; TM-TIME
+剩余工作：可得披露与当期权重区别已核对；历史版本、业务关系、互动可得/LLM未来知识仍缺
+
+D13 事实核验、未来预测与证据
+候选用途：原子事实/充分证据/预测pending分开
+项目候选字段：atomic_claim,evidence_set,verdict,forecast_pending
+来源主张ID：FV-LABELS; FV-EVIDENCE; FB-SOURCE; FB-MODAL; FB-LAYERS; MS-CHANNELS; MEM-FORM; TR-LEVEL; TR-CODING
+剩余工作：文本如何呈现事件与客观真假/因果成立/预测待结算分开；中文核验与证据充分性仍待验证
+
+D14 普通金融语言情绪基准
+候选用途：金融语气/对象极性/情绪表达分别测量
+项目候选字段：object_tone,expressed_affect,experiencer,annotation_perspective
+来源主张ID：LM-DOMAIN; FC-TARGET; AFF-DIM; AFF-MEAS; EM-PERSPECTIVE; EM-ANNOTATE; EM-EVAL; EM-MAPPING; ST-TARGET; TM-CONSTRUCT; TM-MEASURE; TD-FEATURE; TD-AUDIT; KR-METRIC
+剩余工作：金融语气/目标立场/作者表达/预计读者感受已有原始方法区分；中文量表锚点/金标准及市场情绪推断未验证
+
+D15 叙事与收益/风险的增量评价
+候选用途：匹配样本外线性嵌套比较，raw误差/CW推断分开
+项目候选字段：forecast_target,model_family,loss,window,dependence,costs
+来源主张ID：VOR-A-OOS; CN-RISK; LM-NOPRED; SOC-COMPARISON; EXP-BOUNDARY; INV-IDENTIFY; INV-AVERAGE; CW-NEST; CW-ADJUST; CW-DEPEND; CW-LIMIT; RC-SEARCH; RC-JOINT; RC-CONDITIONS; RC-SCOPE; TM-PREDICT; TM-ECONOMIC; TD-INFERENCE; CORP-BANDS
+剩余工作：收益/估值机制与官方产品定义已补；真实NAV/分红/拆分历史、费用/交易/依赖推断与模型族记录仍缺
+
+D16 概率预测、LMSR和校准
+候选用途：同命题快照Brier及固定b虚拟LMSR
+项目候选字段：probability_snapshot,event,outcome,forecast_score,LMSR_b
+来源主张ID：GR-PROPER; GR-BINARY; GR-CALIBRATION; GR-COMPARE; CP-COST; CP-BOUND; CP-PRICE; CORP-BINS; CORP-EST; CORP-BANDS; CORP-DECOMP; CORP-SCOPE
+剩余工作：CORP/PAV/评分分解与独立或可交换条件有原文；实际已结算概率少/未有，依赖方案与SI S3细节未核，区间禁用
+
+D17 建议、风险提示与研究效率
+候选用途：同材料随机对照质量/用时及功效设计
+项目候选字段：task_answer,quality,time,random_assignment,benefit_type
+来源主张ID：INFO-BENCH; INFO-MULTI; INFO-CONTROL; INFO-CONFOUND; INFO-POWER; EXP-BOUNDARY; FV-EVIDENCE; GR-COMPARE; MM-LLM; INV-AVERAGE; OT-HUMAN; OT-ICR; OT-LLM; MEM-DESIGN; MEM-RECALL; TR-CUE; TR-INVEST; KR-STRUCT; KR-MISSING; KR-INTERPRET
+剩余工作：不能从价格上涨识别情绪上升；研究帮助、事实正确、记忆、预期和交易效用分别评价，本地效益仍未测
+
+D18 Agent会话、哈希与账本
+候选用途：工程隔离与版本证据
+项目候选字段：request_id,scope_hash,quote_offset,ledger,versions
+来源主张ID：CP-COST; CP-BOUND
+剩余工作：纯公式演示已核对；生产定点/并发/幂等/作废未实现，工程正确不证明校准或金融效果
+
+四、完整来源索引（刊物/系列与实际方法版本分开）
+
+Shiller2017 — Narrative Economics
+阅读角色：经济金融主线；刊物/系列：American Economic Review
+台账实际版本：该来源使用canonical笔记页锚；见原笔记，未补造台账行
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\Shiller2017.txt
+
+AndreEtAl2026 — Narratives about the Macroeconomy
+阅读角色：经济金融主线；刊物/系列：Review of Economic Studies
+台账实际版本：Review of Economic Studies 18 February 2026 advance publication; Author draft March 17, 2025; not 2026 publisher PDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\AndreEtAl2026.txt
+
+HeddayaEtAl2024 — Causal Micro-Narratives
+阅读角色：文本抽取方法；刊物/系列：当前依据为arXiv v1；不作为经济金融顶刊证据
+台账实际版本：arXiv 2410.05252v1 7 October 2024
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\HeddayaEtAl2024.txt
+
+BybeeEtAl2024 — Business News and Business Cycles
+阅读角色：经济金融主线；刊物/系列：Journal of Finance
+台账实际版本：NBER WP29344 October 2021; not 2024 version of record; Journal of Finance October 2024 version of record
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\BybeeEtAl2024.txt
+
+KwonEtAl2025 — Parsing the pulse: decomposing macroeconomic sentiment with LLMs
+阅读角色：相关工作论文；刊物/系列：BIS Working Paper 1294
+台账实际版本：BIS WP1294 1 October 2025
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\KwonEtAl2025.txt
+
+ThorneEtAl2018 — FEVER: a Large-scale Dataset for Fact Extraction and VERification
+阅读角色：文本核验方法；刊物/系列：NAACL-HLT 2018
+台账实际版本：NAACL2018 final proceedings PDF809-819
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\ThorneEtAl2018.txt
+
+GuetaEtAl2025 — Can LLMs Learn Macroeconomic Narratives from Social Media?
+阅读角色：社交文本方法；刊物/系列：Findings of NAACL 2025
+台账实际版本：该来源使用canonical笔记页锚；见原笔记，未补造台账行
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\work\literature\notes\GuetaEtAl2025.txt
+
+FlynnSastry2024 — The Macroeconomics of Narratives
+阅读角色：相关工作论文；刊物/系列：NBER Working Paper 32602
+台账实际版本：NBER WP32602 June 2024
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\FlynnSastry2024.txt
+
+GoetzmannKimShiller2024 — Crash Narratives
+阅读角色：相关工作论文；刊物/系列：NBER Working Paper 30195
+台账实际版本：NBER WP30195 revised November 2024
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\GoetzmannKimShiller2024.txt
+
+EliazSpiegler2020 — A Model of Competing Narratives
+阅读角色：经济金融主线；刊物/系列：American Economic Review
+台账实际版本：AER December 2020 final journal typeset PDF hosted by UCL; Author correction dated June 9, 2022; scope notice checked, proof not independently validated
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\EliazSpiegler2020.txt
+
+LoughranMcDonald2011 — When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks
+阅读角色：经济金融主线；刊物/系列：Journal of Finance
+台账实际版本：JoF February 2011 final journal typeset PDF hosted by UTS
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\LoughranMcDonald2011.txt
+
+EliazSpieglerMedia2026 — News Media as Suppliers of Narratives (and Information)
+阅读角色：经济金融主线；刊物/系列：Theoretical Economics
+台账实际版本：UCL author accepted manuscript; cover January 26 2026; not final 45-page typeset PDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\EliazSpieglerMedia2026.txt
+
+LanEtAl2025 — Chinese Fine-Grained Financial Sentiment Analysis with Large Language Models
+阅读角色：中文金融语气方法；刊物/系列：Neural Computing and Applications；当前方法来源为arXiv稿
+台账实际版本：arXiv2306.14096v5 September15 2023; not final journal version
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\LanEtAl2025.txt
+
+GneitingRaftery2007 — Strictly Proper Scoring Rules, Prediction, and Estimation
+阅读角色：专门统计方法；刊物/系列：Journal of the American Statistical Association
+台账实际版本：20-page final journal typeset PDF in author institutional archive
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\GneitingRaftery2007.txt
+
+ChenPennock2007 — A Utility Framework for Bounded-Loss Market Makers
+阅读角色：预测市场数学方法；刊物/系列：UAI 2007；当前方法来源为作者长稿
+台账实际版本：Undated11page author long manuscript from Harvard;2025URL directory is not publication year; final proceedings byte-equivalence not checked
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\ChenPennock2007.txt
+
+RuthsPfeffer2014 — Social media for large studies of behavior
+阅读角色：社交样本方法；刊物/系列：Science
+台账实际版本：2014 two-page final journal typeset PDF in UMass academic course archive
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\RuthsPfeffer2014.txt
+
+Russell1980 — A Circumplex Model of Affect
+阅读角色：情绪测量方法；刊物/系列：Journal of Personality and Social Psychology
+台账实际版本：18page final journal scan in UVM institutional archive; OCR imperfections remain
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\Russell1980.txt
+
+HaalandEtAl2023 — Designing Information Provision Experiments
+阅读角色：经济学方法综述；刊物/系列：Journal of Economic Literature
+台账实际版本：Author-linked77page May6,2021 manuscript, not2023 final journal typeset version
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\HaalandEtAl2023.txt
+
+AndreSchirmerWohlfart2026 — Mental Models of the Stock Market
+阅读角色：经济金融主线；刊物/系列：Quarterly Journal of Economics
+台账实际版本：126page author-linked June23,2026 manuscript including its appendices; not final publisher PDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\AndreSchirmerWohlfart2026.txt
+
+LaudenbachEtAl2026 — Beliefs about the Stock Market and Investment Choices: Evidence from a Survey and a Field Experiment
+阅读角色：经济金融主线；刊物/系列：Review of Financial Studies
+台账实际版本：119page CESifo9427 September2023 revision including appendices; not2024/2026 formal journal body
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\LaudenbachEtAl2026.txt
+
+HaalandEtAlOpen2025 — Understanding Economic Behavior Using Open-Ended Survey Data
+阅读角色：经济学方法综述；刊物/系列：Journal of Economic Literature
+台账实际版本：37page final journal typeset PDF linked by author Social Economics Lab; DOI/page header checked; hosting folder2026/02 not publication year
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\HaalandEtAlOpen2025.txt
+
+ClarkWest2007 — Approximately normal tests for equal predictive accuracy in nested models
+阅读角色：专门计量方法；刊物/系列：Journal of Econometrics；当前方法来源为NBER技术工作稿
+台账实际版本：41page NBER Technical Working Paper326,August2006; actual cover has singular TEST; not final21page journal PDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\ClarkWest2007.txt
+
+GraeberRothZimmermann2024 — Stories, Statistics, and Memory
+阅读角色：经济金融主线；刊物/系列：Quarterly Journal of Economics
+台账实际版本：ECONtribute208 public86page author manuscript and appendices; outer coverJune2024 updated, inner titleMay22,2024; not final45page journal PDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\GraeberRothZimmermann2024.txt
+
+White2000 — A Reality Check for Data Snooping
+阅读角色：经济金融主线；刊物/系列：Econometrica
+台账实际版本：Primary typeset article prose passages read via web PDF extraction from university archive; local PDF download failed; excerpt JSON archived, not a PDF copy
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\White2000.txt
+
+Cochrane2011 — Presidential Address: Discount Rates
+阅读角色：经济金融主线；刊物/系列：Journal of Finance
+台账实际版本：Final journal typeset PDF on author website;63pages include portrait cover, printed1047 beginsPDF2
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\Cochrane2011.txt
+
+CNI980017Methodology — 国证半导体芯片指数编制方案
+阅读角色：官方对象事实；刊物/系列：国证指数官方编制文件
+台账实际版本：Index methodology snapshot captured2026-10-11;publication/effective date not supplied in PDF; not historical component weights
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\CNI980017Methodology.txt
+
+ChinaAMC159995Interim2026 — 华夏国证半导体芯片ETF2026年中期报告
+阅读角色：官方对象事实；刊物/系列：华夏基金官方中期报告
+台账实际版本：Official2026-06-30period holdings;report sent2026-08-31;not current daily holdings
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\ChinaAMC159995Interim2026.txt
+
+ChinaAMC159995ProductSummary — 华夏国证半导体芯片ETF基金产品资料概要更新
+阅读角色：官方对象事实；刊物/系列：华夏基金官方产品资料概要
+台账实际版本：Official compiled2026-05-28/sent2026-05-29summary;factual contract/product disclosure,not economic experiment
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\ChinaAMC159995ProductSummary.txt
+
+SauriPustejovsky2008 — From structure to interpretation: A double-layered annotation for event factuality
+阅读角色：事件归因方法；刊物/系列：LREC 2008 workshop；不同于2009年FactBank期刊论文
+台账实际版本：Author-hosted2008workshop PDF;not2009journalarticle
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\SauriPustejovsky2008.txt
+
+MohammadEtAl2016 — SemEval-2016 Task 6: Detecting Stance in Tweets
+阅读角色：目标立场方法；刊物/系列：SemEval 2016
+台账实际版本：Official ACL Anthology proceedings PDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\MohammadEtAl2016.txt
+
+EmoBank2017 — EmoBank: Studying the Impact of Annotation Perspective and Representation Format on Dimensional Emotion Analysis
+阅读角色：情绪视角方法；刊物/系列：EACL 2017 short papers
+台账实际版本：Official ACL Anthology proceedings PDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\EmoBank2017.txt
+
+Tetlock2007 — Giving Content to Investor Sentiment: The Role of Media in the Stock Market
+阅读角色：经济金融主线；刊物/系列：Journal of Finance
+台账实际版本：Final typeset journal PDF on university-hosted archive
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\Tetlock2007.txt
+
+GentzkowKellyTaddy2019 — Text as Data
+阅读角色：经济学方法综述；刊物/系列：Journal of Economic Literature
+台账实际版本：Final typeset journal PDF on university-hosted archive
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\GentzkowKellyTaddy2019.txt
+
+GraeberNoyRoth2026 — Transmission of Reliable and Unreliable Information
+阅读角色：经济金融主线；刊物/系列：Quarterly Journal of Economics
+台账实际版本：AuthorJuly10,2026manuscript101pages including online appendix;not final typesetPDF
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\GraeberNoyRoth2026.txt
+
+Krippendorff2011 — Computing Krippendorff’s Alpha-Reliability
+阅读角色：标注一致性技术指南；刊物/系列：作者计算指南；非同行评审期刊论文
+台账实际版本：Originalauthor20110125computationalguide
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\Krippendorff2011.txt
+
+DimitriadisEtAl2021 — Stable reliability diagrams for probabilistic classifiers
+阅读角色：专门统计方法；刊物/系列：Proceedings of the National Academy of Sciences
+台账实际版本：FinaltypesetPNASmainarticle10pages inKITinstitutionalarchive;SI not acquired
+原笔记：C:\Users\duoran\Documents\Codex\2026-10-11\https-www-ai-race-com-cn\outputs\narrative-radar\research\literature_notes\DimitriadisEtAl2021.txt
+
+五、审阅边界与具体下一步
+请逐项检查原文页锚是否支持记录的主张、实际版本是否正确，以及项目改造是否清楚标为OUR INFERENCE。审阅意见可标为：接受特定提取用途、需修订、保留待核；不要求一次接受36份来源。
+正式核心综述的门槛来自 economics-literature-review/SKILL.md：“Only notes with `status: accepted` and `source_level: A` may support the core synthesis or draft.” 本索引不自动改变任何笔记状态。
+必要待补文件仍为Bybee的InternetAppendix IA.3与Andre的rdag014_Supplementary_Data；下载入口见待下载文献清单.txt。浏览器只观察到出版社标签页标题“请稍候…”，绑定超时；未取得附录，不推断具体原因，也未绕过验证。
+本地后续验证：固定采集面板和真实可得时点、中文独立标注、历史ETF暴露、匹配的样本外预测和依赖结构。文献有依据与这些验证通过是不同状态。
+工程部署、真实市场上线或赚取收益不是此次文献整理目标的完成条件。缺少附录及人工审阅，当前仍不宣称全部分析理论支持已完成。
+完整页锚、source hash、SOURCE CLAIM及OUR INFERENCE链接见同目录文献与分析模块审阅索引_待审.json。
+
+第18批补充（上文是第17批36来源快照）：当前37来源/159主张/28禁用候选/44版本。新增HeEtAl2026的JFE元数据/July2025实际方法稿，直接补D12，见历史模型信息与事前预测验证规范_待审.txt和literature_notes/HeEtAl2026.txt；先前审阅索引JSON保留原快照，不声称自动覆盖新增来源。
+
+第19批补充：当前38来源/165主张/28禁用候选/45版本。Manski1993 ReStud直接补参考群体、反射问题与动态识别边界；传播与信念采纳观测规范及空模板在同目录。前面36来源JSON索引保留原快照，新来源以canonical笔记和本批补充核查。
+
+第20批整合：来源/主张/候选/版本数量仍38/165/28/45。按用户自己判断完成9项A/S/G原文范围复核，新当前指标说明为核心指标规格_v0.2候选.txt/json。人类审阅0和full-noteaccepted0保留，不继续把本范围的人工确认当门槛；中文/面板/完整18方面及附录缺口仍分开验证。

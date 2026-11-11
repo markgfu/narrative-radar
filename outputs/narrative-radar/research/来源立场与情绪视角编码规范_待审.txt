@@ -1,0 +1,29 @@
+来源立场与情绪视角编码规范：候选v0.1，2026-10-12
+依据FB-SOURCE/MODAL/LAYERS/VALID、ST-TARGET/NONE/SAMPLE/EVAL与EM-PERSPECTIVE/ANNOTATE/EVAL/MAPPING。它们是原始NLP方法；经济机制继续以既有顶刊/工作论文为主。以下字段与ETF应用均为OUR INFERENCE，生产schema未改、A/S/G未启用。
+
+1. 文档、说话者与事件分层
+来源平台/转载站点不是自动的观点持有者。保存document_author、source_chain、source_introducing_span、attributed_claim_span和指代证据。链的项目约定为作者→转述者→最终被引者；FactBank2008展示反向写法，必须显式注明转换，不能只保存含糊的名字数组。
+同一个事件/解释可以对应多条source-perspective记录。记者确认“某机构发表预测”不代表记者确认“预测将实现”。嵌套归因只表示文本如何报告，不证明被引者的真实内心状态。匿名“市场人士认为”可标原文匿名来源，不改成全体投资者，也不自动解析成记者。
+按上下文核对引语边界、被动/否定的报告动词、代词与作者评论；指代/作用域确有两读时保留ambiguous，无法解析或程序失败另标failed。OTHER/NONE等原论文标签不直接作为本项目缺失值。
+
+2. 区分事件表达、命题立场与经济边
+event_polarity记录事件发生/不发生的语言表述；epistemic_commitment记录确定/可能/未表态及原文模态；condition与time_horizon记录条件/未来性。CT/PR/PS是语言等级，不硬映射成100%/75%/50%。预测即使措辞确定，也保持forecast_pending而非已验证事实。
+relation_sign说明A增加/减少会如何影响B，是经济机制边的方向；event_polarity和赞成/反对不是它的同义词。“订单下降令利润下降”的因果边仍可能是正向同变，不因为下降字样写成负边。
+stance_target_text及stance_target_type必须先固定：entity、policy、event_proposition、causal_proposition等。喜欢某公司/支持补贴政策与相信“补贴导致订单增加”分别提问。SemEval支持目标立场概念；把它用于因果命题认可，是本项目扩展，需单独独立标注。
+候选stance_value：endorse、reject、explicit_neutral、not_expressed、ambiguous；technical_status：ok、failed。未表态不是中性，不把unknown/failed变成反对或数值0。转述与作者本人观点分别呈现；双重否定/条件句不能靠单词机械判定。
+
+3. 同时保留报道和认可两种视图
+先展示mention_presence及其source perspective；作者认可的解释另展示endorsed_edge_presence，记者明确否定则记录rejected_edge_presence。同一文档可以同时介绍竞争解释。所有视图按声明文档集合、视角、条件、周期和唯一边计数，禁止因立场未知从分母偷偷删文档。
+G若定义为作者认可的因果边频率，必须用causal_proposition的认可标签，不能用公司favor或事件CT+替代；不要求所有被认可命题都是无条件确定预测。条件性解释单独呈现。既有叙事出现A与作者认可G语义不同，在界面和指标定义中声明，不把提及当采用率。
+无独立中文标签和固定来源面板之前，这些字段/占比只是候选设计，不生成真实日指数。
+
+4. 金融语气与情绪视角
+金融利好/利空说明对某经济对象有利或不利；affect_valence说明文字表达的愉快/不愉快，arousal说明激活程度，experiencer说明谁感受。收益看涨不自动等于兴奋，坏消息不自动证明作者恐惧。quoted_experiencer与writer_expression不能混用。
+首版优先有原文证据的情绪表达与对象级金融语气。没有情绪证据时标not_expressed，激活未知保持unknown；不自动赋VAD中点。将读者可能被唤起的感受设为另一个研究任务：perceived_average_reader_rating，不是作者情绪、更不是实测读者或市场情绪。真正的读者反应需要另行采集回应/自报。
+EmoBank采用五点评分与VAD三个维度；首版不因有论文就让模型输出任意连续温度。若后续采用定量评分，先冻结中文锚点、视角和完整量表，报告独立标注的一致性/分歧。Dominance的被感知控制不是机构控盘、交易信心或风险偏好；可暂不启用。
+
+5. 验证和复核
+源链/指代/边界、作者命题立场、事件模态/否定、经济方向、情绪主体/视角分别标注，再测端到端误归属。中文新闻、雪球/微博等平台分别报告；反讽、引语、未出现目标、不同意见对象作为困难子集。训练/开发/最终测试隔离，同事件和转载不得泄漏。
+离散标签报告各类precision/recall/F1、混淆与unknown/failed比例；若用SemEval Favg，清楚说明只平均favor/against以及目标池化，另报每目标表现，不叫三类macroF1或accuracy。连续VAD若启用，报告各维度MAE、相关及偏差；相关高不保证绝对误差小。
+EmoBank的人均评分聚合与其删除(1,1,1)选择不是我们的固定金标准程序；不自动删除真实极端感受，也不套用论文成本/标注人数/一致性阈值。KNN近人类结果输入的是人类VAD分数映射到类别，不是直接中文文本抽取。
+人类独立标签用于项目验证；反复LLM输出一致只测稳定性，不测正确率。12例合成边界只用于讨论规则，不能用于公布准确率或当受访投资者数据。

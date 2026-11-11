@@ -1,0 +1,23 @@
+Tests of Conditional Predictive Ability
+Econometrica74(6):1545–1578,November2006
+实际版本：Final34page typeset journal PDF inUC3Minstitutional teaching archive
+PDF：work/literature/goal_batch28/GiacominiWhite2006_final.pdf；SHA256：cc6e86b69e2cc70f484b45367528bd47f58e17f35102a87179ed3ce9060a0642
+A仅所读段落；fullnote waiting-review/humanfalse；selectedsourceuses acceptedbyCodex依用户自己判断。
+
+SOURCE CLAIM GW-METHOD PDF[5, 6, 7, 8] 2.1;3.1: The evaluated forecast method includes the model,estimation procedure,window and observation weighting. Bounded-memory/general estimation is allowed;unweighted expanding estimation is excluded by this framework.
+OUR INFERENCE: Compare the original regularized procedures under finite-window rules,not replace them with OLS just to fit a test.
+Cannotconclude: Not unrestricted validity for every adaptive feature pipeline or growing window.
+
+SOURCE CLAIM GW-NULL PDF[5, 6, 12, 13] 2.1;3.3–3.4: Conditional equal accuracy given the full time-t information and equal unconditional predictive ability are distinct nulls. Multistep conditional zero means imply finite correlation,which is not implied by the unconditional null.
+OUR INFERENCE: Freeze the question as average loss comparison;do not present it as a daily conditional superiority or model selection certificate.
+Cannotconclude: Neither average-loss equality nor horizon5 implies loss dependence ends atlag4.
+
+SOURCE CLAIM GW-UNC PDF[13, 14, 31] 3.4 Eq8;Theorem4;proof selected passage: The unconditional test uses mean loss differential divided by a consistent HAC standard error. Theorem4 requires bounded estimation window,mixing,moment conditions and positive variance;the HAC truncation grows with sample under its consistency conditions.
+OUR INFERENCE: Use a conditional-on-assumptions HAC comparison as a sensitivity design for finite-window ETF forecasts.
+Cannotconclude: No universal fixedlag4 or weak proof from a green numeric implementation;heterogeneous null is not mere cancellation of different time-specific means.
+
+SOURCE CLAIM GW-SCOPE PDF[7, 8, 13] 2.2;3.1;Theorem4: The data environment allows distributional heterogeneity but short-memory assumptions exclude unit-root nonstationarity. General forecast estimation and losses remain subject to theorem conditions.
+OUR INFERENCE: Record feature generation/tuning/window memory and DGP assumptions separately from model family.
+Cannotconclude: Not a theorem that any structural break,nonstationary price level or current LLM feature automatically qualifies.
+
+未复现完整证明/MonteCarlo或项目实证；当前候选规则见预测方法比较与相关损失推断_v0.2候选.txt。

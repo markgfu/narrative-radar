@@ -1,0 +1,999 @@
+{
+  "client_date": "2026-10-12",
+  "kind": "source_and_synthetic_arithmetic_not_gold_or_actual_predictions",
+  "real_human_labels": false,
+  "actual_probabilistic_predictions": false,
+  "model_run": false,
+  "confidence_bands_computed": false,
+  "used_for_accuracy": false,
+  "cases": [
+    {
+      "case_id": "guide_A_binary",
+      "kind": "source_worked_example_arithmetic",
+      "source_claim": "KR-STRUCT",
+      "ratings": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "result": {
+        "alpha": 0.09523809523809523,
+        "alpha_exact": "2/21",
+        "status": "defined_unclipped",
+        "Do_exact": "2/5",
+        "De_exact": "42/95",
+        "pairable_ratings": 20,
+        "raw_ratings": 20,
+        "paired_units": 10,
+        "unpairable_units": 0,
+        "pairwise_raw_agreement": 0.6,
+        "coincidences": [
+          {
+            "left": "0",
+            "right": "0",
+            "value_exact": "10"
+          },
+          {
+            "left": "0",
+            "right": "1",
+            "value_exact": "4"
+          },
+          {
+            "left": "1",
+            "right": "0",
+            "value_exact": "4"
+          },
+          {
+            "left": "1",
+            "right": "1",
+            "value_exact": "2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "guide_B_nominal",
+      "kind": "source_worked_example_arithmetic",
+      "source_claim": "KR-STRUCT",
+      "ratings": [
+        [
+          "a",
+          "a",
+          "b",
+          "b",
+          "d",
+          "c",
+          "c",
+          "c",
+          "e",
+          "d",
+          "d",
+          "a"
+        ],
+        [
+          "b",
+          "a",
+          "b",
+          "b",
+          "b",
+          "c",
+          "c",
+          "c",
+          "e",
+          "d",
+          "d",
+          "d"
+        ]
+      ],
+      "result": {
+        "alpha": 0.6919642857142857,
+        "alpha_exact": "155/224",
+        "status": "defined_unclipped",
+        "Do_exact": "1/4",
+        "De_exact": "56/69",
+        "pairable_ratings": 24,
+        "raw_ratings": 24,
+        "paired_units": 12,
+        "unpairable_units": 0,
+        "pairwise_raw_agreement": 0.75,
+        "coincidences": [
+          {
+            "left": "a",
+            "right": "a",
+            "value_exact": "2"
+          },
+          {
+            "left": "a",
+            "right": "b",
+            "value_exact": "1"
+          },
+          {
+            "left": "a",
+            "right": "d",
+            "value_exact": "1"
+          },
+          {
+            "left": "b",
+            "right": "a",
+            "value_exact": "1"
+          },
+          {
+            "left": "b",
+            "right": "b",
+            "value_exact": "4"
+          },
+          {
+            "left": "b",
+            "right": "d",
+            "value_exact": "1"
+          },
+          {
+            "left": "c",
+            "right": "c",
+            "value_exact": "6"
+          },
+          {
+            "left": "d",
+            "right": "a",
+            "value_exact": "1"
+          },
+          {
+            "left": "d",
+            "right": "b",
+            "value_exact": "1"
+          },
+          {
+            "left": "d",
+            "right": "d",
+            "value_exact": "4"
+          },
+          {
+            "left": "e",
+            "right": "e",
+            "value_exact": "2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "guide_C_missing",
+      "kind": "source_worked_example_arithmetic",
+      "source_claim": "KR-STRUCT",
+      "ratings": [
+        [
+          1,
+          2,
+          3,
+          3,
+          2,
+          1,
+          4,
+          1,
+          2,
+          null,
+          null,
+          null
+        ],
+        [
+          1,
+          2,
+          3,
+          3,
+          2,
+          2,
+          4,
+          1,
+          2,
+          5,
+          null,
+          3
+        ],
+        [
+          null,
+          3,
+          3,
+          3,
+          2,
+          3,
+          4,
+          2,
+          2,
+          5,
+          1,
+          null
+        ],
+        [
+          1,
+          2,
+          3,
+          3,
+          2,
+          4,
+          4,
+          1,
+          2,
+          5,
+          1,
+          null
+        ]
+      ],
+      "result": {
+        "alpha": 0.743421052631579,
+        "alpha_exact": "113/152",
+        "status": "defined_unclipped",
+        "Do_exact": "1/5",
+        "De_exact": "152/195",
+        "pairable_ratings": 40,
+        "raw_ratings": 41,
+        "paired_units": 11,
+        "unpairable_units": 1,
+        "pairwise_raw_agreement": 0.7818181818181819,
+        "coincidences": [
+          {
+            "left": "1",
+            "right": "1",
+            "value_exact": "7"
+          },
+          {
+            "left": "1",
+            "right": "2",
+            "value_exact": "4/3"
+          },
+          {
+            "left": "1",
+            "right": "3",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "1",
+            "right": "4",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "2",
+            "right": "1",
+            "value_exact": "4/3"
+          },
+          {
+            "left": "2",
+            "right": "2",
+            "value_exact": "10"
+          },
+          {
+            "left": "2",
+            "right": "3",
+            "value_exact": "4/3"
+          },
+          {
+            "left": "2",
+            "right": "4",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "3",
+            "right": "1",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "3",
+            "right": "2",
+            "value_exact": "4/3"
+          },
+          {
+            "left": "3",
+            "right": "3",
+            "value_exact": "8"
+          },
+          {
+            "left": "3",
+            "right": "4",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "4",
+            "right": "1",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "4",
+            "right": "2",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "4",
+            "right": "3",
+            "value_exact": "1/3"
+          },
+          {
+            "left": "4",
+            "right": "4",
+            "value_exact": "4"
+          },
+          {
+            "left": "5",
+            "right": "5",
+            "value_exact": "3"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "synthetic_negative",
+      "kind": "synthetic_arithmetic",
+      "source_claim": null,
+      "ratings": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "alpha": -0.5,
+        "alpha_exact": "-1/2",
+        "status": "defined_unclipped",
+        "Do_exact": "1",
+        "De_exact": "2/3",
+        "pairable_ratings": 4,
+        "raw_ratings": 4,
+        "paired_units": 2,
+        "unpairable_units": 0,
+        "pairwise_raw_agreement": 0.0,
+        "coincidences": [
+          {
+            "left": "0",
+            "right": "0",
+            "value_exact": "0"
+          },
+          {
+            "left": "0",
+            "right": "1",
+            "value_exact": "2"
+          },
+          {
+            "left": "1",
+            "right": "0",
+            "value_exact": "2"
+          },
+          {
+            "left": "1",
+            "right": "1",
+            "value_exact": "0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "synthetic_constant",
+      "kind": "synthetic_arithmetic",
+      "source_claim": null,
+      "ratings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "result": {
+        "alpha": null,
+        "alpha_exact": null,
+        "status": "undefined_zero_expected_disagreement",
+        "Do_exact": "0",
+        "De_exact": "0",
+        "pairable_ratings": 4,
+        "raw_ratings": 4,
+        "paired_units": 2,
+        "unpairable_units": 0,
+        "pairwise_raw_agreement": 1.0,
+        "coincidences": [
+          {
+            "left": "0",
+            "right": "0",
+            "value_exact": "4"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "synthetic_single_coder",
+      "kind": "synthetic_arithmetic",
+      "source_claim": null,
+      "ratings": [
+        [
+          0,
+          1
+        ]
+      ],
+      "result": {
+        "alpha": null,
+        "status": "no_pairable_ratings",
+        "pairable_ratings": 0,
+        "raw_ratings": 2,
+        "paired_units": 0,
+        "unpairable_units": 2
+      }
+    },
+    {
+      "case_id": "synthetic_perfect_varied",
+      "kind": "synthetic_arithmetic",
+      "source_claim": null,
+      "ratings": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "result": {
+        "alpha": 1.0,
+        "alpha_exact": "1",
+        "status": "defined_unclipped",
+        "Do_exact": "0",
+        "De_exact": "2/3",
+        "pairable_ratings": 4,
+        "raw_ratings": 4,
+        "paired_units": 2,
+        "unpairable_units": 0,
+        "pairwise_raw_agreement": 1.0,
+        "coincidences": [
+          {
+            "left": "0",
+            "right": "0",
+            "value_exact": "2"
+          },
+          {
+            "left": "1",
+            "right": "1",
+            "value_exact": "2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "synthetic_rare_label",
+      "kind": "synthetic_arithmetic",
+      "source_claim": null,
+      "ratings": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "result": {
+        "alpha": 0.0,
+        "alpha_exact": "0",
+        "status": "defined_unclipped",
+        "Do_exact": "1/100",
+        "De_exact": "1/100",
+        "pairable_ratings": 200,
+        "raw_ratings": 200,
+        "paired_units": 100,
+        "unpairable_units": 0,
+        "pairwise_raw_agreement": 0.99,
+        "coincidences": [
+          {
+            "left": "0",
+            "right": "0",
+            "value_exact": "198"
+          },
+          {
+            "left": "0",
+            "right": "1",
+            "value_exact": "1"
+          },
+          {
+            "left": "1",
+            "right": "0",
+            "value_exact": "1"
+          },
+          {
+            "left": "1",
+            "right": "1",
+            "value_exact": "0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "synthetic_PAV_pool",
+      "kind": "synthetic_probability_diagnostic",
+      "probabilities": [
+        0.1,
+        0.2,
+        0.8,
+        0.9
+      ],
+      "outcomes": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "result": {
+        "status": "same_sample_diagnostic_only",
+        "pav": [
+          0.0,
+          0.5,
+          0.5,
+          1.0
+        ],
+        "pav_exact": [
+          "0",
+          "1/2",
+          "1/2",
+          "1"
+        ],
+        "sample_reference_r": 0.5,
+        "SX": 0.325,
+        "SC": 0.125,
+        "MCB": 0.2,
+        "DSC": 0.125,
+        "UNC": 0.25,
+        "identity_exact": "0",
+        "nonnegative_components": true,
+        "bands": null,
+        "out_of_sample": false
+      }
+    },
+    {
+      "case_id": "synthetic_tied_values",
+      "kind": "synthetic_probability_diagnostic",
+      "probabilities": [
+        0.2,
+        0.2,
+        0.8
+      ],
+      "outcomes": [
+        1,
+        0,
+        1
+      ],
+      "result": {
+        "status": "same_sample_diagnostic_only",
+        "pav": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "pav_exact": [
+          "1/2",
+          "1/2",
+          "1"
+        ],
+        "sample_reference_r": 0.6666666666666666,
+        "SX": 0.24,
+        "SC": 0.16666666666666666,
+        "MCB": 0.07333333333333333,
+        "DSC": 0.05555555555555555,
+        "UNC": 0.2222222222222222,
+        "identity_exact": "0",
+        "nonnegative_components": true,
+        "bands": null,
+        "out_of_sample": false
+      }
+    },
+    {
+      "case_id": "synthetic_constant_probability",
+      "kind": "synthetic_probability_diagnostic",
+      "probabilities": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "outcomes": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "result": {
+        "status": "same_sample_diagnostic_only",
+        "pav": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "pav_exact": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "sample_reference_r": 0.5,
+        "SX": 0.25,
+        "SC": 0.25,
+        "MCB": 0.0,
+        "DSC": 0.0,
+        "UNC": 0.25,
+        "identity_exact": "0",
+        "nonnegative_components": true,
+        "bands": null,
+        "out_of_sample": false
+      }
+    },
+    {
+      "case_id": "synthetic_finite_sample_separation",
+      "kind": "synthetic_probability_diagnostic",
+      "probabilities": [
+        0.1,
+        0.9
+      ],
+      "outcomes": [
+        0,
+        1
+      ],
+      "result": {
+        "status": "same_sample_diagnostic_only",
+        "pav": [
+          0.0,
+          1.0
+        ],
+        "pav_exact": [
+          "0",
+          "1"
+        ],
+        "sample_reference_r": 0.5,
+        "SX": 0.01,
+        "SC": 0.0,
+        "MCB": 0.01,
+        "DSC": 0.25,
+        "UNC": 0.25,
+        "identity_exact": "0",
+        "nonnegative_components": true,
+        "bands": null,
+        "out_of_sample": false
+      }
+    },
+    {
+      "case_id": "synthetic_empty",
+      "kind": "synthetic_probability_diagnostic",
+      "probabilities": [],
+      "outcomes": [],
+      "result": {
+        "status": "empty_NA",
+        "SX": null
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "guide_A_binary exactalpha",
+      "passed": true
+    },
+    {
+      "check": "guide_B_nominal exactalpha",
+      "passed": true
+    },
+    {
+      "check": "guide_C_missing exactalpha",
+      "passed": true
+    },
+    {
+      "check": "missing units preserve raw count",
+      "passed": true
+    },
+    {
+      "check": "synthetic_negative exactalpha",
+      "passed": true
+    },
+    {
+      "check": "synthetic_constant undefined",
+      "passed": true
+    },
+    {
+      "check": "synthetic_single_coder undefined",
+      "passed": true
+    },
+    {
+      "check": "synthetic_perfect_varied exactalpha",
+      "passed": true
+    },
+    {
+      "check": "synthetic_rare_label exactalpha",
+      "passed": true
+    },
+    {
+      "check": "99percent agreement not highalpha",
+      "passed": true
+    },
+    {
+      "check": "synthetic_PAV_pool exactidentity",
+      "passed": true
+    },
+    {
+      "check": "synthetic_PAV_poolnonnegative",
+      "passed": true
+    },
+    {
+      "check": "synthetic_PAV_poolno bandsorprospectiveclaim",
+      "passed": true
+    },
+    {
+      "check": "pool middleviolators",
+      "passed": true
+    },
+    {
+      "check": "synthetic_tied_values exactidentity",
+      "passed": true
+    },
+    {
+      "check": "synthetic_tied_valuesnonnegative",
+      "passed": true
+    },
+    {
+      "check": "synthetic_tied_valuesno bandsorprospectiveclaim",
+      "passed": true
+    },
+    {
+      "check": "ties samefit",
+      "passed": true
+    },
+    {
+      "check": "synthetic_constant_probability exactidentity",
+      "passed": true
+    },
+    {
+      "check": "synthetic_constant_probabilitynonnegative",
+      "passed": true
+    },
+    {
+      "check": "synthetic_constant_probabilityno bandsorprospectiveclaim",
+      "passed": true
+    },
+    {
+      "check": "constant calibration no discrimination",
+      "passed": true
+    },
+    {
+      "check": "synthetic_finite_sample_separation exactidentity",
+      "passed": true
+    },
+    {
+      "check": "synthetic_finite_sample_separationnonnegative",
+      "passed": true
+    },
+    {
+      "check": "synthetic_finite_sample_separationno bandsorprospectiveclaim",
+      "passed": true
+    },
+    {
+      "check": "emptyprobabilityNA",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "checks_total": 26,
+  "checks_passed": 26
+}

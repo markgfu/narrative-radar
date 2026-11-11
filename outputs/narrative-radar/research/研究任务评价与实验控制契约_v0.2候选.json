@@ -1,0 +1,113 @@
+{
+  "contract_id": "research-task-evaluation-controls-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "production_schema_changed": false,
+  "source_claim_ids": [
+    "INFO-BENCH",
+    "INFO-MULTI",
+    "INFO-CONTROL",
+    "INFO-CONFOUND",
+    "INFO-POWER",
+    "TR-CUE",
+    "TR-FIELD",
+    "TR-INVEST"
+  ],
+  "primary": "frozen task_success(allessentialcriteria met)",
+  "secondary": [
+    "completion_time",
+    "within_deadline_completion",
+    "semantic_error_profile",
+    "matched_answer_confidence_Brier"
+  ],
+  "families": [
+    "fact_source_period_unit",
+    "causal_account_vs_verified_fact",
+    "competing_explanation_comparison",
+    "dated_ETF_exposure_evidence",
+    "conditions_modality_unknown_and_addedclaims"
+  ],
+  "rubric": {
+    "criteria": [
+      "correct",
+      "incorrect",
+      "unscorable"
+    ],
+    "any_incorrect": "task0",
+    "all_correct": "task1",
+    "otherwise": "NA",
+    "valid_unknown_answer_can_be_correct": true,
+    "evidence_answers_frozen_before_scoring": true,
+    "blind_to_assignment": true,
+    "no_actual_gold_created": true
+  },
+  "design": {
+    "default": "betweenparticipant randomized toolpackage",
+    "plainnews_control_not_noinformation": true,
+    "same_available_evidence_pool": true,
+    "product_bundle_not_latentbelief_effect": true,
+    "repeated_participant_task_eventfamily_recorded": true,
+    "no_sameperson_priorAgentanswer_in_baseline": true
+  },
+  "missing": {
+    "N_assigned_observed_U_reported": true,
+    "completecase_not_fullITT": true,
+    "bounded_group_mean": [
+      "sum_knownY/N",
+      "(sum_knownY+U)/N"
+    ],
+    "bounded_difference": [
+      "L_T-H_C",
+      "H_T-L_C"
+    ],
+    "bounds_not_CI": true,
+    "zeroN": "NA",
+    "withdrawal_not_zero": true
+  },
+  "timing": {
+    "wallclock_or_active_definition_frozen": true,
+    "timeouts_and_failures_retained": true,
+    "completion_subset_not_allusers": true
+  },
+  "confidence": {
+    "Likert_not_probability": true,
+    "probability_event": "submitted answer meets allessential frozencriteria",
+    "before_feedback": true,
+    "binaryBrier_separate_from_ETFprobability": true
+  },
+  "causal_guards": [
+    "assignment_not_posttreatmentselection",
+    "IVexclusion_notautomatic",
+    "attentionchecks_not_truthlabels",
+    "confidence_not_accuracy",
+    "expectationchange_not_benefit",
+    "comprehension_not_ETFreturn",
+    "nonsignificance_not_equivalence"
+  ],
+  "power": {
+    "source_author_recommends": "atleast80percent for.15SD;atleast700perarm in2021draft",
+    "source30percentattrition_example": "1000initialperarm",
+    "project_n": null,
+    "project_calculation_requires": [
+      "minimum_meaningfuleffect",
+      "pilot_variance",
+      "randomization/repeatedunits",
+      "attrition",
+      "multipleoutcomes"
+    ],
+    "20to30taskdemo_not_power": true,
+    "200annotationpilot_not_researchparticipant_count": true
+  },
+  "source_limits": [
+    "JEL2021authorversionnotverifiedfinaltext",
+    "QJEJuly10authorversion",
+    "cueinterference_notdirectlytested",
+    "TVconversation_observational",
+    "investmentconsensuspayoff_notETF",
+    "homogeneousCRRA_surplus_not_return"
+  ],
+  "real_task_gold": 0,
+  "real_participants": 0,
+  "real_task_effect_estimates": 0,
+  "real_model_calls": 0
+}

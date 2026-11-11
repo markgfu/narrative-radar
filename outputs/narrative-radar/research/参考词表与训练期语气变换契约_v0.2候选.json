@@ -1,0 +1,64 @@
+{
+  "contract_id": "reference-match-trainfrozen-language-v0.2",
+  "claim_class": "OUR INFERENCE",
+  "enabled": false,
+  "source_claim_ids": [
+    "FS-DEF",
+    "FS-OPT",
+    "FS-REF",
+    "OT-CONSTRUCT"
+  ],
+  "production_schema_changed": false,
+  "causal_ontology_is_subset_not_allnarratives": true,
+  "reference": {
+    "rank": "reference_token_count*log(Ntrain/Dw)",
+    "df_is_document_fraction": true,
+    "score": "sum selectedtoken counts;not rank-weightedagain",
+    "source_K": 100,
+    "project_K_requested": 20,
+    "K_is_config_not_optimum": true,
+    "unseen_training_words": "exclude andreport;OURpolicy",
+    "zero_rank_default": "exclude;OURpolicy",
+    "ties": "frozen lexicographic tokenorder",
+    "empty_W": "NA/not_fitted",
+    "length_ratio_separate": true,
+    "threshold": "trainrawmedian only;strict >",
+    "matching_not_causal_or_adoption": true
+  },
+  "financial_tone": {
+    "source_inequality": ">= fullsamplemedian",
+    "source_bigram_andlemma_not_replicated_by_unigram": true,
+    "project_inputs": [
+      "positive_token_count/T",
+      "negative_token_count/T"
+    ],
+    "project_transform": "trainfrozen z(posshare)-z(negshare)",
+    "ddof": 0,
+    "ddof_is_projectchoice": true,
+    "project_threshold": ">=trainmedian",
+    "zero_component_sigma": "NA",
+    "constant_net_trainingtone": "degenerate/not_validated",
+    "dictionary_unavailable": "NA/not_fitted",
+    "not_S_affect_or_probability": true
+  },
+  "construct": {
+    "reasoning_attention_recall_knowledge_separate": true,
+    "post_not_survey_or_latentbelief": true,
+    "nonresponse_missing_noexplanation_separate": true,
+    "elicitation_changes_deliberation_possible": true
+  },
+  "validation_dependencies": [
+    "independentChinese contextualgold",
+    "fixedsourcepanel",
+    "train/test_eventfamily_split",
+    "dictionary/referenceprovenance",
+    "temporalmodelcontract"
+  ],
+  "remaining_source_use": [
+    "TM-PREDICT"
+  ],
+  "actual_Chinese_dictionary_trained": false,
+  "actual_reference_lexicons": 0,
+  "model_calls": 0,
+  "actual_gold_labels": 0
+}

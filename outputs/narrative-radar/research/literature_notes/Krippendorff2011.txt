@@ -1,0 +1,27 @@
+Computing Krippendorff’s Alpha-Reliability：专门方法待审笔记
+Krippendorff2011；ID Krippendorff2011_alpha20110125
+Author computational guide datedJanuary25,2011;UniversityofPennsylvaniarepository,not journalarticle
+实际版本：Originalauthor20110125computationalguide
+PDF：work/literature/goal_batch16/Krippendorff2011.pdf
+SHA256：34a0ef7a8ea663d9e4bda60ede9d8364e97ed847e000951a17750487d09c69ee
+已读相关页：[1, 2, 3, 4, 5, 6, 8, 9, 10]；A限这些段落，waiting-review，human_accepted=false；未复现全部证明。
+
+SOURCE CLAIM KR-STRUCT，PDF [1, 2, 3, 4, 5]，General form;A–C：Alpha = 1 - Do/De uses observed and expected disagreement from coincidences. With multiple raters, ordered within-unit pairs are weighted by 1/(m_u - 1).
+OUR INFERENCE：Fix common units and variables; preserve independent raw codings before adjudication and declare the nominal disagreement function.
+边界：The formula measures agreement, not classifier accuracy or truth; undefined denominators must not be assigned alpha = 1.
+
+SOURCE CLAIM KR-MISSING，PDF [4, 5, 9]，C;E：Units with fewer than two observed ratings provide no comparable pairs. Coincidence margins include only pairable values; missing ratings differ from coded categories.
+OUR INFERENCE：Report total units, raw ratings, missing ratings and unpairable coverage separately. Repeated model calls are not independent human raters.
+边界：Mathematical handling of missing ratings does not repair selective missingness or population representativeness; raw excluded units must remain recorded.
+
+SOURCE CLAIM KR-METRIC，PDF [1, 5, 6, 8]，D metricdifference functions：Alpha evaluates one variable at a time with a metric-specific disagreement function. Nominal match/mismatch, ordinal rank and interval differences are distinct choices.
+OUR INFERENCE：Predeclare nominal stance/driver categories or per-label binary tasks; continuous affect ratings require explicit scale and distance assumptions.
+边界：Numeric category codes do not justify interval distances. Whole graphs and quote offsets need appropriate comparison units; this guide does not implement unitizing reliability.
+
+SOURCE CLAIM KR-INTERPRET，PDF [1, 3, 4, 5]，Interpretation;workedexamples：The guide compares observed disagreement to disagreement expected by chance and gives binary, nominal and missing-rating examples. Reliability data should reproduce the data-generating process being assessed.
+OUR INFERENCE：Report raw agreement and label distributions together with chance-adjusted alpha, independent review and degenerate cases.
+边界：No universal pass threshold or minimum adequate sample is established for this project; common labels can yield high raw agreement and low alpha, and shared semantic bias remains possible.
+
+needs-verification：IndependentChinesecoding/forecastobservations absent；Selectedmethodpassages/formulaschecked,not all proofs reproduced；Technicalguide not claimed peerreviewedjournal;measurementmetric and codingunits must be fixed
+
+第31批：KR-STRUCT,KR-MISSING,KR-METRIC,KR-INTERPRET依自己判断自主范围复核，实际矩阵/度量/缺失与PAV/分解/假设重读并视觉核。指南非期刊；PNAS SI S3/S5未获，不声称全证明或依赖区间已验。17原例/合成核不是真实标注或校准；见标注可靠性与概率校准_v0.2候选.txt。

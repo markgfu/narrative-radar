@@ -1,0 +1,39 @@
+{
+  "client_date": "2026-10-12",
+  "previous_turn_classification": "progress_verified_batch13",
+  "new_citekeys": [
+    "GraeberNoyRoth2026"
+  ],
+  "new_claim_ids": [
+    "TR-LEVEL",
+    "TR-DESIGN",
+    "TR-CODING",
+    "TR-LOSS",
+    "TR-CUE",
+    "TR-FIELD",
+    "TR-INVEST",
+    "TR-SCOPE"
+  ],
+  "new_candidate_ids": [
+    "C_TRANSMISSION_FIDELITY"
+  ],
+  "gate": "waiting-review",
+  "goal_status": "active",
+  "model_run": false,
+  "actual_source_relay_pairs": false,
+  "real_belief_experiment": false,
+  "production_schema_changed": false,
+  "metrics_enabled": false,
+  "visual_pages": [
+    {
+      "citekey": "GraeberNoyRoth2026",
+      "pdf_page": 15,
+      "file": "transmission_p15.png"
+    },
+    {
+      "citekey": "GraeberNoyRoth2026",
+      "pdf_page": 36,
+      "file": "transmission_p36.png"
+    }
+  ]
+}

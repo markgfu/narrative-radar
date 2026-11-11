@@ -1,0 +1,7 @@
+{
+  "database": "artifacts/narrative-lifecycle/demo-03f10e5fa703/catalog.sqlite",
+  "narrative_id": "narrative-8990b43205234756",
+  "discovery_run": "artifacts/narrative-lifecycle/harness-bfd71866b366",
+  "analysis_run": "artifacts/narrative-lifecycle/harness-03f4b2f7e523",
+  "mode": "real_historical_news_engineering_demo_Codex_review_not_human_gold"
+}

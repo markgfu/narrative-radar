@@ -1,0 +1,134 @@
+分析模块：文献与字段依据总表，候选待审，2026-10-12
+目标保持完整：叙事经济为主，覆盖指标、文本分析、跟踪/持续、解释竞争、ETF关联、事实/预测、增量评价及预测市场；情绪金融作辅助。按现有v1.4方案、指标规范和当前契约重新审计，未将目标改成上线、回测盈利或本轮文件检查通过。
+上轮确有进展：3原始方法/12主张已归档，335项完整性检查通过。本轮补旧方案已有引用但台账尚缺的Tetlock2007正式JoF笔记，以及JEL2019Text as Data。当前33canonical来源笔记=30学术+3官方，132锚定主张、25禁用候选、40来源版本；人工accepted仍0。
+
+如何阅读
+以下每项列直接相关候选原文主张ID、实际字段和未完成事项，详细版本/hash/页节在analysis_requirement_audit.json及claim_evidence_ledger.json。A表示指定原文段落已核对，不自动表示本项目方法有效或已获人工接受。这里是证据覆盖审计与项目操作化审阅包，不是正式已接受的跨论文核心综述。
+18方面有相关已读原文候选入口；D18主要工程，不假装需要经济理论。有关、可迁移、已验收三个层次仍不同，完成尚未证明。
+
+现阶段优先的五处
+1. A_doc是文档发生比例，正式LDA精确IA.3仍缺；不得冒称原法复现。G图/距离有正文，正式附录E的精确聚类步骤仍待补。
+2. S的叶级驱动实例/neutral与失败规则、G_reported/作者认可/条件性视图是操作化选择，需冻结后复核，不能混版本。默认G_reported沿用既有affirmed规则；新增作者认可或条件性视图另登记。不会用最新情绪规范静默改旧生产标签。
+3. 同主题文本持续、转载传播、个人叙事采用和主观驱动持续不同；若要识别真实扩散/经济反馈，需继续对应理论及识别设计。原范围保留，暂不虚构R0或全市场信念指数。
+4. 文本参数、聚合量、预测损失与概率校准的不确定性对象不同；方法条件/依赖和选模范围须写明，不能套一个bootstrap解决全部。
+5. 人工尚未接受来源笔记/规则，因此正式核心综述未通过技能门槛。可先审定义与A/S/G，再审来源/归因/金融语气及评价。研究待审材料仍可继续补齐，不把未部署/未盈利当理论缺档。
+
+各项覆盖
+
+D01 叙事定义与行为机制
+候选原文：FS-DEF(FlynnSastry2024), VOR-G-REPRESENTATION(AndreEtAl2026), ES-GRAPH(EliazSpiegler2020)
+字段：cause/effect,target,condition,horizon,narrative versus topic
+判断：因果解释、主观先验、个案故事的含义及应用对象不同；当前因果解释子集为项目操作定义
+待补：冻结中文因果单位及机制类别/主张映射；正式核心人工接受尚缺
+
+D02 ETF关联与经济暴露
+候选原文：DR-PV(Cochrane2011), DR-TARGET(Cochrane2011), EXP-HOLDINGS(ChinaAMC159995Interim2026)
+字段：entity,financial_channel,exposure_snapshot,available_at
+判断：现值机制与官方对象/披露事实有原文；直接持仓关联与经济影响分开
+待补：点时业务/别名/宽基持仓缺的是应用数据；不可把这项缺失写成金融现值理论不存在
+
+D03 因果关系和短链抽取
+候选原文：VOR-G-REPRESENTATION(AndreEtAl2026), TD-PIPELINE(GentzkowKellyTaddy2019), OT-CODEBOOK(HaalandEtAlOpen2025)
+字段：causal_span,cause,effect,relation_sign,semantic_status
+判断：表示/编码方法有依据，语言隐含与行业常识补全需分清
+待补：本体/显式与隐含阈值是项目选择，需审核；缺中文独立语义验证
+
+D04 说话者归属与作者立场
+候选原文：FB-SOURCE(SauriPustejovsky2008), FB-MODAL(SauriPustejovsky2008), ST-TARGET(MohammadEtAl2016)
+字段：source_chain,attributed_span,stance_target_type,author_stance
+判断：嵌套归因、事件承诺和目标立场有原始方法；因果命题认可属于项目迁移
+待补：实体favor不等于因果命题endorse；表态未知、歧义、失败分别保留
+
+D05 经济方向和驱动分解S
+候选原文：B2-S-DIR(KwonEtAl2025), B2-S-AGG(KwonEtAl2025), DR-TARGET(Cochrane2011)
+字段：variable,direction,driver_leaf,instance_id,neutral_reason
+判断：BIS方向/叶级驱动加总有直接原文；经济变量含义由金融机制补充
+待补：行业驱动实例选择尚未冻结；不跨变量加总为情绪，现有uncertain不能直接映0
+
+D06 叙事关注A及来源分母
+候选原文：VOR-A-SAMPLE(BybeeEtAl2024), VOR-A-ATTENTION(BybeeEtAl2024), B2-A-TERM(BybeeEtAl2024)
+字段：document_presence,N,source_panel_version,coverage
+判断：正式关注测量思想有依据；项目A_doc是文档发生比例，不是原文LDA复现
+待补：IA.3精确原法附录仍缺；A_doc的中文语义和来源分母需审核，不因附录缺失编造原式
+
+D07 因果边频率G及方向
+候选原文：VOR-G-FREQUENCY(AndreEtAl2026), FB-SOURCE(SauriPustejovsky2008), FB-MODAL(SauriPustejovsky2008)
+字段：edge_id,relation_sign,speaker,mode,author_stance,N
+判断：图/边描述有依据；文档频率、符号与不同视角为项目改造
+待补：默认G_reported保留既有affirmed规则；作者认可与条件性视图独立待审，不能静默换口径
+
+D08 历史叙事相似度跟踪
+候选原文：CN-SIM(GoetzmannKimShiller2024), CN-TIME(GoetzmannKimShiller2024), MEM-CUE(GraeberRothZimmermann2024)
+字段：reference_event,first_public_at,similarity,conditions
+判断：历史匹配与心理检索各有方法/机制依据；并非同一量
+待补：参考库/时间与条件定义待冻结；文本余弦不估心理回忆概率
+
+D09 传播、持续与经济反馈
+候选原文：FS-DYN(FlynnSastry2024), EXP-PERSISTENCE(AndreEtAl2026), SOC-BEHAVIOR(RuthsPfeffer2014)
+字段：topic_persistence,driver_persistence,belief_persistence,source_lineage
+判断：已有动态关联、主观驱动持续和样本偏差依据，支持分层跟踪
+待补：若宣称采用/因果传播需另核识别设计和可观察链；跨平台同词或转载量不能替代传播率，仍是范围内开放项
+
+D10 多叙事竞争、分歧和组合
+候选原文：ES-GRAPH(EliazSpiegler2020), ES-EQUIL(EliazSpiegler2020), VOR-G-DISTANCE(AndreEtAl2026)
+字段：comparable_target,edge_set,stance_view,graph_distance
+判断：理论竞争与解释结构距离有依据，不能称同一指标
+待补：正式附录E精确聚类细则仍缺；先作可比解释卡，条件/目标不同解释不强制互斥
+
+D11 社交平台叙事与样本偏差
+候选原文：SOC-POPULATION(RuthsPfeffer2014), SOC-ACCESS(RuthsPfeffer2014), ST-SAMPLE(MohammadEtAl2016)
+字段：platform,query,sort,coverage,selection,origin_source
+判断：社交样本/可见性/查询选择偏差有原文依据
+待补：当前新闻搜索及5社交帖不提供总体代表性；平台实际数据充分性是实施验证
+
+D12 历史时点与模型知识泄漏
+候选原文：VOR-A-ONLINE(BybeeEtAl2024), CN-TIME(GoetzmannKimShiller2024), TM-TIME(Tetlock2007)
+字段：as_of,first_release,training_cutoff,disclosure_available_at
+判断：顺序模型和首次发布/转载时点有方法依据
+待补：当前firstcapture保守回放与已核原始发布口径不同；模型历史知识与互动快照须注明，不能保证全部泄漏已排除
+
+D13 事实核验、未来预测与证据
+候选原文：FV-LABELS(ThorneEtAl2018), FV-EVIDENCE(ThorneEtAl2018), FB-MODAL(SauriPustejovsky2008)
+字段：atomic_claim,evidence_set,verdict,forecast_pending
+判断：事实检索标签与文本表达的承诺程度分别有原始方法
+待补：语言断言不证明客观真假；整体因果链/未来预测需要对应证据与结算，不能压成真实性分数
+
+D14 普通金融语言情绪基准
+候选原文：LM-DOMAIN(LoughranMcDonald2011), TM-CONSTRUCT(Tetlock2007), EM-PERSPECTIVE(EmoBank2017)
+字段：object_tone,expressed_affect,experiencer,annotation_perspective
+判断：领域词义、金融语气、作者/读者情绪任务均有原始方法依据
+待补：中文词表/情绪锚点尚未验证；PCA最大方差和LLM标签不识别市场整体情绪
+
+D15 叙事与收益/风险的增量评价
+候选原文：CW-NEST(ClarkWest2007), CW-ADJUST(ClarkWest2007), RC-CONDITIONS(White2000), TD-INFERENCE(GentzkowKellyTaddy2019), TM-ECONOMIC(Tetlock2007)
+字段：forecast_target,model_family,loss,window,dependence,costs
+判断：嵌套比较/搜索控制/高维推断与经济成本分别有方法依据
+待补：精确适用条件和参数拟合/损失统计的重采样对象仍须冻结；White局部公式未视觉核对；真实收益验证属后续实验
+
+D16 概率预测、LMSR和校准
+候选原文：GR-PROPER(GneitingRaftery2007), GR-CALIBRATION(GneitingRaftery2007), CP-COST(ChenPennock2007), CP-BOUND(ChenPennock2007)
+字段：probability_snapshot,event,outcome,forecast_score,LMSR_b
+判断：适当评分和固定b成本/损失界有核对依据
+待补：校准评价不能由properness保证；校准不确定性/相关事件方案待明确，真实参与和账本是后续验证
+
+D17 建议、风险提示与研究效率
+候选原文：INFO-CONTROL(HaalandEtAl2023), INFO-CONFOUND(HaalandEtAl2023), OT-HUMAN(HaalandEtAlOpen2025), TD-AUDIT(GentzkowKellyTaddy2019)
+字段：task_answer,quality,time,random_assignment,benefit_type
+判断：研究任务对照、测量/混杂控制及语义审计有方法依据
+待补：尚未测实际帮助；完成理论方案不要求先证明收益，但不能预告效率百分比或福利提升
+
+D18 Agent会话、哈希与账本
+候选原文：CP-COST(ChenPennock2007), CP-BOUND(ChenPennock2007)
+字段：request_id,scope_hash,quote_offset,ledger,versions
+判断：软件契约/来源hash是工程正确性，核心LMSR有数学方法
+待补：工程部分无需假装经济理论；并发/幂等/作废/部署不属于本次理论目标完成证据
+
+阅读与实施顺序
+先查看A_S_G_与文本字段对应规范及正式版核验更新；再看来源立场与情绪视角、金融渠道与ETF映射、文本测量分层对照；最后看预测比较、模型搜索、概率评分与研究任务评价规范。原计划/旧稿保留历史版本，这份审计指出当前状态与未完成项，不把旧文“尚未收到正文”当今天状态。
+留存的2026-10-11验证报告记录105捕获正文/104独立正文、accepted_gold0、model_calls0、Harness未验运行；当前scope与注册表仍A/S/Gdisabled。当前代码contracts仍text-extraction-v0.1，没有driver_leaf/relation_sign/author_stance等候选字段；已记录的结构校验不证明语义。这些是未来实施条件，理论建设与验证效果分别报告。
+核对本次审计的范围：方案与当前状态、源链接/页锚点、字段缺口和适用条件边界；未执行完整计量复现、用户实验、模型调用或投资交易，未替用户接受论文。全目标active，不宣称全部完成。
+
+
+第14批更新：新增QJE2026传播研究（实际July10作者稿），D09等直接依据见最新JSON/CSV和转述链与叙事限定语保留规范。此前33/132/25/40为第13批快照；当前34来源=31学术+3官方/140主张/26禁用候选/41版本。没有取得正式IA.3/E或Zenodo复现ZIP，未改变accepted0/全目标未完成。
+第15批更新：S_G候选计数契约.json与S_G计数与缺失处理具体契约_待审.txt是当前具体操作化审阅入口，非已接受生产规则。新增3BIS原文主张，当前34来源/143主张/26禁用候选/41版本；13合成场景/20复算与359归档检查通过，不是中文语义/真实指标或正式核心接受。S五粗叶上限±5为扩展，未知不当0；G报道/作者/条件分视图；A/G完整案例与已观察池缺失界分别显示。此前轮次数字均为历史快照。
+第16批更新：独立标注一致性与概率校准评价规范_待审.txt补alpha固定单位/缺失/距离、CORP/PAV诊断和区间的独立或可交换假设。当前36来源（33学术与技术方法报告+3官方）/152主张/27候选/43版本。原指南不假称顶刊，PNAS主文正式版；必要SI S3算法未取，不算bands。13复算例/26算术和405归档检查通过，非中文标签或概率表现。最新源→字段→缺口见JSON/CSV，accepted0/全目标active。

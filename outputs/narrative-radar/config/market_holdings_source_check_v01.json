@@ -1,0 +1,13 @@
+{
+  "source_sha256": "a935d5793c8bed00aeec0b563decd8aacdc852ed224e0b64f298ad20573551b1",
+  "csv_sha256": "34120aceb7a2ac073e8b238f119fdd9b7e53e11b4d5a7ac16fc17fb8aa425c92",
+  "source_pages": [
+    44,
+    45,
+    46
+  ],
+  "rows": 70,
+  "matched_all_identity_share_value_weight_fields": true,
+  "positive_rounded_zero": 37,
+  "source_kind": "official_dated_fund_report_not_current_constituents"
+}

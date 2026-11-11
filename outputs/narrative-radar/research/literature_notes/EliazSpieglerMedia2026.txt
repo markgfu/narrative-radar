@@ -1,0 +1,24 @@
+News Media as Suppliers of Narratives (and Information)：媒体供给理论待审笔记
+Kfir Eliaz；Ran Spiegler。canonical citekey EliazSpieglerMedia2026；DOI10.3982/TE6424。
+书目信息：Theoretical Economics21(3):928-972，29July2026；来自出版社/KCL。UCL页面2027InPress元数据滞后/不一致，另记，不据其改刊年。
+方法来源：UCL作者接受稿，封面January26,2026，57页；最终45页排版PDF两个公开入口均403。本稿并非2024arXiv版，也不假装已核对最终式号/证明。
+source_level=A限阅读段落；status=waiting-review；human_accepted=false；2026-10-12。
+已核对PDF1-12、21-23、30-34相关模型/讨论；关键公式PDF9视觉核对。完整证明和实证检验未做。
+
+SOURCE CLAIM，PDF8-9式(1)-(2)：媒体提供信息I和叙事N。状态t、信号s、行动a、结果y分开；p(t,s,a,y)=p(t)p(s|t)p(a|s)p(y|t,a)。叙事改变结果的归因：两因皆承认、仅行动、仅状态、两因皆省略。p_tilde(t,y|s,a)=p_I(t|s)*p_N(y|t,a)。
+OUR INFERENCE：同一报道的数字、事件、引语与“为什么导致结果”的归因分层。事实核验不能自动认证整条叙事。项目没有已知客观生成机制，不能直接用true/false/denial给报道贴标签；沉默或抽取NONE也不是理论denial。
+OUR INFERENCE：建立同事件、同目标、同期限的跨来源比较卡，保留正文证据、说话者与立场；仅描述已采来源的框架，不声称代表读者接触或认同。
+
+SOURCE CLAIM，PDF11式(8)：预期效用作媒体参与度代理，作者明确不称真实福利。PDF32-33：纯非工具性需求是假设；媒体也可解释为按历史参与数据学习，而不需先验知道均衡。
+OUR INFERENCE：曝光/浏览/互动、表达认同、实际行为、客观表现分开。点赞不能估计预期效用或投资者心情；正文不能识别发布者操纵意图。记录interaction_observed_at，回测不能用后来累计互动。
+
+SOURCE CLAIM，PDF21-22式(16)-(17)：异质主体的叙事评价通过全部主体的行为所形成的总体分布互相影响，是equilibriumdataexternality。
+OUR INFERENCE：这种机制不同于语料领先滞后或转载扩散；主体采用/行动测试仍需面板或实验。仅有100篇关键词新闻无法估计。
+
+SOURCE CLAIM，PDF30-31，Proposition7及说明：在Section4.1限定的偏好/信息集合等原始条件下，竞争均衡包含错误叙事，同时允许全信息信号的等价均衡。
+OUR INFERENCE：增加来源可改善事实覆盖，却不能单靠“多来源一致”验证因果解释。理论结果有明确条件，不作通用媒体偏差分数；本轮未独立核验证明。
+
+CODEX INTERPRETATION候选谱系：2020内生叙事选择→信息设计与叙事供给的双重工具→异质受众菜单和总体行为反馈。这是本篇定位，非已通过人工接受的跨论文核心综述。
+需要验证：最终正式全文差异、中文事件配对/归因准确率、历史互动可得时点、选择性采样、实际受众及采用、与客观因果识别的边界。所有候选禁用。
+
+{"batch": 39, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["MS-CHANNELS", "MS-OBJECTIVE", "MS-EXTERNALITY", "MS-COMPETITION"], "description": "实际原稿选页及4设计/公式页视觉核。事实信号与解释模型分开，模型anticipatoryutility不是帖赞/福利；条件mean差是百分点非rho，文本规则/主观历史规则/当前预期/真实交易分开。原restrictedmodel/德国DAX/相反异质交易不套ChineseETF；见跨来源事实归因与投资者预测规则_v0.2候选.txt。"}

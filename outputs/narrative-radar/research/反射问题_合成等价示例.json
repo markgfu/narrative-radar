@@ -1,0 +1,236 @@
+{
+  "claim_class": "OUR INFERENCE scalar toy specialization",
+  "source_claim_id": "ME-REDUCED",
+  "source_version_id": "Manski1993_ReStud_UMN_scan",
+  "source_pages": [
+    4,
+    5,
+    6
+  ],
+  "synthetic": true,
+  "not_project_data_or_gold": true,
+  "identification_proof_reproduction": false,
+  "fixed_parameters": {
+    "alpha": "0",
+    "delta": "0",
+    "eta": "1/2",
+    "E_z_given_x": "x^2"
+  },
+  "model_parameters": [
+    {
+      "label": "A",
+      "beta": "0",
+      "gamma": "1",
+      "eta": "1/2"
+    },
+    {
+      "label": "B",
+      "beta": "1/2",
+      "gamma": "1/4",
+      "eta": "1/2"
+    },
+    {
+      "label": "C",
+      "beta": "2/3",
+      "gamma": "0",
+      "eta": "1/2"
+    }
+  ],
+  "shared_reduced_mean": "E(y|x,z)=E(z|x)+(1/2)z",
+  "observations": [
+    {
+      "x": "0",
+      "E_z_given_x": "0",
+      "z": "-1/4",
+      "conditional_y": "-1/8",
+      "three_fitted_values": {
+        "A": "-1/8",
+        "B": "-1/8",
+        "C": "-1/8"
+      }
+    },
+    {
+      "x": "0",
+      "E_z_given_x": "0",
+      "z": "1/4",
+      "conditional_y": "1/8",
+      "three_fitted_values": {
+        "A": "1/8",
+        "B": "1/8",
+        "C": "1/8"
+      }
+    },
+    {
+      "x": "1",
+      "E_z_given_x": "1",
+      "z": "3/4",
+      "conditional_y": "11/8",
+      "three_fitted_values": {
+        "A": "11/8",
+        "B": "11/8",
+        "C": "11/8"
+      }
+    },
+    {
+      "x": "1",
+      "E_z_given_x": "1",
+      "z": "5/4",
+      "conditional_y": "13/8",
+      "three_fitted_values": {
+        "A": "13/8",
+        "B": "13/8",
+        "C": "13/8"
+      }
+    },
+    {
+      "x": "2",
+      "E_z_given_x": "4",
+      "z": "15/4",
+      "conditional_y": "47/8",
+      "three_fitted_values": {
+        "A": "47/8",
+        "B": "47/8",
+        "C": "47/8"
+      }
+    },
+    {
+      "x": "2",
+      "E_z_given_x": "4",
+      "z": "17/4",
+      "conditional_y": "49/8",
+      "three_fitted_values": {
+        "A": "49/8",
+        "B": "49/8",
+        "C": "49/8"
+      }
+    }
+  ],
+  "math_checks": [
+    {
+      "model": "A",
+      "x": "0",
+      "z": "-1/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "B",
+      "x": "0",
+      "z": "-1/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "C",
+      "x": "0",
+      "z": "-1/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "A",
+      "x": "0",
+      "z": "1/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "B",
+      "x": "0",
+      "z": "1/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "C",
+      "x": "0",
+      "z": "1/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "A",
+      "x": "1",
+      "z": "3/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "B",
+      "x": "1",
+      "z": "3/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "C",
+      "x": "1",
+      "z": "3/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "A",
+      "x": "1",
+      "z": "5/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "B",
+      "x": "1",
+      "z": "5/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "C",
+      "x": "1",
+      "z": "5/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "A",
+      "x": "2",
+      "z": "15/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "B",
+      "x": "2",
+      "z": "15/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "C",
+      "x": "2",
+      "z": "15/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "A",
+      "x": "2",
+      "z": "17/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "B",
+      "x": "2",
+      "z": "17/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "C",
+      "x": "2",
+      "z": "17/4",
+      "direct_eq2_equals_reduced_eq5_and_shared_mean": true
+    },
+    {
+      "model": "A",
+      "identified_context_combination_equals1": true,
+      "group_mean_slope_equals3over2": true
+    },
+    {
+      "model": "B",
+      "identified_context_combination_equals1": true,
+      "group_mean_slope_equals3over2": true
+    },
+    {
+      "model": "C",
+      "identified_context_combination_equals1": true,
+      "group_mean_slope_equals3over2": true
+    }
+  ],
+  "math_checks_passed": 21,
+  "interpretation": "Different structural beta values 0,1/2,2/3 have the same reduced conditional mean and group mean in this specialization. A fitted observed association does not select the peer-effect coefficient.",
+  "counterfactual_boundary": "beta values describe distinct structural response slopes to an imposed peer-outcome change holding other structural inputs fixed;no intervention or causal parameter is estimated here."
+}

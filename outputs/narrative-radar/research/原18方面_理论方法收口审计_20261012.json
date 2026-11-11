@@ -1,0 +1,633 @@
+{
+  "date": "2026-10-12",
+  "batch": 29,
+  "original_scope_file": {
+    "path": "outputs/叙事雷达_开发计划与项目框架.txt",
+    "sha256": "c5db29664498e688560bcda3ba5179d7e67a35f0b1d7fec453028c71460af61d",
+    "role": "existing requirement/design or authoritative implementation state",
+    "scope": "reviewed relevant sections/contracts;not a runtime proof"
+  },
+  "prior_turn_classification": "progress:batch28 acquiredactualEconometrica/followup,readevidence,createdprocedurecomparison;currenthashes/statechecked",
+  "goal_scope": "theoryandusablemethodsupport;not deploymentoractualprofit",
+  "user_selfjudgment_override_preserved": true,
+  "counts": {
+    "sources": 40,
+    "claims": 172,
+    "versions": 48,
+    "candidates": 29,
+    "scoped_reviewed": 90
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "持续整理叙事经济文献及其他材料，叙事经济为主",
+      "proof": "Canonical sources,versioned notes and current worklog",
+      "state": "progress_verified_not_terminal",
+      "evidence": [
+        "source_manifest.json",
+        "source_versions.json",
+        "RESEARCH_WORKLOG.txt"
+      ]
+    },
+    {
+      "id": "R2",
+      "requirement": "提取可用部分并转成指标、文本分析、叙事跟踪材料",
+      "proof": "Anchored source→project inference→field/metric specification",
+      "state": "usable_scoped_methodspecs_delivered;remaininglistedsourceuses_andmethodbranches_unclosed",
+      "evidence": [
+        "claim_evidence_ledger.json",
+        "candidate_methods.json",
+        "分析模块_文献与字段依据总表_待审.txt",
+        "核心指标规格_v0.2候选.json",
+        "事实证据与社交样本契约_v0.2候选.json",
+        "预测过程比较契约_v0.2候选.json"
+      ]
+    },
+    {
+      "id": "R3",
+      "requirement": "情绪金融作为辅助内容",
+      "proof": "Distinct finance tone/affect comparator and narrative主线",
+      "state": "scoped_finance_tone_target_affect_candidate_basis_reviewed;Chinesevalidation_future",
+      "evidence": [
+        "文本测量分层与金融语气对照规范_待审.txt",
+        "来源立场与情绪视角编码规范_待审.txt",
+        "金融语气测量契约_v0.2候选.json",
+        "表达情绪与对象语气契约_v0.2候选.json"
+      ]
+    },
+    {
+      "id": "R4",
+      "requirement": "项目涉及分析方面背后都有理论/方法支撑",
+      "proof": "Requirement-by-requirement directly relevant fulltext and usable reviewed definitions",
+      "state": "incomplete:required_sourceuses/methodconditions_remain;futuredeployment_notagatingrequirement",
+      "evidence": [
+        "analysis_requirement_audit.json",
+        "analysis_coverage.csv"
+      ]
+    },
+    {
+      "id": "R5",
+      "requirement": "尽量权威期刊、顶刊及好的工作论文",
+      "proof": "Primary source/version and field-relative quality role,not reputation alone",
+      "state": "selection_policy_applied_not_all_sources_called_top_journal",
+      "evidence": [
+        "source_quality_registry.json",
+        "文献选择与主次依据.txt"
+      ]
+    },
+    {
+      "id": "R6",
+      "requirement": "指标一定基于文献，ETF主要观察对象，原范围不缩减",
+      "proof": "A/S/G methods and adaptations with ETF159995/510300scope;prediction/agent extensions retained",
+      "state": "originalscope_andassets_retained;coreASGadaptations_reviewed;probability/search/propagation_methods_pending",
+      "evidence": [
+        "metric_registry.json",
+        "A_S_G_与文本字段对应规范_待审.txt",
+        "金融渠道与ETF叙事映射规范_待审.txt",
+        "预测命题与评分规范_待审.txt",
+        "核心指标规格_v0.2候选.json",
+        "ETF关联证据契约_v0.2候选.json"
+      ]
+    },
+    {
+      "id": "R7",
+      "requirement": "正式核心综述仅使用accepted且A的笔记（适用技能门槛）",
+      "proof": "Actual source passage/hash and scoped Codex decisions per user instruction自己判断;remaining source uses reviewed individually",
+      "state": "90_scoped_sourceuses_reviewed_byCodex_peruser;nohumangate_reintroduced",
+      "evidence": [
+        "coverage_status.json",
+        "核心提取自主复核记录.json",
+        "指标依据自主复核记录.json",
+        "ETF机制依据自主复核记录.json",
+        "历史比较依据自主复核记录.json",
+        "文本方法依据自主复核记录.json",
+        "来源立场依据自主复核记录.json",
+        "金融语气依据自主复核记录.json",
+        "情绪与对象语气依据自主复核记录.json",
+        "因果抽取与经济角色依据自主复核记录.json",
+        "预测评价依据自主复核记录.json",
+        "事实与社交依据自主复核记录.json"
+      ],
+      "source": "C:/Users/duoran/.codex/skills/economics-literature-review/SKILL.md",
+      "user_override": "自己判断",
+      "original_skill_requirement": "正式核心综述仅使用accepted且A的笔记（适用技能门槛）",
+      "effective_requirement": "User-delegated scientific review of exact A-level source uses;do not fabricate human review or blanket acceptance"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect_id": "D01",
+      "aspect_zh": "叙事定义与行为机制",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/因果抽取与收益角色契约_v0.2候选.json",
+          "sha256": "7cae9358c4f743688477d807126360ccdc3b11fdbc18000b1e3b662782520340"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "VOR-G-REPRESENTATION",
+        "ES-GRAPH",
+        "B2-CMN-UNIT",
+        "MM-FRAME",
+        "MM-BOUND"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D02",
+      "aspect_zh": "ETF关联与经济暴露",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/ETF关联证据契约_v0.2候选.json",
+          "sha256": "4475fb147875f58ba836a264fe23c2b784da9ba82580c54b7b8b876444bf3693"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "DR-PV",
+        "DR-TARGET",
+        "EXP-HOLDINGS"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D03",
+      "aspect_zh": "因果关系和短链抽取",
+      "original_scope_preserved": true,
+      "assessment": "necessary_source_use_or_method_review_remaining",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/因果抽取与收益角色契约_v0.2候选.json",
+          "sha256": "7cae9358c4f743688477d807126360ccdc3b11fdbc18000b1e3b662782520340"
+        },
+        {
+          "path": "outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json",
+          "sha256": "40fe19f0d98eecc39abe63f67915840bcaaad848c66d9bd2a92a742c6a92c171"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "VOR-G-REPRESENTATION",
+        "TD-PIPELINE",
+        "OT-CODEBOOK",
+        "B2-CMN-UNIT",
+        "MM-FRAME",
+        "MM-CODING",
+        "MM-FEATURE",
+        "MM-RISK",
+        "MM-LLM",
+        "MM-BOUND"
+      ],
+      "required_unreviewed_claims": [
+        "KR-STRUCT",
+        "KR-MISSING",
+        "KR-METRIC"
+      ],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D04",
+      "aspect_zh": "说话者归属与作者立场",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/来源与立场契约_v0.2候选.json",
+          "sha256": "35be194879fd2be6224989fe35a75b1e0966ccc94ba7793448a059ed3cb2b5bb"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "FB-SOURCE",
+        "FB-MODAL",
+        "ST-TARGET",
+        "FB-LAYERS",
+        "FB-VALID",
+        "ST-NONE",
+        "ST-SAMPLE",
+        "ST-EVAL"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D05",
+      "aspect_zh": "经济方向和驱动分解S",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+          "sha256": "0123936104f33f346c257df105c9fb886412b3b13524b7f2b4931df263f8fa35"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "B2-S-DIR",
+        "B2-S-AGG",
+        "DR-TARGET",
+        "B15-S-SCREEN",
+        "B15-S-PRIMARY",
+        "B15-S-CONTEXT"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D06",
+      "aspect_zh": "叙事关注A及来源分母",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+          "sha256": "0123936104f33f346c257df105c9fb886412b3b13524b7f2b4931df263f8fa35"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "VOR-A-SAMPLE",
+        "VOR-A-ATTENTION"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [
+        "Bybee formalIA.3 notacquired;A_doc explicitlyprojectadaptation peroriginalv1.2,notLDAreplication"
+      ],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D07",
+      "aspect_zh": "因果边频率G及方向",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/核心指标规格_v0.2候选.json",
+          "sha256": "0123936104f33f346c257df105c9fb886412b3b13524b7f2b4931df263f8fa35"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "VOR-G-FREQUENCY",
+        "FB-SOURCE",
+        "FB-MODAL"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D08",
+      "aspect_zh": "历史叙事相似度跟踪",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json",
+          "sha256": "e755709ad429202a9aa5548a1aa0083e90947339efb88bc8fbaa3f157156c761"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "CN-SIM",
+        "CN-TIME"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D09",
+      "aspect_zh": "传播、持续与经济反馈",
+      "original_scope_preserved": true,
+      "assessment": "necessary_source_use_or_method_review_remaining",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/叙事传播与信念采纳观测规范_待审.txt",
+          "sha256": "41bbc0f15945b85ba0b5f788b42cdab3bf2d25bb8484df047c7500e8c1313fa0"
+        },
+        {
+          "path": "outputs/narrative-radar/research/转述链与叙事限定语保留规范_待审.txt",
+          "sha256": "6752818a4a6fc4a53c8d938e888b6fb0c2fbe389b5604fcda4673b64c6e86995"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "SOC-BEHAVIOR"
+      ],
+      "required_unreviewed_claims": [
+        "FS-DYN",
+        "TR-DESIGN",
+        "TR-LOSS",
+        "TR-SCOPE",
+        "ME-EFFECTS",
+        "ME-REDUCED",
+        "ME-DYNAMIC",
+        "ME-DATA"
+      ],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D10",
+      "aspect_zh": "多叙事竞争、分歧和组合",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json",
+          "sha256": "e755709ad429202a9aa5548a1aa0083e90947339efb88bc8fbaa3f157156c761"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "ES-GRAPH",
+        "ES-EQUIL",
+        "VOR-G-DISTANCE",
+        "B2-G-DIST"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [
+        "Andre formalE notacquired;currentaverage-linkagecandidate explicitlyuseschecked2025authorversion"
+      ],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D11",
+      "aspect_zh": "社交平台叙事与样本偏差",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json",
+          "sha256": "34a841c43b6ce96f55d7c03e63bf00eeb627fa946a2d03844b7c66dd2c181ecc"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "SOC-POPULATION",
+        "SOC-ACCESS",
+        "ST-SAMPLE",
+        "SOC-BEHAVIOR",
+        "SOC-COMPARISON"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D12",
+      "aspect_zh": "历史时点与模型知识泄漏",
+      "original_scope_preserved": true,
+      "assessment": "necessary_source_use_or_method_review_remaining",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/历史模型信息与事前预测验证规范_待审.txt",
+          "sha256": "96f76ef6c401f3ae804a8d251f45fe63b810e473115c3bfaea28a776e468ef86"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "CN-TIME",
+        "TM-TIME"
+      ],
+      "required_unreviewed_claims": [
+        "CH-TIME",
+        "CH-VINTAGE",
+        "CH-PROBE",
+        "CH-MASK",
+        "VOR-A-ONLINE"
+      ],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D13",
+      "aspect_zh": "事实核验、未来预测与证据",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json",
+          "sha256": "34a841c43b6ce96f55d7c03e63bf00eeb627fa946a2d03844b7c66dd2c181ecc"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "FV-LABELS",
+        "FV-EVIDENCE",
+        "FB-MODAL",
+        "FV-ENTITY"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D14",
+      "aspect_zh": "普通金融语言情绪基准",
+      "original_scope_preserved": true,
+      "assessment": "reviewed_candidate_basis_available_empirical_validation_separate",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/金融语气测量契约_v0.2候选.json",
+          "sha256": "cc08c47b58f8bec9aa9c00f2177adce2286b7e9c03ca307947e3962ea95aee17"
+        },
+        {
+          "path": "outputs/narrative-radar/research/表达情绪与对象语气契约_v0.2候选.json",
+          "sha256": "3dbbe3cb0605f93fb694935c893ef4c55792676451f7b479b1b52e03421c6bd8"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "LM-DOMAIN",
+        "TM-CONSTRUCT",
+        "EM-PERSPECTIVE",
+        "LM-CATEGORIES",
+        "LM-MEASURE",
+        "LM-NEGATION",
+        "LM-NOPRED",
+        "TM-MEASURE",
+        "TM-TIME",
+        "TM-ECONOMIC",
+        "AFF-DIM",
+        "AFF-MEAS",
+        "AFF-STYLE",
+        "EM-ANNOTATE",
+        "EM-EVAL",
+        "EM-MAPPING",
+        "FC-TARGET",
+        "FC-ANNOTATION",
+        "FC-OUTPUT",
+        "FC-DATAREPORT",
+        "FC-EVAL"
+      ],
+      "required_unreviewed_claims": [],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [
+        "LM exacta_j andTetlockPCA covariance/correlation unresolved;currentrawtokenratio doesnotuse them",
+        "FinChina final/arxiv equivalence andexternalnumericlabelmap unresolved;notlocalgold"
+      ],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D15",
+      "aspect_zh": "叙事与收益/风险的增量评价",
+      "original_scope_preserved": true,
+      "assessment": "necessary_source_use_or_method_review_remaining",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/预测过程比较契约_v0.2候选.json",
+          "sha256": "5796665ead506027dafeffa0104e62909ee9bd83d5e1bcca6ac02d78e489ca32"
+        },
+        {
+          "path": "outputs/narrative-radar/research/叙事增量预测比较协议_待审.txt",
+          "sha256": "4b9ceba2e38f62ab57b024c52968524e7694aa2d60d9c422736eac31c6d0a686"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "TD-INFERENCE",
+        "TM-ECONOMIC",
+        "GW-METHOD",
+        "GW-NULL",
+        "GW-UNC",
+        "GW-SCOPE",
+        "ZT-MDS",
+        "ZT-LRV",
+        "ZT-BLOCK"
+      ],
+      "required_unreviewed_claims": [
+        "RC-SEARCH",
+        "RC-JOINT",
+        "RC-CONDITIONS",
+        "RC-SCOPE"
+      ],
+      "necessary_method_gaps": [
+        "ExactHACbandwidthsource/algorithm notfinalized forsecondarypath",
+        "Multiplemodelsearchcontrolsource/useconditions stillpending"
+      ],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D16",
+      "aspect_zh": "概率预测、LMSR和校准",
+      "original_scope_preserved": true,
+      "assessment": "necessary_source_use_or_method_review_remaining",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/预测命题与评分规范_待审.txt",
+          "sha256": "6bb329c8693d134b1b05b9b5c9daab9eec0f7a7158f4dbe85f456224b4f7956e"
+        },
+        {
+          "path": "outputs/narrative-radar/research/独立标注一致性与概率校准评价规范_待审.txt",
+          "sha256": "51cbd08dc42b00a35b1c7fccddd4c10c6ecbf2c91a3924e89e2ce3498c1d034c"
+        }
+      ],
+      "scoped_reviewed_claims": [],
+      "required_unreviewed_claims": [
+        "GR-PROPER",
+        "GR-BINARY",
+        "GR-CALIBRATION",
+        "CP-COST",
+        "CP-BOUND",
+        "CP-PRICE",
+        "CORP-EST",
+        "CORP-DECOMP",
+        "CORP-SCOPE"
+      ],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [
+        "CORPSI S3 anddependentuncertainty bands unresolved;theydonotfollowfromPAVpointdiagnostic"
+      ],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D17",
+      "aspect_zh": "建议、风险提示与研究效率",
+      "original_scope_preserved": true,
+      "assessment": "necessary_source_use_or_method_review_remaining",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/情绪表达与研究任务评价规范_待审.txt",
+          "sha256": "91bdcba436a55fefa10c49768de9fdec9ab364f10ea3c1d8ffe18384611eed38"
+        },
+        {
+          "path": "outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json",
+          "sha256": "40fe19f0d98eecc39abe63f67915840bcaaad848c66d9bd2a92a742c6a92c171"
+        }
+      ],
+      "scoped_reviewed_claims": [
+        "OT-HUMAN",
+        "TD-AUDIT"
+      ],
+      "required_unreviewed_claims": [
+        "INFO-CONTROL",
+        "INFO-CONFOUND",
+        "KR-INTERPRET"
+      ],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    },
+    {
+      "aspect_id": "D18",
+      "aspect_zh": "Agent会话、哈希与账本",
+      "original_scope_preserved": true,
+      "assessment": "necessary_source_use_or_method_review_remaining",
+      "current_method_artifacts": [
+        {
+          "path": "outputs/narrative-radar/research/预测命题与评分规范_待审.txt",
+          "sha256": "6bb329c8693d134b1b05b9b5c9daab9eec0f7a7158f4dbe85f456224b4f7956e"
+        }
+      ],
+      "scoped_reviewed_claims": [],
+      "required_unreviewed_claims": [
+        "CP-COST",
+        "CP-BOUND",
+        "CP-PRICE"
+      ],
+      "necessary_method_gaps": [],
+      "exact_variant_or_version_gaps_retained": [],
+      "empirical_validation": "IndependentChinese labels/sourcepanel/exposure/timeorforecastdata asapplicable arefutureimplementation;not replacedbyarchivepass",
+      "complete_goal_proven": false
+    }
+  ],
+  "completion_proven": false,
+  "active_next_priority": [
+    "D16/D18 properprobability/LMSR/PAVactualsourceuses",
+    "D09 transmission/persistence/causalpeerconditions",
+    "D12 temporal/modelinformation",
+    "D03/D17 independentannotation/researchbenefitmethods",
+    "D15 searchcontrol/exactHACsecondaryconditions"
+  ],
+  "archive_pass_not_scientific_closure": true
+}

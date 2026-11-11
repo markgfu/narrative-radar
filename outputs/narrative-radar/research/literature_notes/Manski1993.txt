@@ -1,0 +1,46 @@
+Manski1993 — Identification of Endogenous Social Effects: The Reflection Problem
+Charles F. Manski; Review of Economic Studies60(3),July1993,531-542; DOI10.2307/2298123.
+Canonical title is Identification, not Identifying. Publisher formal metadata verified separately.
+status: waiting-review;source_level: A for listed visually read passages;human_accepted:false.
+Actual source: public University of Minnesota teaching archive of the final journal scan;13PDFpages including1JSTORcover. PDF2=printed531;PDF12=541;PDF13=542references.
+Local source: work/literature/goal_batch19/Manski1993_ReStud.pdf
+sha256: e6a01dc71216756a8ccddc2a53a1ca7d44ec3d507d1dd70d9923e7c64733de8c
+READING: visually inspected PDF2-12; scanned file contains no embedded text. Empty fitz extracted pages are not a fulltext extraction or proof of failed reading. No OCR or full-proof reproduction claimed;source images retained.
+Direct use: existing D09/D11/D15/D17 identification and sampling boundary;original narrative-economics scope retained.
+
+ME-EFFECTS;PDF3,4;printed532,533;1;2
+SOURCE CLAIM: The paper distinguishes endogenous effects of reference-group behavior, exogenous effects of group characteristics, and correlated effects arising from similar individual characteristics or institutional environments; these mechanisms have different policy implications.
+OUR INFERENCE: Separate observed narrative repetition from peer influence, common-event responses and platform/context selection explanations.
+Boundary: These are competing causal mechanisms, not three observable keyword labels that identify them.
+
+ME-REF;PDF7,12;printed536,541;2.5;6
+SOURCE CLAIM: Reference-group specification requires prior or richer evidence. The distribution of observed behavior alone cannot identify individuals reference groups.
+OUR INFERENCE: Record which authors, readers or survey participants could be exposed to which sources; classify a hashtag/query pool as a sampling frame unless reference-group evidence is available.
+Boundary: Sharing an ETF topic, posting similar text or appearing in the same crawl does not by itself establish a social influence group.
+
+ME-REDUCED;PDF5,6;printed534,535;2.2;2.3;Equations3-6;Propositions1-2
+SOURCE CLAIM: In the specified linear model, the mean peer outcome is itself determined by a social-equilibrium equation. With beta different from one and relevant rank conditions, reduced-form combinations can be identified while the unrestricted endogenous, exogenous and correlated parameters remain confounded.
+OUR INFERENCE: Keep a descriptive panel regression coefficient separate from an identified peer-effect coefficient; illustrate observationally equivalent structural parameters.
+Boundary: The result is for the stated model and conditions, not a theorem that all social influence is impossible to identify.
+
+ME-SAMPLE;PDF8;printed537;2.6;Equation7
+SOURCE CLAIM: The paper warns that estimates may be produced even for unidentified models. A sample-based spatial weighted-outcome model assumes interactions within the research sample; that assumption differs from population reference-group interactions.
+OUR INFERENCE: Document the difference between sampled accounts and actual exposure networks; report estimates as descriptive until identifying assumptions and sample-network relations are justified.
+Boundary: A fitted coefficient, small standard error or a weighted network built from sampled posts cannot establish identification.
+
+ME-DYNAMIC;PDF11;printed540;4;Equation13
+SOURCE CLAIM: A lagged dynamic version may open identification possibilities outside temporal equilibrium, but the assumed timing of social transmission needs evidence. At the specified stable temporal equilibrium, the section2 identification analysis applies.
+OUR INFERENCE: Require exposure-before-outcome evidence and a justified temporal model when interpreting lagged narrative associations as peer transmission.
+Boundary: A one-day lag, autoregression or Granger-type result alone does not settle endogenous social-effect identification.
+
+ME-DATA;PDF12;printed541;6
+SOURCE CLAIM: The conclusion motivates tighter theory and richer data, including controlled experiments and subjective accounts of why people act, to improve learning about social effects beyond observed behavior distributions.
+OUR INFERENCE: Retain prospective source-relay records and separate survey or randomized exposure designs for belief-expression and expectation outcomes.
+Boundary: A subjective account or before-after change alone does not identify actual belief adoption or a causal treatment effect.
+
+Equation2 visually checked: E(y|x,z)=alpha+beta E(y|x)+E(z|x) gamma+x delta+z eta in the scalar example;paper has vector coefficients where appropriate.
+Equation5 reduced coefficients for beta!=1: alpha/(1-beta), (gamma+beta eta)/(1-beta), delta/(1-beta), eta, under the model/rank conditions. The example uses alpha=delta=0 and scalar z solely to demonstrate multiple beta/gamma choices with identical conditional means.
+No actual peer-effect estimate, observed network, human belief measurement, exposure record or experimental result is supplied by this project batch.
+Remaining project tasks: reference-group and exposure definitions, Chinese event/author labels and genuine designs for the claimed causal object. The paper is not a source for hashtag diffusion probabilities or a reproduction number.
+
+第32批自主范围复核：ME-EFFECTS,ME-REDUCED,ME-DYNAMIC,ME-DATA,ME-REF,ME-SAMPLE；原页实际重读，原模型/限制和项目迁移分开。Flynn原文解释需外生性；Eq40未来增长为回顾机制核，不作预测输入。Manski扫描3-8/11-12视觉核，公式5复算结构参数等价，非真实数据。详见叙事持续与同伴影响识别_v0.2候选.txt。

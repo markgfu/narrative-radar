@@ -1,0 +1,29 @@
+Approximately normal tests for equal predictive accuracy in nested models：待审方法笔记
+canonical citekey：ClarkWest2007；DOI：10.1016/j.jeconom.2006.05.023
+作者：Todd E. Clark；Kenneth D. West
+正式书目：Journal of Econometrics138(1):291-311,May2007; online18July2006
+实际方法版本：41page NBER Technical Working Paper326,August2006; actual cover has singular TEST; not final21page journal PDF
+本地PDF：work/literature/goal_batch09/ClarkWest2007_NBER2006.pdf
+SHA256：69d6c6c90399b12ebc33bf683b564506745f95943a57cefac9ebddf4ffa90362
+已核对PDF页：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+source_level=A限所列段落；status=waiting-review；human_accepted=false。未全面复制证明、实证或正式版比较。
+
+SOURCE CLAIM CW-NEST，PDF[3, 4, 7, 8]，1;3 Eq3.1-3.6：Extra estimated parameters in a nested model add forecast noise under the null; the setup uses pre-outcome regressors and rolling/recursive estimation.
+OUR INFERENCE：Compare a fixed linear price/tone baseline with the same specification plus narrative variables, using identical forecast origins and mature outcomes.
+边界：Not automatically applicable to unrelated LLM forecasts, non-nested models or predictors learned using future results.
+
+SOURCE CLAIM CW-ADJUST，PDF[6, 9]，2 Eq2.1;3 Eq3.9：The adjusted differential is e1 squared minus e2 squared plus the squared difference between forecasts; positive large means motivate a one-sided test.
+OUR INFERENCE：Keep raw errors and the adjusted inferential statistic in separate outputs.
+边界：The adjusted quantity is not realized accuracy, profit or a proper score to reward users; one observation is not a significance test.
+
+SOURCE CLAIM CW-DEPEND，PDF[6, 7, 10, 13, 14]，2;3;4;5：Autocorrelated errors need consistent uncertainty estimation. Direct multi-step, heteroskedastic and rolling/recursive designs have different asymptotic qualifications; long-run variance may matter even at one step.
+OUR INFERENCE：Document overlap, forecast horizon, estimation window and covariance/critical-value method before inference.
+边界：A fixed h-minus1 lag or a normal critical value is not universally valid for ETF data or many predictors.
+
+SOURCE CLAIM CW-LIMIT，PDF[4, 5, 10, 11, 13, 14]，Intro;4;5：The general statistic has a nonstandard limit under preferred conditions; normal critical values are a practical approximation and simulated bootstrap accuracy assumes specified data-generating models.
+OUR INFERENCE：Treat normal approximations as conditional, validate finite-sample behavior for the intended design, and report raw out-of-sample utility separately.
+边界：No universal exact p-value, guaranteed power, correction for searching many models, or proof of economic gains.
+
+needs-verification：Final journal PDF local acquisition failed; public web method excerpts seen separately, not full version equivalence；No actual ETF forecasts/panel; dependence/design-specific critical values and multiple-model selection remain；Non-nested LLM judgments or arbitrary loss not justified by this test
+
+{"batch": 40, "reviewer": "Codex", "human_accepted": false, "scoped_claim_ids": ["CW-NEST", "CW-ADJUST", "CW-DEPEND", "CW-LIMIT"], "description": "原页实际重读/公式图核：CW调整不当原始MSPE改善，normal仅近似、fixedR均值未必0；原正则化/GW-ZT主方案保留。Tetlock先后/成交/收益不等因果；Bybee原月expanding、Maxloss最低单期非回撤，trailfullsample变换含义仍待代码核。见嵌套预测与金融语气收益关联_v0.2候选.txt。"}

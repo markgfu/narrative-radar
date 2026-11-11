@@ -1,0 +1,1660 @@
+{
+  "version": "research-candidates-v1.0-handoff",
+  "metrics_enabled": false,
+  "candidates": [
+    {
+      "candidate_id": "C_REF_TFIDF",
+      "name_zh": "叙事参考词表匹配对照",
+      "citekey": "FlynnSastry2024",
+      "source_claim_id": "FS-REF",
+      "original_method": "Reference tf(w)*log(1/df(w)), top words, document term sum; original top100 and in-sample median",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Human-approved Chinese mechanisms, training-only df/vocabulary and thresholds; raw term score and any length-normalized variant separately versioned"
+      },
+      "required_data": [
+        "licensed reference text",
+        "fixed training corpus",
+        "Chinese segmentation/negation tests",
+        "original causal annotation for comparison"
+      ],
+      "interpretation_guard": "Reference matching describes language, not a causal edge or ETF return probability",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source definitions reviewed;reference/dictionary protocols frozen",
+        "fixed data panel/provenance",
+        "independent annotation/measurement validation",
+        "historical cutoff verification"
+      ],
+      "supporting_claim_ids": [
+        "TD-FEATURE",
+        "TD-MODEL"
+      ],
+      "current_reference_tone_contract": "outputs/narrative-radar/research/参考词表与训练期语气变换契约_v0.2候选.json",
+      "scientific_source_review": "FSdefinition/OPT/REF andOTconstruct scopedreviewed;TM-PREDICTsupport andlocalsemantics stillseparate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H05",
+        "H11"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "FS-REF",
+        "TD-FEATURE",
+        "TD-MODEL"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_FIN_LANGUAGE",
+      "name_zh": "金融语言乐观度对照",
+      "citekey": "FlynnSastry2024",
+      "source_claim_id": "FS-OPT",
+      "original_method": "Eq32bigramassociatedfinancialtermfrequencies;fullsamplez(pos)-z(neg);Eq33 >= fullsamplemedian",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Train-frozen Chinese finance lexicon validation; per-platform document and optional speaker-level aggregation"
+      },
+      "required_data": [
+        "Chinese financial dictionary provenance",
+        "full bodies",
+        "training and prospective splits",
+        "entity-level labels"
+      ],
+      "interpretation_guard": "Word-tone and object-tone are different baselines; neither is S, psychological emotion or a proven ETF signal.",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source definitions reviewed;reference/dictionary protocols frozen",
+        "fixed data panel/provenance",
+        "independent annotation/measurement validation",
+        "historical cutoff verification"
+      ],
+      "supporting_claim_ids": [
+        "FS-OPT",
+        "LM-DOMAIN",
+        "LM-MEASURE",
+        "LM-NEGATION",
+        "LM-NOPRED",
+        "TM-CONSTRUCT",
+        "TM-MEASURE",
+        "TM-TIME",
+        "TM-PREDICT",
+        "TM-ECONOMIC",
+        "TD-AUDIT"
+      ],
+      "definition_boundary": "Financial tone comparator; object direction and psychological emotion are separate. Chinese lexicon remains unvalidated.",
+      "measurement_options": {
+        "proportion": "Versioned category-token counts / valid-word token counts; retain positive and negative separately",
+        "flynn_transform": "Trainfrozen z(unigramcategoryshareP)-z(unigramcategoryshareN),ddof0,>=trainmedian;OURadaptation;degenerate NA",
+        "term_weighting": "Pending exact a_j and parsing-code verification; not silently implemented"
+      },
+      "related_candidate_id": "C_TARGET_FIN_TONE",
+      "current_candidate_contract": "outputs/narrative-radar/research/金融语气测量契约_v0.2候选.json",
+      "scientific_source_review": "CW4/Tetlockprediction/BybeeOOS scopedusesreviewed;originalregularizedGWZT kept;CWnotautomaticallyapplicable",
+      "current_reference_tone_contract": "outputs/narrative-radar/research/参考词表与训练期语气变换契约_v0.2候选.json",
+      "current_qualified_forecast_contract": "outputs/narrative-radar/research/限定CW比较与收益语气时序契约_v0.2候选.json",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H11",
+        "H14"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "FS-OPT",
+        "LM-DOMAIN",
+        "LM-MEASURE",
+        "LM-NEGATION",
+        "LM-NOPRED",
+        "TM-CONSTRUCT",
+        "TM-MEASURE",
+        "TM-TIME",
+        "TM-PREDICT",
+        "TM-ECONOMIC",
+        "TD-AUDIT"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_HIST_ECHO",
+      "name_zh": "历史叙事回响候选",
+      "citekey": "GoetzmannKimShiller2024",
+      "source_claim_id": "CN-SIM",
+      "original_method": "mean_d[log(1+mean_ref_event cos)-log(1+mean_ref_control cos)]",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Freeze Chinese event/control reference corpora, fit embeddings only on permitted past text; independent descriptive channel"
+      },
+      "required_data": [
+        "matched reference/control text",
+        "past-training corpus",
+        "stable daily panel",
+        "embedding/source cutoffs"
+      ],
+      "interpretation_guard": "Similarity not recurrence probability; c<=-1 or missing vector => NA; N=0=>NA",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source definitions reviewed;Chinese operational coding frozen",
+        "fixed data panel/provenance",
+        "independent annotation/measurement validation",
+        "historical cutoff verification"
+      ],
+      "supporting_claim_ids": [
+        "MEM-CUE",
+        "MEM-MECHANISM",
+        "MEM-BOUND"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json",
+      "scientific_source_review": "MEM6_scoped_review_complete;notChineseempiricalvalidation",
+      "current_memory_evidence_contract": "outputs/narrative-radar/research/证据形式与延迟回忆契约_v0.2候选.json",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H08",
+        "H10"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "CN-SIM",
+        "MEM-CUE",
+        "MEM-MECHANISM",
+        "MEM-BOUND"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_PANEL_DYNAMICS",
+      "name_zh": "叙事持续与群体关联检验",
+      "citekey": "FlynnSastry2024",
+      "source_claim_id": "FS-DYN",
+      "original_method": "Panel regression of subject optimism on own lag, group lag and economic growth with fixed effects",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Repeated identifiable accounts;explicit endorsement;leave-one-out lagged group expression;distinct actual exposure and identified effects"
+      },
+      "required_data": [
+        "repeated-subject panel",
+        "adoption versus report/rejection labels",
+        "stable group membership",
+        "economic controls",
+        "clustered inference specification"
+      ],
+      "interpretation_guard": "Not an index, not R0; observed lag coefficients do not by themselves identify social contagion",
+      "priority": "P3",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source definitions reviewed;local annotation definitions frozen",
+        "fixed data panel/provenance",
+        "independent annotation/measurement validation",
+        "historical cutoff verification"
+      ],
+      "supporting_claim_ids": [
+        "VOR-G-RETEST",
+        "EXP-BOUNDARY",
+        "SOC-BEHAVIOR",
+        "ME-EFFECTS",
+        "ME-REDUCED",
+        "ME-DYNAMIC"
+      ],
+      "peer_identification_boundary": "Descriptive persistence/paired relay records require separate reference-group, exposure, temporal and causal assumptions to support peer influence or belief adoption.",
+      "current_persistence_peer_contract": "outputs/narrative-radar/research/叙事持续与群体关联契约_v0.2候选.json",
+      "scientific_source_review": "selectedversion-specificattention/coding/retestusesreviewed;measurement/persistence/causality separate",
+      "current_original_coding_retest_contract": "outputs/narrative-radar/research/原版本关注与图编码复测契约_v0.2候选.json",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H09"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "FS-DYN",
+        "VOR-G-RETEST",
+        "EXP-BOUNDARY",
+        "SOC-BEHAVIOR",
+        "ME-EFFECTS",
+        "ME-REDUCED",
+        "ME-DYNAMIC"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_RISK_EVALUATION",
+      "name_zh": "叙事的未来风险评价分支",
+      "citekey": "GoetzmannKimShiller2024",
+      "source_claim_id": "CN-RISK",
+      "original_method": "Distinct attention, volatility and return analyses with lagged controls",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Chronological price-only versus price+sentiment versus price+narrative risk comparisons, fixed horizon and action-adjusted returns"
+      },
+      "required_data": [
+        "correct corporate actions",
+        "continuous narrative sample",
+        "frozen prediction target",
+        "out-of-sample time splits",
+        "predeclared baselines"
+      ],
+      "interpretation_guard": "Research target, not a validated trading signal or a crash probability; loss/benefit tests required",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "fixed data panel/provenance",
+        "independent annotation/measurement validation",
+        "historical cutoff verification"
+      ],
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H14",
+        "H15"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "CN-RISK"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true,
+      "current_optional_risk_label": "intraday_return_dispersion_5sessions;OUR INFERENCE definition in unifiedhandoff;not grossholdingreturn or crashprobability"
+    },
+    {
+      "candidate_id": "C_EDGE_STRUCTURE_DISTANCE",
+      "name_zh": "解释结构差异（边集Jaccard距离）",
+      "citekey": "AndreEtAl2026",
+      "source_claim_id": "VOR-G-DISTANCE",
+      "source_version_id": "AndreEtAl2026_VOR20260218",
+      "original_method": "Jaccard distance and agglomerative clustering confirmed in final main body; average-linkage details checked only in 2025 author Appendix E, formal appendix comparison pending",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Matched target, time/condition, ontology and stance view; nonempty validated document/speaker edge sets"
+      },
+      "required_data": [
+        "validated node/edge ontology",
+        "original span and speaker/stance",
+        "enough nonempty comparable explanations",
+        "frozen model and sampling panel"
+      ],
+      "interpretation_guard": "Structure difference, not population belief disagreement, narrative truth, or ETF return. Unknown or empty explanatory graphs => NA for pair comparison.",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "independent original-text semantic validation",
+        "stable sample",
+        "local comparison test"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json",
+      "scientific_source_review": "scoped_Codex_review_per_userdelegation;notempiricalactivation",
+      "supporting_claim_ids": [
+        "B2-G-DIST"
+      ],
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H08"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "VOR-G-DISTANCE",
+        "B2-G-DIST"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_NARRATIVE_PAIR_COMPARISON",
+      "name_zh": "同目标叙事解释比较卡",
+      "citekey": "EliazSpiegler2020",
+      "source_claim_id": "ES-GRAPH",
+      "supporting_claim_ids": [
+        "ES-HOPE",
+        "ES-EQUIL",
+        "VOR-G-DISTANCE"
+      ],
+      "original_method": "Theoretical selection of variables/causal roles and narrative-policy pairs; no empirical competition index supplied",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Compare validated accounts for the same object/target/period: driver roles, paths, signed event meaning, stated outcomes, conditions and proposed actions; keep overlap, structure difference and direct conflict distinct"
+      },
+      "required_data": [
+        "original spans and speaker stance",
+        "frozen variable/event ontology mapping",
+        "comparable target and horizon",
+        "stable source-specific document panel"
+      ],
+      "interpretation_guard": "Descriptive comparison is not estimated theoretical equilibrium, investor adoption, logical contradiction from graph distance, or ETF action instruction",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "fixed data panel/provenance",
+        "independent original-text annotation/measurement validation",
+        "historical cutoff verification"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/历史呼应与解释比较契约_v0.2候选.json",
+      "scientific_source_review": "scoped_Codex_review_per_userdelegation;notempiricalactivation",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H01",
+        "H08"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "ES-GRAPH",
+        "ES-HOPE",
+        "ES-EQUIL",
+        "VOR-G-DISTANCE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_FIN_UNCERTAINTY_LANGUAGE",
+      "name_zh": "不确定性与情态措辞辅助通道",
+      "citekey": "LoughranMcDonald2011",
+      "source_claim_id": "LM-CATEGORIES",
+      "supporting_claim_ids": [
+        "LM-MEASURE",
+        "LM-NEGATION"
+      ],
+      "original_method": "Separate uncertainty, strong-modal and weak-modal word lists; overlapping categories",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Human-reviewed Chinese lexicon and token ratio per document; distinguish statement conditionality and modal wording from extraction quality"
+      },
+      "required_data": [
+        "versioned licensed Chinese lexicon",
+        "stable tokenization/denominator",
+        "object and statement-span annotation",
+        "held-out language validation across platforms"
+      ],
+      "interpretation_guard": "Language uncertainty not actual market risk, return probability, classifier failure or psychological fear; word categories need not sum to one",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "fixed data panel/provenance",
+        "independent original-text annotation/measurement validation",
+        "historical cutoff verification"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/金融语气测量契约_v0.2候选.json",
+      "scientific_source_review": "LM5 andTetlock4originaluses_scoped_reviewed;othercandidateuses_notautoaccepted",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H11"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "LM-CATEGORIES",
+        "LM-MEASURE",
+        "LM-NEGATION"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_SOURCE_FACT_FRAME_COMPARE",
+      "name_zh": "同事件跨来源事实与归因对照",
+      "citekey": "EliazSpieglerMedia2026",
+      "source_claim_id": "MS-CHANNELS",
+      "supporting_claim_ids": [
+        "MS-OBJECTIVE",
+        "MS-EXTERNALITY",
+        "MS-COMPETITION"
+      ],
+      "original_method": "Theory supplies separate information and narrative channels, not an empirical media-bias score",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Pair same-event/object/time accounts; preserve observed facts, attributed explanatory edges, conditions, speaker/author stance and source availability. Report sampling coverage and original-copy group independently."
+      },
+      "required_data": [
+        "licensed time-stamped bodies",
+        "event/object matching adjudication",
+        "source/author/syndication metadata",
+        "original evidence spans and frozen ontology"
+      ],
+      "interpretation_guard": "Source difference is not causal misinformation, reader exposure, adoption or strategic intent; interaction counts not anticipatory utility",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source definitions reviewed;localmeasurement protocol frozen and label mapping",
+        "fixed source/time panel and target exposure rules",
+        "independent local original-text validation",
+        "deduplication/event split audit",
+        "historical cutoff verification"
+      ],
+      "current_source_rule_contract": "outputs/narrative-radar/research/来源框架与收益规则观测契约_v0.2候选.json",
+      "scientific_source_review": "MS4/INV4scopedoriginaluses reviewed;Chinesecomparison/surveydata andidentificationfuture",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H01",
+        "H12"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "MS-CHANNELS",
+        "MS-OBJECTIVE",
+        "MS-EXTERNALITY",
+        "MS-COMPETITION"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_TARGET_FIN_TONE",
+      "name_zh": "对象级金融极性分类对照",
+      "citekey": "LanEtAl2025",
+      "source_claim_id": "FC-TARGET",
+      "supporting_claim_ids": [
+        "FC-ANNOTATION",
+        "FC-OUTPUT",
+        "FC-DATAREPORT",
+        "FC-EVAL",
+        "LM-NEGATION"
+      ],
+      "original_method": "Given company names, classify company sentiment and enterprise warning types; not entity discovery or general emotional states",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Given resolved entity, classify financial favorable/unfavorable/neutral only under human-approved local rules, retain unknown/abstention, support spans and scope. Companies and ETFs separate; severe-warning scale not automatically mapped."
+      },
+      "required_data": [
+        "target identity and aliases",
+        "entity-specific financial labels",
+        "deduplicated held-out local data",
+        "prospective time/source controls",
+        "event-group and label-map audit"
+      ],
+      "interpretation_guard": "Financial tone is not variable direction S, psychological fear/joy or ETF price prediction; raw archive label2 and PriOrSec unresolved",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required;unverified external label mappings includingFinChina label2 remain unavailable",
+        "fixed source/time panel and target exposure rules",
+        "independent local original-text validation",
+        "deduplication/event split audit",
+        "historical cutoff verification"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/表达情绪与对象语气契约_v0.2候选.json",
+      "scientific_source_review": "12originalscopeduses_reviewed;Chinese_semantic_transfer_separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H11"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "FC-TARGET",
+        "FC-ANNOTATION",
+        "FC-OUTPUT",
+        "FC-DATAREPORT",
+        "FC-EVAL",
+        "LM-NEGATION"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_ATOMIC_FACT_VERIFICATION",
+      "name_zh": "原子金融事实与充分证据核验",
+      "citekey": "ThorneEtAl2018",
+      "source_claim_id": "FV-LABELS",
+      "supporting_claim_ids": [
+        "FV-EVIDENCE",
+        "FV-ENTITY",
+        "MS-CHANNELS"
+      ],
+      "original_method": "Retrieve documents, select evidence sentences, classify single fact claim versus evidence",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Time-aware Chinese company/ETF factual claim with target/unit/report period and authorized primary evidence. Label Supported/Refuted/NEI separately from pending forecasts, causal identification and pipeline failures."
+      },
+      "required_data": [
+        "time-stamped primary disclosures",
+        "resolved entity/unit/period",
+        "evidence sets with original offsets",
+        "independent finance label/evidence sufficiency review"
+      ],
+      "interpretation_guard": "No evidence not refuted; verifying revenue figure does not identify narrative causality; valid hash not semantic proof",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "stable independently checked sources and time cutoff",
+        "prospective semantic/forecast or mechanism validation as applicable",
+        "separate engineering and statistical acceptance"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json",
+      "scientific_source_review": "FEVER3andScience4originaluses_reviewed;Chinese/currentplatformtransfer_separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H12"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "FV-LABELS",
+        "FV-EVIDENCE",
+        "FV-ENTITY",
+        "MS-CHANNELS"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_BINARY_FORECAST_SCORING",
+      "name_zh": "已结算二元命题概率评价",
+      "citekey": "GneitingRaftery2007",
+      "source_claim_id": "GR-BINARY",
+      "supporting_claim_ids": [
+        "GR-PROPER",
+        "GR-CALIBRATION",
+        "GR-COMPARE",
+        "CORP-BANDS",
+        "CORP-DECOMP",
+        "CORP-SCOPE"
+      ],
+      "original_method": "Quadratic/Brier and logarithmic proper scores with comparable forecast situations",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Frozen event rules/cutoff; binary raw Brier loss=(p-y)^2 and optional log loss; use same settled question/time set for human/model/market/baseline and report coverage/void exclusions separately."
+      },
+      "required_data": [
+        "pre-outcome submitted raw probabilities",
+        "frozen question/cutoff and source snapshot",
+        "audited resolution and unresolved states",
+        "common event evaluation set",
+        "enough prospective outcomes"
+      ],
+      "interpretation_guard": "Expected scoring incentive not empirical calibration guarantee; no scoring void/pending asNo; no post-result clipping or skill-score reward",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required;actual published market contract terms require operator review under original market plan",
+        "stable independently checked sources and time cutoff",
+        "prospective semantic/forecast or mechanism validation as applicable",
+        "separate engineering and statistical acceptance"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/LMSR与概率评分契约_v0.2候选.json",
+      "scientific_source_review": "7originalscopeduses_reviewed;mechanismimplementationandempiricalprobabilityquality_separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H16"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "GR-BINARY",
+        "GR-PROPER",
+        "GR-CALIBRATION",
+        "GR-COMPARE",
+        "CORP-BANDS",
+        "CORP-DECOMP",
+        "CORP-SCOPE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_VIRTUAL_LMSR",
+      "name_zh": "固定b二元虚拟积分做市",
+      "citekey": "ChenPennock2007",
+      "source_claim_id": "CP-COST",
+      "supporting_claim_ids": [
+        "CP-BOUND",
+        "CP-PRICE",
+        "GR-PROPER"
+      ],
+      "original_method": "Fixed logarithmic cost function and cost-difference trades; uniform-start loss bound",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Independent virtual Yes/No contracts with fixed positive b, q0=0, payout1, deterministic numeric quote/order/settlement service and separate forecast submissions."
+      },
+      "required_data": [
+        "preapproved immutable contracts",
+        "separate point budget/account ledger",
+        "atomic orders/holdings updates",
+        "payout/void/retry/concurrency protocol",
+        "real prospective participation records"
+      ],
+      "interpretation_guard": "No invented trades; initial0.5 not community consensus; price not proven objective probability/ETF signal; theoretical loss bound not total incentive/operation budget",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required;actual published market contract terms require operator review under original market plan",
+        "stable independently checked sources and time cutoff",
+        "prospective semantic/forecast or mechanism validation as applicable",
+        "separate engineering and statistical acceptance"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/LMSR与概率评分契约_v0.2候选.json",
+      "scientific_source_review": "7originalscopeduses_reviewed;mechanismimplementationandempiricalprobabilityquality_separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H16",
+        "H17"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "CP-COST",
+        "CP-BOUND",
+        "CP-PRICE",
+        "GR-PROPER"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_NARRATIVE_INFORMATION_EXPERIMENT",
+      "name_zh": "叙事解释与新信息的预期更新实验",
+      "citekey": "AndreEtAl2026",
+      "source_claim_id": "EXP-UPDATING",
+      "supporting_claim_ids": [
+        "EXP-NARRATIVE",
+        "EXP-BOUNDARY",
+        "EXP-PERSISTENCE",
+        "GR-COMPARE",
+        "INFO-BENCH",
+        "INFO-CONTROL",
+        "INFO-CONFOUND",
+        "INFO-POWER"
+      ],
+      "original_method": "Narrative provision and2x2narrative by information experiments on U.S.household point inflation expectations",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Optional matched industry-target causal-frame by new-information experiment; primary expectation outcome and interaction; separate manipulation-check narrative, confidence, task quality and later outcomes. No study run."
+      },
+      "required_data": [
+        "reviewed equal-length factual narrative materials",
+        "resolved target/horizon and conditional information",
+        "random assignment and study/power/attrition protocol",
+        "predeclared outcomes/evaluation",
+        "participant consent/recruitment only after separately authorized study"
+      ],
+      "interpretation_guard": "Expectation shift not accuracy, welfare, ETF return or trading effect; cannot estimate structural psi/rho from attention counts",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source definitions reviewed;materials and annotation protocol frozen",
+        "independent semantic/sampling validation",
+        "predeclared evaluation and authorized participant study if applicable",
+        "historical/interaction cutoff provenance"
+      ],
+      "current_relay_experiment_contract": "outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json",
+      "scientific_source_review": "INFO5andGNRcue/field/invest3scopedreviewed;task/power/Chinese empiricalvalidationseparate",
+      "current_task_control_contract": "outputs/narrative-radar/research/研究任务评价与实验控制契约_v0.2候选.json",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H09",
+        "H17"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "EXP-UPDATING",
+        "EXP-NARRATIVE",
+        "EXP-BOUNDARY",
+        "EXP-PERSISTENCE",
+        "GR-COMPARE",
+        "INFO-BENCH",
+        "INFO-CONTROL",
+        "INFO-CONFOUND",
+        "INFO-POWER"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_SOCIAL_SAMPLE_AUDIT",
+      "name_zh": "社交来源池与可见样本审计",
+      "citekey": "RuthsPfeffer2014",
+      "source_claim_id": "SOC-POPULATION",
+      "supporting_claim_ids": [
+        "SOC-ACCESS",
+        "SOC-BEHAVIOR",
+        "SOC-COMPARISON",
+        "ME-REF",
+        "ME-SAMPLE"
+      ],
+      "original_method": "Methodological reporting and cross-source/time/independent-data robustness recommendations, not a numeric sentiment/bias index",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Register source-specific query/route/rank/window/coverage and unknown inclusion; report dedup/author/interaction snapshots and view changes, while preserving observer-population boundary."
+      },
+      "required_data": [
+        "actual sampled platform snapshots",
+        "capture routes/rules and failures",
+        "visible original-copy/author metadata",
+        "frozen topic relevance rules",
+        "held-out cross-platform/time annotations"
+      ],
+      "interpretation_guard": "No all-investor representativeness, unknown sampling weights or inferred bots; fiveposts remain feasibility examples",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "independent semantic/sampling validation",
+        "predeclared evaluation and authorized participant study if applicable",
+        "historical/interaction cutoff provenance"
+      ],
+      "peer_identification_boundary": "Descriptive persistence/paired relay records require separate reference-group, exposure, temporal and causal assumptions to support peer influence or belief adoption.",
+      "current_candidate_contract": "outputs/narrative-radar/research/事实证据与社交样本契约_v0.2候选.json",
+      "scientific_source_review": "FEVER3andScience4originaluses_reviewed;Chinese/currentplatformtransfer_separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H02",
+        "H09"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "SOC-POPULATION",
+        "SOC-ACCESS",
+        "SOC-BEHAVIOR",
+        "SOC-COMPARISON",
+        "ME-REF",
+        "ME-SAMPLE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_TEXT_EXPRESSED_AFFECT",
+      "name_zh": "有证据的情绪表达辅助通道",
+      "citekey": "Russell1980",
+      "source_claim_id": "AFF-DIM",
+      "supporting_claim_ids": [
+        "AFF-MEAS",
+        "AFF-STYLE",
+        "SOC-POPULATION",
+        "EM-PERSPECTIVE",
+        "EM-ANNOTATE",
+        "EM-EVAL",
+        "EM-MAPPING"
+      ],
+      "original_method": "Circumplex concepts and self-report/semantic scaling, not a text extraction classifier; EmoBank explicit writer/average-reader annotation perspectives and dimensional-rating evaluation",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Record explicit emotion expression spans, speaker/experiencer and expression versus inferred writer/reader perspective; provisional qualitative valence/activation only after Chinese annotation."
+      },
+      "required_data": [
+        "Chinese contextual annotation rules",
+        "speaker/quote/negation/sarcasm labels",
+        "independent held-out financial/social text",
+        "perspective and scale agreement"
+      ],
+      "interpretation_guard": "No latent mental state/clinical diagnosis/investor population inference; financial polarity and economic direction remain separate; missing arousal stays unknown",
+      "priority": "P2",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "independent contextual labels/task answers",
+        "predeclared validation with adequate data",
+        "historical/model/material version provenance"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/表达情绪与对象语气契约_v0.2候选.json",
+      "scientific_source_review": "12originalscopeduses_reviewed;Chinese_semantic_transfer_separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H11"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "AFF-DIM",
+        "AFF-MEAS",
+        "AFF-STYLE",
+        "SOC-POPULATION",
+        "EM-PERSPECTIVE",
+        "EM-ANNOTATE",
+        "EM-EVAL",
+        "EM-MAPPING"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_RESEARCH_TASK_EVALUATION",
+      "name_zh": "同材料研究任务的质量与时间评价",
+      "citekey": "HaalandEtAl2023",
+      "source_claim_id": "INFO-BENCH",
+      "supporting_claim_ids": [
+        "INFO-CONTROL",
+        "INFO-CONFOUND",
+        "INFO-POWER",
+        "FV-EVIDENCE",
+        "GR-COMPARE",
+        "MEM-DESIGN",
+        "MEM-RECALL",
+        "ME-DATA"
+      ],
+      "original_method": "Information-experiment benchmark, control and power design review; no direct narrative-agent productivity estimate",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Compare same frozen document packs with and without narrative evidence cards; preverified task answers, accuracy/evidence sufficiency and completion time separately; random assignment and prospective outcomes."
+      },
+      "required_data": [
+        "frozen matched tasks with independent answers",
+        "predeclared outcomes and scoring",
+        "pilot variance/minimum meaningful effect",
+        "appropriate sample/power/attrition protocol",
+        "authorized participant study"
+      ],
+      "interpretation_guard": "Confidence or changed forecast not proven benefit; no claimed efficiency percentage or ETF trading utility before actual study",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source constructs reviewed;task/material/scoring protocol frozen",
+        "independent contextual labels/task answers",
+        "predeclared validation with adequate data",
+        "historical/model/material version provenance"
+      ],
+      "peer_identification_boundary": "Descriptive persistence/paired relay records require separate reference-group, exposure, temporal and causal assumptions to support peer influence or belief adoption.",
+      "current_task_control_contract": "outputs/narrative-radar/research/研究任务评价与实验控制契约_v0.2候选.json",
+      "scientific_source_review": "MEM6_scoped_review_complete;notChineseempiricalvalidation",
+      "current_memory_evidence_contract": "outputs/narrative-radar/research/证据形式与延迟回忆契约_v0.2候选.json",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H17",
+        "H10"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "INFO-BENCH",
+        "INFO-CONTROL",
+        "INFO-CONFOUND",
+        "INFO-POWER",
+        "FV-EVIDENCE",
+        "GR-COMPARE",
+        "MEM-DESIGN",
+        "MEM-RECALL",
+        "ME-DATA"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_RETURN_REASONING_FEATURES",
+      "name_zh": "投资收益解释的经济角色标注",
+      "citekey": "AndreSchirmerWohlfart2026",
+      "source_claim_id": "MM-FEATURE",
+      "supporting_claim_ids": [
+        "MM-FRAME",
+        "MM-CODING",
+        "MM-RISK",
+        "MM-LLM",
+        "MM-BOUND",
+        "DR-PV",
+        "DR-TARGET",
+        "DR-RISK",
+        "DR-BEHAVIOR"
+      ],
+      "original_method": "Tailored survey model-family codes and multi-label economic-feature codes with independent human/model comparison",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Chinese ETF evidence-span features for benefits, purchase-cost prices, price-as-signal, priced-in and mispricing explanations; distinct speaker/target/horizon and signed risk-return relations; descriptive prevalence only."
+      },
+      "required_data": [
+        "Chinese contextual codebook and independent labels",
+        "source/platform/time/dedup panel",
+        "quoted speaker and author stance",
+        "event-first-public and publication availability",
+        "disclosure-time ETF exposure evidence"
+      ],
+      "interpretation_guard": "No automatic investor psychological type, adoption share, profit or relevance from keyword alone",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "reviewed Chinese definitions and evidence spans",
+        "independent semantic validation by source/time",
+        "valid prospective denominator and coverage",
+        "version and timestamp provenance"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/因果抽取与收益角色契约_v0.2候选.json",
+      "scientific_source_review": "QJEactualauthorversion6scopeduses_reviewed;Chinese_transfer_notvalidated",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H03",
+        "H04",
+        "H09"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "MM-FEATURE",
+        "MM-FRAME",
+        "MM-CODING",
+        "MM-RISK",
+        "MM-LLM",
+        "MM-BOUND",
+        "DR-PV",
+        "DR-TARGET",
+        "DR-RISK",
+        "DR-BEHAVIOR"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_RETURN_RULE_ELICITATION",
+      "name_zh": "收益预测规则的文本与问卷分层",
+      "citekey": "LaudenbachEtAl2026",
+      "source_claim_id": "INV-ELICIT",
+      "supporting_claim_ids": [
+        "INV-DIFF",
+        "INV-IDENTIFY",
+        "INV-AVERAGE",
+        "MM-FRAME"
+      ],
+      "original_method": "Individual conditional historical mean-return beliefs; gain-loss contrast and randomized matched information with bank transaction outcomes",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Initially record explicit continuation/reversal explanations in observed text; optional later direct horizon-specific survey, conditional-mean contrast and independent prospective outcomes."
+      },
+      "required_data": [
+        "explicit causal forecast spans",
+        "past/future return horizons and units",
+        "appropriate total-return history without future data",
+        "authorized separate survey if conducted",
+        "independent prospective outcomes"
+      ],
+      "interpretation_guard": "Text labels are not elicited gain-loss values, observed autocorrelation or representative beliefs; no imported DAX thresholds/returns",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "reviewed Chinese definitions and evidence spans",
+        "independent semantic validation by source/time",
+        "valid prospective denominator and coverage",
+        "version and timestamp provenance"
+      ],
+      "current_source_rule_contract": "outputs/narrative-radar/research/来源框架与收益规则观测契约_v0.2候选.json",
+      "scientific_source_review": "MS4/INV4scopedoriginaluses reviewed;Chinesecomparison/surveydata andidentificationfuture",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H09"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "INV-ELICIT",
+        "INV-DIFF",
+        "INV-IDENTIFY",
+        "INV-AVERAGE",
+        "MM-FRAME"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_TEXT_ANNOTATION_VALIDATION",
+      "name_zh": "经济学文本编码与独立验证",
+      "citekey": "HaalandEtAlOpen2025",
+      "source_claim_id": "OT-CODEBOOK",
+      "supporting_claim_ids": [
+        "OT-CONSTRUCT",
+        "OT-HUMAN",
+        "OT-ICR",
+        "OT-LLM",
+        "OT-REPRO",
+        "OT-METHOD",
+        "TD-PIPELINE",
+        "TD-AUDIT",
+        "TD-INFERENCE",
+        "KR-STRUCT",
+        "KR-MISSING",
+        "KR-METRIC",
+        "KR-INTERPRET"
+      ],
+      "original_method": "Open-ended economic survey codebooks, human reliability and held-out LLM coding comparison",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Chinese ETF causal/return feature codebook; developmental versus independent test material; human judgments and model coding evaluated separately with evidence spans."
+      },
+      "required_data": [
+        "independent contextual human labels",
+        "frozen codebook and decision log",
+        "development/validation/test provenance",
+        "per-label and pooled confusion counts",
+        "cost/time/model versions"
+      ],
+      "interpretation_guard": "No synthetic gold, no multiple LLM passes as independent humans or inferred representative mental states",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "reviewed method/measurement protocol",
+        "independent labels or prospective observations",
+        "predeclared scope and design-specific validation",
+        "model/source/time provenance"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/文本编码与验证契约_v0.2候选.json",
+      "scientific_source_review": "sourcealpha4andCORP5scopeduses_reviewed;semanticanddependentbands_validation_separate",
+      "current_reliability_calibration_contract": "outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H04"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "OT-CODEBOOK",
+        "OT-CONSTRUCT",
+        "OT-HUMAN",
+        "OT-ICR",
+        "OT-LLM",
+        "OT-REPRO",
+        "OT-METHOD",
+        "TD-PIPELINE",
+        "TD-AUDIT",
+        "TD-INFERENCE",
+        "KR-STRUCT",
+        "KR-MISSING",
+        "KR-METRIC",
+        "KR-INTERPRET"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_NESTED_FORECAST_COMPARISON",
+      "name_zh": "加入叙事变量的嵌套样本外比较",
+      "citekey": "ClarkWest2007",
+      "source_claim_id": "CW-NEST",
+      "supporting_claim_ids": [
+        "CW-ADJUST",
+        "CW-DEPEND",
+        "CW-LIMIT",
+        "VOR-A-OOS",
+        "CN-TIME",
+        "MM-BOUND",
+        "TM-TIME",
+        "TM-PREDICT",
+        "TM-ECONOMIC",
+        "TD-INFERENCE"
+      ],
+      "original_method": "Nested least-squares forecasts, adjusted MSPE and qualified inference under rolling/recursive schemes",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Default regularized GW/ZT completeprocedure average-losscomparison preserved. CW separate strictnestedleast-squares branch only after documented applicability;raw error andadjusted statistic distinct."
+      },
+      "required_data": [
+        "valid point-in-time narrative indices",
+        "split/dividend-aware ETF targets",
+        "matched matured forecast origins",
+        "frozen nested model families",
+        "design-appropriate dependence/inference validation",
+        "separate selection-adjustment literature"
+      ],
+      "interpretation_guard": "No universal p-value or real improvement from adjusted score alone; not for arbitrary LLM/non-nested forecasts",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "reviewed method/measurement protocol",
+        "independent labels or prospective observations",
+        "predeclared scope and design-specific validation",
+        "model/source/time provenance"
+      ],
+      "current_qualified_forecast_contract": "outputs/narrative-radar/research/限定CW比较与收益语气时序契约_v0.2候选.json",
+      "scientific_source_review": "CW4/Tetlockprediction/BybeeOOS scopedusesreviewed;originalregularizedGWZT kept;CWnotautomaticallyapplicable",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H14"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "CW-NEST",
+        "CW-ADJUST",
+        "CW-DEPEND",
+        "CW-LIMIT",
+        "VOR-A-OOS",
+        "CN-TIME",
+        "MM-BOUND",
+        "TM-TIME",
+        "TM-PREDICT",
+        "TM-ECONOMIC",
+        "TD-INFERENCE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_EVIDENCE_FORM_PROFILE",
+      "name_zh": "叙事的个案与统计证据结构",
+      "citekey": "GraeberRothZimmermann2024",
+      "source_claim_id": "MEM-FORM",
+      "supporting_claim_ids": [
+        "MEM-CUE",
+        "MEM-DESIGN",
+        "MEM-RECALL",
+        "MEM-MECHANISM",
+        "MEM-BOUND",
+        "OT-CONSTRUCT"
+      ],
+      "original_method": "Controlled story/statistic information treatments, cue-dependent recall theory and delayed recall measurement",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Evidence cards separate case anecdotes, aggregate statistics and causal explanations; descriptive source-panel proportions, original quote links and historical-episode distinctions, with optional separately authorized recall study."
+      },
+      "required_data": [
+        "Chinese evidence-form annotations",
+        "statistic population/sample/period/source fields",
+        "case and event identifiers",
+        "valid frozen source panel",
+        "separate exposed-material and recall data if study conducted"
+      ],
+      "interpretation_guard": "No cosine-to-memory probability, anecdote-to-population claim, proof of remembered belief or imported forgetting coefficient",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped semantic/method definitions reviewed;Chinese operational coding frozen",
+        "independent observations and coverage",
+        "source/version and time provenance",
+        "design-specific Chinese measurement/userstudy validation if applicable"
+      ],
+      "current_memory_evidence_contract": "outputs/narrative-radar/research/证据形式与延迟回忆契约_v0.2候选.json",
+      "scientific_source_review": "MEM6_scoped_review_complete;notChineseempiricalvalidation",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H10"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "MEM-FORM",
+        "MEM-CUE",
+        "MEM-DESIGN",
+        "MEM-RECALL",
+        "MEM-MECHANISM",
+        "MEM-BOUND",
+        "OT-CONSTRUCT"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_MODEL_SEARCH_PROTOCOL",
+      "name_zh": "全模型尝试登记与共同评价范围",
+      "citekey": "White2000",
+      "source_claim_id": "RC-SEARCH",
+      "supporting_claim_ids": [
+        "RC-JOINT",
+        "RC-CONDITIONS",
+        "RC-SCOPE",
+        "CW-LIMIT",
+        "OT-REPRO",
+        "TD-INFERENCE",
+        "NW-PSD",
+        "NW-RATE",
+        "NW-SCOPE"
+      ],
+      "original_method": "RealityCheck finitefamily max anddependentjointresampling,selectedpublishedformula/algorithm/assumptionpagesnowvisuallyread",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Fulltrialregistry/frozenfamily andjointcenteredstationarybootstrap candidate;HACsecondary withslowfrozenlagrule;regularizedfinite-memory method retained andconditions explicit"
+      },
+      "required_data": [
+        "complete model trial registry",
+        "common outcome and forecast origins",
+        "loss criterion and benchmark version",
+        "joint resampling/index design",
+        "parameter-estimation and dependence checks"
+      ],
+      "interpretation_guard": "No bootstrap run, current corrected p-value, per-model winner proof or automatic combination with CW adjustment",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "scoped source semantic/method definitions reviewed",
+        "independent observations and coverage",
+        "source/version and time provenance",
+        "design-specific empirical validation;RC localarchive/selectedformulasnowchecked"
+      ],
+      "current_search_HAC_contract": "outputs/narrative-radar/research/模型搜索联合评价与HAC契约_v0.2候选.json",
+      "scientific_source_review": "CW4/Tetlockprediction/BybeeOOS scopedusesreviewed;originalregularizedGWZT kept;CWnotautomaticallyapplicable",
+      "current_qualified_forecast_contract": "outputs/narrative-radar/research/限定CW比较与收益语气时序契约_v0.2候选.json",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H15"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "RC-SEARCH",
+        "RC-JOINT",
+        "RC-CONDITIONS",
+        "RC-SCOPE",
+        "CW-LIMIT",
+        "OT-REPRO",
+        "TD-INFERENCE",
+        "NW-PSD",
+        "NW-RATE",
+        "NW-SCOPE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_ETF_FINANCIAL_CHANNEL_EXPOSURE",
+      "name_zh": "金融作用渠道与披露时点ETF关联",
+      "citekey": "Cochrane2011",
+      "source_claim_id": "DR-PV",
+      "supporting_claim_ids": [
+        "DR-TARGET",
+        "DR-RISK",
+        "DR-BEHAVIOR",
+        "DR-LIQUIDITY",
+        "DR-SCOPE",
+        "EXP-INDEX",
+        "EXP-HOLDINGS",
+        "EXP-PRODUCT",
+        "MM-FRAME",
+        "MM-FEATURE"
+      ],
+      "original_method": "Present-value/discount-rate channel distinctions plus official index/fund scope and dated disclosures",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Extract explicit operating/payoff, required-return and liquidity/funding mechanisms; separately map entities to then-available holdings with snapshot precision, observed targets/horizons and conditions."
+      },
+      "required_data": [
+        "independent Chinese channel labels",
+        "point-in-time company aliases/business links",
+        "dated index and holdings disclosures",
+        "NAV/index/exchange-price identities",
+        "split/dividend-aware target series"
+      ],
+      "interpretation_guard": "Descriptive holdings relevance is not beta, causal effect, current holdings or expected return; rounded0.00is not nonholding",
+      "priority": "P1",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "independent semantic/availability validation",
+        "adequate historical source/holdings coverage",
+        "prospective financial comparison before efficacy claims"
+      ],
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H03"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "DR-PV",
+        "DR-TARGET",
+        "DR-RISK",
+        "DR-BEHAVIOR",
+        "DR-LIQUIDITY",
+        "DR-SCOPE",
+        "EXP-INDEX",
+        "EXP-HOLDINGS",
+        "EXP-PRODUCT",
+        "MM-FRAME",
+        "MM-FEATURE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true,
+      "current_ETF_contract": "outputs/narrative-radar/research/ETF关联证据契约_v0.2候选.json"
+    },
+    {
+      "candidate_id": "C_SOURCE_COMMITMENT",
+      "name_zh": "来源层级、目标立场与表达确定性",
+      "citekey": "SauriPustejovsky2008",
+      "source_claim_id": "FB-SOURCE",
+      "supporting_claim_ids": [
+        "FB-MODAL",
+        "FB-LAYERS",
+        "FB-VALID",
+        "ST-TARGET",
+        "ST-NONE",
+        "ST-SAMPLE",
+        "ST-EVAL",
+        "OT-HUMAN",
+        "OT-LLM"
+      ],
+      "original_method": "Event-source factuality annotation and target-specific stance, separate tasks",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Retain source nesting, scope and author commitment; proposition endorsement is a separate reviewed extension, not direct FactBank causal-edge labels."
+      },
+      "required_data": [
+        "Chinese source/target/scope spans",
+        "independent entity versus proposition stance labels",
+        "condition/time and event polarity",
+        "ambiguous/unexpressed versus extraction-failure states",
+        "fixed qualified document denominator"
+      ],
+      "interpretation_guard": "No quoted assertion→author belief; event factuality/target approval not causal truth or subjective probability",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "priority": "P1",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "independent semantic labels and event-separated/time-aware test",
+        "field-level and end-to-end errors/coverage",
+        "existing A/S/G denominator and perspective compatibility"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/来源与立场契约_v0.2候选.json",
+      "scientific_source_review": "8originaluses_reviewed_by_Codex_per_userdelegation;Chinesepropositionextension_unvalidated",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H04"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "FB-SOURCE",
+        "FB-MODAL",
+        "FB-LAYERS",
+        "FB-VALID",
+        "ST-TARGET",
+        "ST-NONE",
+        "ST-SAMPLE",
+        "ST-EVAL",
+        "OT-HUMAN",
+        "OT-LLM"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_TRANSMISSION_FIDELITY",
+      "name_zh": "原文与转述的方向/限定语保留对照",
+      "citekey": "GraeberNoyRoth2026",
+      "source_claim_id": "TR-CODING",
+      "supporting_claim_ids": [
+        "TR-LEVEL",
+        "TR-DESIGN",
+        "TR-LOSS",
+        "TR-CUE",
+        "TR-FIELD",
+        "TR-SCOPE",
+        "FB-SOURCE",
+        "FB-MODAL",
+        "OT-HUMAN",
+        "ME-EFFECTS",
+        "ME-DATA"
+      ],
+      "original_method": "Paired original/transmitted speech content coding plus randomized listener message/state-belief analysis;distinct estimands",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Compare known source/relay or agent-summary pairs for forecast targets,direction,source attribution,expressed certainty,conditions/horizons;descriptive semantic retention distinct from causal loss/adoption."
+      },
+      "required_data": [
+        "verified source-relay pair/lineage and version",
+        "independent source and relay qualifier labels",
+        "target/units/time and source perspective",
+        "same-semantic paraphrase and contradiction validation",
+        "fixed pair eligibility and missing policy"
+      ],
+      "interpretation_guard": "Not objective sourcecredibility,cognitive memory loss,population adoption or causal platform contagion",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "priority": "P2",
+      "activation_requirements": [
+        "reviewed qualifiers and paired-unit protocol",
+        "valid traceable pairs and independent Chinese labels",
+        "coverage/error/added-or-reversed context audit",
+        "listener experiment only for actual belief/transmission effects"
+      ],
+      "peer_identification_boundary": "Descriptive persistence/paired relay records require separate reference-group, exposure, temporal and causal assumptions to support peer influence or belief adoption.",
+      "current_relay_experiment_contract": "outputs/narrative-radar/research/转述保留与叙事实验契约_v0.2候选.json",
+      "scientific_source_review": "GNR5/Andre4 scoped source uses reviewed;local semantic/readerdata andINFO assumptions separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H09"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "TR-CODING",
+        "TR-LEVEL",
+        "TR-DESIGN",
+        "TR-LOSS",
+        "TR-CUE",
+        "TR-FIELD",
+        "TR-SCOPE",
+        "FB-SOURCE",
+        "FB-MODAL",
+        "OT-HUMAN",
+        "ME-EFFECTS",
+        "ME-DATA"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_CALIBRATION_DIAGNOSTIC",
+      "name_zh": "二元命题概率校准的CORP诊断",
+      "citekey": "DimitriadisEtAl2021",
+      "source_claim_id": "CORP-BINS",
+      "supporting_claim_ids": [
+        "CORP-EST",
+        "CORP-BANDS",
+        "CORP-DECOMP",
+        "CORP-SCOPE",
+        "GR-CALIBRATION"
+      ],
+      "original_method": "MonotoneCEP PAV reliabilitydiagram andproper-scoredecomposition;caseassumptions foruncertainty",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Use onefrozenprobability perquestion/cutoff,settledbinaryoutcomes,actors/types/overlapgroups separated;pointdiagnostic first,appropriateinferenceconditional."
+      },
+      "required_data": [
+        "frozenquestions/outcomes/probabilitysnapshots",
+        "samecutoffcoverage andvoidpolicy",
+        "enoughidentifiedeligibleevents",
+        "eventdependence/regimeandtieaudit",
+        "independentoutcomelabelverification"
+      ],
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "priority": "P2",
+      "interpretation_guard": "Same-samplePAVreduction not prospectivegain;monotonicity/dependence conditions andSIalgorithmnotverifiedlocally;bandsdisabled",
+      "activation_requirements": [
+        "reviewedbinarytarget andsampleconditions",
+        "adequatesettledprospectiveforecastpairs",
+        "tieandlossdecompositiontests",
+        "independent/dependence-appropriateuncertaintyprotocol beforebands"
+      ],
+      "current_reliability_calibration_contract": "outputs/narrative-radar/research/标注可靠性与PAV校准契约_v0.2候选.json",
+      "scientific_source_review": "sourcealpha4andCORP5scopeduses_reviewed;semanticanddependentbands_validation_separate",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H16"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "CORP-BINS",
+        "CORP-EST",
+        "CORP-BANDS",
+        "CORP-DECOMP",
+        "CORP-SCOPE",
+        "GR-CALIBRATION"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_TEMPORAL_MODEL_AUDIT",
+      "name_zh": "语言模型与全流程历史信息可得性审计",
+      "citekey": "HeEtAl2026",
+      "source_claim_id": "CH-TIME",
+      "supporting_claim_ids": [
+        "CH-TIME",
+        "CH-VINTAGE",
+        "CH-PROBE",
+        "CH-PIPELINE",
+        "CH-SCOPE",
+        "CH-MASK",
+        "CH-RESOURCE"
+      ],
+      "original_method": "Timestamped model vintages, year-t-1 checkpoints, diagnostic event probes and task-specific news-return comparisons",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "Separate historical descriptive reconstruction, documented temporal-text reconstruction and prospective forecast runs; stage-specific provenance and leakage-probe records"
+      },
+      "required_data": [
+        "model revision/cutoff evidence for all learned stages",
+        "news and holdings then-available snapshots",
+        "exact execution/forecast/target-window times",
+        "fixed task probes and competence controls",
+        "immutable outputs and out-of-sample trial records"
+      ],
+      "interpretation_guard": "Audit status is not a narrative signal, a calibrated leakage probability, a historical deployment claim or ETF performance proof.",
+      "priority": "P0_research_design",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "activation_requirements": [
+        "Scoped source/method definitions reviewed by delegated Codex;independent local operational labels/units/material and implementation verification remain required",
+        "stage-specific provenance and exact model revisions",
+        "independent Chinese task validation",
+        "matched prospective or temporally controlled comparison"
+      ],
+      "current_temporal_record_contract": "outputs/narrative-radar/research/时间信息边界与预测记录契约_v0.2候选.json",
+      "scientific_source_review": "Chrono7/Bybeeonline1 scoped uses reviewed;DeepSeekactualcuts/Chinesevalidation/prospectiverecords pending empirical",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H13"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "CH-TIME",
+        "CH-VINTAGE",
+        "CH-PROBE",
+        "CH-PIPELINE",
+        "CH-SCOPE",
+        "CH-MASK",
+        "CH-RESOURCE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    },
+    {
+      "candidate_id": "C_FORECAST_PROCEDURE_COMPARISON",
+      "name_zh": "正则化预测过程的平均损失比较",
+      "citekey": "GiacominiWhite2006",
+      "source_claim_id": "GW-METHOD",
+      "supporting_claim_ids": [
+        "GW-NULL",
+        "GW-UNC",
+        "GW-SCOPE",
+        "ZT-MDS",
+        "ZT-LRV",
+        "ZT-BLOCK",
+        "NW-PSD",
+        "NW-RATE",
+        "NW-SCOPE"
+      ],
+      "original_method": "bounded-memory forecastprocedures;unconditional HAC orstationaryfixed-Kblockmeans withconditions",
+      "project_adaptation": {
+        "claim_class": "OUR INFERENCE",
+        "description": "paired5dayETFforecastlosses;fixedK4main/K2sensitivity;originalregularizedmodel retained"
+      },
+      "required_data": [
+        "frozenprocedureandmemorymanifest",
+        "maturedlabels/actualdataavailability",
+        "commonforecastlossledger",
+        "dependence/stationarity/momentassessment",
+        "sufficientcontinuousblocklength"
+      ],
+      "interpretation_guard": "Averageforecastprocedure performance not truecoefficients,conditionalbestforecast,causalnarrativeeffect ornetprofit",
+      "enabled": false,
+      "status": "waiting-review",
+      "validation_status": "not_validated",
+      "priority": "P1",
+      "activation_requirements": [
+        "conditionalmethodassumptions met",
+        "independentactualforecastledger",
+        "completecoverageandsearchaudit"
+      ],
+      "current_candidate_contract": "outputs/narrative-radar/research/预测过程比较契约_v0.2候选.json",
+      "current_search_HAC_contract": "outputs/narrative-radar/research/模型搜索联合评价与HAC契约_v0.2候选.json",
+      "scientific_source_review": "White4andNW3scopedreviewed;jointbootstrap/lagrecipe explicit;actualstationarity/memory/moment/finitevalidityfuture",
+      "current_unified_handoff": "outputs/narrative-radar/research/统一方法交接索引_v1.0.json",
+      "handbook_sections": [
+        "H14",
+        "H15"
+      ],
+      "source_scientific_review_status": "accepted_scoped_A",
+      "source_scientific_review_ids": [
+        "GW-METHOD",
+        "GW-NULL",
+        "GW-UNC",
+        "GW-SCOPE",
+        "ZT-MDS",
+        "ZT-LRV",
+        "ZT-BLOCK",
+        "NW-PSD",
+        "NW-RATE",
+        "NW-SCOPE"
+      ],
+      "method_design_handoff_status": "ready_with_stated_conditions",
+      "empirical_activation_status": "disabled_not_validated",
+      "source_review_not_new_human_gate": true
+    }
+  ],
+  "legacy_status_field_meaning": "status waiting-review retains unvalidated method activation;source_scientific_review_status records completed scoped source review,not a new human literatureapproval gate"
+}

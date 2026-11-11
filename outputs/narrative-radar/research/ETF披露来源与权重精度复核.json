@@ -1,0 +1,38 @@
+{
+  "client_date": "2026-10-12",
+  "kind": "existing_P0_disclosure_recheck_not_new_current_holdings",
+  "source_documents": [
+    {
+      "citekey": "CNI980017Methodology",
+      "original_path": "work/p0_data_probe/cnindex_980017.raw",
+      "local_pdf": "work/literature/goal_batch11/official_sources/cnindex_980017.pdf",
+      "sha256": "86cb3c80f9bc8674e262b8388d467c5c2fc70b9cbcb0e5e9b631177cab2658a8",
+      "captured_at": "2026-10-11T12:34:13.877625+08:00"
+    },
+    {
+      "citekey": "ChinaAMC159995Interim2026",
+      "original_path": "work/p0_data_probe/chinaamc_159995_half.raw",
+      "local_pdf": "work/literature/goal_batch11/official_sources/chinaamc_159995_half.pdf",
+      "sha256": "a935d5793c8bed00aeec0b563decd8aacdc852ed224e0b64f298ad20573551b1",
+      "captured_at": "2026-10-11T12:35:51.257291+08:00"
+    },
+    {
+      "citekey": "ChinaAMC159995ProductSummary",
+      "original_path": "work/p0_data_probe/chinaamc_159995_summary.raw",
+      "local_pdf": "work/literature/goal_batch11/official_sources/chinaamc_159995_summary.pdf",
+      "sha256": "bfdc1c0f9a75c0a28b331cd69e4528404f01157deb9d1351255ab41a46346fb2",
+      "captured_at": "2026-10-11T12:35:51.258291+08:00"
+    }
+  ],
+  "holdings_records": 70,
+  "rounded_weight_sum_pct_nav": "99.78",
+  "positive_fair_value_with_printed_zero_weight": 37,
+  "report_period_end": "2026-06-30",
+  "official_sent_date": "2026-08-31",
+  "available_at_conservative_from_prior_policy": "2026-09-01T21:00:00+08:00",
+  "official_intraday_timestamp_known": false,
+  "current_daily_holdings_known": false,
+  "benchmark_current_holdings_loaded": false,
+  "actual_weighted_narrative_metric_computed": false,
+  "interpretation": "Printed0.00reflects reporting precision; preserve positive holdings. Do not backfill the report, treat70holdings as30index samples, or infer current return effects."
+}

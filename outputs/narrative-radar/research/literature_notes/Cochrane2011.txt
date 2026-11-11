@@ -1,0 +1,37 @@
+Presidential Address: Discount Rates：待审来源笔记
+canonical citekey：Cochrane2011；ID：10.1111/j.1540-6261.2011.01671.x
+来源类型：academic_article；学术机制主线
+实际版本：Final journal typeset PDF on author website;63pages include portrait cover, printed1047 beginsPDF2
+本地PDF：work/literature/goal_batch11/Cochrane2011_final.pdf
+SHA256：5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a
+已读PDF页：[2, 3, 4, 5, 6, 7, 19, 20, 21, 22, 25, 26, 27]
+source_level=A限所列实际段落；status=waiting-review；human_accepted=false；未复现全篇。
+
+SOURCE CLAIM DR-PV，PDF[2, 3, 4, 5, 19]，I.B Eq1-6;price/payoff discussion：Prices relate to expected discounted payoffs. The approximate finite-horizon present-value identity links dividend yield to weighted returns, dividend growth and a terminal valuation term.
+OUR INFERENCE：Separate payoff, required-return and terminal-valuation explanations rather than treating business favorability as expected investment return.
+边界：Identity is not a causal identification method; do not drop terminal terms or importrho=.96 into daily ETF data; earnings are not automatically distributed cashflows.
+
+SOURCE CLAIM DR-TARGET，PDF[5, 6, 19]，Time-series interpretation;price versus returns：Variation in price-dividend ratios, one-period price/return variation and long-run expected returns are different objects; the paper explicitly states regression left/right sides do not denote cause and effect.
+OUR INFERENCE：Tag current price level/change and future expected return with distinct targets/horizons.
+边界：No causal narrative coefficient from valuation regression, no daily trading gain from a long-run empirical relation.
+
+SOURCE CLAIM DR-RISK，PDF[20, 21, 27]，III.A;IV.A：The canonical consumption model prices covariance with aggregate marginal-utility/consumption risk; high expected returns can accompany low prices for claims that pay poorly in adverse aggregate states.
+OUR INFERENCE：Distinguish stated risk compensation from current-price effects and identify which risk/target the text discusses.
+边界：Any volatility or negative word is not a measured risk premium; the specific model assumptions and risk-sharing conditions do not automatically hold for ETF posts.
+
+SOURCE CLAIM DR-BEHAVIOR，PDF[22]，III.B：Discount-factor and distorted-probability representations can both fit arbitrage-free prices; useful economic explanations need restrictions and links to additional data.
+OUR INFERENCE：Record claimed expectations/risk-bearing mechanisms and supporting non-price evidence; avoid explaining every price rise as positive sentiment.
+边界：Observed price movement alone does not identify rational risk aversion, sentiment, subjective probability or the author narrative as true.
+
+SOURCE CLAIM DR-LIQUIDITY，PDF[25, 26]，III.E/F：The paper distinguishes segmentation/intermediation and asset-specific, systemic and trading liquidity, emphasizing balance sheets and active-participant data for mechanism assessment.
+OUR INFERENCE：Keep liquidity/funding targets separate from operating cashflows and policy-rate mentions; retain actors and transmission channels.
+边界：Trading volume is not universally liquidity; corporate financing expense and investor required return are different roles, and qualitative words alone do not estimate either.
+
+SOURCE CLAIM DR-SCOPE，PDF[2, 3, 5, 6, 19]，Agenda;TablesI/II;discussion：The survey illustrates annual US market evidence and long-horizon valuation relations; sampling variation and practical economic versus statistical significance remain important.
+OUR INFERENCE：Use these relations as channel theory and retain existing prospective comparative validation.
+边界：No coefficient, horizon, deterministic forecast or expected-profit claim transferred to159995/510300; low short-runR2 is not proof of no economic mechanism.
+
+needs-verification：Selected theoretical/method passages checked, not all proofs or empirical replication；US annual/long-horizon evidence not daily ChineseETF calibration；No objective pricing channel or causal return effect identified from text
+
+第21批范围复核：按用户自己判断由Codex重新读取所列原文页，DR-PV,DR-TARGET,DR-RISK,DR-BEHAVIOR,DR-LIQUIDITY,DR-SCOPE接受用于既有主张的限定用途；不声称人类审阅或整篇所有用途已核。经营/支付、要求收益、价格变化、基金/指数/场内对象分别记录。
+新记录的公式局限：PDF20首个协方差等式视觉读为未带通常定价推导所需的负号，与紧接的消费增长近似和正文解释存在符号疑点。未改原文或擅自代作者修订；本项目只采用已核的定价/风险机制解释，未复现这条SDF协方差等式。源图保留，精确该公式用途needs-verification；不影响本批限定的定性主张。PDF3有限现值恒等式另已视觉核对，末期项保留。

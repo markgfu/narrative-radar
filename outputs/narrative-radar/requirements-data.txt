@@ -1,0 +1,2 @@
+# Separate from the DeepSeek Harness environment. Full resolved versions in requirements-data.lock.txt.
+akshare==1.19.1

@@ -1,0 +1,365 @@
+{
+  "kind": "synthetic_formula_examples_not_project_observations",
+  "implemented_market": false,
+  "participants": 0,
+  "used_for_model_accuracy": false,
+  "price_or_forecast_data_are_real": false,
+  "source_claim_ids": [
+    "GR-BINARY",
+    "CP-COST",
+    "CP-BOUND"
+  ],
+  "binary_examples": [
+    {
+      "p": 0.0,
+      "y": 0,
+      "brier_loss": 0.0,
+      "categorical_reward": -0.0,
+      "log_loss": -0.0,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.0,
+      "y": 1,
+      "brier_loss": 1.0,
+      "categorical_reward": -2.0,
+      "log_loss": null,
+      "log_loss_status": "positive_infinity"
+    },
+    {
+      "p": 0.2,
+      "y": 0,
+      "brier_loss": 0.04000000000000001,
+      "categorical_reward": -0.08000000000000002,
+      "log_loss": 0.2231435513142097,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.2,
+      "y": 1,
+      "brier_loss": 0.6400000000000001,
+      "categorical_reward": -1.2800000000000002,
+      "log_loss": 1.6094379124341003,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.5,
+      "y": 0,
+      "brier_loss": 0.25,
+      "categorical_reward": -0.5,
+      "log_loss": 0.6931471805599453,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.5,
+      "y": 1,
+      "brier_loss": 0.25,
+      "categorical_reward": -0.5,
+      "log_loss": 0.6931471805599453,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.7,
+      "y": 0,
+      "brier_loss": 0.48999999999999994,
+      "categorical_reward": -0.9799999999999999,
+      "log_loss": 1.203972804325936,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.7,
+      "y": 1,
+      "brier_loss": 0.09000000000000002,
+      "categorical_reward": -0.18000000000000005,
+      "log_loss": 0.35667494393873245,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.9,
+      "y": 0,
+      "brier_loss": 0.81,
+      "categorical_reward": -1.62,
+      "log_loss": 2.302585092994046,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 0.9,
+      "y": 1,
+      "brier_loss": 0.009999999999999995,
+      "categorical_reward": -0.01999999999999999,
+      "log_loss": 0.10536051565782628,
+      "log_loss_status": "finite"
+    },
+    {
+      "p": 1.0,
+      "y": 0,
+      "brier_loss": 1.0,
+      "categorical_reward": -2.0,
+      "log_loss": null,
+      "log_loss_status": "positive_infinity"
+    },
+    {
+      "p": 1.0,
+      "y": 1,
+      "brier_loss": 0.0,
+      "categorical_reward": -0.0,
+      "log_loss": -0.0,
+      "log_loss_status": "finite"
+    }
+  ],
+  "expected_brier_examples": [
+    {
+      "reported_p": 0.2,
+      "true_probability_assumed_for_math_only": 0.7,
+      "expected_brier": 0.4600000000000001
+    },
+    {
+      "reported_p": 0.5,
+      "true_probability_assumed_for_math_only": 0.7,
+      "expected_brier": 0.25
+    },
+    {
+      "reported_p": 0.7,
+      "true_probability_assumed_for_math_only": 0.7,
+      "expected_brier": 0.21000000000000002
+    },
+    {
+      "reported_p": 0.9,
+      "true_probability_assumed_for_math_only": 0.7,
+      "expected_brier": 0.25000000000000006
+    }
+  ],
+  "lmsr_example": {
+    "b": 100.0,
+    "q_initial": [
+      0.0,
+      0.0
+    ],
+    "q_after": [
+      60.0,
+      0.0
+    ],
+    "initial_prices": [
+      0.5,
+      0.5
+    ],
+    "cost": 34.43407699259403,
+    "incorrect_initial_price_times_quantity": 30.0,
+    "average_yes_purchase_price": 0.5739012832099005,
+    "prices_after": [
+      0.6456563062257954,
+      0.35434369377420455
+    ],
+    "worst_loss_bound": 69.31471805599453,
+    "market_maker_loss_if_yes": 25.56592300740597,
+    "market_maker_loss_if_no": -34.43407699259403,
+    "reverse_trade_cost": -34.43407699259403,
+    "roundtrip_total_cost": 0.0,
+    "equal_yes_no_bundle_cost": 10.0
+  },
+  "numeric_checks": [
+    {
+      "b": 1.0,
+      "q": [
+        0.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 0.6931471805599453,
+      "worst_outcome_loss": 0.0,
+      "within_bound": true
+    },
+    {
+      "b": 1.0,
+      "q": [
+        60.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 0.6931471805599453,
+      "worst_outcome_loss": 0.6931471805599472,
+      "within_bound": true
+    },
+    {
+      "b": 1.0,
+      "q": [
+        -40.0,
+        20.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 0.6931471805599453,
+      "worst_outcome_loss": 0.6931471805599436,
+      "within_bound": true
+    },
+    {
+      "b": 1.0,
+      "q": [
+        100000.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 0.6931471805599453,
+      "worst_outcome_loss": 0.6931471805582987,
+      "within_bound": true
+    },
+    {
+      "b": 1.0,
+      "q": [
+        0.0,
+        100000.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 0.6931471805599453,
+      "worst_outcome_loss": 0.6931471805582987,
+      "within_bound": true
+    },
+    {
+      "b": 1.0,
+      "q": [
+        20.0,
+        20.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 0.6931471805599453,
+      "worst_outcome_loss": 0.0,
+      "within_bound": true
+    },
+    {
+      "b": 10.0,
+      "q": [
+        0.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 6.931471805599453,
+      "worst_outcome_loss": 0.0,
+      "within_bound": true
+    },
+    {
+      "b": 10.0,
+      "q": [
+        60.0,
+        0.0
+      ],
+      "price_sum": 1.0000000000000002,
+      "uniform_initial_worst_loss_bound": 6.931471805599453,
+      "worst_outcome_loss": 6.906714954222146,
+      "within_bound": true
+    },
+    {
+      "b": 10.0,
+      "q": [
+        -40.0,
+        20.0
+      ],
+      "price_sum": 1.0000000000000002,
+      "uniform_initial_worst_loss_bound": 6.931471805599453,
+      "worst_outcome_loss": 6.906714954222149,
+      "within_bound": true
+    },
+    {
+      "b": 10.0,
+      "q": [
+        100000.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 6.931471805599453,
+      "worst_outcome_loss": 6.931471805597539,
+      "within_bound": true
+    },
+    {
+      "b": 10.0,
+      "q": [
+        0.0,
+        100000.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 6.931471805599453,
+      "worst_outcome_loss": 6.931471805597539,
+      "within_bound": true
+    },
+    {
+      "b": 10.0,
+      "q": [
+        20.0,
+        20.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 6.931471805599453,
+      "worst_outcome_loss": 0.0,
+      "within_bound": true
+    },
+    {
+      "b": 100.0,
+      "q": [
+        0.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 69.31471805599453,
+      "worst_outcome_loss": 0.0,
+      "within_bound": true
+    },
+    {
+      "b": 100.0,
+      "q": [
+        60.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 69.31471805599453,
+      "worst_outcome_loss": 25.56592300740597,
+      "within_bound": true
+    },
+    {
+      "b": 100.0,
+      "q": [
+        -40.0,
+        20.0
+      ],
+      "price_sum": 0.9999999999999999,
+      "uniform_initial_worst_loss_bound": 69.31471805599453,
+      "worst_outcome_loss": 25.565923007405964,
+      "within_bound": true
+    },
+    {
+      "b": 100.0,
+      "q": [
+        100000.0,
+        0.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 69.31471805599453,
+      "worst_outcome_loss": 69.31471805598994,
+      "within_bound": true
+    },
+    {
+      "b": 100.0,
+      "q": [
+        0.0,
+        100000.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 69.31471805599453,
+      "worst_outcome_loss": 69.31471805598994,
+      "within_bound": true
+    },
+    {
+      "b": 100.0,
+      "q": [
+        20.0,
+        20.0
+      ],
+      "price_sum": 1.0,
+      "uniform_initial_worst_loss_bound": 69.31471805599453,
+      "worst_outcome_loss": 0.0,
+      "within_bound": true
+    }
+  ],
+  "limitations": [
+    "Floating-point illustrations are not a production accounting service",
+    "No fees, variable liquidity, extra rewards or void states modeled",
+    "Fixed b, mutually exclusive exhaustive outcomes, uniform q0 and1point winning payout assumed"
+  ]
+}

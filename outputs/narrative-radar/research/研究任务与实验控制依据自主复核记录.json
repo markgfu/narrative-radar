@@ -1,0 +1,54 @@
+{
+  "batch": 35,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "INFO-BENCH",
+    "INFO-MULTI",
+    "INFO-CONTROL",
+    "INFO-CONFOUND",
+    "INFO-POWER",
+    "TR-CUE",
+    "TR-FIELD",
+    "TR-INVEST"
+  ],
+  "actual_reread_pages": {
+    "HaalandEtAl2023": [
+      18,
+      19,
+      20,
+      29,
+      30,
+      31,
+      44,
+      49,
+      50
+    ],
+    "GraeberNoyRoth2026": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      32,
+      33
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch35/JEL_p30.png",
+    "work/literature/goal_batch35/JEL_p50.png",
+    "work/literature/goal_batch35/GNR_p32.png",
+    "work/literature/goal_batch35/GNR_p33.png"
+  ],
+  "source_correction": {
+    "claim_id": "INFO-POWER",
+    "previous_wording_retained_in_ledger": true,
+    "reason": "Originalauthor explicitly recommends minimum80percent/.15SD/700;not merelycasualexample;projectownpowerneeded"
+  },
+  "new_contract": "outputs/narrative-radar/research/研究任务评价与实验控制契约_v0.2候选.json",
+  "no_real_study": true
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-12",
+  "batch": 29,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "FV-LABELS",
+    "FV-EVIDENCE",
+    "FV-ENTITY",
+    "SOC-POPULATION",
+    "SOC-ACCESS",
+    "SOC-BEHAVIOR",
+    "SOC-COMPARISON"
+  ],
+  "actual_reread_pages": {
+    "ThorneEtAl2018": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RuthsPfeffer2014": [
+      1,
+      2
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch29/FEVER_p5.png",
+    "work/literature/goal_batch29/Science_p1.png"
+  ],
+  "actual_current_platform_access_or_semantics_verified": false,
+  "models_called": 0
+}

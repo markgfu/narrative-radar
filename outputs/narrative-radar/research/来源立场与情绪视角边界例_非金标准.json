@@ -1,0 +1,68 @@
+{
+  "kind": "synthetic_rule_discussion_not_gold",
+  "real_observations": false,
+  "model_run": false,
+  "used_for_accuracy": false,
+  "examples": [
+    {
+      "example_id": "ATTR-SYN-01",
+      "text": "机构A预计补贴将增加订单，记者仅报告这一预测。",
+      "review_issue": "机构A命题认可；记者未表达对结果/因果的认可；未来待核验"
+    },
+    {
+      "example_id": "ATTR-SYN-02",
+      "text": "记者引述经理说：“我很害怕，但我仍认为行业利润会增加。”",
+      "review_issue": "引语经理的恐惧与经营改善预期可同时成立；不归记者恐惧"
+    },
+    {
+      "example_id": "ATTR-SYN-03",
+      "text": "作者支持产业补贴，但没有讨论订单或ETF收益。",
+      "review_issue": "policy favor不自动补causal_proposition endorse或收益方向"
+    },
+    {
+      "example_id": "ATTR-SYN-04",
+      "text": "公司称订单会恢复；作者认为这一判断证据不足。",
+      "review_issue": "公司认可/作者质疑；不能因引用就让作者认可，质疑不必等于断言恢复不会发生"
+    },
+    {
+      "example_id": "ATTR-SYN-05",
+      "text": "他否认曾说利润会下降。",
+      "review_issue": "报告行为被否认，不直接推出利润上升或不下降；需否定作用域"
+    },
+    {
+      "example_id": "ATTR-SYN-06",
+      "text": "订单减少将使利润减少。",
+      "review_issue": "经营坏消息可以有正向同变因果关系，词语负面不等于负边"
+    },
+    {
+      "example_id": "ATTR-SYN-07",
+      "text": "若需求恢复，利润可能改善。",
+      "review_issue": "有条件/可能的解释与无条件事件发生分开，不硬编码概率"
+    },
+    {
+      "example_id": "ATTR-SYN-08",
+      "text": "市场人士认为设备投资将回升。",
+      "review_issue": "原文匿名来源，不是全体投资者采用率或记者承诺"
+    },
+    {
+      "example_id": "ATTR-SYN-09",
+      "text": "只是把利空新闻贴出来，没有附上自己的看法。",
+      "review_issue": "mention可以有；作者立场not_expressed，不能标显式neutral"
+    },
+    {
+      "example_id": "ATTR-SYN-10",
+      "text": "标题说行业迎来利好，没有作者情绪词。",
+      "review_issue": "对象金融语气候选；作者兴奋/读者快乐未观测"
+    },
+    {
+      "example_id": "ATTR-SYN-11",
+      "text": "我很生气，但仍看好这家公司的利润。",
+      "review_issue": "情绪不愉快与金融乐观对象可以不同；主体和目标分别保存"
+    },
+    {
+      "example_id": "ATTR-SYN-12",
+      "text": "正文抓取失败。",
+      "review_issue": "technical failed，不是neutral/neither/反对/无叙事"
+    }
+  ]
+}

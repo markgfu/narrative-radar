@@ -1,0 +1,77 @@
+{
+  "schema_version": "narrative-metric-evidence-policy-v1.1",
+  "frozen_at": "2026-10-15T19:20:12.300046+08:00",
+  "status": "method_specification_only_runtime_gate_not_implemented",
+  "parent_workflow": "research/narrative_sample_pool_workflow_v1.json",
+  "parent_sha256": "a99d150fbde04ad3b4d5c05237ffae5aab2e641880e4189a832e7026bc5062ef",
+  "human_addendum": "research/叙事样本池_指标文献依据补充规范_v1.1.txt",
+  "human_addendum_sha256": "fe15e8278f2abc8bf1de1587f66eae92535f5f99501de8b57d743f9a9b478767",
+  "evidence_registry": "research/叙事指标_文献依据候选登记_v1.1.json",
+  "evidence_registry_contract_hash": "46b07045da90fb6560f6e32525def3f92b0c29a7d8ca44fcda0fa2e13d20d94b",
+  "supersedes_scope": "metric scientific-evidence admission only; no alteration of frozen source,collection,missingness,time or strict release contracts",
+  "mandatory_card_fields": [
+    "metric_id_and_purpose",
+    "canonical_citation_and_source_version",
+    "source_level_and_accepted_scope",
+    "original_page_section_equation_or_operation_anchor",
+    "paper_original_definition_unit_sample_frequency",
+    "project_formula_numerator_denominator_unit_time_sampling",
+    "direct_or_adapted_class_and_all_changes",
+    "allowed_and_forbidden_interpretations",
+    "missingness_and_data_gates",
+    "source_method_data_Chinese_and_ETF_validation_states",
+    "reviewer_actual_time",
+    "enabled_or_disabled_reason"
+  ],
+  "method_classes": [
+    "direct_reproduction_with_verified_formula_or_operational_definition",
+    "literature_grounded_adaptation_with_explicit_mapping",
+    "unsupported_project_index_disabled"
+  ],
+  "source_priority": "authoritative economics/finance journals and good working papers; appropriate primary NLP methods permitted with true publication type",
+  "not_academic_metric_evidence": [
+    "product UI reference",
+    "GitHub implementation",
+    "abstract or search snippet only",
+    "paper title association without construct mapping"
+  ],
+  "M1": "accepted scoped full-text concept/method anchors plus reviewed exact project mapping; no invented original formula",
+  "M2": "current run frozen candidate/body/identity/time/review/denominator and missingness gates all pass",
+  "M3": "independent Chinese semantic/measurement validation actually performed; code tests/model agreement do not pass it",
+  "M4": "actual ETF exposure/association/out-of-time forecasting/causal identification each evaluated in own scope",
+  "admission": {
+    "new_computation": "M1 must pass; M2 must pass before any released research value",
+    "M1_missing": "candidate only and NA; no new metric execution or release",
+    "M1_M2_pass_only": "exploratory descriptive adaptation with M3/M4 limitations visible",
+    "M3_M4_pass": "only tested scope and claims, never blanket validity"
+  },
+  "review_actor": "user or already authorized Codex may conduct and record method review; no new per-metric human approval requirement",
+  "formal_observation_mode_not_scientific_validation": true,
+  "engineering_counts": "raw auditable counts/times with declared rules, not presented as paper-validated narrative indicators",
+  "legacy": "append-only preserve, no retrospective relabeling/overwrite; source cards needed before new generic calculation/publication",
+  "disabled_until_own_evidence_and_validation": [
+    "net_narrative_strength",
+    "spread_speed_from_document_count",
+    "growth_decay_lifecycle_threshold",
+    "narrative_OHLC_from_single_daily_value",
+    "ETF_forecast_probability",
+    "trade_win_rate"
+  ],
+  "implementation_acceptance": [
+    "missing/unrelated sources cannot pass M1",
+    "exact or adapted identity visible per metric",
+    "per-metric evidence link includes precise anchors and formulas",
+    "missing M1 or M2 yields NA not guessed value",
+    "M3/M4 cannot pass by source citation or engineering tests",
+    "legacy preserves old identity and actual time",
+    "no literature-unsupported threshold/weight is called paper standard"
+  ],
+  "this_turn": {
+    "source_network_requests": 0,
+    "project_model_calls": 0,
+    "new_metric_computations": 0,
+    "runtime_product_edits": false,
+    "original_workflow_changed": false
+  },
+  "contract_sha256_excluding_this_field": "b2b24a7b2e3c769147fdf3be4a46afedec61910ce264a4c651f5c7b50293eb23"
+}

@@ -1,0 +1,155 @@
+{
+  "date": "2026-10-12",
+  "batch": 23,
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "TD-PIPELINE",
+    "TD-FEATURE",
+    "TD-AUDIT",
+    "TD-INFERENCE",
+    "TD-MODEL",
+    "OT-CODEBOOK",
+    "OT-HUMAN",
+    "OT-ICR",
+    "OT-LLM",
+    "OT-REPRO",
+    "OT-METHOD"
+  ],
+  "passages": [
+    {
+      "claim_id": "TD-PIPELINE",
+      "source_version_id": "GentzkowKellyTaddy2019_JEL_author_final",
+      "sha256": "4b9fcc1e3eccbefec0cdeae8b0de54f3d0652beec80766f9a8ed97ee8cbf7207",
+      "pdf_pages": [
+        2,
+        7,
+        8
+      ]
+    },
+    {
+      "claim_id": "TD-FEATURE",
+      "source_version_id": "GentzkowKellyTaddy2019_JEL_author_final",
+      "sha256": "4b9fcc1e3eccbefec0cdeae8b0de54f3d0652beec80766f9a8ed97ee8cbf7207",
+      "pdf_pages": [
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "claim_id": "TD-AUDIT",
+      "source_version_id": "GentzkowKellyTaddy2019_JEL_author_final",
+      "sha256": "4b9fcc1e3eccbefec0cdeae8b0de54f3d0652beec80766f9a8ed97ee8cbf7207",
+      "pdf_pages": [
+        21,
+        22
+      ]
+    },
+    {
+      "claim_id": "TD-INFERENCE",
+      "source_version_id": "GentzkowKellyTaddy2019_JEL_author_final",
+      "sha256": "4b9fcc1e3eccbefec0cdeae8b0de54f3d0652beec80766f9a8ed97ee8cbf7207",
+      "pdf_pages": [
+        19,
+        20
+      ]
+    },
+    {
+      "claim_id": "TD-MODEL",
+      "source_version_id": "GentzkowKellyTaddy2019_JEL_author_final",
+      "sha256": "4b9fcc1e3eccbefec0cdeae8b0de54f3d0652beec80766f9a8ed97ee8cbf7207",
+      "pdf_pages": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "claim_id": "OT-CODEBOOK",
+      "source_version_id": "HaalandEtAlOpen2025_JEL_final",
+      "sha256": "00afcc5ce8e31e3c748191cc40c0ba34f580326f42c9d05359ac78666abb1a7f",
+      "pdf_pages": [
+        20,
+        21,
+        23,
+        24
+      ]
+    },
+    {
+      "claim_id": "OT-HUMAN",
+      "source_version_id": "HaalandEtAlOpen2025_JEL_final",
+      "sha256": "00afcc5ce8e31e3c748191cc40c0ba34f580326f42c9d05359ac78666abb1a7f",
+      "pdf_pages": [
+        21,
+        22,
+        24
+      ]
+    },
+    {
+      "claim_id": "OT-ICR",
+      "source_version_id": "HaalandEtAlOpen2025_JEL_final",
+      "sha256": "00afcc5ce8e31e3c748191cc40c0ba34f580326f42c9d05359ac78666abb1a7f",
+      "pdf_pages": [
+        22
+      ]
+    },
+    {
+      "claim_id": "OT-LLM",
+      "source_version_id": "HaalandEtAlOpen2025_JEL_final",
+      "sha256": "00afcc5ce8e31e3c748191cc40c0ba34f580326f42c9d05359ac78666abb1a7f",
+      "pdf_pages": [
+        24,
+        25
+      ]
+    },
+    {
+      "claim_id": "OT-REPRO",
+      "source_version_id": "HaalandEtAlOpen2025_JEL_final",
+      "sha256": "00afcc5ce8e31e3c748191cc40c0ba34f580326f42c9d05359ac78666abb1a7f",
+      "pdf_pages": [
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "claim_id": "OT-METHOD",
+      "source_version_id": "HaalandEtAlOpen2025_JEL_final",
+      "sha256": "00afcc5ce8e31e3c748191cc40c0ba34f580326f42c9d05359ac78666abb1a7f",
+      "pdf_pages": [
+        26,
+        27
+      ]
+    }
+  ],
+  "actual_reread_pages": {
+    "GentzkowKellyTaddy2019": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      19,
+      20,
+      21,
+      22
+    ],
+    "HaalandEtAlOpen2025": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "visual_page": "work/literature/goal_batch23/Open_p24.png",
+  "real_human_labels_or_model_runs": 0,
+  "review_not_entire_paper_or_local_effect_validation": true
+}

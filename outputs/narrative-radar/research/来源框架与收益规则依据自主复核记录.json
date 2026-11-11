@@ -1,0 +1,58 @@
+{
+  "batch": 39,
+  "date": "2026-10-12",
+  "reviewer": "Codex",
+  "user_instruction": "自己判断",
+  "human_review_claimed": false,
+  "accepted_scoped_claim_ids": [
+    "MS-CHANNELS",
+    "MS-OBJECTIVE",
+    "MS-EXTERNALITY",
+    "MS-COMPETITION",
+    "INV-ELICIT",
+    "INV-DIFF",
+    "INV-IDENTIFY",
+    "INV-AVERAGE"
+  ],
+  "actual_reread_pages": {
+    "EliazSpieglerMedia2026": [
+      1,
+      8,
+      9,
+      11,
+      21,
+      22,
+      23,
+      24,
+      30,
+      31,
+      32,
+      33
+    ],
+    "LaudenbachEtAl2026": [
+      1,
+      11,
+      12,
+      13,
+      18,
+      19,
+      20,
+      28,
+      30,
+      31,
+      32,
+      34,
+      35,
+      36
+    ]
+  },
+  "actual_visual_pages": [
+    "work/literature/goal_batch39/Media_p9.png",
+    "work/literature/goal_batch39/Media_p30.png",
+    "work/literature/goal_batch39/Investor_p11.png",
+    "work/literature/goal_batch39/Investor_p31.png"
+  ],
+  "source_scope": "Signal/narrative/modelutility versusobserverfacts/frames;subjectiveconditionalmean/expectation/trade separations",
+  "real_model_or_survey_data": 0,
+  "new_contract": "outputs/narrative-radar/research/来源框架与收益规则观测契约_v0.2候选.json"
+}

@@ -1,0 +1,84 @@
+{
+  "contract_id": "expressed-affect-target-tone-candidate-v0.2",
+  "date": "2026-10-12",
+  "claim_class": "OUR INFERENCE",
+  "source_claim_ids": [
+    "AFF-DIM",
+    "AFF-MEAS",
+    "AFF-STYLE",
+    "EM-PERSPECTIVE",
+    "EM-ANNOTATE",
+    "EM-EVAL",
+    "EM-MAPPING",
+    "FC-TARGET",
+    "FC-ANNOTATION",
+    "FC-OUTPUT",
+    "FC-DATAREPORT",
+    "FC-EVAL"
+  ],
+  "enabled": false,
+  "production_schema_changed": false,
+  "target_tone_labels": [
+    "favorable",
+    "unfavorable",
+    "explicit_neutral",
+    "no_evaluative_content",
+    "mixed",
+    "undetermined"
+  ],
+  "target_tone_is_project_adaptation": true,
+  "company_ETF_mapping_separate": true,
+  "affect_fields": [
+    "experiencer_id",
+    "source_chain",
+    "emotion_scope",
+    "evidence_span",
+    "annotation_perspective",
+    "scale_id",
+    "raw_ratings",
+    "quality_state"
+  ],
+  "perspectives": [
+    "expressed_attributed_affect",
+    "reported_self_affect",
+    "inferred_writer_affect",
+    "optional_predicted_average_reader_affect",
+    "separate_actual_reader_response"
+  ],
+  "VA_primary_candidate": true,
+  "dominance_optional_not_investment_confidence": true,
+  "optional_scale": {
+    "range": [
+      1,
+      5
+    ],
+    "neutral_anchor": 3,
+    "unknown_or_no_expression": "NA not3",
+    "local_anchors_validated": false
+  },
+  "continuous_evaluation": [
+    "per_dimension_MAE",
+    "per_dimension_bias",
+    "Pearson_with_constant_undefined_reported",
+    "valid_count_and_coverage"
+  ],
+  "categorical_evaluation": "separate perlabel precision/recall/F1;not arbitrary bins of continuous scales",
+  "rating_to_rating_KNN_not_rawtext_accuracy": true,
+  "raw_ratings_preserved": true,
+  "extreme111_not_auto_deleted": true,
+  "FinChina_original_version": "LanEtAl2025_arxiv230614096v5_20230915",
+  "FinChina_finaljournal_equivalence_verified": false,
+  "FinChina_labelmap_and_PriOrSec_resolved": false,
+  "FinChina_structure_recheck": "work/literature/goal_batch26/FinChina_dataset_recheck.json",
+  "dataset_not_prospective_market_panel_or_local_gold": true,
+  "nonempty_output_not_forced": true,
+  "no_actual_investor_mental_state_inferred": true,
+  "market_temperature_or_combined_score_created": false,
+  "independent_Chinese_gold_count": 0,
+  "real_model_runs": 0,
+  "remaining_method_work": [
+    "causal_text_extraction_details",
+    "regularized_dependent_forecast_comparison",
+    "original18aspect_completion_audit"
+  ]
+}

@@ -1,0 +1,30 @@
+文献选择与主次依据：2026-10-12更新
+用户要求：尽量选取较为权威期刊，尽量考虑顶刊以及好的工作论文。
+
+主线优先经济学与金融学顶刊中与项目问题直接相关的研究：AER、QJE、Econometrica、JPE、Review of Economic Studies，以及Journal of Finance、Journal of Financial Economics、Review of Financial Studies。这是项目检索顺序，不是以刊名替代逐篇方法判断。
+高质量工作论文作为重要补充：优先NBER、CEPR、Cowles、BIS及大学/研究机构公开系列；逐篇核对作者、准确版本、机制或识别策略、数据与测量、稳健性和局限。收录机构、作者名望和下载热度均不能单独证明结论。发现正式发表版后保留工作稿记录，分别核对版本与页码。
+方法问题按所属领域选择权威来源：JEL的研究方法综述、Theoretical Economics的理论研究、JASA的概率评分方法和心理学经典可以承担相应方法依据。方法支持范围不能扩展成ETF盈利或中文文本有效性的证明。
+ACL/NAACL等专业会议、中文情绪数据集和预印本承担抽取、标注与模型评价依据；必须说明数据、语言与任务边界。GitHub、DeepPulse和Percepta主要作为工程和产品参考，不能替代经济学机制与经验依据。
+
+既有主线资料的角色保留：Shiller的AER叙事经济研究、Eliaz与Spiegler的AER叙事选择理论、Andre等的ReStud宏观叙事研究、Bybee等的JoF商业新闻研究、Loughran与McDonald的JoF金融语言研究。Flynn/Sastry和Crash Narratives目前登记的是已获取的NBER工作稿版本，需继续查正式发表或新修订版；不称为顶刊已发表成果。
+
+按用户偏好新增的首批优先队列（下列为初筛时记录）：
+1. Mental Models of the Stock Market，Peter Andre、Philipp Schirmer、Johannes Wohlfart。QJE，DOI 10.1093/qje/qjag039；出版社记载2026-07-25在线发表、2026-08-31校排更新。已核对出版社元数据与摘要，尚未完成方法提取，不加入主张台账。项目相关性推断：帮助区分解释收益的不同思维模型，以及盈利预期与收益预期的口径。
+来源：https://academic.oup.com/qje/advance-article/doi/10.1093/qje/qjag039/8741817
+2. Beliefs about the Stock Market and Investment Choices: Evidence from a Survey and a Field Experiment，Christine Laudenbach、Annika Weber、Rüdiger Weber、Johannes Wohlfart。RFS 39(6)，1654—1699，2026年6月卷期；2024-10-09在线发表。DOI 10.1093/rfs/hhae063。已核对出版社元数据与摘要，尚未完成方法提取。项目相关性推断：检查主观市场模型、收益预期与实际投资选择怎样建立可检验联系。
+来源：https://academic.oup.com/rfs/article-abstract/39/6/1654/7816264
+后续补充开放式问卷文本的经济学方法、金融样本外评价与时间依赖方法；中文情绪视角仍保留为必要测量任务，但优先级在直接相关经济金融研究之后。
+
+每篇仍须标明来源级别、已读方法锚点、原文主张、项目改造与待验证内容。顶刊元数据/摘要只构成发现或初筛，不自动升为A级全文方法证据。已读全文也不会自动变成人工接受。既有资料不因新的检索顺序被删除；现有指标与候选方法仍禁用。
+
+第8批状态更新：两篇的公开作者/机构工作稿相关正文与附录段落已取得并提取方法，canonical状态waiting-review。QJE实际版本为June23,2026作者126页稿；RFS实际版本为September2023 CESifo9427修订119页稿。初筛记录不再代表当前未读状态；正式刊版等价性仍未核验。当前20篇/80条主张/19禁用候选/26版本；下一批优先JEL2025开放式经济学文本方法及权威金融预测评价，保持用户的顶刊/优质工作论文偏好。
+
+第9批状态更新：JEL2025开放式经济学文本方法已获得正式37页版；CW方法通过NBER326 August2006稿取得。前者承担经济文本编码方法、后者承担专门计量预测比较依据，均为待审方法笔记；不以它们声称顶刊已证明ETF盈利。当前22/91/21/28；下一步优先Econometrica及金融权威来源的数据窥探/模型选择方法。
+
+第10批状态更新：新增QJE2024叙事记忆研究的ECONtribute作者稿；White2000 Econometrica原文相关文字经web核对，本机PDF仍待归档。两者都是primary research而非博客解释；版本/访问形式明确标识，核心待审。当前24篇/101主张/23禁用候选/30版本，其中本轮1PDF+1web摘录来源。下一批金融价格机制、中文归因/情绪与必要统计核验。
+
+第11批状态更新：新增Cochrane2011 Journal of Finance正式版作为金融价格机制主线；3份官方基金/指数文件仅承担对象、时点和口径事实。当前25学术来源+3官方文件，均未自动接受。方法文献按NLP/计量领域的专业权威性补直接缺口，仍不以论文级别代替原文核验。
+
+第24批用途复核：FactBank2008工作坊与SemEval2016官方会议作为语言归属/目标立场专门方法，不冒称经济顶刊或替代金融机制论证。2009期刊全文仍缺，不将2008结果换名引用；本批不扩库。
+
+第28批针对实际regularized模型检验缺口补充Econometrica2006正式GW及直接讨论其条件null的ZT修订工作论文2022v2。后者按实际命题/例子/平稳Prop7审阅，不凭arxiv或作者声誉升级为顶刊；2020v1仅标题留档。

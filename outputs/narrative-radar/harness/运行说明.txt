@@ -1,0 +1,49 @@
+DeepSeek Harness × 叙事雷达：单会话原文问答
+2026-10-13，Asia/Shanghai
+
+私有配置文件
+C:/Users/duoran/Documents/ChatGPT/叙事金融/outputs/narrative-radar/harness/.env.local
+DEEPSEEK_API_KEY：用户已在本机填写，勿发到聊天、勿提交Git。
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL：可留空；程序查询官方账号可用列表后优先选deepseek-flash。填写时必须属于当前账号返回列表。
+当前演示不需要Tushare Token、向量数据库、搜索API密钥或pnpm。
+
+已验证的链路
+问题→官方Python SDK→实际Harness runtime→金融profile→自有只读ESM插件→Python检索服务→冻结原文/方法库→模型中文回答→原文与方法出处校验。
+执行插件为retrieval-tools.mjs，使用官方支持的原始ToolDefinition接口；以前search_documents.ts仍为未编译参考稿。没有把自己的模型循环冒称Harness。
+模型仅看到search_evidence、search_methods、get_passage；编码终端已禁用；注册清单与工具调用回执存档。每会话六次有效检索预算，整轮默认180秒截止，原文服务与runtime结束后关闭。
+
+版本
+SDK和Windows runtime wheel均0.1.5rc1，完整依赖锁在requirements.lock。安装在项目的.venv-harness，状态在.harness-home，均与全局环境隔离。
+runtime内嵌metadata标作0.0.0-dev，因此不能声称它与先前审阅的Git提交d743267完全相同。工程验收以实际发行包的校验hash、启动/工具/问答结果为依据。
+官方源码：https://github.com/deepseek-ai/deepseek-harness
+SDK说明：https://github.com/deepseek-ai/deepseek-harness/blob/master/python/sdk/README.md
+工具接口：https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/adding-a-tool.md
+
+在项目根目录运行（PowerShell）
+& '.venv-harness/Scripts/python.exe' -X utf8 harness/run_qa.py --check
+仅启动、确认工具，不生成模型回答；仍查询可用模型。
+& '.venv-harness/Scripts/python.exe' -X utf8 harness/run_qa.py
+运行默认半导体叙事问答，实际使用付费模型接口。
+& '.venv-harness/Scripts/python.exe' -X utf8 harness/run_qa.py --question '这些新闻中AI需求如何影响设备需求？'
+仍适用两条证据与方法检索的工程验收协议；不是开放任意任务的产品入口。
+& '.venv-harness/Scripts/python.exe' -X utf8 -m unittest discover -s tests -v
+
+结果
+每次独立session结果写入artifacts/harness/run-编号。
+question.txt：问题及实际研究范围；answer_raw.txt：模型原始回答；answer.json：结构化回答；问答预览.html：可读展示；tool_receipts.jsonl：模型实际调用与返回；tool_inventory.json：实际注册；events.json：事件身份/工具活动/用量（不导出思考文本）；report.json：真实完成状态、来源校验与用量。
+本轮最终演示为run-296689544c47，32项测试通过。详细复核另见manual_review.json。
+
+边界
+当前是在固定新闻快照上问答，不是实时行情/社交平台爬取；新闻截止2026-10-11 13:40上海时间，方法快照为2026-10-13 00:01:43上海时间（2026-10-12 16:01:43 UTC），分别披露。
+正文引用可逐字验证；方法库目前为已复核用途摘要和项目规则，不能冒称论文逐字原文。报告里的引用校验通过不表示新闻事实真、因果真或语义准确率已验证。
+两个媒体报道均经同一聚合入口采集，不证明独立信源。它们提及的产品也不是159995，关联只到候选池，不能直接推断159995表现。
+数据层仍保留offline_lexical_retrieval_no_model/model_calls=0标记，其含义为检索自身不调用模型；真实模型调用状态看Harness单独报告。
+本阶段不启用A/S/G、投资者情绪实测、涨跌概率、模拟收益或交易建议。后续须完善固定来源日频样本、独立人工标签、ETF暴露映射与评价。
+
+新增小批抽取路径（2026-10-13）
+& '.venv-harness/Scripts/python.exe' -X utf8 harness/run_extraction_batch.py
+运行预先选定的10篇开发新闻，实际付费调用模型；完整正文和已复核方法摘要由服务端输入，不需要再次搜索。每篇独立Harness会话，结果在artifacts/extraction/batch-编号。本轮闭合固定抽取使用reasoning_effort=off、每次最多6000输出token、120秒整轮截止；不表示这一配置已优于其他模型设置。
+可用--limit 3试跑首3篇；--ids只允许选冻结列表里的ID。不要重复运行来当独立样本、人工gold或准确率。
+本轮结果和明确人工委托的Codex修订记录在artifacts/extraction/review-20261013-v01。build_extraction_review.py仅重建已记录的这批具体复核结果，不是通用自动审稿或新新闻语义判定器。
+候选契约与原生产schema分开；未部署、未改原始语料、未启用任何市场指标。

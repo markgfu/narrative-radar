@@ -1,0 +1,35 @@
+个案、统计证据与记忆边界 v0.2（候选）
+2026-10-12；所有项目字段/比率/实验建议为OUR INFERENCE；enabled=false，实际中文标注/用户记忆数据/模型调用0。
+
+1 来源范围与机制
+SOURCE CLAIM：Graeber/Roth/Zimmermann Stories, Statistics, and Memory，实际ECONtribute208作者稿（外封2024年6月、内页May22），86页；不是最终QJE45页正文。本批PDF3/8–12/14–20/22–24/26–37实际重读，视觉核10/18/28/31；仅MEM6范围接受。
+原基线story为单条随机review的数值正负信息与6–7句定性经历，statistic为多个随机reviews的正数/总数；基线同时改变样本量与定性内容。扩展保持统计样本并加入声明不额外提供信息的定性内容，研究其记忆作用。不能把基线差异完全归因于文风，更不能把企业季度一个百分比直接叫总体统计。
+原记忆理论r(m*,c)=S(m*,c)/sum_{m in M}S(m,c)，分母含其他记忆；模型cue包含prompt诱发的语义联想，区别于可操纵的实验prompt。S是理论共有特征函数，不等于embeddingcosine；不知道真实记忆库不能算个人r。忽略prior为实验50%、time-invariant更新及两种beliefstates均属强设定，不给投资者机械赋50%。
+原在三产品场景内随机story/stat/noinfo、顺序/信号方向；立即与一天后询问，无期间新信息的设计。原Table1 OLS聚类participant，同一人跨场景重复并非独立新闻行。原immediatebelief impact用于控制定性内容主观信息性/可信度不同，不等于已把所有自然新闻混杂控制住。
+原free recall编码信息类型、方向、定性细节、精确统计和此前belief；每答两人独立编码第三人裁决。94%是该项agreement，不是本项目LLM准确率或alpha。自由回忆未主动提到的特征不代表不能在提示后想起；structured incentivized recall是另一个测量，不能混总分。
+原cue-target实验保持story内容改变提示名称；interference实验保持目标foodtruck故事，改变两非目标故事与提示相似程度。相似内容可帮助也可挤占目标检索；不同研究GNR2026讨论中将interference暂置，不推翻本篇直接实验。本稿PDF28样本段627与PDF29 Figure4标题670不一致，保留待核不擅自补样本。
+
+2 文本层证据形式（OUR INFERENCE，可先开发）
+每个evidence_span可多选individual_instance、aggregate_statistic、single_entity_numeric_fact、qualitative_aggregate_claim；causal_explanation另列因果原span/边，不互斥。案例/统计/情绪/因果是不同轴，不用有数字即统计、有故事即因果。
+individual_instance保留主体、事件、时间、地点及原文；aggregate_statistic登记所称population/sample、统计period、metric、unit、N、numerator/denominator、来源、抽样/估计方法、不确定性；未提及为unknown。文本“全行业”只代表作者声称范围，不自动确认全样本或代表性。
+一个公司利润增20%可记录单实体数值事实；文本另有同行样本均值时才额外记录统计群体。官方行业总量是reported aggregate quantity，可记录普查/统计口径，不强加未知抽样N。‘不少人看涨’为定性群体说法，不赋数值支持率。
+reported_form（原文如何呈现）、basis_verification（口径/数据证据是否核实）、fact_verdict（具体命题支持/反驳/未足证）分开。真案例也可能不代表总体；统计也可取样偏，不能按形式给真实性/权威总分。
+原span、source_version、source_attribution、asof、capture、entity/event、口径条件都可追溯；转载先去重。数字对应的是需求、利润还是价格，不由positive话语自行升级为ETF上涨。
+固定可观察合格文档池N中，某形式已确认出现P，相关编码未决U：完整时share=P/N；不完整时仅给固定N已知标签假设下[P/N,(P+U)/N]。正文不可得/整池规模未知时不声称总体占比；每文档每形式计一次，多形式share和可大于1。都是描述构成，不是投资者采纳/记忆概率。
+
+3 历史呼应与证据卡
+区分author_explicit_analogy（作者实际引用旧事）、system_retrieved_case（系统匹配历史文本）与reader_measured_recall（具体用户回忆）。前两可由文本实现，第三需另收曝光/回忆数据；旧事出现次数不能代替第三。
+卡片列当前/历史的事件ID、年份、行业、变量、因果机制原证据、适用条件、相同点/不同点、引用出处。相似度只用于排序检索，不能当重演概率、心理remembered_index、故事正确性或收益率。
+不要每增加一个相似故事就默认‘叙事更深入人心’；重复案例相互干扰是可检验风险。显示具体来源/年份并允许比较差别是项目设计推论，还未证明本Agent改善真实用户记忆。
+
+4 若以后单独进行用户研究
+先冻结材料包/曝光snapshot、任务答案、随机assignment、即刻理解、延迟free recall、structuredrecognition、beliefchange各自终点；项目研究任务质量/时间主终点沿已有控制契约，记忆为独立预定辅助终点。不用记住情绪故事替代答对证据、赚钱或理解因果。
+要检验呈现方式，控制/明确披露同时变化的事实、样本量、长度、阅读时间、可信度、定性内容与检索提示；同人多任务采用appropriateperson/task dependence。实地会出现新消息/再阅读，记录这些曝露，不能假设自然市场也有原实验无新信息。
+回忆答案对照本人实际见到的材料，分correct_fact、wrong_fact、unprompted_omission、prompted_recognition、unknown/nonresponse，不把omission/失访直接判完全遗忘。编码先独立、盲条件后裁决，训练方案与gold来源明确；原94%不可复制到页面。
+原beliefimpact为围绕实验50%并按信号方向签名的偏移。原stat21.76→5.93、story18.19→12.28是该样本群体均值，不得移为ETF个人遗忘率或时间衰减超参。‘约73/32%’依这些均值变化，不证明每个人遵循指数衰减。
+原Sec5回忆失败/完整/部分分解是未预注册探索；PDF34的个体lambda=(b2−b1)/(prior−b1)是另一个数据描述，不等于理论r估计或个人认知真值。b1=prior分母0→NA，近零敏感、measurementnoise/lambda越界不截为0–1；没有合法prior/同人两beliefs不算，更不能从文本/return反推。
+即刻差异、延迟差异与处理×时间交互应直接比较，不能用一组显著另一组不显著代替差异检验。处理后选择记得的人/阅读更久的人不是随机比较；排除wrongdirection、抄写者、技术故障及失访需预定并报告流向，不直接抄原声称withinperson让attrition无威胁。
+研究需要另行授权、试点方差/效应/power/招募；本次仅设计无招募。更长延迟、真实投资者、中文ETF、virality外部有效性是作者明确未来问题，不声称本篇验证社交平台扩散或交易效果。
+
+5 项目优先级
+先实现span证据形式/统计口径/案例历史卡的文本字段、unknown与引用，和A/S/G分开展示；后做独立中文标注验证。用户延迟回忆研究放后，未有数据前不做市场记忆指数。已完成MEM6用途复核累计169/175；尚有既有祖版本关注/图编码及正式复测6用途，再统一手册/全范围审计。
