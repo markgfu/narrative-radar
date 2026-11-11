@@ -26,7 +26,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 STATIC = frozenset("""sector-news-setup.js sector-news-setup.css workspace-system.css workspace-home.css etf-analytics.js
 etf-analytics.css discovery-reader.css discovery-news.css discovery-selection.js
 discovery-selection.css agent-actions.js subscription-autocheck.js subscription-autocheck.css
-metric-evidence.js metric-evidence.css ai-labor-history.js ai-labor-history.css
+metric-evidence.js metric-evidence.css ai-labor-history.js ai-labor-history.css ai-labor-source-pools.js
 ai-labor-direction.js ai-labor-direction.css wechat-import.js wechat-import.css radar.css
 radar.js research-workbench.js subscription-research.js context-chat.js attention.js headlines.js
 subscription-library.js podcast-player.js etf-monitor.js etf-alignment.js etf-library.js
@@ -58,6 +58,7 @@ POST_API = frozenset("""/api/social/collection/job /api/social/collection/docume
 /api/tracking/ai-labor/metric-evidence/view /api/tracking/ai-labor/direction/view
 /api/tracking/ai-labor/direction/document /api/tracking/ai-labor/history/view
 /api/tracking/ai-labor/history/document /api/tracking/ai-labor/direction/save
+/api/tracking/ai-labor/history/source-pools
 /api/tracking/ai-labor/direction/release /api/tracking/ai-labor/document
 /api/tracking/ai-labor/daily/start /api/tracking/ai-labor/daily/job
 /api/tracking/ai-labor/daily/review/view /api/tracking/ai-labor/daily/review/document

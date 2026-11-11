@@ -84,7 +84,7 @@ function aiLaborHistoryAlignedResearch(watchView,{symbol}={}){
 }
 function renderAILaborHistorySwitch(view){
   if(view?.watch?.id!==aiLaborHistoryState.watchId)return '';const active=aiLaborHistoryActive(view);
-  return `<section class="surface ai-labor-history-switch"><div class="section-title"><h2>选择观察口径</h2><div class="ai-labor-history-mode" role="group" aria-label="正式跟踪或回顾研究"><button type="button" data-ai-labor-history-mode="prospective" aria-pressed="${!active}" class="${active?'':'active'}">正式跟踪</button><button type="button" data-ai-labor-history-mode="retrospective" aria-pressed="${active}" class="${active?'active':''}">回顾研究</button></div></div><p class="small muted">${active?'事后补采历史新闻，按发表日研究样本构成；与正式日级采集分开。':'正式点按固定窗口采集，并按复核发布后的实际可得时间进入曲线；回顾样本单独查看。'}</p></section>`;
+  return `<section class="surface ai-labor-history-switch"><div class="section-title"><h2>选择观察口径</h2><div class="ai-labor-history-mode" role="group" aria-label="观察口径与信源池"><button type="button" data-ai-labor-history-mode="prospective" aria-pressed="${!active}" class="${active?'':'active'}">正式跟踪</button><button type="button" data-ai-labor-history-mode="retrospective" aria-pressed="${active}" class="${active?'active':''}">回顾研究</button><button type="button" data-ai-labor-source-pools>信源池对照</button></div></div><p class="small muted">${active?'事后补采历史新闻，按发表日研究样本构成；与正式日级采集分开。':'正式点按固定窗口采集，并按复核发布后的实际可得时间进入曲线；回顾样本单独查看。'}</p></section>`;
 }
 function aiLaborHistoryReason(reason){
   if(typeof reason!=='string')return reason?.message||reason?.reason||'尚有待核条件';

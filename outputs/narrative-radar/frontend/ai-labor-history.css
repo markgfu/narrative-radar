@@ -5,3 +5,23 @@
 /* Retrospective scope stays visible; detailed sampling records stay on demand. */
 .ai-labor-history-watermark{font-size:13px;line-height:1.85;color:#72551f;border-color:#e4d5ae;background:#faf5e9;border-radius:4px}.ai-labor-history-panel summary,.ai-labor-history-reader summary{font-size:13px;color:#0f766e}.ai-labor-history-group-label,.ai-labor-history-group-label select{font-size:13px;color:#405b4f}.ai-labor-history-exploratory{font-size:13px;line-height:1.85;color:#72551f}.ai-labor-history-table table{font-size:13px;line-height:1.85}.ai-labor-history-table th{color:#405b4f;background:#f1f6f1}.ai-labor-history-table td{color:#405b4f}.ai-labor-history-document h3>button{font-size:16px;color:#0f766e;line-height:1.85}.ai-labor-history-reader h3{font-size:19px;color:#223e37}.ai-labor-history-reader .small{font-size:13px;color:#586c63}.ai-labor-history-reader .original{font-size:17px;line-height:1.95;padding:20px;background:#fbfcf9;color:#223e37;border-color:#dce5df}.ai-labor-history-reader blockquote{font-size:16px;line-height:1.95;color:#223e37;background:#f3f7f3;border-color:#b8cdc3}.ai-labor-history-reader blockquote small{font-size:12px;color:#586c63}.ai-labor-history-reader dl{font-size:13px;line-height:1.9}.ai-labor-history-reader dt{color:#586c63}.ai-labor-history-reader dd{color:#223e37}.alignment-history-watermark{font-size:13px;color:#72551f}.ai-labor-history-mode button:focus-visible,.ai-labor-history-panel summary:focus-visible{outline:2px solid #0f766e;outline-offset:3px}
 @media(max-width:620px){.ai-labor-history-reader .original{font-size:16px;padding:16px}}
+.ai-labor-pool-panel{--pool-base:#245f90;--pool-trial:#925718;min-width:0}
+.ai-labor-pool-totals{padding:10px 13px;background:#eef5f1;border-left:3px solid #70a18a;color:#294e41;font-variant-numeric:tabular-nums}
+.ai-labor-pool-legend{display:flex;gap:6px 16px;flex-wrap:wrap;color:#52665e}
+.ai-labor-pool-legend span::before{content:"";display:inline-block;width:16px;border-top:2px solid var(--pool-base);vertical-align:middle;margin-right:6px}
+.ai-labor-pool-legend span:nth-child(2)::before{border-top:2px dashed var(--pool-trial)}
+.ai-labor-pool-plot{overflow-x:auto;max-width:100%;background:#f7faf8;border:1px solid #dce6df;border-radius:6px}
+.ai-labor-pool-plot svg{display:block;width:100%;min-width:480px;font:12px system-ui,"Microsoft YaHei",sans-serif;fill:#52665e}
+.ai-labor-pool-plot .pool-grid{stroke:#dce6df}
+.ai-labor-pool-plot .pool-candle{stroke:#7d9288;fill:#dce7e1}
+.ai-labor-pool-plot .pool-candle.up{stroke:#a65656;fill:#f7faf8}
+.ai-labor-pool-plot .pool-candle.down{stroke:#528373;fill:#b9d4c7}
+.ai-labor-pool-plot .pool-base-line,.ai-labor-pool-plot .pool-trial-line{fill:none;stroke-width:2;stroke:var(--pool-base)}
+.ai-labor-pool-plot .pool-trial-line{stroke:var(--pool-trial);stroke-dasharray:6 4}
+.ai-labor-pool-plot .pool-base-point,.ai-labor-pool-plot .pool-trial-point{fill:var(--pool-base);stroke:#f7faf8}
+.ai-labor-pool-plot .pool-trial-point{fill:var(--pool-trial)}
+.ai-labor-pool-panel .ai-labor-history-table{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ai-labor-pool-panel th[scope=row]{background:transparent}
+.ai-labor-pool-sources{margin-top:14px;border-top:1px solid #dce6df;padding-top:12px}
+.ai-labor-pool-sources summary{color:#0f766e;cursor:pointer}
+.ai-labor-pool-sources li{font-size:13px;line-height:1.8;margin-bottom:8px;overflow-wrap:anywhere}

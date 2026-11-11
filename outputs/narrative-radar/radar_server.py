@@ -43,6 +43,7 @@ from backend.subscriptions.werss import WeRSS
 from backend.subscriptions.autocheck import SubscriptionAutoCheck
 from backend.product.ai_labor_direction import AILaborDirection
 from backend.product.ai_labor_history import AILaborHistory
+from backend.product.ai_labor_source_pools import source_pool_view
 from backend.product.metric_evidence import MetricEvidence
 from backend.product.agent_actions import AgentActions
 from backend.product.agent_sources import AgentSources
@@ -233,7 +234,7 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                 if self.path=='/':
                     page=(root/'frontend/radar.html').read_text(encoding='utf8').replace('__CSRF__',server.review_token)
                     self.send(page,content_type='text/html; charset=utf-8')
-                elif self.path in {'/workspace-system.css','/workspace-home.css','/etf-analytics.js','/etf-analytics.css','/discovery-reader.css','/discovery-news.css','/sector-news-setup.js','/sector-news-setup.css','/discovery-selection.js','/discovery-selection.css','/agent-actions.js','/subscription-autocheck.js','/subscription-autocheck.css','/metric-evidence.js','/metric-evidence.css','/ai-labor-history.js','/ai-labor-history.css','/ai-labor-direction.js','/ai-labor-direction.css','/wechat-import.js','/wechat-import.css','/radar.css','/radar.js','/research-workbench.js','/subscription-research.js','/context-chat.js','/attention.js','/headlines.js','/subscription-library.js','/podcast-player.js','/etf-monitor.js','/etf-alignment.js','/etf-library.js','/collection-list.js','/narrative-comparison.js','/narrative-insights.js','/public-sources.js','/narrative-comparison.css','/narrative-tracking.js','/narrative-tracking.css','/narrative-notes.js','/narrative-notes.css','/knowledge-library.js','/knowledge-library.css','/narrative-study.js','/narrative-study.css','/workspace-pages.js','/workspace-pages.css','/etf-workspace.css'}:
+                elif self.path in {'/workspace-system.css','/workspace-home.css','/etf-analytics.js','/etf-analytics.css','/discovery-reader.css','/discovery-news.css','/sector-news-setup.js','/sector-news-setup.css','/discovery-selection.js','/discovery-selection.css','/agent-actions.js','/subscription-autocheck.js','/subscription-autocheck.css','/metric-evidence.js','/metric-evidence.css','/ai-labor-history.js','/ai-labor-history.css','/ai-labor-source-pools.js','/ai-labor-direction.js','/ai-labor-direction.css','/wechat-import.js','/wechat-import.css','/radar.css','/radar.js','/research-workbench.js','/subscription-research.js','/context-chat.js','/attention.js','/headlines.js','/subscription-library.js','/podcast-player.js','/etf-monitor.js','/etf-alignment.js','/etf-library.js','/collection-list.js','/narrative-comparison.js','/narrative-insights.js','/public-sources.js','/narrative-comparison.css','/narrative-tracking.js','/narrative-tracking.css','/narrative-notes.js','/narrative-notes.css','/knowledge-library.js','/knowledge-library.css','/narrative-study.js','/narrative-study.css','/workspace-pages.js','/workspace-pages.css','/etf-workspace.css'}:
                     name=self.path[1:];value=(root/'frontend'/name).read_text(encoding='utf8')
                     self.send(value,content_type='text/css; charset=utf-8' if name.endswith('.css') else 'text/javascript; charset=utf-8')
                 elif self.path=='/api/product/state':self.send(view.snapshot())
@@ -451,6 +452,7 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                 elif self.path=='/api/tracking/ai-labor/direction/document' and set(a)=={'id','run_id','document_id'}:result=ai_labor_direction.document(**a)
                 elif self.path=='/api/tracking/ai-labor/history/view' and set(a) in ({'id','symbol'},{'id','symbol','group'}):result=ai_labor_history.view(**a)
                 elif self.path=='/api/tracking/ai-labor/history/document' and set(a) in ({'id','run_id','document_id'},{'id','run_id','document_id','group'}):result=ai_labor_history.document(**a)
+                elif self.path=='/api/tracking/ai-labor/history/source-pools' and set(a)=={'id'}:result=source_pool_view(ai_labor_baseline,**a)
                 elif self.path=='/api/tracking/ai-labor/direction/save' and set(a)=={'id','run_id','document_id','expected_revision','review'}:result=ai_labor_direction.save(**a)
                 elif self.path=='/api/tracking/ai-labor/direction/release' and set(a)=={'id','run_id','expected_revision'}:result=ai_labor_direction.release(**a)
                 elif self.path=='/api/tracking/ai-labor/document' and set(a)=={'id','document_id'}:result=ai_labor_baseline.document(**a)

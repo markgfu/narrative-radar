@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "topic": "AI 会替代人类工作",
+  "range": {
+    "start": "2026-11-04",
+    "end": "2026-11-10"
+  },
+  "reference": {
+    "version": "archive-v1",
+    "sources": [
+      {
+        "name": "IT之家",
+        "entry": "https://www.ithome.com/list/index.html",
+        "language": "zh"
+      },
+      {
+        "name": "中新网",
+        "entry": "https://www.chinanews.com.cn/scroll-news/2026/1104/news.shtml",
+        "language": "zh"
+      }
+    ],
+    "sampling": "IT之家前 40 页与中新网七天档案。每天按列表标题的 AI 和工作词组筛选，取最近的最多 5 篇与 4 篇候选。回读正文，以文章发表时间归日，同日相同正文去重。",
+    "review_sha256": "8ccceddb89983d36b23105788b398048ddd793179bdafbf20696225112f7009f",
+    "articles": [
+      {"source": "IT之家", "published_at": "2026-11-04T15:40:25+08:00", "url": "https://www.ithome.com/1/022/204.htm", "membership": "target", "body_sha256": "97bec64d31a931b62a1a7f69915f8632a7c3df9df7472c63b0bf5b5f11f7674d"},
+      {"source": "IT之家", "published_at": "2026-11-04T16:41:45+08:00", "url": "https://www.ithome.com/1/022/257.htm", "membership": "adjacent", "body_sha256": "9057717f2560b38b9ec0e1a4458ae80d6f8ab93a1fb3695b4eb5880576e5d841"},
+      {"source": "IT之家", "published_at": "2026-11-04T17:11:48+08:00", "url": "https://www.ithome.com/1/022/271.htm", "membership": "outside", "body_sha256": "916de741bd509cdc8bd181e29bc188a8ccf01b6f8280de7eb39e777ce09395be"},
+      {"source": "IT之家", "published_at": "2026-11-04T17:50:10+08:00", "url": "https://www.ithome.com/1/022/306.htm", "membership": "target", "body_sha256": "65e621ac24480fde7bf86f3d9ca39a8d673f287dedebab572e52f0531989400c"},
+      {"source": "中新网", "published_at": "2026-11-04T21:39:17+08:00", "url": "https://www.chinanews.com.cn/aseaninfo/2026/11-04/10726264.shtml", "membership": "adjacent", "body_sha256": "3743720982ff5439b2ee6f4220f3b7bc84b71333656e104f801474493ad3c6f1"},
+      {"source": "中新网", "published_at": "2026-11-04T22:03:40+08:00", "url": "https://www.chinanews.com.cn/edu/2026/11-04/10726289.shtml", "membership": "target", "body_sha256": "2f490cd40b11724d81cbfce82a3e01d956412fca1989619a0c4bde2ac8f89a68"},
+      {"source": "IT之家", "published_at": "2026-11-04T22:20:30+08:00", "url": "https://www.ithome.com/1/022/440.htm", "membership": "target", "body_sha256": "3cc83480ae17cb944f2be77af2e8f21ab8e9254906abc66ec8662a2de31fe3c5"},
+      {"source": "中新网", "published_at": "2026-11-04T22:21:27+08:00", "url": "https://www.chinanews.com.cn/gn/2026/11-04/10726307.shtml", "membership": "target", "body_sha256": "39c2dfc186ad8eeef2bf1f92b35c28b404aba9e6dadf7212dec11d20a26be263"},
+      {"source": "中新网", "published_at": "2026-11-04T22:22:07+08:00", "url": "https://www.chinanews.com.cn/cj/2026/11-04/10726308.shtml", "membership": "adjacent", "body_sha256": "e99510c2ff06ed68f643b43a11ec07154a637c3973930be07c1b2f1580497b69"},
+      {"source": "IT之家", "published_at": "2026-11-05T09:02:32+08:00", "url": "https://www.ithome.com/1/022/509.htm", "membership": "target", "body_sha256": "80e1e8fddde10508de97412ec18faa38c512d0a79ef61dc1e789eef138d5b624"},
+      {"source": "中新网", "published_at": "2026-11-05T09:52:14+08:00", "url": "https://www.chinanews.com.cn/sh/2026/11-05/10726408.shtml", "membership": "target", "body_sha256": "73eee43290c655002a99e1573869a59b4290314e1eda7fad80591ee947695fe0"},
+      {"source": "IT之家", "published_at": "2026-11-05T15:19:12+08:00", "url": "https://www.ithome.com/1/022/765.htm", "membership": "adjacent", "body_sha256": "fadeca8aa6ae6fc22c57d49cf4f18318daa49160b79f2a6036ff760075dc66f9"},
+      {"source": "IT之家", "published_at": "2026-11-05T15:56:57+08:00", "url": "https://www.ithome.com/1/022/778.htm", "membership": "target", "body_sha256": "f3a228c72462548f4514c2c8815151fb020d874abe3a0d36285ea7257d0a22c8"},
+      {"source": "IT之家", "published_at": "2026-11-05T17:58:38+08:00", "url": "https://www.ithome.com/1/022/917.htm", "membership": "outside", "body_sha256": "beb04fbd0079af9d6360a05130e7e04a6d952d746819df0c5b70294ac3405388"},
+      {"source": "中新网", "published_at": "2026-11-05T18:52:49+08:00", "url": "https://www.chinanews.com.cn/cj/2026/11-05/10726779.shtml", "membership": "target", "body_sha256": "8764b31bd2ac3295169d73f5ff806c009b65471398da06641199b63c9cda3b9b"},
+      {"source": "IT之家", "published_at": "2026-11-05T22:29:25+08:00", "url": "https://www.ithome.com/1/023/004.htm", "membership": "adjacent", "body_sha256": "3032a212bc52c2ec0d0917866da5e41279eed6623231ad2b5eca304c186d9c08"},
+      {"source": "IT之家", "published_at": "2026-11-06T10:51:50+08:00", "url": "https://www.ithome.com/1/023/158.htm", "membership": "outside", "body_sha256": "12b22bdf08b7505eb18f54ac647ae4dd6fc31058e15a72018f12d651dab248a4"},
+      {"source": "IT之家", "published_at": "2026-11-06T14:58:55+08:00", "url": "https://www.ithome.com/1/023/335.htm", "membership": "target", "body_sha256": "bbb931b67fb6b7bf87515a605f5c264a1ec43851e88cdd256b0a0b48150d9e27"},
+      {"source": "IT之家", "published_at": "2026-11-06T16:57:38+08:00", "url": "https://www.ithome.com/1/023/414.htm", "membership": "target", "body_sha256": "92ff4e3f073690971a4ec1121dfffba428f224d0a2e15315b5a565f362d466b5"},
+      {"source": "IT之家", "published_at": "2026-11-06T17:20:38+08:00", "url": "https://www.ithome.com/1/023/464.htm", "membership": "adjacent", "body_sha256": "c1fd84abe2dd6d55e72c7cc407f1240a99949c5ca5180ba3b5523f9569f4588e"},
+      {"source": "中新网", "published_at": "2026-11-06T19:41:24+08:00", "url": "https://www.chinanews.com.cn/gn/2026/11-06/10727497.shtml", "membership": "outside", "body_sha256": "a90a0c785cbd10fee86e7188045eca4da23fe5422b16eddf3278d5e3b7522c57"},
+      {"source": "IT之家", "published_at": "2026-11-06T23:13:11+08:00", "url": "https://www.ithome.com/1/023/596.htm", "membership": "outside", "body_sha256": "24fcabb07e69caf06cfff6ab6afe1b13ab2dce4cced7a1a61e6b082fae78edf9"},
+      {"source": "中新网", "published_at": "2026-11-07T08:07:19+08:00", "url": "https://www.chinanews.com.cn/sh/2026/11-07/10727743.shtml", "membership": "target", "body_sha256": "50570b4993035643250790765e9ea07468784bce9ef9215fc270cc21f6b8cc05"},
+      {"source": "IT之家", "published_at": "2026-11-07T14:01:54+08:00", "url": "https://www.ithome.com/1/023/680.htm", "membership": "outside", "body_sha256": "5b3ce04445a58fbf63c8fd668c093ce0981e9330061cd759de31e37ffd8941d8"},
+      {"source": "IT之家", "published_at": "2026-11-07T15:13:08+08:00", "url": "https://www.ithome.com/1/023/695.htm", "membership": "adjacent", "body_sha256": "10033053628d4c788a00d728ef73517e037b6ee454a0c1c60d9ea333b316775c"},
+      {"source": "IT之家", "published_at": "2026-11-07T15:14:22+08:00", "url": "https://www.ithome.com/1/023/696.htm", "membership": "outside", "body_sha256": "8b5c50ce3fb9b810812fb0c25caa5a55021f3d30092431e7ec1edadf991538ff"},
+      {"source": "中新网", "published_at": "2026-11-07T16:24:06+08:00", "url": "https://www.chinanews.com.cn/cj/2026/11-07/10727901.shtml", "membership": "adjacent", "body_sha256": "3752d58c0f7ef17643b57a66fe940d7982eb0eec3bcb26a860a7104a43bdc9b5"},
+      {"source": "中新网", "published_at": "2026-11-07T17:05:28+08:00", "url": "https://www.chinanews.com.cn/sh/2026/11-07/10727962.shtml", "membership": "outside", "body_sha256": "c414e11d8ebb108faf4d40695265da279d990ea7610c89d2997561aae9ddd66f"},
+      {"source": "IT之家", "published_at": "2026-11-07T17:40:17+08:00", "url": "https://www.ithome.com/1/023/767.htm", "membership": "outside", "body_sha256": "80ece66c197c78b52a02fc1e9dc1f40382658f8e660b2ba3a80293ca1e981b5e"},
+      {"source": "IT之家", "published_at": "2026-11-07T22:57:23+08:00", "url": "https://www.ithome.com/1/023/823.htm", "membership": "target", "body_sha256": "8e17f5eafd4237213b3cd5b6e1433fb43e9bb41b9f9c72e14e35d56459340397"},
+      {"source": "IT之家", "published_at": "2026-11-08T09:10:20+08:00", "url": "https://www.ithome.com/1/023/859.htm", "membership": "target", "body_sha256": "f24f99260a5403b25a857b57265d207533c90ed3dc0444fe70d407dd92e4e3f6"},
+      {"source": "中新网", "published_at": "2026-11-08T20:07:23+08:00", "url": "https://www.chinanews.com.cn/gn/2026/11-08/10728502.shtml", "membership": "adjacent", "body_sha256": "11da89ae5a7f1868118bbfaba3aa026e507a4eb0093e84599cc9784ee843e27c"},
+      {"source": "IT之家", "published_at": "2026-11-09T11:41:26+08:00", "url": "https://www.ithome.com/1/024/111.htm", "membership": "target", "body_sha256": "7526c09321081a013ec815f110bc1fadb1744cd330dff793deede4e844742307"},
+      {"source": "IT之家", "published_at": "2026-11-09T13:58:20+08:00", "url": "https://www.ithome.com/1/024/216.htm", "membership": "outside", "body_sha256": "e65682434ac6e2dca77726f059722e792854ef1e32400e4b2f7c5d0ab4a0eaa1"},
+      {"source": "IT之家", "published_at": "2026-11-09T14:22:30+08:00", "url": "https://www.ithome.com/1/024/243.htm", "membership": "target", "body_sha256": "b578adb5532c443949af50308f32b0aa75201698515dd4041d00b8575af60bbf"},
+      {"source": "中新网", "published_at": "2026-11-09T15:00:34+08:00", "url": "https://www.chinanews.com.cn/sh/2026/11-09/10728824.shtml", "membership": "target", "body_sha256": "f77cee6d0557ebde1c3cfbd7c3fe2c63bc9d0ecbb611dbe53a3a85b778b83ffa"},
+      {"source": "中新网", "published_at": "2026-11-09T15:35:50+08:00", "url": "https://www.chinanews.com.cn/gn/2026/11-09/10728803.shtml", "membership": "adjacent", "body_sha256": "febcaefdfc317168f1d9d2063a2c77f0c7296e1d848c9a1f7a8abcbdbb13bf46"},
+      {"source": "中新网", "published_at": "2026-11-09T16:07:58+08:00", "url": "https://www.chinanews.com.cn/gn/2026/11-09/10728877.shtml", "membership": "outside", "body_sha256": "e1e7965d1c44e0353766f7d6f4651f5a2d3abc1ea430d5fdff0844b77138c656"},
+      {"source": "IT之家", "published_at": "2026-11-09T16:15:13+08:00", "url": "https://www.ithome.com/1/024/350.htm", "membership": "target", "body_sha256": "a104580d83b042c4ce5ecf8422476513286087c724ae092057fc495389209b7a"},
+      {"source": "IT之家", "published_at": "2026-11-09T17:46:03+08:00", "url": "https://www.ithome.com/1/024/383.htm", "membership": "outside", "body_sha256": "737c12107a76dae973aa58935bf2e823d969311b171b455620ad1127877656aa"},
+      {"source": "中新网", "published_at": "2026-11-09T21:14:55+08:00", "url": "https://www.chinanews.com.cn/gn/2026/11-09/10729111.shtml", "membership": "adjacent", "body_sha256": "88e68f0fad990d5a845675ba7357a811d857611f11f63411bb36bd1748e9854e"},
+      {"source": "IT之家", "published_at": "2026-11-10T08:59:26+08:00", "url": "https://www.ithome.com/1/024/604.htm", "membership": "target", "body_sha256": "52588401269fd320c0f26da99188d9f72e5dea7bded0d6da6d19c8b4c12b6e4b"},
+      {"source": "中新网", "published_at": "2026-11-10T11:47:26+08:00", "url": "https://www.chinanews.com.cn/cj/2026/11-10/10729318.shtml", "membership": "target", "body_sha256": "dd889b98aca98a2468eacab8ca7e38dee4641b78169b29831be1d677fedc2e6f"},
+      {"source": "IT之家", "published_at": "2026-11-10T13:52:12+08:00", "url": "https://www.ithome.com/1/024/796.htm", "membership": "target", "body_sha256": "f02abd43fb41a460214d751222a0215ba9be383e6e5f9d861f562034330a7267"},
+      {"source": "IT之家", "published_at": "2026-11-10T18:13:44+08:00", "url": "https://www.ithome.com/1/025/014.htm", "membership": "target", "body_sha256": "4e60eeb370cac42bcea0a859d35f2839160306abeefd003912fffa07b4babc28"},
+      {"source": "IT之家", "published_at": "2026-11-10T20:31:17+08:00", "url": "https://www.ithome.com/1/025/140.htm", "membership": "target", "body_sha256": "085f072092acef8351e14656a20e473c9ea0e6a79fae5c570cb0cc1b63d0a148"},
+      {"source": "中新网", "published_at": "2026-11-10T20:54:20+08:00", "url": "https://www.chinanews.com.cn/cj/2026/11-10/10729755.shtml", "membership": "adjacent", "body_sha256": "d7a88727b8760a765a1b9fa05a247328980f336b562fc5fdc24660b5aa3b0c0c"},
+      {"source": "IT之家", "published_at": "2026-11-10T22:09:16+08:00", "url": "https://www.ithome.com/1/025/170.htm", "membership": "target", "body_sha256": "0d9e2c1181ec5329db14c11bc25c3c5b537ad2a195827e4fae1da24a0ee3c73a"}
+    ]
+  },
+  "candidate": {
+    "version": "archive-v2-preview",
+    "status": "trial",
+    "sources": [
+      {
+        "name": "IT Pro",
+        "entry": "https://www.itpro.com/software/development",
+        "language": "en"
+      },
+      {
+        "name": "Adaptavist",
+        "entry": "https://www.adaptavist.com/blog",
+        "language": "en"
+      },
+      {
+        "name": "Gartner",
+        "entry": "https://www.gartner.com/en/newsroom/archive",
+        "language": "en"
+      },
+      {
+        "name": "HRCI",
+        "entry": "https://www.hrci.org/about-hrci/press",
+        "language": "en"
+      },
+      {
+        "name": "PA Consulting",
+        "entry": "https://www.paconsulting.com/newsroom",
+        "language": "en"
+      },
+      {
+        "name": "中国就业网",
+        "entry": "https://chinajob.mohrss.gov.cn/",
+        "language": "zh"
+      }
+    ],
+    "sampling": "原池加开放搜收中已复核的 7 篇。新增文章按原站显示日期归日，使用相同 T、N 定义，合并同一原文链接，并保留同一调查的不同文本关联。常态覆盖和固定时点仍待连续复采。",
+    "review_sha256": "894aa1217dcfb5f1552c1d7e7e9144f2e62235dffd1e25405167a727446cc32d",
+    "articles": [
+      {"source": "IT Pro", "published_on": "2026-11-04", "url": "https://www.itpro.com/software/development/organizations-need-to-help-developers-grow-alongside-the-technology-dejected-devs-lament-career-prospects-amid-ai-advances", "membership": "target", "evidence_topic": "Adaptavist 开发人员调查", "review_reason": "媒体报道开发者从写代码转向监督智能体和检查产出的任务变化。与 Adaptavist 发布页属同一调查，正文各自撰写。"},
+      {"source": "Adaptavist", "published_on": "2026-11-05", "url": "https://www.adaptavist.com/blog/what-ai-means-for-the-future-of-software-engineering", "membership": "target", "evidence_topic": "Adaptavist 开发人员调查", "review_reason": "发布方明确列举由 AI 接手的初级开发任务，包括写代码、修复缺陷及排查故障。"},
+      {"source": "Gartner", "published_on": "2026-11-05", "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-05-gartner-survey-finds-21-percent-of-service-and-support-leaders-have-reduced-human-agent-headcount-because-of-ai", "membership": "target", "evidence_topic": "Gartner 客服与支持人力调查", "review_reason": "调查明确询问客服组织是否因 AI 减少人工客服编制。"},
+      {"source": "HRCI", "published_on": "2026-11-06", "url": "https://www.hrci.org/about-hrci/press/press-releases/2026/11/06/ai-is-reshaping-jobs-hr-must-lead-the-redesign", "membership": "target", "evidence_topic": "HRCI 工作任务重设计报告", "review_reason": "原文直接讨论 AI 是否造成广泛岗位流失，并报告 HR 从业者对岗位被替代的判断。"},
+      {"source": "PA Consulting", "published_on": "2026-11-09", "url": "https://www.paconsulting.com/newsroom/ai-risks-widening-the-workplace-divide-new-report-finds-9-november-2026", "membership": "adjacent", "evidence_topic": "PA Consulting 英国职场 AI 调查", "review_reason": "调查具体比较员工的 AI 使用、收益、核对产出和责任感，未指明 AI 接手的具体职业任务或岗位减员。"},
+      {"source": "中国就业网", "published_on": "2026-11-09", "url": "https://chinajob.mohrss.gov.cn/c/2026-11-09/635877.shtml", "membership": "adjacent", "evidence_topic": "中国就业培训技术指导中心通用数智能力框架", "review_reason": "发布页明确面向求职、转岗和在职人群培养智能化工具技能。网页发布日期为 11 月 9 日，文件落款为 11 月 3 日。"},
+      {"source": "Gartner", "published_on": "2026-11-10", "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-10-gartner-forecasts-artificial-intelligence-will-drive-a-net-increase-of-1-7-million-jobs-by-2030", "membership": "target", "evidence_topic": "Gartner 2030 就业预测", "review_reason": "预测直接讨论 AI 导致的岗位消失和延迟招聘，按预测性讨论计入。"}
+    ]
+  }
+}
