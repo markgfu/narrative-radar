@@ -124,6 +124,7 @@ class SectorNewsChannels:
         except Exception:
             eligible, excluded = [], 0
             gaps.append("已保存订阅暂不可读，未推断为没有文章。")
+        eligible.sort(key=lambda row: row["source_id"])
         methods = []
         for identity in METHODS:
             matching = [row for row in sources if (identity == "authority" and row["adapter"] in {"authority_news", "research_report", "official_documents"})
@@ -140,7 +141,7 @@ class SectorNewsChannels:
                             "configuration_checked": False})
         result = {"schema_version": VERSION, "registry_revision": registry.get("revision"),
                   "registry_hash": registry.get("snapshot_sha256") if re.fullmatch(r"[a-f0-9]{64}", str(registry.get("snapshot_sha256"))) else digest(sources),
-                  "methods": methods, "subscription_sources": sorted(eligible, key=lambda row: row["source_id"]),
+                  "methods": methods, "subscription_sources": eligible,
                   "excluded_subscription_count": excluded, "gaps": gaps,
                   "research_denominator_eligible": False, "model_calls": 0,
                   "execution": "explicit_daily_generation_only", "fresh_subscription_refresh": False,

@@ -51,7 +51,7 @@ function fixture({ integrateMonitor = false, value = research() } = {}) {
   const events = new Map(), nodes = new Map(), calls = [];
   let html = '';
   const context = vm.createContext({
-    Date, researchFixture: clone(value), page: 'linkage', catalogue: { revision: 1, records: [] },
+    Date, researchFixture: clone(value), page: 'etfs', location: {hash:'#linkage'}, catalogue: { revision: 1, records: [] },
     esc: escape, fmt: format, link: (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`,
     selectedWatch: () => ({ name: '测试半导体ETF' }),
     $: id => nodes.get(id) || null,
@@ -61,7 +61,7 @@ function fixture({ integrateMonitor = false, value = research() } = {}) {
     window: { addEventListener() {} }, setTimeout() { return 1; }, clearTimeout() {},
     notice() {}, guarded: fn => fn.name === 'initETF' ? () => {} : fn,
     api: (...args) => { calls.push(args); throw new Error('Chart rendering must not request external data.'); },
-    render: () => { html = vm.runInContext(integrateMonitor ? 'renderLinkage()' : 'renderAlignedDesk(researchFixture)', context); },
+    render: () => { html = vm.runInContext(integrateMonitor ? 'renderETFResearchFold()' : 'renderAlignedDesk(researchFixture)', context); },
   });
   if (integrateMonitor) {
     vm.runInContext(monitorSource, context, { filename: 'etf-monitor.js' });
@@ -102,7 +102,7 @@ test('daily and intraday are separate visible price bases; a mode click requests
   assert.match(daily, /窗口首个共同收盘为100，不含分红/);
   assert.match(dots(daily)[0].title, /100\.000（窗口首点100）/);
   f.click('aligned-mode', 'intraday'); const intraday = f.html();
-  assert.match(intraday, /相对提供方昨收/);
+  assert.match(intraday, /相对昨收/);
   assert.deepEqual(dots(intraday).map(dot => dot.at), research().alignment.modes.intraday.points.map(point => point.at));
   assert.match(dots(intraday)[0].title, /-2\.470%（相对昨收）/);
   assert.doesNotMatch(intraday, /class="alignment-benchmark"/);
@@ -141,7 +141,7 @@ test('uncomputed A_doc, financial tone and causal shares remain visibly empty ra
     f.nodes.get('alignment-metric').onchange({ target: { value: id } });
     assert.match(f.html(), /暂无可比序列 · 留空不代表0/);
     assert.doesNotMatch(f.html(), /class="alignment-count"/);
-    assert.match(f.html(), /当前没有可靠的连续可比序列/);
+    assert.match(f.html(), /暂无可展示的叙事指标数据/);
   }
   assert.equal(f.calls.length, 0);
 });
@@ -153,8 +153,8 @@ test('known count bins are plotted once and unknown or uncovered days do not bec
   const f = fixture({ value }), html = f.draw();
   assert.equal((html.match(/class="alignment-count"/g) || []).length, 1);
   assert.match(html, /2026-10-13 · 1 篇/);
-  assert.match(html, /未覆盖日期留空，不是热度或当时可得的关注度/);
-  assert.match(html, /缺失日不补0/);
+  assert.doesNotMatch(html, /未覆盖日期留空，不是热度或当时可得的关注度/);
+  assert.doesNotMatch(html, /缺失日不补0/);
   assert.doesNotMatch(html, /NaN|Infinity/);
 });
 
@@ -188,7 +188,7 @@ test('an intraday interval of 180 seconds remains connected and a longer observa
   const html = f.html(), trace = html.match(/<path class="alignment-price" d="([^"]+)"/)[1];
   assert.equal(dots(html).length, 4);
   assert.deepEqual(trace.match(/[ML]/g), ['M', 'L', 'L', 'M']);
-  assert.match(html, /超过180秒的观测缺口断线/);
+  assert.doesNotMatch(html, /超过180秒的观测缺口断线/);
   assert.equal(f.calls.length, 0);
 });
 
@@ -203,6 +203,17 @@ test('clicking an original event synchronizes the detail citation, original cloc
   assert.match(detail(f.html()), /前一\/当时：2026-10-13 15:00:00/);
   assert.match(detail(f.html()), /后一：暂无已保存行情/);
   assert.equal(f.calls.length, 0);
+});
+
+test('an event can show the preceding saved close outside a short chart window', () => {
+  const value=research(),daily=value.alignment.modes.daily;
+  daily.points=Array.from({length:6},(_,i)=>({at:`2026-10-${10+i}T15:00:00+08:00`,value:100+i}));
+  daily.events=[{id:'early-event',kind:'source_publication',at:'2026-10-11T10:00:00+08:00',label:'早间发表'}];
+  const f=fixture({value}),html=f.draw();
+  assert.equal(dots(html).length,5);
+  assert.match(detail(html),/前一\/当时：2026-10-10 15:00:00 · 99\.010（窗口首点100） · 图示范围外/);
+  assert.match(detail(html),/后一：2026-10-11 15:00:00 · 100\.000/);
+  assert.equal(f.calls.length,0);
 });
 
 test('keyboard activation and a price-point click update the shared detail without inventing source citations', () => {
@@ -233,6 +244,7 @@ test('switching ETF or narrative resets the shared cursor while retained same-co
 
 test('the shared chart integrates with the existing per-context handwritten observation reasons without rewriting them', () => {
   const f = fixture({ integrateMonitor: true }); f.draw();
+  assert.match(f.html(), /etf-research-disclosure"[^>]+ open>/);
   f.dispatch('input', { target: { id: 'etf-link-reason', value: '我手写的半导体观察理由，尚未确认。' } });
   f.click('aligned-event', 'archive-review');
   assert.match(f.html(), /我手写的半导体观察理由，尚未确认。/);
@@ -299,8 +311,8 @@ test('a single released zero-share point remains a genuine 0% dot on an independ
   assert.equal(points.length, 1); assert.equal(points[0].y, 357);
   assert.deepEqual(metricPath(html).match(/[ML]/g), ['M']);
   assert.match(html, /100%<\/text>/); assert.match(html, /50%<\/text>/); assert.match(html, /0%<\/text>/);
-  assert.match(detail(html), /分子 T=0 \/ 分母 N=24/);
-  assert.match(detail(html), /采集覆盖：返回候选行 80 · 去重候选ID 70 · 已取正文 70 · 缺失正文 0/);
+  assert.match(detail(html), /相关讨论 0 \/ 24 篇/);
+  assert.doesNotMatch(detail(html), /采集覆盖：/);
   assert.doesNotMatch(html, /NaN|Infinity/); assert.equal(f.calls.length, 0);
 });
 
@@ -345,7 +357,7 @@ test('same-day delayed batch releases retain both valid dots but do not imply a 
   const html = f.draw();
   assert.equal(metricDots(html).length, 2);
   assert.deepEqual(metricPath(html).match(/[ML]/g), ['M', 'M']);
-  assert.match(html, /集中补审留断点/);
+  assert.doesNotMatch(html, /集中补审留断点/);
 });
 
 test('daily plotting fails closed on unreleased states, unknown denominators, fraction/percent errors and impossible clocks', () => {
@@ -356,8 +368,8 @@ test('daily plotting fails closed on unreleased states, unknown denominators, fr
     { feature_available_at: null }, { observed_at: null }, { target_date: '2026-02-30' },
   ].map(extra => dailyPoint('2026-10-13', extra));
   const f = fixture({ value: withDailyPoints(invalid) }); const html = f.draw();
-  assert.equal(metricDots(html).length, 0); assert.match(html, /10 条记录未通过日级点字段或时间校验，未入图/);
-  assert.match(html, /尚无合格并已释放的日级点/);
+  assert.equal(metricDots(html).length, 0); assert.equal(f.run('alignedData(researchFixture).metricRejectedPoints'),10);
+  assert.match(html, /暂无可展示的叙事指标数据/);
   assert.doesNotMatch(html, /NaN|Infinity/);
 });
 
@@ -367,8 +379,8 @@ test('a late release extends the shared axis after the last ETF quote instead of
   const f = fixture({ value }), html = f.draw(), points = metricDots(html);
   assert.equal(points.length, 1); assert.equal(points[0].at, released);
   assert.ok(points[0].x > dots(html).at(-1).x);
-  assert.match(detail(html), /复核释放：2026-10-14 23:10:12/);
-  assert.match(detail(html), /目标采集日：2026-10-13/);
+  assert.match(detail(html), /发布 2026-10-14 23:10:12/);
+  assert.match(detail(html), /采集日期 2026-10-13/);
   assert.match(detail(html), /指标在最新已保存ETF行情之后释放，尚无之后行情/);
   assert.match(detail(html), /后一：暂无已保存行情/);
 });
@@ -378,13 +390,13 @@ test('a metric dot supports click and keyboard cursor detail without inventing o
   const f = fixture({ value: withDailyPoints([dailyPoint('2026-10-12'), point]) }); f.draw();
   f.click('aligned-event', 'original-publication');
   f.click('aligned-at', point.feature_available_at);
-  assert.match(detail(f.html()), /分子 T=2 \/ 分母 N=5/);
+  assert.match(detail(f.html()), /相关讨论 2 \/ 5 篇/);
   assert.doesNotMatch(detail(f.html()), /<blockquote>|核对原文/);
   f.click('aligned-event', 'original-publication'); let prevented = false;
   f.dispatch('keydown', { key: 'Enter', target: { dataset: { alignedAt: point.feature_available_at },
     closest: selector => selector === '[data-aligned-at]' ? { dataset: { alignedAt: point.feature_available_at } } : null },
     preventDefault() { prevented = true; } });
-  assert.equal(prevented, true); assert.match(detail(f.html()), /分子 T=2 \/ 分母 N=5/);
+  assert.equal(prevented, true); assert.match(detail(f.html()), /相关讨论 2 \/ 5 篇/);
   assert.equal(f.calls.length, 0);
 });
 
@@ -393,8 +405,8 @@ test('a tracking metric point exposes its exact run audit with original texts an
     body_captured: 66, missing_body: 0, unknown_membership: 0, prefix_search_complete: true } });
   const f = fixture({ value: withDailyPoints([point]) });
   f.run("page='tracking'"); const html = f.draw();
-  assert.match(detail(html), /data-tracking-daily-review="fixture-2026-10-13">查看本日分子分母与原文/);
-  assert.match(detail(html), /已取正文 66 · 缺失正文 0 · 叙事归属待定 0 · 固定检索页完整/);
+  assert.match(detail(html), /data-tracking-daily-review="fixture-2026-10-13">查看本日原文/);
+  assert.doesNotMatch(detail(html), /固定检索页完整/);
   assert.equal(f.calls.length, 0);
 });
 

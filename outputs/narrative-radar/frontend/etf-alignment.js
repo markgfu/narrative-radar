@@ -1,43 +1,70 @@
 'use strict';
-const alignmentDesk={mode:'daily',window:5,metric:'observed_documents',selectedEvent:null,selectedTime:null,context:null,eventsOpen:false,preferredApplied:null,manualMetric:false,seriesMode:null,prospectiveWindow:5,prospectiveMode:'daily'};
-const alignedKind=k=>({source_publication:'原文发表',source_availability:'本项目可得',register:'建档',source_observation_review:'来源片段复核',definition:'定义版本更新',revise:'定义版本更新',attach:'关联证据',check:'跟踪检查'})[k]||'档案保存';
+function createAlignmentDesk(window=5){
+  return {mode:'daily',window,metric:'observed_documents',selectedEvent:null,selectedTime:null,context:null,eventsOpen:false,preferredApplied:null,manualMetric:false,seriesMode:null,prospectiveWindow:window,prospectiveMode:'daily',revealEvent:false};
+}
+const alignmentDesk=createAlignmentDesk();
+function currentAlignmentDesk(){
+  if(typeof page!=='undefined'&&page==='study'&&typeof narrativeStudyDesk!=='undefined'){
+    return narrativeStudyDesk.alignment??=createAlignmentDesk(-1);
+  }
+  return alignmentDesk;
+}
+const alignedKind=k=>({source_publication:'原文发表',source_availability:'本项目可得',personal_note_created:'个人随记保存',register:'建档',source_observation_review:'来源片段复核',definition:'定义版本更新',revise:'定义版本更新',attach:'关联证据',check:'跟踪检查'})[k]||'档案保存';
+const alignedSourceEvent=e=>['source_publication','source_availability','personal_note_created'].includes(e.kind);
 const alignedTitle=e=>['source_publication','source_availability'].includes(e.kind)?e.detail||e.label:e.label;
 const alignedTimeBasis=e=>({source_original_publication:'原文公开时间，用于回看事件先后。',project_actual_availability:'项目实际取得时间，用于判断本工具何时获知这份文字。',project_archive_recorded_at:'本项目保存记录的时间，属于档案操作。',retrospective_current_text_publication:'本次取回版本记载的发表时间，用于事后回看；不能证明当时正文版本未被编辑。'})[e.time_basis]||'时间依据待核对。';
 function alignedChanges(e){const c=e.definition_change;if(!c)return '';const labels={cause:'原因',effect:'结果',condition:'条件',horizon:'时间范围',title:'标题'};return c.status==='saved_definition_fields_changed'?`<div class="alignment-definition-changes"><b>保存的定义字段变化 · v${esc(c.previous_version)} → v${esc(e.version)}</b>${c.fields.map(f=>`<p><small>${labels[f.field]||esc(f.field)}</small><del>${esc(f.before??'未记录')}</del><ins>${esc(f.after??'未记录')}</ins></p>`).join('')}<small>这是档案定义改动，未推断市场叙事增强或减弱。</small></div>`:c.status==='unchanged_saved_definition'?'<p class="small muted">与上次保存相比，定义字段未改动；这条复核记录不代表叙事转向。</p>':''}
-function alignedData(research){
+function alignedData(research,desk=currentAlignmentDesk()){
   const a=research?.alignment;if(!a)return null;
   const isHistorySeries=a.series_mode==='retrospective',seriesMode=isHistorySeries?'retrospective':'prospective';
   const key=research.symbol+'/'+(research.selected_narrative?.narrative_id||'')+'/'+seriesMode+'/'+(isHistorySeries?a.dataset_id||'pending':'');
-  if(alignmentDesk.context!==key){const first=alignmentDesk.context===null,wasHistory=alignmentDesk.seriesMode==='retrospective';if(isHistorySeries){if(!wasHistory){alignmentDesk.prospectiveWindow=alignmentDesk.window;alignmentDesk.prospectiveMode=alignmentDesk.mode}alignmentDesk.window=0;alignmentDesk.mode='daily'}else if(wasHistory){alignmentDesk.window=alignmentDesk.prospectiveWindow||5;alignmentDesk.mode=alignmentDesk.prospectiveMode||'daily'}alignmentDesk.seriesMode=seriesMode;alignmentDesk.context=key;alignmentDesk.selectedEvent=null;alignmentDesk.selectedTime=null;alignmentDesk.eventsOpen=false;alignmentDesk.preferredApplied=null;if(!first)alignmentDesk.manualMetric=false;alignmentDesk.metric=first&&(a.metrics||[]).some(m=>m.id===alignmentDesk.metric)?alignmentDesk.metric:'observed_documents'}
-  if(isHistorySeries)alignmentDesk.mode='daily';
+  if(desk.context!==key){const first=desk.context===null,wasHistory=desk.seriesMode==='retrospective';if(isHistorySeries){if(!wasHistory){desk.prospectiveWindow=desk.window;desk.prospectiveMode=desk.mode}desk.window=0;desk.mode='daily'}else if(wasHistory){desk.window=desk.prospectiveWindow??5;desk.mode=desk.prospectiveMode||'daily'}desk.seriesMode=seriesMode;desk.context=key;desk.revealEvent=false;desk.selectedEvent=null;desk.selectedTime=null;desk.eventsOpen=false;desk.preferredApplied=null;if(!first)desk.manualMetric=false;desk.metric=first&&(a.metrics||[]).some(m=>m.id===desk.metric)?desk.metric:'observed_documents'}
+  if(isHistorySeries)desk.mode='daily';
   // A per-topic metric can arrive after the base view. Apply its preference
   // once when available, while preserving an explicit choice during refresh.
-  if(!alignmentDesk.manualMetric&&a.preferred_metric&&alignmentDesk.preferredApplied!==a.preferred_metric&&(a.metrics||[]).some(m=>m.id===a.preferred_metric)){alignmentDesk.metric=a.preferred_metric;alignmentDesk.preferredApplied=a.preferred_metric}
-  const mode=a.modes?.[alignmentDesk.mode];if(!mode)return null;
+  if(!desk.manualMetric&&a.preferred_metric&&desk.preferredApplied!==a.preferred_metric&&(a.metrics||[]).some(m=>m.id===a.preferred_metric)){desk.metric=a.preferred_metric;desk.preferredApplied=a.preferred_metric}
+  const mode=a.modes?.[desk.mode];if(!mode)return null;
   const historyStart=isHistorySeries?Date.parse(a.range?.start+'T00:00:00+08:00'):null,historyEnd=isHistorySeries?Date.parse(a.range?.end+'T23:59:59.999+08:00'):null;
   const historyInRange=p=>!isHistorySeries||Number.isFinite(historyStart)&&Number.isFinite(historyEnd)&&Date.parse(p.at)>=historyStart&&Date.parse(p.at)<=historyEnd;
-  let points=(mode.points||[]).filter(p=>Number.isFinite(p.value)&&Number.isFinite(Date.parse(p.at))&&historyInRange(p));
-  if(alignmentDesk.mode==='daily'&&alignmentDesk.window>0)points=points.slice(-alignmentDesk.window);
-  // Each visible comparison window starts at 100; these are prices, not total returns.
-  if(alignmentDesk.mode==='daily'&&points.length){const base=points[0].value,b=points[0].benchmark_value;points=points.map(p=>({...p,value:p.value/base*100,benchmark_value:Number.isFinite(p.benchmark_value)&&b>0?p.benchmark_value/b*100:null}))}
-  const historyFloor=isHistorySeries&&points.length&&alignmentDesk.window>0?Date.parse(new Date(Date.parse(points[0].at)+8*3600000).toISOString().slice(0,10)+'T00:00:00+08:00'):historyStart;
-  const startFloor=isHistorySeries?historyFloor:alignmentDesk.mode==='daily'&&points.length?Date.parse(points[0].at)-12*3600000:null;
-  const showEvent=e=>alignmentDesk.mode==='daily'||['source_publication','source_availability'].includes(e.kind);
+  const saved=(mode.points||[]).filter(p=>Number.isFinite(p.value)&&Number.isFinite(Date.parse(p.at))&&historyInRange(p)).sort((p,q)=>Date.parse(p.at)-Date.parse(q.at));
+  const showEvent=e=>desk.mode==='daily'||alignedSourceEvent(e);
   const knownEvents=(mode.events||[]).filter(e=>showEvent(e)&&Number.isFinite(Date.parse(e.at))&&historyInRange(e)&&(!isHistorySeries||e.kind==='source_publication'&&e.time_basis==='retrospective_current_text_publication'));
+  const firstVisible=()=>desk.mode==='daily'&&desk.window>0?Math.max(0,saved.length-desk.window):0;
+  const floor=()=>{
+    const first=saved[firstVisible()];
+    if(isHistorySeries)return first&&desk.window>0?Date.parse(new Date(Date.parse(first.at)+8*3600000).toISOString().slice(0,10)+'T00:00:00+08:00'):historyStart;
+    if(desk.mode!=='daily'||!first||desk.window===0)return null;
+    return Date.parse(first.at)-(desk.window>0?12*3600000:0);
+  };
+  let startFloor=floor();
+  if(desk.revealEvent){
+    const event=knownEvents.find(e=>e.id===desk.selectedEvent);
+    if(!isHistorySeries&&event&&startFloor!==null&&Date.parse(event.at)<startFloor){
+      desk.window=0;
+      startFloor=null;
+    }
+    desk.revealEvent=false;
+  }
+  // Keep prices and event neighbors on the same visible base, using saved
+  // observations only. The nearest observation may be outside the plot.
+  const first=saved[firstVisible()];
+  const neighbors=desk.mode==='daily'&&first?saved.map(p=>({...p,value:p.value/first.value*100,
+    benchmark_value:Number.isFinite(p.benchmark_value)&&first.benchmark_value>0?p.benchmark_value/first.benchmark_value*100:null})):saved;
+  const points=neighbors.slice(firstVisible());
   const events=knownEvents.filter(e=>startFloor===null||Date.parse(e.at)>=startFloor);
-  const metric=alignmentDesk.mode==='daily'?(a.metrics||[]).find(m=>m.id===alignmentDesk.metric):null;
+  const metric=desk.mode==='daily'?(a.metrics||[]).find(m=>m.id===desk.metric):null;
   const isHistory=alignedHistoryMetric(metric?.id),isDirection=alignedDirectionMetric(metric?.id),isSnapshot=metric?.id==='ai_labor_snapshot_share',isReleasedMetric=isSnapshot||isDirection;
   // The snapshot is available only after the frozen review is released. Never
   // move that value back to its target day or the article's publication clock.
   const validMetricPoints=(metric?.ready===false?[]:metric?.points||[]).filter(p=>isHistorySeries?isHistory&&typeof aiLaborHistoryMetricPointValid==='function'&&aiLaborHistoryMetricPointValid(p,metric,a):!isHistory&&(isDirection?typeof aiLaborDirectionPointValid==='function'&&aiLaborDirectionPointValid(p)&&metric.id==='ai_labor_direction_'+p.metric_key&&Number.isFinite(p.value)&&Math.abs(p.value-100*p.ratios[p.metric_key])<1e-6:!isSnapshot||alignedValidDailyPoint(p))).map(p=>isHistory?({...p,at:p.chart_at}):isReleasedMetric?({...p,at:p.feature_available_at}):p).filter(p=>Number.isFinite(p.value)&&Number.isFinite(Date.parse(p.at))&&historyInRange(p)).sort((p,q)=>Date.parse(p.at)-Date.parse(q.at));
   const metricRejectedPoints=isReleasedMetric||isHistory?(metric?.points||[]).length-validMetricPoints.length:0;
-  const metricPoints=alignmentDesk.mode==='daily'?validMetricPoints.filter(p=>startFloor===null||Date.parse(p.at)>=startFloor):[];
+  const metricPoints=desk.mode==='daily'?validMetricPoints.filter(p=>startFloor===null||Date.parse(p.at)>=startFloor):[];
   const stamps=[...points,...events,...metricPoints].map(p=>Date.parse(p.at));
   const start=isHistorySeries&&Number.isFinite(startFloor)?startFloor:stamps.length?Math.min(...stamps):null,end=isHistorySeries&&Number.isFinite(historyEnd)?historyEnd:stamps.length?Math.max(...stamps):null;
-  const selected=events.find(e=>e.id===alignmentDesk.selectedEvent)||events.find(e=>e.kind==='source_publication')||events[0]||null;
-  const defaultMetric=metric?.chart_type==='line'&&!alignmentDesk.selectedEvent?metricPoints.at(-1):null;
-  const at=alignmentDesk.selectedTime||(defaultMetric?.at??selected?.at??points.at(-1)?.at??null);
-  return {a,mode,points,events,metric,metricPoints,metricRejectedPoints,start,end,selected,at,defaultMetric,isHistorySeries,hiddenEvents:knownEvents.length-events.length,unknownEvents:(mode.unknown_events||[]).filter(showEvent)};
+  const selected=events.find(e=>e.id===desk.selectedEvent)||events.find(e=>e.kind==='source_publication')||events[0]||null;
+  const defaultMetric=metric?.chart_type==='line'&&!desk.selectedEvent?metricPoints.at(-1):null;
+  const at=desk.selectedTime||(defaultMetric?.at??selected?.at??points.at(-1)?.at??null);
+  return {a,mode,points,neighbors,events,metric,metricPoints,metricRejectedPoints,start,end,selected,at,defaultMetric,isHistorySeries,hiddenEvents:knownEvents.length-events.length,unknownEvents:(mode.unknown_events||[]).filter(showEvent)};
 }
 function alignedValidDailyPoint(p){
   if(p?.metric_evidence){const states=typeof aiLaborDirectionEvidenceStates==='function'?aiLaborDirectionEvidenceStates(p):false;if(!states||states.discussion_share.enabled!==true||states.discussion_share.M1_pass!==true)return false}
@@ -63,61 +90,89 @@ function alignedMetricLine(points,x,y){let d='',previous=null;for(const p of poi
 function alignedMetricTooltip(p){if(p.source_series_mode==='retrospective')return typeof aiLaborHistoryTooltip==='function'?aiLaborHistoryTooltip(p):'事后重建的历史样本';return p.metric_key?`${alignedDirectionName(p)} ${p.value.toFixed(2)}% · 分母T=${p.T}\n目标采集日 ${p.target_date}\n实际采集 ${fmt(p.observed_at)}\n方向复核释放 ${fmt(p.feature_available_at)}`:`已释放样本讨论占比 ${p.value.toFixed(2)}% · T/N=${p.T}/${p.N}\n目标采集日 ${p.target_date}\n实际采集 ${fmt(p.observed_at)}\n复核释放 ${fmt(p.feature_available_at)}`}
 function alignedDailyPointDetail(p){
   if(p.source_series_mode==='retrospective')return typeof aiLaborHistoryPointDetail==='function'?aiLaborHistoryPointDetail(p):'';
-  if(p.metric_key)return `<h3>${esc(alignedDirectionName(p))} · ${p.value.toFixed(2)}%</h3><p>分母为目标讨论材料 T=${p.T}，领域相关材料 N=${p.N}。<br>目标采集日 ${esc(p.target_date)} · 实际采集 ${esc(fmt(p.observed_at))}<br>方向复核释放 ${esc(fmt(p.feature_available_at))}</p><p class="small muted">仅描述每篇材料具体替代命题的作者表达，附条件可与各立场重合。任务替代、岗位缩减与总就业减少需要分别解释；此数值不等于母叙事强化或ETF预测。具体原文与标签在本页方向复核记录中保留。</p>`;
-  const coverage=p.coverage||{},fields=[['candidate_rows','返回候选行'],['reference_rows','返回候选行'],['supplier_listing_document_IDs','去重候选ID'],['unique_documents','去重候选ID'],['captured_text_documents','已取正文'],['body_captured','已取正文'],['missing_text','缺失正文'],['missing_text_documents','缺失正文'],['missing_body','缺失正文'],['unknown_domain','范围待定'],['unknown_target_membership','叙事归属待定'],['unknown_membership','叙事归属待定']];
-  const shown=new Set(),parts=[];for(const [key,label]of fields){const value=coverage[key];if(!shown.has(label)&&Number.isInteger(value)&&value>=0){shown.add(label);parts.push(`${label} ${value}`)}}
-  return `<h3>已释放样本讨论占比 · ${p.value.toFixed(2)}%</h3><p><b>分子 T=${p.T} / 分母 N=${p.N}</b><br>目标采集日：${esc(p.target_date)}<br>实际采集：${esc(fmt(p.observed_at))}<br>复核释放：${esc(fmt(p.feature_available_at))}</p>${parts.length?`<p class="small">采集覆盖：${esc(parts.join(' · '))}${typeof coverage.prefix_search_complete==='boolean'?` · 固定检索页${coverage.prefix_search_complete?'完整':'存在缺口'}`:''}</p>`:''}<p class="small muted">按实际释放时刻入图；目标采集日不会回填为当时可得信息。${p.run_id?` 批次：${esc(p.run_id)}。`:''} 原文引用、缺失项及逐篇判断可在本页的日级复核记录中核对。</p>${p.run_id&&typeof page!=='undefined'&&page==='tracking'?`<button data-tracking-daily-review="${esc(p.run_id)}">查看本日分子分母与原文 →</button>`:''}`;
+  const direction=Boolean(p.metric_key),label=direction?alignedDirectionName(p):'样本讨论占比';
+  return `<h3>${esc(label)} · ${p.value.toFixed(2)}%</h3><p>${direction?`相关讨论 ${p.T} 篇`:`相关讨论 ${p.T} / ${p.N} 篇`}<br>采集日期 ${esc(p.target_date)} · 发布 ${esc(fmt(p.feature_available_at))}</p>${p.run_id&&typeof page!=='undefined'&&page==='tracking'?`<button data-tracking-daily-review="${esc(p.run_id)}">查看本日原文 →</button>`:''}`;
 }
-function alignedMetricSeriesNote(d){if(d.isHistorySeries)return `<p class="alignment-metric-note alignment-history-watermark">事后重建 · 不能用于当时预测。按本次取回版本的发表日回看，日末为绘图约定；正文可能含后续编辑。虚线及空心圈只连接同一历史数据集、同一测量版本的相邻日期，缺口不插值。补采及复核的实际可得时间在明细单列，不移入历史主轴。${d.metricRejectedPoints?` ${d.metricRejectedPoints} 条记录未通过历史点校验，未入图。`:''}</p>${typeof aiLaborHistorySampleNote==='function'?aiLaborHistorySampleNote(d.a.history_view):''}`;if(alignedDirectionMetric(d.metric?.id))return `<p class="alignment-metric-note">独立纵轴0–100%，方向构成与ETF共用实际可得时间轴；缺失日、版本变化或同日集中补审保持断点。附条件是正交标签，支持与反驳须回到具体子命题核对。不是市场信念、真实岗位减少或交易信号。${d.metricRejectedPoints?` ${d.metricRejectedPoints} 条未通过方向点核验，未入图。`:''}${alignmentDesk.mode==='intraday'?' 日级方向点不复制成分钟值。':''}</p>`;return d.metric?.id==='ai_labor_snapshot_share'?`<p class="alignment-metric-note">独立纵轴 0–100%，展示已释放的固定样本叙事讨论占比 T/N，和ETF共用实际时间轴；上升不等于支持率或实际裁员上升。只有连续目标采集日、相同采集与测量版本的点才连接；缺失日、规则变化或集中补审留断点，不平滑、不插值。${d.metricRejectedPoints?` ${d.metricRejectedPoints} 条记录未通过日级点字段或时间校验，未入图。`:''}${alignmentDesk.mode==='intraday'?' 日级点不复制成分钟值。':''}</p>`:''}
+function alignedMetricSeriesNote(d,desk){
+  if(d.isHistorySeries)return '<p class="alignment-metric-note alignment-history-watermark">事后重建 · 不能用于当时预测。</p>';
+  return desk.mode!=='intraday'&&!d.metricPoints.length?'<p class="alignment-metric-note">暂无可展示的叙事指标数据。</p>':'';
+}
 function alignedLine(points,key,x,y,gap){let d='',previous=null;for(const p of points){if(!Number.isFinite(p[key])){previous=null;continue}const t=Date.parse(p.at);d+=(previous===null||gap&&t-previous>gap?'M':'L')+x(t).toFixed(2)+','+y(p[key]).toFixed(2)+' ';previous=t}return d}
-function alignedSVG(d){
-  const intraday=alignmentDesk.mode==='intraday',bottom=intraday?320:453,sourceRow=intraday?292:396,axisY=intraday?343:475;
+function alignedSVG(d,desk){
+  const intraday=desk.mode==='intraday',bottom=intraday?320:453,sourceRow=intraday?292:396,axisY=intraday?343:475;
   if(d.start===null)return intraday?'<div class="empty">当前没有已保存的盘中行情或可定位的原文事件。</div>':'<div class="empty">选择已建档叙事后，原文、档案变化和行情会显示在同一时间轴；当前没有可对齐的时点。</div>';
   const span=Math.max(d.end-d.start,60000),pad=span*.025,x=t=>108+(t-d.start+pad)/(span+2*pad)*798;
   const vals=d.points.flatMap(p=>[p.value,p.benchmark_value]).filter(Number.isFinite);
-  const low=vals.length?Math.min(...vals):0,high=vals.length?Math.max(...vals):1,delta=Math.max(high-low,alignmentDesk.mode==='daily'?.2:.1);
+  const low=vals.length?Math.min(...vals):0,high=vals.length?Math.max(...vals):1,delta=Math.max(high-low,desk.mode==='daily'?.2:.1);
   const ymin=low-delta*.16,ymax=high+delta*.16,y=v=>233-(v-ymin)/(ymax-ymin)*155;
-  const sourceEvents=d.events.filter(e=>['source_publication','source_availability'].includes(e.kind));
-  const archiveEvents=d.events.filter(e=>!['source_publication','source_availability'].includes(e.kind));
+  const sourceEvents=d.events.filter(alignedSourceEvent);
+  const archiveEvents=d.events.filter(e=>!alignedSourceEvent(e));
   const ticks=Array.from({length:5},(_,i)=>d.start+span*i/4);
   const guide=d.at&&Number.isFinite(Date.parse(d.at))?`<line class="alignment-cursor" x1="${x(Date.parse(d.at))}" x2="${x(Date.parse(d.at))}" y1="58" y2="${bottom}"/>`:'';
-  const grids=Array.from({length:3},(_,i)=>{const v=ymin+(ymax-ymin)*i/2;return `<line class="alignment-gridline" x1="108" x2="906" y1="${y(v)}" y2="${y(v)}"/><text class="alignment-axis" x="99" y="${y(v)+4}" text-anchor="end">${v.toFixed(2)}${alignmentDesk.mode==='intraday'?'%':''}</text>`}).join('');
+  const grids=Array.from({length:3},(_,i)=>{const v=ymin+(ymax-ymin)*i/2;return `<line class="alignment-gridline" x1="108" x2="906" y1="${y(v)}" y2="${y(v)}"/><text class="alignment-axis" x="99" y="${y(v)+4}" text-anchor="end">${v.toFixed(2)}${desk.mode==='intraday'?'%':''}</text>`}).join('');
   const metricMax=Math.max(1,...d.metricPoints.map(p=>p.value));
   const lineMetric=d.metric?.chart_type==='line',metricY=v=>357-v/100*80;
   const ratioPlot=d.metricPoints.length?`${[0,50,100].map(v=>`<line class="alignment-gridline" x1="108" x2="906" y1="${metricY(v)}" y2="${metricY(v)}"/><text class="alignment-axis" x="99" y="${metricY(v)+4}" text-anchor="end">${v}%</text>`).join('')}<path class="alignment-metric-line" d="${alignedMetricLine(d.metricPoints,x,metricY)}"/>${d.metricPoints.map(p=>`<circle class="alignment-metric-dot" data-aligned-at="${esc(p.at)}" cx="${x(Date.parse(p.at))}" cy="${metricY(p.value)}" r="5" role="button" tabindex="0" aria-label="${esc(alignedMetricTooltip(p))}"><title>${esc(alignedMetricTooltip(p))}</title></circle>`).join('')}`:'';
   const metricPlot=intraday?'':d.metricPoints.length?(lineMetric?ratioPlot:d.metricPoints.map(p=>`<rect class="alignment-count" data-aligned-at="${esc(p.at)}" x="${x(Date.parse(p.at))-7}" y="${348-p.value/metricMax*45}" width="14" height="${p.value/metricMax*45}"><title>${esc(p.date||fmt(p.at))} · ${p.value} ${esc(d.metric?.unit||'份')}</title></rect><text class="alignment-count-label" x="${x(Date.parse(p.at))}" y="${340-p.value/metricMax*45}" text-anchor="middle">${p.value}</text>`).join('')):`<rect x="108" y="296" width="798" height="58" fill="url(#alignment-unavailable)"/><text class="alignment-empty-label" x="120" y="329">${lineMetric?(d.isHistorySeries?'尚无完整复核的历史日点 · 保留缺口':'尚无合格并已释放的日级点 · 留空不代表0'):esc(d.metric?.name||'叙事指标')+'暂无可比序列 · 留空不代表0'}</text>`;
-  const markers=(events,row)=>events.map((e,i)=>{const yy=row+(i%2?11:-11),xx=x(Date.parse(e.at)),isPub=e.kind==='source_publication',isAvail=e.kind==='source_availability';return `<g class="alignment-event ${isPub?'publication':isAvail?'availability':'archive'} ${e.id===d.selected?.id&&!alignmentDesk.selectedTime?'selected':''}" data-aligned-event="${esc(e.id)}" role="button" tabindex="0" aria-label="${esc(alignedKind(e.kind)+' · '+fmt(e.at)+' · '+e.label)}"><line x1="${xx}" x2="${xx}" y1="${row}" y2="${yy}"/><circle cx="${xx}" cy="${yy}" r="7"/><title>${esc(alignedKind(e.kind))} · ${esc(fmt(e.at))}\n${esc(e.label)}</title></g>`}).join('');
+  const markers=(events,row)=>events.map((e,i)=>{const yy=row+(i%2?11:-11),xx=x(Date.parse(e.at)),isPub=e.kind==='source_publication',isAvail=e.kind==='source_availability';return `<g class="alignment-event ${isPub?'publication':isAvail?'availability':'archive'} ${e.id===d.selected?.id&&!desk.selectedTime?'selected':''}" data-aligned-event="${esc(e.id)}" role="button" tabindex="0" aria-label="${esc(alignedKind(e.kind)+' · '+fmt(e.at)+' · '+e.label)}"><line x1="${xx}" x2="${xx}" y1="${row}" y2="${yy}"/><circle cx="${xx}" cy="${yy}" r="7"/><title>${esc(alignedKind(e.kind))} · ${esc(fmt(e.at))}\n${esc(e.label)}</title></g>`}).join('');
   return `<div class="alignment-chart-scroll"><svg class="alignment-chart${intraday?' alignment-intraday-chart':''}${d.isHistorySeries?' alignment-history-chart':''}" viewBox="0 0 960 ${intraday?370:505}" role="img" aria-label="${intraday?'ETF盘中行情与原文事件共用时间轴':'ETF走势、叙事指标、来源和档案事件共用时间轴'}">${intraday?'':'<defs><pattern id="alignment-unavailable" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#e4e9df" stroke-width="1"/></pattern></defs>'}${d.isHistorySeries?'<text class="alignment-history-watermark" x="108" y="38">事后重建 · 不能用于当时预测</text>':''}<text class="alignment-lane-label" x="17" y="103">ETF走势</text>${intraday?'':'<text class="alignment-lane-label" x="17" y="316">叙事指标</text>'}<text class="alignment-lane-label" x="17" y="${sourceRow+6}">原文事件</text>${intraday?'':`<text class="alignment-lane-label" x="17" y="444">${d.isHistorySeries?'补采时钟见明细':'档案操作'}</text>`}${grids}${d.points.length?`<path class="alignment-price" d="${alignedLine(d.points,'value',x,y,intraday?180000:0)}"/>${d.points.some(p=>Number.isFinite(p.benchmark_value))?`<path class="alignment-benchmark" d="${alignedLine(d.points,'benchmark_value',x,y,0)}"/>`:''}${d.points.map(p=>`<circle class="alignment-price-dot" data-aligned-at="${esc(p.at)}" cx="${x(Date.parse(p.at))}" cy="${y(p.value)}" r="3.5"><title>${esc(fmt(p.at))} · ${p.value.toFixed(3)}${intraday?'%（相对昨收）':'（窗口首点100）'}</title></circle>`).join('')}`:'<text class="alignment-empty-label" x="120" y="157">这个范围尚无所选ETF的已保存行情</text>'}${metricPlot}<line class="alignment-gridline" x1="108" x2="906" y1="${sourceRow}" y2="${sourceRow}"/>${intraday?'':'<line class="alignment-gridline" x1="108" x2="906" y1="438" y2="438"/>'}${markers(sourceEvents,sourceRow)}${intraday?'':markers(archiveEvents,438)}${guide}${ticks.map((t,i)=>`<line class="alignment-gridline" x1="${x(t)}" x2="${x(t)}" y1="58" y2="${bottom}"/><text class="alignment-axis" x="${x(t)}" y="${axisY}" text-anchor="${i===0?'start':i===4?'end':'middle'}">${esc(fmt(new Date(t).toISOString()).replace(/:\d{2}$/,''))}</text>`).join('')}</svg></div>`;
 }
-function alignedDetail(d){
+function alignedDetail(d,desk){
   if(!d.at)return '<p class="small muted">等待可对齐的真实时点。</p>';
-  const stamp=Date.parse(d.at),before=d.points.filter(p=>Date.parse(p.at)<=stamp).at(-1),after=d.points.find(p=>Date.parse(p.at)>stamp);
-  const metricPoint=(alignmentDesk.selectedTime||d.defaultMetric)?d.metricPoints.find(p=>Date.parse(p.at)===stamp):null;
-  const e=alignmentDesk.selectedTime||metricPoint?null:d.selected;
-  const shown=p=>p?`${fmt(p.at)} · ${p.value.toFixed(3)}${alignmentDesk.mode==='daily'?'（窗口首点100）':'%（相对昨收）'}`:'暂无已保存行情';
-  return `<div class="alignment-point-detail"><div><span class="eyebrow">共用光标</span><h3>${esc(e?alignedKind(e.kind):alignmentDesk.mode==='intraday'?'行情观测时点':'行情/指标观测时点')} · ${fmt(d.at)}</h3>${metricPoint&&(d.metric?.id==='ai_labor_snapshot_share'||alignedDirectionMetric(d.metric?.id)||alignedHistoryMetric(d.metric?.id))?alignedDailyPointDetail(metricPoint):''}${e?`<p>${esc(alignedTitle(e))}</p><p class="small muted">${['source_publication','source_availability'].includes(e.kind)?'':esc(e.detail||'')} ${esc(alignedTimeBasis(e))}</p>${e.relation?`<span class="chip grey">归档关系：${({same_claim:'同一解释',counterargument:'反对解释',related_context:'相关背景'})[e.relation]||'待核'} · 不表示作者采用</span>`:''}${alignedChanges(e)}${e.quote?`<blockquote>${esc(e.quote)}</blockquote>`:''}${e.url?link(e.url,'核对原文'):''}${d.isHistorySeries&&e.evidence_id?`<button data-ai-labor-history-document="${esc(e.evidence_id)}">读本次保存原文 →</button>`:''}`:''}</div><div><h3>这个时点附近的ETF观测</h3><p class="small">前一/当时：${esc(shown(before))}<br>后一：${esc(shown(after))}</p>${metricPoint&&before&&!after&&!d.isHistorySeries?'<p class="small alignment-release-gap">指标在最新已保存ETF行情之后释放，尚无之后行情；不会回填到此前收盘。</p>':''}<p class="small muted">这里只定位已保存报价，不计算事件导致的收益；行情缺口保持空缺。</p></div></div>`;
+  const stamp=Date.parse(d.at),before=d.neighbors.findLast(p=>Date.parse(p.at)<=stamp),after=d.neighbors.find(p=>Date.parse(p.at)>stamp);
+  const metricPoint=(desk.selectedTime||d.defaultMetric)?d.metricPoints.find(p=>Date.parse(p.at)===stamp):null;
+  const e=desk.selectedTime||metricPoint?null:d.selected;
+  const savedId=typeof page!=='undefined'&&['tracking','study'].includes(page)?e?.saved_evidence_id:null;
+  const shown=p=>p?`${fmt(p.at)} · ${p.value.toFixed(3)}${desk.mode==='daily'?'（窗口首点100）':'%（相对昨收）'}${d.points.includes(p)?'':' · 图示范围外'}`:'暂无已保存行情';
+  return `<div class="alignment-point-detail"><div><span class="eyebrow">共用光标</span><h3>${esc(e?alignedKind(e.kind):desk.mode==='intraday'?'行情观测时点':'行情/指标观测时点')} · ${fmt(d.at)}</h3>${metricPoint&&(d.metric?.id==='ai_labor_snapshot_share'||alignedDirectionMetric(d.metric?.id)||alignedHistoryMetric(d.metric?.id))?alignedDailyPointDetail(metricPoint):''}${e?`<p>${esc(alignedTitle(e))}</p><p class="small muted">${['source_publication','source_availability'].includes(e.kind)?'':esc(e.detail||'')} ${esc(alignedTimeBasis(e))}</p>${e.relation?`<span class="chip grey">归档关系：${({same_claim:'同一解释',counterargument:'反对解释',related_context:'相关背景'})[e.relation]||'待核'} · 不表示作者采用</span>`:''}${alignedChanges(e)}${e.quote?`<blockquote>${esc(e.quote)}</blockquote>`:''}${savedId?'<button type="button" data-tracking-doc="'+esc(savedId)+'">查看原文与日期依据</button>':''}${e.url?link(e.url,savedId?'来源网页':'核对原文'):''}${d.isHistorySeries&&e.evidence_id?`<button data-ai-labor-history-document="${esc(e.evidence_id)}">读本次保存原文 →</button>`:''}`:''}</div><div><h3>这个时点附近的ETF观测</h3><p class="small">前一/当时：${esc(shown(before))}<br>后一：${esc(shown(after))}</p>${metricPoint&&before&&!after&&!d.isHistorySeries?'<p class="small alignment-release-gap">指标在最新已保存ETF行情之后释放，尚无之后行情；不会回填到此前收盘。</p>':''}</div></div>`;
 }
-function renderAlignedDesk(research){
-  const d=alignedData(research);if(!d)return '<div class="empty">正在准备叙事与ETF的共同时间轴…</div>';
-  const intraday=alignmentDesk.mode==='intraday';
-  const windowControl=intraday?'':`<label>观察窗口 <select id="alignment-window">${d.isHistorySeries?`<option value="0" ${alignmentDesk.window===0?'selected':''}>全部回顾范围</option>`:''}<option value="5" ${alignmentDesk.window===5?'selected':''}>最近5个收盘观测</option><option value="20" ${alignmentDesk.window===20?'selected':''}>最近20个收盘观测</option><option value="30" ${alignmentDesk.window===30?'selected':''}>最近30个收盘观测</option></select></label>`;
-  const metricControl=intraday?'':`<label>叙事指标 <select id="alignment-metric">${(d.a.metrics||[]).map(m=>`<option value="${esc(m.id)}" ${alignmentDesk.metric===m.id?'selected':''}>${esc(m.name)}${m.metric_evidence?.enabled===false?(m.ready?' · 旧值可读／新值停用':' · 新值停用'):m.ready?'':' · 待计算'}</option>`).join('')}</select></label>`;
+function renderAlignedDesk(research,{watchName}={}){
+  const desk=currentAlignmentDesk(),d=alignedData(research,desk);if(!d)return '<div class="empty">正在准备叙事与ETF的共同时间轴…</div>';
+  const intraday=desk.mode==='intraday';
+  const windowControl=intraday?'':`<label>观察窗口 <select id="alignment-window"><option value="0" ${desk.window===0?'selected':''}>${d.isHistorySeries?'全部回顾范围':'全部来源历史'}</option>${d.isHistorySeries?'':`<option value="-1" ${desk.window===-1?'selected':''}>行情窗口（全部已存收盘）</option>`}<option value="5" ${desk.window===5?'selected':''}>最近5个收盘观测</option><option value="20" ${desk.window===20?'selected':''}>最近20个收盘观测</option><option value="30" ${desk.window===30?'selected':''}>最近30个收盘观测</option></select></label>`;
+  const metricControl=intraday?'':`<label>叙事指标 <select id="alignment-metric">${(d.a.metrics||[]).map(m=>`<option value="${esc(m.id)}" ${desk.metric===m.id?'selected':''}>${esc(m.name)}${m.metric_evidence?.enabled===false?(m.ready?' · 旧值可读／新值停用':' · 新值停用'):m.ready?'':' · 待计算'}</option>`).join('')}</select></label>`;
   const definition=intraday?(research.selected_narrative?.title?`<p class="small muted">原文范围：${esc(research.selected_narrative.title)}</p>`:''):research.selected_narrative?.definition?`<div class="alignment-definition"><b>当前叙事定义 · v${research.selected_narrative.version}</b><p>${esc(research.selected_narrative.definition.cause)} <span>→</span> ${esc(research.selected_narrative.definition.effect)}</p><small>有原文的因果解释 · 传播与ETF暴露仍待核</small></div>`:'';
-  const metricTools=!intraday&&typeof renderMetricEvidenceTools==='function'?renderMetricEvidenceTools(d.metric?.id,d.a):'';
-  const metricNotes=intraday?'':`${alignedMetricSeriesNote(d)}<p class="alignment-metric-note">${esc(d.metric?.reason||d.metric?.status||'指标暂不可用')} ${alignmentDesk.metric==='observed_documents'?'按当前档案定义回看原文日期去重；计数标在日末，未覆盖日期留空，不是热度或当时可得的关注度。':''}</p>`;
-  const association=intraday?'<p class="small muted">这里只核对原文公开、项目获知与报价的时间先后，不能据此判断ETF受到影响。</p>':`<div class="alignment-association"><b>关联性检查</b><p>${esc(d.a.correlation?.reason||'需要连续可比指标、共同有效时点和冻结测量版本；当前不能估计相关性。')} 后续比较叙事指标变化与ETF价格变动，并检验领先或滞后；不直接对两条水平曲线计算相关。当前相关系数与滞后相关尚未输出。建档和片段复核属于系统操作，不自动代表市场叙事增强或转向。</p><button data-page="methodology">查看指标定义与计算条件 →</button></div>`;
+  const metricNotes=intraday?'':alignedMetricSeriesNote(d,desk);
   return `<section class="surface aligned-desk"><div class="section-title"><div><div class="eyebrow">SHARED TIMELINE</div><h2>${intraday?'ETF盘中行情与原文事件':'叙事 × ETF · 同轴观察'}</h2></div><span class="chip grey">${intraday?'事件对照 · 影响待检验':(d.isHistorySeries?'回顾研究 · 事后重建':d.a.series_mode==='prospective'?'正式跟踪 · 时间对照':'时间对照')+' · 关联待检验'}</span></div>
   <div class="alignment-controls"><div class="alignment-mode" role="group" aria-label="同轴行情频率"><button data-aligned-mode="daily" class="${intraday?'':'active'}">日频背景</button>${d.isHistorySeries?'':`<button data-aligned-mode="intraday" class="${intraday?'active':''}">盘中观测</button>`}</div>${windowControl}${metricControl}</div>
-  <div class="alignment-legend"><span class="legend-price">${esc(selectedWatch()?.name||research.symbol)}</span>${d.points.some(p=>Number.isFinite(p.benchmark_value))?'<span class="legend-benchmark">沪深300ETF宽基</span>':''}<span class="legend-publication">原文发表</span>${d.isHistorySeries?'':'<span class="legend-availability">本项目可得</span>'}${d.isHistorySeries||intraday?'':'<span class="legend-archive">建档 / 复核 / 保存</span>'}</div>
-  <p class="alignment-basis">${d.isHistorySeries?'已保存ETF日收盘，窗口首个共同收盘为100；仅显示回顾区间内已有的报价，不添加缺失交易日或补齐总回报。':intraday?'真实秒级报价相对提供方昨收的变动；超过180秒的观测缺口断线。':'已核拆分单位校正价格；当前窗口首个共同收盘为100，不含分红。图上15:00为日收盘时间约定。'} ${intraday?'行情与原文事件共用下方时间轴，点击点位查看原文和邻近行情。':'价格、指标与事件共用下方时间轴，点击点位同步查看原文和邻近行情。'}</p>
-  ${definition}${metricTools}${alignedSVG(d)}${metricNotes}${alignedDetail(d)}
-  <details id="alignment-events" class="alignment-event-details" ${alignmentDesk.eventsOpen?'open':''}><summary>查看时间轴事件列表（${d.events.length}条）</summary><div class="alignment-event-list">${d.events.map(e=>`<button data-aligned-event="${esc(e.id)}" class="${e.id===d.selected?.id&&!alignmentDesk.selectedTime?'active':''}"><small>${esc(fmt(e.at))}</small><b>${esc(alignedKind(e.kind))}</b><span>${esc(alignedTitle(e))}</span></button>`).join('')||`<p class="small muted">${intraday?'尚无可定位的原文事件；行情有保存记录时仍可查看。':'尚无所选叙事的可定位事件；请选择叙事档案。'}</p>`}</div></details>
-  ${d.hiddenEvents?`<p class="small muted">${d.hiddenEvents} 条较早事件不在当前观察窗口，可扩大窗口查看。</p>`:''}${d.unknownEvents.length?`<details class="alignment-unknown"><summary>${d.unknownEvents.length} 条日期待核记录，未放入时间轴</summary>${d.unknownEvents.map(e=>`<p>${esc(alignedKind(e.kind))} · ${esc(alignedTitle(e))} · 日期未知或冲突</p>`).join('')}</details>`:''}${association}</section>`;
+  <div class="alignment-legend"><span class="legend-price">${esc(watchName||selectedWatch()?.name||research.symbol)}</span>${d.points.some(p=>Number.isFinite(p.benchmark_value))?'<span class="legend-benchmark">沪深300ETF宽基</span>':''}<span class="legend-publication">原文发表</span>${d.isHistorySeries?'':'<span class="legend-availability">本项目可得</span>'}${d.isHistorySeries||intraday?'':'<span class="legend-archive">建档 / 复核 / 保存</span>'}</div>
+  <p class="alignment-basis">${intraday?'相对昨收（%）':'窗口首个共同收盘为100，不含分红。'} 点击时间轴查看原文与行情。</p>
+  ${definition}${alignedSVG(d,desk)}${metricNotes}${alignedDetail(d,desk)}
+  <details id="alignment-events" class="alignment-event-details" ${desk.eventsOpen?'open':''}><summary>查看时间轴事件列表（${d.events.length}条）</summary><div class="alignment-event-list">${d.events.map(e=>`<button data-aligned-event="${esc(e.id)}" class="${e.id===d.selected?.id&&!desk.selectedTime?'active':''}"><small>${esc(fmt(e.at))}</small><b>${esc(alignedKind(e.kind))}</b><span>${esc(alignedTitle(e))}</span></button>`).join('')||`<p class="small muted">${intraday?'尚无可定位的原文事件；行情有保存记录时仍可查看。':'尚无所选叙事的可定位事件；请选择叙事档案。'}</p>`}</div></details>
+  ${d.hiddenEvents?`<p class="small muted">还有 ${d.hiddenEvents} 条较早事件。切换更大的观察窗口可查看。</p>`:''}</section>`;
+}
+function renderAlignedUpdate(){
+  if(typeof page!=='undefined'&&page==='study'&&typeof updateStudyETFTimeline==='function'&&updateStudyETFTimeline())return;
+  render();
+}
+function selectAlignedEvent(id,{reveal=false}={}){
+  const desk=currentAlignmentDesk();
+  desk.selectedEvent=id;
+  desk.selectedTime=null;
+  desk.revealEvent=reveal;
 }
 function bindAlignedDesk(){
-  if($('alignment-events'))$('alignment-events').ontoggle=e=>{alignmentDesk.eventsOpen=e.target.open};
-  if($('alignment-window'))$('alignment-window').onchange=e=>{alignmentDesk.window=Number(e.target.value);alignmentDesk.selectedTime=null;render()};
-  if($('alignment-metric'))$('alignment-metric').onchange=e=>{alignmentDesk.metric=e.target.value;alignmentDesk.manualMetric=true;render()};
+  const desk=currentAlignmentDesk();
+  const events=$('alignment-events'),window=$('alignment-window'),metric=$('alignment-metric');
+  if(events)events.ontoggle=e=>{if(e.target.isConnected!==false)desk.eventsOpen=e.target.open};
+  if(window)window.onchange=e=>{desk.window=Number(e.target.value);desk.selectedTime=null;renderAlignedUpdate();$('alignment-window')?.focus?.({preventScroll:true})};
+  if(metric)metric.onchange=e=>{desk.metric=e.target.value;desk.manualMetric=true;renderAlignedUpdate();$('alignment-metric')?.focus?.({preventScroll:true})};
 }
-document.addEventListener('click',e=>{const mode=e.target.closest('[data-aligned-mode]'),event=e.target.closest('[data-aligned-event]'),point=e.target.closest('[data-aligned-at]');if(mode){alignmentDesk.mode=mode.dataset.alignedMode;alignmentDesk.selectedTime=null;render()}else if(event){alignmentDesk.selectedEvent=event.dataset.alignedEvent;alignmentDesk.selectedTime=null;render()}else if(point){alignmentDesk.selectedTime=point.dataset.alignedAt;render()}});
-document.addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))return;const event=e.target.closest?.('[data-aligned-event]'),point=e.target.closest?.('[data-aligned-at]');if(event){e.preventDefault();alignmentDesk.selectedEvent=event.dataset.alignedEvent;alignmentDesk.selectedTime=null;render()}else if(point){e.preventDefault();alignmentDesk.selectedTime=point.dataset.alignedAt;render()}});
+document.addEventListener('click',e=>{
+  const mode=e.target.closest('[data-aligned-mode]'),event=e.target.closest('[data-aligned-event]'),point=e.target.closest('[data-aligned-at]');
+  const desk=currentAlignmentDesk();
+  if(mode){desk.mode=mode.dataset.alignedMode;desk.selectedTime=null}
+  else if(event)selectAlignedEvent(event.dataset.alignedEvent);
+  else if(point)desk.selectedTime=point.dataset.alignedAt;
+  else return;
+  renderAlignedUpdate();
+});
+document.addEventListener('keydown',e=>{
+  if(!['Enter',' '].includes(e.key))return;
+  const event=e.target.closest?.('[data-aligned-event]'),point=e.target.closest?.('[data-aligned-at]');
+  if((!event&&!point)||(event||point).tagName==='BUTTON')return;
+  e.preventDefault();
+  if(event)selectAlignedEvent(event.dataset.alignedEvent);
+  else currentAlignmentDesk().selectedTime=point.dataset.alignedAt;
+  renderAlignedUpdate();
+});

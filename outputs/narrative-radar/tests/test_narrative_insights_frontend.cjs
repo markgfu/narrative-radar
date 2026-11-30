@@ -9,6 +9,31 @@ function fixture(){const events={},nodes=new Map(),ctx=vm.createContext({Date,JS
 
 test('overview uses real denominators and keeps absent sources',()=>{const f=fixture(),h=f.run("comparisonSummary({watch:{id:'one'}})");assert.match(h,/有样本的平台/);assert.match(h,/公众号/);assert.match(h,/未关联已存正文/);assert.match(h,/平台内去重，原始 4 条/);assert.doesNotMatch(h,/NaN|undefined|看多/);assert.match(h,/data-insight-overview-platform="news"/);});
 test('distribution includes pending denominator and only positive segments',()=>{const f=fixture(),h=f.run('insightBar(sample.platforms[1],true)');assert.match(h,/支持 1份原文/);assert.match(h,/待复核 1份原文/);assert.doesNotMatch(h,/反对 0/);assert.match(f.run('insightBar(sample.platforms[4],true)'),/不代表零讨论/);});
+test('the platform view pairs archive document counts with comparison counts and keeps snapshots separate',()=>{
+  const f=fixture();
+  f.ctx.trackingPlatformRows=()=>[{platform:'news',label:'财经新闻',documents:3},{platform:'weibo',label:'微博',documents:7}];
+  const draw=()=>f.run("comparisonRender({watch:{id:'one'}})");
+  const current=draw();
+  assert.match(current,/新闻<\/h3><span>档案来源 3 份/);
+  assert.match(current,/对照记录 2 条 · 去重 2 份/);
+  assert.match(current,/其他档案平台 · 微博 7 份/);
+  assert.match(current,/data-comparison-review="newsa"/);
+  f.run('comparisonDesk.historical=sample');
+  assert.doesNotMatch(draw(),/档案来源 3 份|其他档案平台|data-comparison-review="newsa"/);
+  f.run("comparisonDesk.historical=null;comparisonDesk.view=null;comparisonDesk.error='本机记录读取失败'");
+  assert.match(draw(),/档案来源文档 · 财经新闻 3 份 · 微博 7 份/);
+  assert.match(draw(),/本机记录读取失败/);
+});
+test('the propagation shortcut opens the current platform comparison from a frozen snapshot',async()=>{
+  const f=fixture();
+  f.run("trackingDesk.tab='spread';comparisonDesk.panel='history';comparisonDesk.historical=sample");
+  f.ctx.openTrackingComparison=()=>{f.ctx.trackingDesk.tab='evidence'};
+  const button={hasAttribute:name=>name==='data-comparison-open'};
+  await f.events.click[0]({target:{closest:()=>button}});
+  assert.equal(f.run('trackingDesk.tab'),'evidence');
+  assert.equal(f.run('comparisonDesk.panel'),'platforms');
+  assert.equal(f.run('comparisonDesk.historical'),null);
+});
 test('counts filter to exact platform and stance without changing saved sample',()=>{const f=fixture();f.run("insightFilter('news','oppose')");const h=f.run('insightPlatformPanel(sample)');const list=h.split('id="insight-evidence-browser"')[1];assert.match(list,/news其他原文/);assert.doesNotMatch(list,/news支持原文|xueqiu其他原文/);assert.equal(f.run('sample.platforms[0].counts.support'),1);assert.equal(f.run('trackingDesk.tab'),'evidence');});
 test('argument columns escape quotes and never infer consensus from absence',()=>{const f=fixture(),h=f.run('insightArguments(sample)');assert.match(h,/支持这条主张/);assert.match(h,/反对这条主张/);assert.match(h,/&lt;img onerror/);assert.doesNotMatch(h,/<img onerror/);f.run('sample.scope=null');assert.match(f.run('insightArguments(sample)'),/先设置完整比较范围/);});
 test('negated and reported emotions retain separate states and do not become optimism',()=>{const f=fixture();f.run("sample.platforms[0].units[0].affect_reviews=[{evidence_id:'newsa',status:'references_detected',reason:'否定担忧',references:[{label:'worry',reference_status:'negated',perspective:'reported_attributed_affect',experiencer:'受访者',quote:{text:'我并不担忧'}}]}]");const h=f.run('insightAffectPanel(sample)');assert.match(h,/明确表达 0 条/);assert.match(h,/否定、缓和或不确定 1 条/);assert.match(h,/担忧 · 否定表达/);assert.match(h,/体验主体：受访者 · 转述他人情绪/);});

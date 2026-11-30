@@ -40,10 +40,38 @@ test('original reader carries the exact current evidence instead of previous con
 
 test('scope comparison ignores JSON key order and review starts undetermined',async()=>{
   const f=fixture(async()=>({watch_id:'one',document:{id:'e1',body_hash:'hash',platform:'news',body:'正文'}}));
-  f.nodes.set('dialog',{open:true});f.nodes.set('comparison-reader-loading',{});f.nodes.set('comparison-review-form',{});
+  f.nodes.set('dialog',{open:true});f.nodes.set('comparison-reader-loading',{});
+  f.nodes.set('comparison-review-form',{querySelector:()=>({disabled:false}),querySelectorAll:()=>[]});
   f.context.modal=(title,html)=>{f.context.modalHTML=html};
   f.run("Object.assign(comparisonProfile('one'),{target:'对象',variable:'变量',condition:'条件',horizon:'期限'});comparisonDesk.view.scope={horizon:'期限',condition:'条件',variable:'变量',target:'对象'}");
   await f.run("comparisonRead('e1',true)");
   assert.match(f.context.modalHTML,/<option value="undetermined" selected>/);
   assert.equal(typeof f.nodes.get('comparison-review-form').onsubmit,'function');
+});
+
+test('review modes only reuse an original with the same watch, scan, evidence and body version',async()=>{
+  let reads=0;
+  const f=fixture(async(url,args)=>{
+    reads++;
+    return {watch_id:args.id,scan_id:args.scan_id,document:{id:args.evidence_id,body_hash:'body-hash',body:'😀可定位原文'}};
+  });
+  f.context.originalSource={watchId:'one',scanId:'scan-one',evidenceId:'e1',bodyHash:'body-hash'};
+  const first=await f.run('readStanceOriginal(originalSource)');
+  f.context.original=first;
+  assert.equal(await f.run('readStanceOriginal({...originalSource},original)'),first);
+  assert.equal(reads,1);
+  const next=await f.run("readStanceOriginal({...originalSource,scanId:'scan-two'},original)");
+  assert.notEqual(next,first);
+  assert.equal(reads,2);
+  await assert.rejects(f.run("readStanceOriginal({...originalSource,bodyHash:'changed'},original)"),/原文身份或版本/);
+  assert.equal(f.run("stanceQuoteSpan(original.doc.body,'可定位原文').start"),1);
+  assert.throws(()=>f.run("stanceQuoteSpan('甲甲甲','甲甲')"),/唯一出现/);
+});
+
+test('a changed date window must be applied before switching into comparison stance review',()=>{
+  const f=fixture();
+  f.run("Object.assign(comparisonProfile('one'),{target:'对象',variable:'变量',condition:'条件',horizon:'期限',start:'2026-10-01',end:'2026-10-02'});comparisonDesk.view.scope={target:'对象',variable:'变量',condition:'条件',horizon:'期限'}");
+  assert.throws(()=>f.run("comparisonStanceScope('one',comparisonDesk.view)"),/比较设定已编辑/);
+  f.run("comparisonDesk.view.window={start:'2026-09-30T16:00:00+00:00',end:'2026-10-01T16:00:00+00:00'}");
+  assert.equal(f.run("comparisonStanceScope('one',comparisonDesk.view).window.end"),'2026-10-02T00:00:00+08:00');
 });

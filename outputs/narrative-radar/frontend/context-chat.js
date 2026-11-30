@@ -8,7 +8,7 @@ const chatAttention=new NarrativeAttention.AttentionTracker(context=>{chatDesk.f
 function chatLabel(c){return c?.label||'研究空间'}
 function saveLayout(key,value){try{localStorage.setItem('narrative-radar.ui.'+key,String(value))}catch{}}
 function readLayout(key,fallback){try{const value=localStorage.getItem('narrative-radar.ui.'+key);return value==='true'?true:value==='false'?false:fallback}catch{return fallback}}
-function setChatOpen(open){const restoreFocus=!open&&$('context-chat').contains(document.activeElement);chatDesk.open=Boolean(open);$('context-chat').hidden=!open;document.body.classList.toggle('chat-open',Boolean(open));$('context-chat-launch').setAttribute('aria-expanded',String(Boolean(open)));saveLayout('chat-open',Boolean(open));if(open)renderChatSuggestions();else if(restoreFocus)$('context-chat-launch').focus()}
+function setChatOpen(open){const restoreFocus=!open&&$('context-chat').contains(document.activeElement);chatDesk.open=Boolean(open);$('context-chat').hidden=!open;document.body.classList.toggle('chat-open',Boolean(open));$('context-chat-launch').setAttribute('aria-expanded',String(Boolean(open)));saveLayout('chat-open',Boolean(open));if(open)renderChatSuggestions();else if(restoreFocus)$('context-chat-launch').focus();if(typeof queueReaderAssociations==='function')queueReaderAssociations()}
 function setSidebarCollapsed(collapsed){document.body.classList.toggle('sidebar-collapsed',collapsed);const label=collapsed?'展开左侧导航':'收起左侧导航';const handle=$('rail-collapse-handle');if(handle){handle.setAttribute('aria-expanded',String(!collapsed));handle.setAttribute('aria-label',label);handle.title=label;handle.textContent=collapsed?'›':'‹'}applySidebarGroups();saveLayout('sidebar-collapsed',collapsed)}
 let sidebarLastRoute=null;
 function applySidebarGroups(){
@@ -68,17 +68,15 @@ function stageNarrativeStudyChat(view,question){
 function markChatTarget(node,kind,id,label){if(!node||!id)return;node.dataset.chatKind=kind;node.dataset.chatId=id;node.dataset.chatLabel=label}
 function annotateContextTargets(){
   if(!catalogue)return;
-  document.querySelectorAll('[data-desk-record],[data-record],[data-desk-open],[data-market-record],[data-headline-narrative]').forEach(n=>{
-    const id=n.dataset.deskRecord||n.dataset.record||n.dataset.deskOpen||n.dataset.marketRecord||n.dataset.headlineNarrative,r=catalogue.records.find(r=>r.narrative_id===id);
+  document.querySelectorAll('[data-record],[data-market-record],[data-headline-narrative]').forEach(n=>{
+    const id=n.dataset.record||n.dataset.marketRecord||n.dataset.headlineNarrative,r=catalogue.records.find(r=>r.narrative_id===id);
     if(r)markChatTarget(n,'narrative',id,r.definition.title);
   });
   document.querySelectorAll('[data-candidate]').forEach(n=>{const c=catalogue.candidates.find(c=>c.candidate_id===n.dataset.candidate);if(c)markChatTarget(n.closest('.narrative-item')||n,'candidate',c.candidate_id,c.edge.cause+' → '+c.edge.effect)});
   const tickers=document.querySelectorAll('.desk-tickers>div');markChatTarget(tickers[0],'etf','159995.SZ','半导体ETF · 159995');markChatTarget(tickers[1],'etf','510300.SH','沪深300ETF · 510300');
-  document.querySelectorAll('.etf-label,.desk-market,.market-chart').forEach(n=>markChatTarget(n,'etf','159995.SZ','半导体ETF · 159995'));
+  document.querySelectorAll('.etf-label,.market-chart').forEach(n=>markChatTarget(n,'etf','159995.SZ','半导体ETF · 159995'));
   if($('dossier')&&selectedRecord){const r=catalogue.records.find(x=>x.narrative_id===selectedRecord);if(r)markChatTarget($('dossier'),'narrative',selectedRecord,r.definition.title)}
-  if($('desk-chart'))markChatTarget($('desk-chart'),'etf','159995.SZ','半导体ETF · 159995');
-  document.querySelectorAll('.desk-chart-legend span,.chart-legend span').forEach(n=>{const code=n.textContent.includes('510300')?'510300':n.textContent.includes('159995')?'159995':null;if(code)markChatTarget(n,'etf',code==='510300'?'510300.SH':'159995.SZ',code==='510300'?'沪深300ETF · 510300':'半导体ETF · 159995')});
-  const selected=catalogue.records.find(r=>r.narrative_id===desk.id);if(selected)document.querySelectorAll('.desk-story,.desk-assistant').forEach(n=>markChatTarget(n,'narrative',selected.narrative_id,selected.definition.title));
+  document.querySelectorAll('.chart-legend span').forEach(n=>{const code=n.textContent.includes('510300')?'510300':n.textContent.includes('159995')?'159995':null;if(code)markChatTarget(n,'etf',code==='510300'?'510300.SH':'159995.SZ',code==='510300'?'沪深300ETF · 510300':'半导体ETF · 159995')});
 }
 function targetContext(node){if(!node?.closest||node.closest('#context-chat'))return null;const n=node.closest('[data-chat-kind]');return n?{kind:n.dataset.chatKind,id:n.dataset.chatId,label:n.dataset.chatLabel}:null}
 document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const c=targetContext(e.target),old=targetContext(e.relatedTarget);if(c&&NarrativeAttention.key(c)!==NarrativeAttention.key(old))chatAttention.enter(c)});
@@ -127,7 +125,7 @@ document.addEventListener('keydown',e=>{
 });
 $('chat-lock').onclick=()=>{chatAttention.setLocked(!chatAttention.locked);$('chat-lock').setAttribute('aria-pressed',String(chatAttention.locked));$('chat-lock').textContent=chatAttention.locked?'解除锁定':'锁定话题'};
 $('context-chat-input').oninput=e=>{chatDesk.inputRevision=(chatDesk.inputRevision||0)+1;chatDesk.draft=e.target.value;chatDesk.draftOrigin=chatDesk.draft?'manual':'empty';if(chatDesk.draft&&!chatDesk.draftContext)chatDesk.draftContext={...chatDesk.focus};if(!chatDesk.draft){chatDesk.draftContext=null;chatDesk.draftAction='research'}renderChatSuggestions()};
-$('chat-new-topic').onclick=()=>{const c=chatDesk.draftContext||chatDesk.focus;chatDesk.parents.delete(chatThreadKey(c,chatDesk.draftAction));chatDesk.draftContext=null;chatDesk.draftAction='research';chatDesk.draft='';chatDesk.draftOrigin='empty';chatDesk.inputRevision=(chatDesk.inputRevision||0)+1;$('context-chat-input').value='';if(typeof resetWorkspaceAgentContext==='function')resetWorkspaceAgentContext();if(typeof narrativeRecordDesk!=='undefined'){narrativeRecordDesk.selected=null;narrativeRecordDesk.staged=null}if(typeof clearDiscoveryReadingContext==='function')clearDiscoveryReadingContext();const hint=$('chat-record-hint');if(hint)hint.textContent='可发送RSS/公众号链接，或让助手收藏、查找知识库；/record 记线索。';renderChatSuggestions()};
+$('chat-new-topic').onclick=()=>{const c=chatDesk.draftContext||chatDesk.focus;chatDesk.parents.delete(chatThreadKey(c,chatDesk.draftAction));chatDesk.draftContext=null;chatDesk.draftAction='research';chatDesk.draft='';chatDesk.draftOrigin='empty';chatDesk.inputRevision=(chatDesk.inputRevision||0)+1;$('context-chat-input').value='';if(typeof resetWorkspaceAgentContext==='function')resetWorkspaceAgentContext();if(typeof narrativeRecordDesk!=='undefined'){narrativeRecordDesk.selected=null;narrativeRecordDesk.staged=null}if(typeof clearDiscoveryReadingContext==='function')clearDiscoveryReadingContext();const hint=$('chat-record-hint');if(hint)hint.hidden=true;renderChatSuggestions()};
 $('context-chat-input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!e.repeat&&!chatDesk.running)$('context-chat-form').requestSubmit()}};
 $('context-chat-form').onsubmit=guarded(async e=>{
   e.preventDefault();if(chatDesk.running)return;

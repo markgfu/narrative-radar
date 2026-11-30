@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 from backend.adapters.etf_live import (
-    ETFLive, MAX_SYMBOLS, UNIVERSE_URL, aware, continuous_session,
+    DAILY_TENCENT, ETFLive, MAX_SYMBOLS, UNIVERSE_URL, aware, continuous_session,
     normalize_quotes, normalize_universe,
 )
 
@@ -79,6 +79,37 @@ class ETFLiveTests(unittest.TestCase):
         self.assertEqual(row["volume_unit"], "provider_raw_unverified")
         self.assertTrue((live.private / "raw" / (result["source_sha256"] + ".bin")).is_file())
         self.assertNotIn("raw_path", row)
+
+    def test_daily_fallback_uses_only_raw_rows_after_close(self):
+        live = self.loaded()
+        prices = {"code":0,"data":{"sz159995":{
+            "day":[["2026-10-13","1.01","1.05","1.06","1.00"],
+                   ["2026-10-14","1.07","1.10","1.12","1.06"]],
+            "qfqday":[["2026-10-13",".51",".52",".53",".50"]],
+        }}}
+
+        def transport(url, **kwargs):
+            if url.startswith(DAILY_TENCENT):
+                self.assertIn("%2Cnone",url)
+                return json.dumps(prices).encode()
+            raise OSError("primary unavailable")
+
+        live.transport = transport
+        quotes,reports = live.daily("159995.SZ",["2026-10-13","2026-10-14"])
+        self.assertEqual(list(quotes),["2026-10-13"])
+        self.assertEqual(quotes["2026-10-13"]["close"],1.05)
+        self.assertEqual(quotes["2026-10-13"]["basis"],"unadjusted_price")
+        self.assertEqual([r["status"] for r in reports],["request_failed","partial"])
+
+    def test_csi300_daily_bypasses_etf_directory_but_requires_index_identity(self):
+        live = self.live
+        live.transport = lambda url,**kw: json.dumps({"code":0,"data":{"sh000300":{"day":[
+            ["2026-10-13","4000","4001","4002","3999"]
+        ]}}}).encode()
+        quotes,_ = live.daily("000300.SH",["2026-10-13"],index=True)
+        self.assertEqual(quotes["2026-10-13"]["close"],4001)
+        with self.assertRaises(ValueError):
+            live.daily("510300.SH",["2026-10-13"],index=True)
 
     def test_unknown_stock_arbitrary_url_exchange_duplicates_and_bound_fail_before_network(self):
         live = self.loaded()

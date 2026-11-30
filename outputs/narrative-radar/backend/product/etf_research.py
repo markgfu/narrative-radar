@@ -54,7 +54,7 @@ class ETFResearch:
         return value
 
     def view(self,symbol,narrative_id=None):
-        self.require_symbol(symbol);summary=self.catalogue.summary();records=summary['records']
+        self.require_symbol(symbol);summary=self.catalogue.summary(include_history=False);records=summary['records']
         if narrative_id is not None and narrative_id not in {r['narrative_id'] for r in records}:raise ValueError('请选择已建档叙事')
         dossier=self.catalogue.frozen(narrative_id) if narrative_id else None
         market=MarketContext(self.root).view(summary['scope']['as_of'],dossier) if symbol in SYMBOLS else None
@@ -87,5 +87,5 @@ class ETFResearch:
                 'causal_distinction':'先后与相关不等于因果；双向反馈和共同冲击需要另外识别。'},
             'data_pool':'market_research_excludes_personal_RSS','model_calls':0,'catalogue_mutated':False}
         result['alignment']=build_alignment(symbol,market,history,sources,events,dossier)
-        if self.catalogue.summary()['revision']!=summary['revision']:raise ValueError('叙事目录在读取中变化，请刷新后重开')
+        if self.catalogue.summary(include_history=False)['revision']!=summary['revision']:raise ValueError('叙事目录在读取中变化，请刷新后重开')
         return result

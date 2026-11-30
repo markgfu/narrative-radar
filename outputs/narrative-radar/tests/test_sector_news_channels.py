@@ -73,12 +73,13 @@ class ChannelTests(unittest.TestCase):
 
     def test_subscription_permissions_and_urls_not_leaked_in_plan(self):
         self.service.subscriptions = [
+            {"source_id": "subscription-" + "d" * 16, "name": "行业通讯", "kind": "newsletter", "active": True, "use_brief": True},
             {"source_id": "subscription-" + "a" * 16, "name": "公众号", "kind": "wechat", "active": True, "use_brief": True, "feed_url": "https://example.com/rss?token=private", "acquisition_mode": "werss_service"},
             {"source_id": "subscription-" + "b" * 16, "name": "禁止摘要", "kind": "blog", "active": True, "use_brief": False},
             {"source_id": "subscription-" + "c" * 16, "name": "暂停", "kind": "newsletter", "active": False, "use_brief": True},
         ]
         plan = self.service.plan()
-        self.assertEqual(len(plan["subscription_sources"]), 1)
+        self.assertEqual(len(plan["subscription_sources"]), 2)
         self.assertEqual(plan["excluded_subscription_count"], 2)
         self.assertNotIn("private", pack(plan))
         self.assertNotIn("feed_url", pack(plan))

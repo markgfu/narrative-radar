@@ -321,6 +321,22 @@ class SectorNewsSettings:
     def _lists(self, db):
         return [self._read(row) for row in db.execute('SELECT s.* FROM source_list_versions s WHERE revision=(SELECT MAX(revision) FROM source_list_versions WHERE id=s.id) ORDER BY s.rowid')]
 
+    def saved_source_scope(self, sector_id, profile_hash):
+        """Resolve the last confirmed source list and terms for offline reuse."""
+        with self.db() as db:
+            saved = self._read(db.execute(
+                'SELECT * FROM news_setting_versions WHERE sector_id=? ORDER BY revision DESC LIMIT 1',
+                (sector_id,)).fetchone())
+            if not saved or saved['profile_hash'] != profile_hash:
+                return {}
+            source_list = self._read(db.execute(
+                'SELECT * FROM source_list_versions WHERE id=? ORDER BY revision DESC LIMIT 1',
+                (saved['source_list_id'],)).fetchone())
+        if not source_list or source_list['revision'] != saved['source_list_revision']:
+            return {}
+        return {'revision': saved['revision'], 'source_list': source_list,
+                'terms': [row['text'] for row in saved['queries'] if row['enabled']]}
+
     def view(self, sector_id):
         profile = self.profiles.get(sector_id); frozen = frozen_news_profile(profile)
         with self.db() as db:

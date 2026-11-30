@@ -29,16 +29,16 @@ function fixture(apiImpl){
 }
 
 test('saved baseline is scoped to one narrative and remains distinct from the old 33 and daily series',()=>{
-  const f=fixture(),html=f.draw();assert.match(html,/45\.8%/);assert.match(html,/<strong>11 \/ 24<\/strong>/);assert.match(html,/替代叙事讨论占比（供应商记录ID口径）/);assert.match(html,/事后补文修订样本 · 不进入日级曲线/);assert.match(html,/有效日级点 0/);assert.match(html,/2026-10-15T12:42:45\+08:00/);assert.match(html,/不作为每日指数或强化信号/);assert.match(html,/既有档案线索 · 不加入本次基线分母/);assert.doesNotMatch(html,/当前观察标题已修改/);assert.equal(f.calls.length,0);
+  const f=fixture(),html=f.draw();assert.match(html,/45\.8%/);assert.match(html,/<strong>11 \/ 24 篇<\/strong>/);assert.match(html,/样本讨论占比/);assert.match(html,/事后补采样本/);assert.match(html,/已发布 0 个日级观察/);assert.doesNotMatch(html,/计算口径|分母规则|当前观察标题已修改/);assert.equal(f.calls.length,0);
   f.run("trackingDesk.id='other';trackingDesk.view=value={...value,watch:{...value.watch,id:'other'}};location.hash='#tracking/other'");assert.doesNotMatch(f.draw(),/45\.8%|data-tracking-ai-labor-start|tracking-baseline-evidence/);assert.equal(f.calls.length,0);
 });
 
-test('coverage retains scope, time span, all rows and the difference between missing text and completeness',()=>{
-  const f=fixture(),html=f.run('trackingAILaborCoverage(sample)');assert.match(html,/<b>80<\/b>/);assert.match(html,/<b>66<\/b>/);assert.match(html,/<b>0<\/b>/);assert.match(html,/2026-10-14T22:52:00\+08:00/);assert.match(html,/不是全天覆盖/);assert.match(html,/E43\/E45、E49\/E51/);assert.match(html,/图片忽略，整篇原文完整性仍未认证/);assert.match(html,/来源&lt;script&gt;/);assert.doesNotMatch(html,/<script>/);assert.equal(f.calls.length,0);
+test('saved coverage details stay out of the formal tracking page',()=>{
+  const f=fixture(),html=f.draw();assert.equal(f.run('sample.coverage.candidate_rows'),80);assert.equal(f.run('sample.coverage.body_captured'),66);assert.doesNotMatch(html,/分母规则与缺口|固定搜索页的实际返回|E43\/E45|<script>/);assert.equal(f.calls.length,0);
 });
 
 test('changed substantive definitions preserve the frozen sample but block daily starts without a request',async()=>{
-  const f=fixture();f.run("sample.definition_scope={current_matches:false,note:'条件已改变，保留冻结定义'};sample.daily.collection_blocked_by_definition=true");const html=f.draw();assert.match(html,/45\.8%/);assert.match(html,/条件已改变，保留冻结定义/);assert.match(html,/data-tracking-ai-labor-start disabled/);assert.match(html,/观察定义已改变，先复核/);await assert.rejects(f.run('trackingStartAILabor()'),/当前观察定义已改变/);assert.equal(f.calls.length,0);
+  const f=fixture();f.run("sample.definition_scope={current_matches:false,note:'条件已改变，保留冻结定义'};sample.daily.collection_blocked_by_definition=true");const html=f.draw();assert.match(html,/45\.8%/);assert.match(html,/此处显示上一版观察的样本。/);assert.match(html,/data-tracking-ai-labor-start disabled/);assert.match(html,/观察定义已改变，先复核/);await assert.rejects(f.run('trackingStartAILabor()'),/当前观察定义已改变/);assert.equal(f.calls.length,0);
 });
 
 function evidenceRegions(html){const marker=html.indexOf('<div class="tracking-baseline-excluded">'),main=html.indexOf('aria-label="叙事相关材料"');return {main:html.slice(main,marker<0?undefined:marker),excluded:marker<0?'':html.slice(marker)}}
@@ -47,7 +47,7 @@ test('related evidence filters exclude NONE while every excluded source remains 
   assert.equal((parts.main.match(/<article>/g)||[]).length,24);assert.equal((parts.excluded.match(/<article>/g)||[]).length,42);
   assert.doesNotMatch(html,/data-tracking-baseline-filter="(?:NONE|all)"/);
   assert.match(parts.excluded,/排除记录 · 42篇/);assert.doesNotMatch(parts.excluded,/<details[^>]*\bopen\b/);
-  assert.equal((html.match(/data-tracking-baseline-doc="doc-/g)||[]).length,132);
+  assert.equal((html.match(/data-tracking-baseline-doc="doc-/g)||[]).length,66);
   for(const [filter,n] of [['target_discussion',11],['denominator',24],['adjacent_only',13],['related',24],['NONE',24],['all',24]]){
     await f.click('tracking-baseline-filter',filter);html=f.run('trackingAILaborEvidence(value)');parts=evidenceRegions(html);
     assert.match(html,new RegExp('当前显示'+n+'/24篇相关材料 · 已采66篇'));
@@ -102,7 +102,7 @@ test('duplicate starts are guarded while a deliberate start is still pending',as
 
 test('job polling reads the current local task through completion and refreshes saved state without collection',async()=>{
   const terminal={id:'j',watch_id:WATCH,target_date:'2026-10-15',status:'completed',result:{status:'completed_capture_review_pending',new_network_requests:80}};
-  const f=fixture(async(url)=>url.endsWith('/daily/job')?{job:terminal}:sample());f.c.job={...terminal,status:'running',result:null};f.run('trackingAILabor.job=job');await f.run('trackingPollAILabor(job,trackingDesk.id,trackingDesk.serial)');assert.deepEqual(f.calls.map(x=>x.url),['/api/tracking/ai-labor/daily/job','/api/tracking/ai-labor/view']);assert.match(f.draw(),/采集完成 · 正文与标签待复核/);assert.match(f.draw(),/有效日级点 0/);
+  const f=fixture(async(url)=>url.endsWith('/daily/job')?{job:terminal}:sample());f.c.job={...terminal,status:'running',result:null};f.run('trackingAILabor.job=job');await f.run('trackingPollAILabor(job,trackingDesk.id,trackingDesk.serial)');assert.deepEqual(f.calls.map(x=>x.url),['/api/tracking/ai-labor/daily/job','/api/tracking/ai-labor/view']);assert.match(f.draw(),/采集完成 · 正文与标签待复核/);assert.match(f.draw(),/已发布 0 个日级观察/);
 });
 
 test('a preserved running receipt from an exited coordinator stops polling and asks for local review without changing the receipt',async()=>{

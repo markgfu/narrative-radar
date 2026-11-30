@@ -37,7 +37,7 @@ localTest('six actual recruitment dates form two three-point segments around the
   const f=await actual('history-3'),data=f.data(),curve=metricPath(f.draw());
   assert.deepEqual(data.metricPoints.map(point=>point.period_date),['2026-10-08','2026-10-09','2026-10-10','2026-10-12','2026-10-13','2026-10-14']);
   assert.equal((curve.match(/M/g)||[]).length,2);assert.equal((curve.match(/L/g)||[]).length,4);assert.equal(new Set(dots(f.html()).map(point=>point.x)).size,6);
-  assert.match(f.run('renderAILaborHistory()'),/2026-10-11/);assert.match(f.run('renderAILaborHistory()'),/保留缺口，不补零/);
+  assert.match(f.run('renderAILaborHistory()'),/2026-10-11/);assert.match(f.run('renderAILaborHistory()'),/暂无日级观察/);
   const jobs=await actual('history-2');assert.equal((metricPath(jobs.draw()).match(/M/g)||[]).length,2);assert.equal((metricPath(jobs.html()).match(/L/g)||[]).length,1);
 });
 
@@ -70,7 +70,7 @@ localTest('actual complete and missing-body originals retain dataset identity, e
   }
 });
 
-localTest('actual N=1–5 and T=0–3 sample sizes remain visible beside the recruitment curve, beyond percentages alone',async()=>{
-  const f=await actual('history-3'),html=f.draw();assert.match(html,/领域分母 N=1–5/);assert.match(html,/目标讨论 T=0–3/);assert.match(html,/0%或100%可能只对应1篇材料/);assert.match(html,/不能据此判断叙事强化或衰弱/);
-  assert.match(f.run('renderAILaborHistory()'),/领域分母 N=1–5/);
+localTest('actual N=1–5 and T=0–3 remain in the recruitment curve data',async()=>{
+  const f=await actual('history-3'),html=f.draw();const samples=f.data().metricPoints.map(point=>point.counts);assert.deepEqual([Math.min(...samples.map(p=>p.domain_N)),Math.max(...samples.map(p=>p.domain_N))],[1,5]);assert.deepEqual([Math.min(...samples.map(p=>p.target_T)),Math.max(...samples.map(p=>p.target_T))],[0,3]);assert.doesNotMatch(html,/领域分母 N=|目标讨论 T=|固定配额的小样本/);
+  assert.match(f.run('renderAILaborHistory()'),/每日样本/);
 });

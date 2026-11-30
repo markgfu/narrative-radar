@@ -23,18 +23,18 @@ import time
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 
-STATIC = frozenset("""sector-news-setup.js sector-news-setup.css workspace-system.css workspace-home.css etf-analytics.js
+STATIC = frozenset("""sector-columns.js workspace-settings.js sector-news-setup.js sector-news-setup.css workspace-system.css workspace-home.css etf-analytics.js
 etf-analytics.css discovery-reader.css discovery-news.css discovery-selection.js
 discovery-selection.css agent-actions.js subscription-autocheck.js subscription-autocheck.css
 metric-evidence.js metric-evidence.css ai-labor-history.js ai-labor-history.css ai-labor-source-pools.js
 ai-labor-direction.js ai-labor-direction.css wechat-import.js wechat-import.css radar.css
 radar.js research-workbench.js subscription-research.js context-chat.js attention.js headlines.js
 subscription-library.js podcast-player.js etf-monitor.js etf-alignment.js etf-library.js
-collection-list.js narrative-tracking.js narrative-tracking.css narrative-comparison.js narrative-insights.js public-sources.js narrative-comparison.css narrative-notes.js
+collection-list.js narrative-tracking.js narrative-network.js motion-14.11.1.js reader-associations.js narrative-tracking.css narrative-comparison.js narrative-insights.js public-sources.js narrative-comparison.css narrative-notes.js
 narrative-notes.css knowledge-library.js knowledge-library.css narrative-study.js
 narrative-study.css workspace-pages.js workspace-pages.css etf-workspace.css""".split())
 
-GET_API = frozenset("""/api/sector-news/channel-materials /api/sector-news/settings /api/state /api/catalog/state /api/product/state /api/subscriptions
+GET_API = frozenset("""/api/sector-news/channel-materials /api/sector-news/settings /api/state /api/catalog/state /api/catalog/summary /api/product/state /api/subscriptions
 /api/etf/state /api/etf/seed/list /api/collection/list /api/collection/history
 /api/etf/news-profiles /api/sector-news/online/status /api/sector-news/catalogue
 /api/tracking/list /api/notes/list /api/knowledge/state /api/agent/capabilities
@@ -52,6 +52,7 @@ POST_API = frozenset("""/api/social/collection/job /api/social/collection/docume
 /api/etf/news-profile/prepare /api/etf/seed/start /api/etf/seed/view /api/etf/seed/document
 /api/collection/list /api/sector-news/import /api/sector-news/preview /api/sector-news/start
 /api/sector-news/view /api/sector-news/document /api/sector-news/brief/build
+/api/sector-news/columns/search /api/sector-news/columns/build /api/sector-news/columns/document
 /api/sector-news/brief/publish-reviewed /api/sector-news/online/start /api/sector-news/online/job
 /api/collection/add /api/collection/update /api/collection/remove /api/tracking/create
 /api/tracking/update /api/tracking/scan /api/tracking/view /api/tracking/ai-labor/view
@@ -75,7 +76,7 @@ POST_API = frozenset("""/api/social/collection/job /api/social/collection/docume
 /api/subscriptions/werss/subscribe /api/subscriptions/werss/read /api/subscriptions/add
 /api/subscriptions/source /api/subscriptions/playback /api/subscriptions/pause
 /api/subscriptions/auto-status /api/subscriptions/auto-check /api/subscriptions/refresh
-/api/subscriptions/import /api/brief /api/chat/context /api/chat/job /api/chat/run
+/api/subscriptions/import /api/brief /api/chat/context /api/chat/job /api/chat/run /api/chat/associations
 /api/subscriptions/brief-preview /api/subscriptions/brief-document /api/subscriptions/brief-result
 /api/subscriptions/brief-latest /api/subscriptions/brief-job /api/subscriptions/brief-run""".split())
 

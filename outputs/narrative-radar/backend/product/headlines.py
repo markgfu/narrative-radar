@@ -82,7 +82,7 @@ class Headlines:
             'status':'pending_review','source_count':1,'etf_exposure_verified':False}
 
     def listing(self):
-        s=self.catalogue.summary();personal=[i for i in self.personal_items()
+        s=self.catalogue.summary(include_history=False);personal=[i for i in self.personal_items()
             if i['active'] and i['display_enabled'] and i.get('is_subscription_update') is True]
         # A saved revision is still readable, but cannot become a new episode or
         # move an old publication back to the top of the subscription updates.

@@ -65,6 +65,206 @@ function fixture(handler, { initialize = false, trackingList } = {}) {
   };
 }
 
+test('saving collection settings opens the same theme in its prospective experiment', async () => {
+  const topics = [{id:'first',title:'原主题'}, {id:'silicon',title:'硅料减产能否支撑价格'}];
+  const original = {id:'original',standard_replay:true,topics};
+  const config = {sources:['sina'], queries:['硅料 价格','多晶硅 减产'], article_urls:[]};
+  const saved = {...original,id:'prospective',detail_only:true,
+    topics:topics.map(t=>t.id==='silicon'?{...t,source_config:config}:t)};
+  const f = fixture(async (endpoint,args) => {
+    if(endpoint.endsWith('/list')) return {snapshots:[original],source_options:[{id:'sina',title:'新浪财经'}]};
+    if(endpoint.endsWith('/watches')) return {items:[]};
+    assert.equal(endpoint,'/api/etf/forecast-replay/configure-sources');
+    assert.deepEqual(JSON.parse(JSON.stringify(args)),{id:'original',topic_id:'silicon',...config});
+    return {snapshot:saved};
+  });
+  f.context.FormData = class {
+    getAll(name){return name==='source'?config.sources:[];}
+    get(name){return name==='queries'?' 硅料 价格 \r\n\n多晶硅 减产 ':'';}
+  };
+  const button = {disabled:false};
+  f.context.submitEvent = {preventDefault(){},currentTarget:{querySelector:()=>button}};
+  f.run("page='forecast'");
+  await f.run('loadForecastReplay()');
+  f.run("chooseForecastSnapshot('original','silicon')");
+  await f.run('saveForecastSources(submitEvent)');
+  assert.equal(f.run('forecastDesk.id'),'prospective');
+  assert.equal(f.run('forecastDesk.topic'),'silicon');
+  const form = f.run('renderForecastSources(forecastSnapshot())');
+  assert.match(form,/新浪财经/);
+  assert.match(form,/硅料 价格\n多晶硅 减产/);
+  assert.equal(button.disabled,false);
+  assert.equal(f.run('window.guestShare=true;renderForecastSources(forecastSnapshot())'),'');
+});
+
+test('forecast page reads weekend daily articles as context without opening a prediction receipt', async () => {
+  const f = fixture((endpoint, args) => {
+    assert.equal(endpoint, '/api/etf/forecast-columns/context');
+    assert.equal(args.symbol, '159995.SZ');
+    assert.equal(args.day, '2026-11-14');
+    return Promise.resolve({symbol: args.symbol, day: args.day, context_only: true,
+      items: [{title: '半导体产业周报', source_name: '已核来源', published_date: args.day,
+        excerpt: '可定位的原文片段', daily_columns: [{id: 'report-1'}]}]});
+  });
+  f.time('2026-11-14T01:00:00+08:00');
+  f.context.modal = (title, html) => {
+    assert.equal(title, '栏目日报材料');
+    assert.match(html, /value="2026-11-14"/);
+    assert.match(html, /用于背景查阅/);
+    f.nodes.set('dialog', {open: true});
+    f.nodes.set('forecast-column-form', {elements: {day: {value: '2026-11-14'}}});
+    f.nodes.set('forecast-column-materials', {innerHTML: ''});
+  };
+  f.context.sectorColumnReferenceButtons = refs => refs.map(ref => ref.id).join(',');
+  f.run("page='forecast'; forecastDesk.items=[{id:'snapshot',asset:'159995.SZ'}]; forecastDesk.id='snapshot'");
+  await f.run('openForecastColumnContext()');
+  assert.match(f.nodes.get('forecast-column-materials').innerHTML, /半导体产业周报[\s\S]*可定位的原文片段[\s\S]*report-1/);
+  assert.equal(f.calls.filter(call => call.endpoint.startsWith('/api/etf/forecast')).length, 1);
+});
+
+test('forecast page uses an explicit local replay and clears results when the narrative changes', async () => {
+  const snapshot = {id:'frozen',title:'历史快照',asset:'159995.SZ',benchmark:'510300.SH',
+    start:'2026-09-14',end:'2026-11-12',timing:'public_history',price_basis:'unadjusted_price',collection:'逐篇复核',
+    topics:[{id:'ai',title:'AI 工作替代'},{id:'memory',title:'存储供需'}]};
+  const f = fixture((endpoint,args) => {
+    if(endpoint.endsWith('/list')) return Promise.resolve({snapshots:[snapshot]});
+    if(endpoint.endsWith('/watches')) return Promise.resolve({items:[{id:'topic-local',title:'第三条叙事'}]});
+    if(endpoint.endsWith('/run')) return Promise.resolve({
+      snapshot,topic_id:args.topic_id,topic_title:'AI 工作替代',scope:args.scope,layout:args.layout,
+      offset:args.offset,penalty:args.penalty,rows:[],folds:[],metrics:{zero:null},model_labels:{zero:'零收益'},
+      documents:[],search_queries:[],coverage:{}
+    });
+    throw Error('Unexpected request '+endpoint);
+  });
+  f.run("page='forecast'");
+  await f.run('loadForecastReplay()');
+  const start=f.run('renderForecast()');
+  assert.match(start,/<a class="forecast-back" href="#etfs">[^\n]*返回我的 ETF/);
+  assert.match(start,/<details id="forecast-settings" class="forecast-settings"\s*>[\s\S]*下载候选底稿/);
+  assert.equal(f.calls.filter(c=>c.endpoint.endsWith('/run')).length,0);
+  await f.run('runForecastReplay()');
+  assert.match(f.run('renderForecast()'),/AI 工作替代 · 回放结果/);
+  f.nodes.set('forecast-topic',{});
+  f.run('bindETFPage()');
+  f.nodes.get('forecast-topic').onchange({target:{value:'memory'}});
+  assert.doesNotMatch(f.run('renderForecast()'),/AI 工作替代 · 回放结果/);
+});
+
+test('date actions are scoped to the open narrative and reveal settlement only when ready', async () => {
+  const snapshot = {id:'saved',title:'已复核快照',start:'2026-09-14',end:'2026-11-12',
+    topics:[{id:'ai-work',title:'AI 工作替代'},{id:'memory-supply',title:'存储供需',source_config:{sources:['sina']}}]};
+  const date='2026-11-12',quote={day:'2026-11-20',symbol:'159995.SZ',field:'close',ready:false};
+  const common={day:date,freeze_at:'2026-11-13T21:00:00+08:00',maturity:'2026-11-20T15:00:00+08:00',
+    entry:'2026-11-16',exit:'2026-11-20',price_basis:'unadjusted_price',offset:2,can_collect:true,
+    sample_counts:{included:2,late:1},prospective_admitted:1,prospective_coverage:true,
+    attempts:[],price_attempts:[],snapshot_reasons:[],candidates:[],market_missing:[],outcome_missing:[quote]};
+  let row={...common,now:'2026-11-13T20:55:00+08:00'};
+  let html='',title='';
+  const f=fixture(async(endpoint,args)=>{
+    if(endpoint.endsWith('/inspect'))return row;
+    if(endpoint.endsWith('/freeze')){
+      assert.equal(args.topic_id,'memory-supply');
+      assert.equal(args.offset,2);
+      assert.equal(args.historical,false);
+      row={...row,frozen:{kind:'prospective',at:row.now,training:[],predictions:{zero:0},model_labels:{zero:'零收益'}}};
+      return row.frozen;
+    }
+    if(endpoint.endsWith('/prices')){
+      row={...row,outcome_missing:[]};
+      return {filled:[quote]};
+    }
+    if(endpoint.endsWith('/settle')){
+      row={...row,settled:{actual:1.5,errors:{zero:{absolute:1.5}}}};
+      return row.settled;
+    }
+    throw Error('Unexpected request '+endpoint);
+  });
+  const dialog={open:false}, buttons=new Map();
+  f.nodes.set('dialog',dialog);
+  f.nodes.set('dialog-body',{querySelectorAll(selector){
+    if(selector!=='[data-forecast-op]')return [];
+    buttons.clear();
+    for(const match of html.matchAll(/data-forecast-op="([^"]+)"/g))
+      buttons.set(match[1],{dataset:{forecastOp:match[1]}});
+    return [...buttons.values()];
+  }});
+  f.context.modal=(heading,markup)=>{title=heading;html=markup;dialog.open=true};
+  f.context.fixtureSnapshot=snapshot;
+  f.run("page='forecast';forecastDesk.items=[fixtureSnapshot];chooseForecastSnapshot(fixtureSnapshot.id,'memory-supply')");
+  await f.run('openForecastOperations(fixtureSnapshot.end)');
+  assert.match(title,/存储供需/);
+  assert.match(html,/待冻结/);
+  assert.match(html,/未到期/);
+  assert.deepEqual([...buttons.keys()],['collect']);
+  assert.doesNotMatch(html,/按原文链接历史回补/);
+  row={...row,now:'2026-11-13T21:00:00+08:00',can_freeze_prospective:true};
+  await f.run('loadForecastOperations(forecastOperationsView.current)');
+  assert.match(html,/冻结并保存预测/);
+  assert.match(html,/按原文链接历史回补/);
+  await buttons.get('freeze').onclick();
+  assert.match(html,/前瞻已冻结/);
+  assert.match(html,/第五个交易日收盘后，才能核对/);
+  assert.doesNotMatch(html,/结算评分/);
+  row={...row,now:'2026-11-20T15:00:00+08:00',can_freeze_prospective:false,outcome_missing:[{...quote,ready:true}],
+    candidates:[{id:'later',lane:'historical',title:'晚补示例',publisher:'示例来源',published_at:date}]};
+  await f.run('loadForecastOperations(forecastOperationsView.current)');
+  assert.match(html,/历史回补.*不计入前瞻样本/);
+  assert.match(html,/缺行情/);
+  assert.doesNotMatch(html,/结算评分/);
+  await buttons.get('prices').onclick();
+  await buttons.get('settle').onclick();
+  assert.match(html,/实际收益差/);
+  assert.match(html,/已评分/);
+  assert.ok(f.calls.filter(c=>c.endpoint.includes('/forecast-operations/')).every(c=>c.args.day===date&&c.args.id==='saved'));
+});
+
+test('configured dates refresh past the freeze deadline and expose only historical backfill when missed', async () => {
+  const day='2026-11-20', topic='silicon';
+  const item={id:'solar',start:day,end:day,topics:[{id:topic,title:'硅料减产能否支撑价格',source_config:{sources:['sina']}}]};
+  let row={day,topic_id:topic,strict_freeze:true,freeze_at:'2026-11-23T21:00:00+08:00',
+    prospective_deadline:'2026-11-23T21:01:00+08:00',now:'2026-11-23T20:59:59.900+08:00',
+    entry:'2026-11-24',exit:'2026-11-30',maturity:'2026-11-30T15:00:00+08:00',price_basis:'unadjusted_price',
+    can_collect:true,can_freeze_prospective:false,freeze_missed:false,prospective_gaps:[],prospective_admitted:4,
+    prospective_coverage:true,sample_counts:{},candidates:[],attempts:[],snapshot_reasons:[],price_attempts:[],market_missing:[],outcome_missing:[]};
+  const f=fixture(async endpoint=>{assert.ok(endpoint.endsWith('/inspect'));return row});
+  const dialog={open:false};
+  let html='';
+  f.nodes.set('dialog',dialog);
+  f.nodes.set('dialog-body',{querySelectorAll:()=>[]});
+  f.nodes.set('forecast-op-date',{});
+  f.context.modal=(_,markup)=>{html=markup;dialog.open=true};
+  f.context.snapshot=item;
+  f.run("page='forecast';forecastDesk.items=[snapshot];chooseForecastSnapshot(snapshot.id,'silicon')");
+  await f.run('openForecastOperations(snapshot.end)');
+  assert.match(html,/待冻结/);
+  row={...row,now:'2026-11-23T21:00:00.100+08:00',can_freeze_prospective:true};
+  await f.advance(200);
+  assert.match(html,/冻结并保存预测/);
+  row={...row,now:row.prospective_deadline,can_freeze_prospective:false,freeze_missed:true};
+  await f.advance(60000);
+  assert.match(html,/已错过前瞻冻结，只能历史回补/);
+  assert.match(html,/已有报道/);
+  assert.match(html,/按原文链接历史回补/);
+  assert.doesNotMatch(html,/待冻结|缺正文或采集记录|data-forecast-op="(?:freeze|settle|prices)"|待评分|未到期/);
+  assert.equal(f.timers.size,0);
+  row={...row,now:'2026-12-01T11:00:00+08:00'};
+  await f.run('loadForecastOperations(forecastOperationsView.current)');
+  assert.doesNotMatch(html,/待评分|data-forecast-op="settle"/);
+  const frozen={kind:'historical_replay',at:row.now,training:[],predictions:{zero:0},model_labels:{zero:'零收益'}};
+  row={...row,freeze_missed:false,frozen};
+  await f.run('loadForecastOperations(forecastOperationsView.current)');
+  assert.match(html,/历史回放预测/);
+  assert.doesNotMatch(html,/待评分|data-forecast-op="settle"/);
+  row={...row,strict_freeze:false};
+  await f.run('loadForecastOperations(forecastOperationsView.current)');
+  assert.match(html,/计算历史回放误差/);
+  row={...row,settled:{actual:1,errors:{zero:{absolute:1}}}};
+  await f.run('loadForecastOperations(forecastOperationsView.current)');
+  assert.match(html,/历史回放已评分/);
+  assert.match(html,/历史回放评分/);
+  assert.doesNotMatch(html,/评分结果|结算评分/);
+});
+
 test('a local request failure immediately invalidates a previously fresh quote until success', async () => {
   let fail = true;
   const f = fixture((endpoint, args, state) => fail ? Promise.reject(new Error('offline')) : Promise.resolve(state()));
@@ -151,7 +351,7 @@ test('raw threshold drafts and per-ETF narrative reasons survive successful and 
   assert.equal(f.run('etfDesk.ruleDraft.day_change_pct'), '1.');
   assert.equal(f.run('etfDesk.ruleDraft.minute_change_pct'), '0.75');
   assert.equal(f.run("etfDesk.linkDrafts.get('159995.SZ/narrative-test')"), '我正在手写的研究理由');
-  const html = f.run('renderETFMonitor()');
+  const html = f.run('renderETFRules()');
   assert.match(html, /value="1\."/);
   assert.match(html, /id="etf-day-threshold"[^>]*max="30"/);
   assert.match(html, /id="etf-minute-threshold"[^>]*max="10"/);
@@ -212,11 +412,11 @@ test('offhours startup selects the first narrative from local research records w
     return Promise.resolve(state());
   }, { initialize: true });
   // Initialization is awaiting its mocked state response. Catalogue has not
-  // arrived yet, as can happen when the browser opens directly on linkage
+  // arrived yet, as can happen when the browser opens directly on My ETFs
   // after the trading session. Monitoring remains enabled, so it must be
   // the session clock, rather than a disabled toggle, that prevents polling.
   f.time('2026-10-14T16:00:00+08:00');
-  f.run("page='linkage';catalogue=null");
+  f.run("page='etfs';catalogue=null");
   await settle();
   const requests = () => f.calls.filter(call => call.endpoint === '/api/etf/research');
   assert.equal(requests().length, 2);
@@ -224,8 +424,8 @@ test('offhours startup selects the first narrative from local research records w
   assert.equal(requests()[1].args.narrative_id, 'first-saved-narrative');
   assert.equal(f.polls().length, 0);
   assert.equal(f.run('etfDesk.enabled'), true);
-  assert.match(f.run('researchSelectors()'), /首篇已建档叙事/);
-  assert.match(f.run('researchSelectors()'), /value="first-saved-narrative" selected/);
+  assert.match(f.run('etfNarrativeSelector()'), /首篇已建档叙事/);
+  assert.match(f.run('etfNarrativeSelector()'), /value="first-saved-narrative" selected/);
   assert.deepEqual(f.calls.map(call => call.endpoint), ['/api/etf/state', '/api/etf/research', '/api/tracking/list', '/api/etf/research', '/api/tracking/list']);
 
   f.nodes.set('etf-narrative-select', {}); f.run('bindETFPage()');
@@ -234,7 +434,7 @@ test('offhours startup selects the first narrative from local research records w
   assert.equal(requests().length, 5);
   assert.equal(f.polls().length, 1); // Explicit manual mocked refresh only.
   assert.ok(requests().slice(2).every(call => !Object.hasOwn(call.args, 'narrative_id')));
-  assert.doesNotMatch(f.run('researchSelectors()'), /value="first-saved-narrative" selected/);
+  assert.doesNotMatch(f.run('etfNarrativeSelector()'), /value="first-saved-narrative" selected/);
   assert.equal(f.run('etfDesk.narrativeChoice'), null);
   assert.equal(f.context.catalogue, null);
   assert.ok(f.calls.every(call => ['/api/etf/state', '/api/etf/poll', '/api/etf/research', '/api/tracking/list'].includes(call.endpoint)));
@@ -265,8 +465,26 @@ test('my ETFs embeds saved narrative hypotheses, shared observation and versione
   assert.match(html, /保存关联理由/); assert.match(html, /目录 v7/);
   assert.match(html, /data-etf-narrative-open="narrative-one"/);
   assert.doesNotMatch(html, /data-page="linkage"/);
-  assert.match(html, /data-etf-fold="rules"\s*>/); assert.match(html, /data-etf-fold="setup"\s*>/);
+  assert.doesNotMatch(html, /etf-rules-form|etf-monitor-enable|data-etf-manage/); assert.doesNotMatch(html, /data-etf-fold="setup"|提醒口径|研究方法与实验/);
   assert.equal(f.calls.filter(c => c.endpoint !== '/api/etf/state').length, 0);
+});
+
+test('ETF source history uses the shared archive entry and keeps source times and chart events', () => {
+  const f = fixture(), research = workspaceResearch();
+  research.source_events = [{title:'已存新闻', published_at:'2026-10-13T23:58:25+08:00', available_at:'2026-10-14T01:28:17+08:00'}];
+  research.narrative_events = [{kind:'register', recorded_at:'2026-10-14T03:00:00+08:00', version:2}];
+  setupWorkspace(f, research);
+  f.context.renderAlignedDesk = value => {
+    assert.equal(value.narrative_events.length, 1);
+    return '<div>图表的档案事件</div>';
+  };
+  const html = f.run('renderETFResearchWorkspace()');
+  assert.match(html, /data-record-history="narrative-one">档案版本与历史记录/);
+  assert.match(html, /已存新闻[\s\S]*2026-10-13T23:58:25[\s\S]*2026-10-14T01:28:17/);
+  assert.match(html, /图表的档案事件/);
+  assert.doesNotMatch(html, /2026-10-14T03:00:00|class="timeline"/);
+  setupWorkspace(f, workspaceResearch('159995.SZ', null));
+  assert.doesNotMatch(f.run('renderETFSourceHistory(workspaceValue)'), /data-record-history/);
 });
 
 test('the ETF page puts market and analysis before optional research without removing the original workflow', () => {
@@ -286,8 +504,8 @@ test('research disclosure brings unsaved reasons, pending saves and incomplete r
   const f=fixture();setupWorkspace(f);const folded=/data-etf-fold="research:159995.SZ" open>/;
   f.run("etfDesk.linkDrafts.set('159995.SZ/narrative-one','新的手写理由')");assert.match(f.run('renderETFResearchFold()'),folded);assert.match(f.run('renderETFResearchFold()'),/有未保存的关联理由/);
   f.run("etfDesk.linkDrafts.clear();etfDesk.savingLinks.add('159995.SZ/narrative-one')");assert.match(f.run('renderETFResearchFold()'),folded);assert.match(f.run('renderETFResearchFold()'),/正在保存关联理由/);
-  f.run("etfDesk.savingLinks.clear();etfDesk.trackingListError='个人观察未读出'");assert.match(f.run('renderETFResearchFold()'),folded);assert.match(f.run('renderETFResearchFold()'),/资料读取有缺口/);
-  f.run("etfDesk.trackingListError=null;etfDesk.ruleDraft={day_change_pct:'2.0',minute_change_pct:'0.5'}");assert.match(f.run('renderETFMonitor()'),/data-etf-fold="rules" open>/);assert.match(f.run('renderETFMonitor()'),/有未保存的修改/);
+  f.run("etfDesk.savingLinks.clear();etfDesk.trackingListError='个人观察未读出'");assert.match(f.run('renderETFResearchFold()'),folded);assert.match(f.run('renderETFResearchFold()'),/部分资料暂不可用/);
+  f.run("etfDesk.trackingListError=null;etfDesk.ruleDraft={day_change_pct:'2.0',minute_change_pct:'0.5'}");assert.match(f.run('renderETFRules()'),/id="etf-rules-status" >有未保存的修改/);
 });
 
 test('collection disclosure keeps in-progress jobs and errors visible while resting batches stay collapsed', () => {

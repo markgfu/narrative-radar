@@ -28,13 +28,13 @@ function sectorNewsSetupChannelsHTML(state,{preview=false}={}){
   const methods=sectorNewsSetupMethods(state.view);if(!methods.length)return '';
   const selected=methods.filter(method=>state.methodIds.includes(method.id)),rows=preview?selected:methods;
   const budgetNotes=preview?selected.map(method=>({authority:'证券报、公告与研报目录最多选用3条中文检索词',xueqiu:'雪球最多选用2条检索词，每词最多10篇',x:'X最多选用2条检索词，每词最多10篇',subscriptions:'RSS只读取本地已存版本，零新增订阅刷新请求'})[method.id]).filter(Boolean):[];
-  return `<details class="news-setup-channels" ${preview?'open':''}><summary>${preview?'所选补充采集方式':'其他采集方式'} · ${selected.length} 项</summary><div class="news-setup-method-list">${rows.map(method=>`<label class="news-setup-method"><input type="checkbox" data-news-method-id="${esc(method.id)}" ${state.methodIds.includes(method.id)?'checked':''} ${preview?'disabled':''}><span><b>${esc(method.label||method.id)}</b><small>${esc(sectorNewsSetupMethodStatus(method))}${method.automatic===false?' · 手动获取':''}</small><span>${esc(method.description||method.method||'保留来源、时间与失败记录。')}</span></span></label>`).join('')||'<p class="news-setup-hint">本轮仅使用上方的网页检索清单。</p>'}</div>${sectorNewsSetupHeatHTML(state)}${budgetNotes.length?`<p class="news-setup-hint">补充采集预算：${budgetNotes.map(note=>esc(note)).join('；')}。不保证取得最高热度内容或完成全量采集。</p>`:''}<p class="news-setup-hint">以上是所选方式，尚不代表本轮已采集或成功覆盖。网页检索与各路补充材料分开记录；社交讨论单列展示。公众号、播客、博客及Newsletter复用已保存的RSS版本，节目简介不作为播客逐字稿。微博、小红书需要已登录浏览器人工获取，图片暂不处理；未采、登录失效、日期或正文缺失均保留缺口。</p>${preview?'<button data-news-setup-step="1">调整采集方式</button>':''}</details>`;
+  return `<details class="news-setup-channels" ${preview?'open':''}><summary>${preview?'所选补充采集方式':'其他采集方式'} · ${selected.length} 项</summary><div class="news-setup-method-list">${rows.map(method=>`<label class="news-setup-method"><input type="checkbox" data-news-method-id="${esc(method.id)}" ${state.methodIds.includes(method.id)?'checked':''} ${preview?'disabled':''}><span><b>${esc(method.label||method.id)}</b><small>${esc(sectorNewsSetupMethodStatus(method))}${method.automatic===false?' · 手动获取':''}</small><span>${esc(method.description||method.method||'保留来源、时间与失败记录。')}</span></span></label>`).join('')||'<p class="news-setup-hint">本轮仅使用上方的网页检索清单。</p>'}</div>${sectorNewsSetupHeatHTML(state)}${budgetNotes.length?`<p class="news-setup-hint">补充采集预算：${budgetNotes.map(note=>esc(note)).join('；')}。不保证取得最高热度内容或完成全量采集。</p>`:''}<p class="news-setup-hint">以上是所选方式，尚不代表本轮已采集或成功覆盖。网页检索与各路补充材料分开记录；社交讨论单列展示。公众号、播客、博客及Newsletter复用已保存的RSS版本，节目简介不作为播客逐字稿。微博、小红书需要已登录浏览器人工获取，图片暂不处理；未采、登录失效、日期或正文缺失均保留缺口。</p>${preview&&!state.previewOnly?'<button data-news-setup-step="1">调整采集方式</button>':''}</details>`;
 }
 function sectorNewsSetupReady(sector){const view=sectorNewsSetupDesk.cache.get(sector);return !!view?.configured&&!view.needs_confirmation}
 function sectorNewsSetupCurrent(){return sectorNewsSetupDesk.active&&sectorNewsSetupDesk.drafts.get(sectorNewsSetupDesk.active)}
 function sectorNewsSetupOwns(state){return sectorNewsSetupCurrent()===state&&!!$('dialog')?.open&&!!$('sector-news-setup')}
 function sectorNewsSetupStepHTML(state){
-  return `<ol class="news-setup-steps" aria-label="日报生成步骤">${['信源清单','中英检索词','预览与生成'].map((label,index)=>`<li class="${state.step===index+1?'is-active':state.step>index+1?'is-done':''}" ${state.step===index+1?'aria-current="step"':''}><span>${index+1}</span>${label}</li>`).join('')}</ol>`;
+  return `<ol class="news-setup-steps" aria-label="日报生成步骤">${['信源清单','中英检索词',state.settingsOnly?'完成设置':'预览与生成'].map((label,index)=>`<li class="${state.step===index+1?'is-active':state.step>index+1?'is-done':''}" ${state.step===index+1?'aria-current="step"':''}><span>${index+1}</span>${label}</li>`).join('')}</ol>`;
 }
 function sectorNewsSetupSourceRows(state){
   const search=(state.sourceSearch||'').trim().toLocaleLowerCase(),rows=state.sources.sources.map((source,index)=>({source,index})).filter(({source})=>(state.sourceFilter==='candidates'?!source.enabled:source.enabled)&&(!search||(source.label+' '+source.domain).toLocaleLowerCase().includes(search)));
@@ -51,23 +51,35 @@ function sectorNewsSetupQueriesHTML(state){
 }
 function sectorNewsSetupPreviewHTML(state){
   const sources=state.sources.sources.filter(source=>source.enabled),queries=state.queries.filter(query=>query.enabled),preview=state.view.preview||{},gaps=sectorNewsSetupList(state.view.gaps),budget=Number.isSafeInteger(preview.search_budget)?preview.search_budget:12;
-  return `<section aria-labelledby="news-setup-preview-title"><h3 id="news-setup-preview-title">按这份范围生成今日资讯</h3><div class="news-setup-summary"><div><span>复用信源</span><strong>${sources.length} 个</strong><small>${esc(state.sources.name)} · v${state.sources.revision}</small><button data-news-setup-step="1">调整信源</button></div><div><span>中英检索词</span><strong>${queries.filter(query=>query.language==='zh').length} 中文 / ${queries.filter(query=>query.language==='en').length} 英文</strong><small>仅用于 ${esc(state.view.profile_label||state.view.label||state.view.etf_symbol||state.sectorId)}</small><button data-news-setup-step="2">调整检索词</button></div></div>${sectorNewsSetupChannelsHTML(state,{preview:true})}<div class="news-setup-preview-terms">${Object.entries(sectorNewsSetupCategories).map(([category,label])=>{const group=queries.filter(query=>query.category===category);return group.length?`<details><summary>${label} · ${group.length} 条</summary><ul>${group.map(query=>`<li><small>${query.language==='zh'?'中':'EN'}</small> ${esc(query.text)}</li>`).join('')}</ul></details>`:''}).join('')}</div>${gaps.length?`<details class="news-setup-gaps"><summary>资料与覆盖提示 · ${gaps.length}</summary><ul>${gaps.map(gap=>`<li>${esc(typeof gap==='string'?gap:gap.message||gap.code||'资料待补')}</li>`).join('')}</ul></details>`:''}<p class="news-setup-hint">DeepSeek网页搜索最多 ${budget} 次；所选补充方式另按各自预算执行，可能只覆盖部分启用词和站点。实际执行与未检索项会保留在采集记录中。正文和发布时间通过核验后才进入日报，资讯样本不作为叙事指标分母。</p><p class="news-setup-cost">点击下方生成后才会调用DeepSeek搜索与模型，并占用相应额度。</p></section>`;
+  return `<section aria-labelledby="news-setup-preview-title"><h3 id="news-setup-preview-title">按这份范围生成今日资讯</h3><div class="news-setup-summary"><div><span>复用信源</span><strong>${sources.length} 个</strong><small>${esc(state.sources.name)} · v${state.sources.revision}</small>${state.previewOnly?'':'<button data-news-setup-step="1">调整信源</button>'}</div><div><span>中英检索词</span><strong>${queries.filter(query=>query.language==='zh').length} 中文 / ${queries.filter(query=>query.language==='en').length} 英文</strong><small>仅用于 ${esc(state.view.profile_label||state.view.label||state.view.etf_symbol||state.sectorId)}</small>${state.previewOnly?'':'<button data-news-setup-step="2">调整检索词</button>'}</div></div>${sectorNewsSetupChannelsHTML(state,{preview:true})}<div class="news-setup-preview-terms">${Object.entries(sectorNewsSetupCategories).map(([category,label])=>{const group=queries.filter(query=>query.category===category);return group.length?`<details><summary>${label} · ${group.length} 条</summary><ul>${group.map(query=>`<li><small>${query.language==='zh'?'中':'EN'}</small> ${esc(query.text)}</li>`).join('')}</ul></details>`:''}).join('')}</div>${gaps.length?`<details class="news-setup-gaps"><summary>资料与覆盖提示 · ${gaps.length}</summary><ul>${gaps.map(gap=>`<li>${esc(typeof gap==='string'?gap:gap.message||gap.code||'资料待补')}</li>`).join('')}</ul></details>`:''}<p class="news-setup-hint">DeepSeek网页搜索最多 ${budget} 次；所选补充方式另按各自预算执行，可能只覆盖部分启用词和站点。实际执行与未检索项会保留在采集记录中。正文和发布时间通过核验后才进入日报，资讯样本不作为叙事指标分母。</p><p class="news-setup-cost">点击下方生成后才会调用DeepSeek搜索与模型，并占用相应额度。</p></section>`;
 }
 function sectorNewsSetupRender(state){
-  const body=state.step===1?sectorNewsSetupSourcesHTML(state):state.step===2?sectorNewsSetupQueriesHTML(state):sectorNewsSetupPreviewHTML(state),busy=state.busy?'disabled':'',uncertain=typeof sectorNewsOnlineDesk!=='undefined'&&sectorNewsOnlineDesk.attempts.get(state.sectorId)?.uncertain;
-  return `<div class="news-setup" id="sector-news-setup" data-setup-sector="${esc(state.sectorId)}">${sectorNewsSetupStepHTML(state)}<p class="news-setup-scope">${esc(state.view.profile_label||state.view.label||state.view.etf_symbol||state.sectorId)}${state.dirty?' · 有未保存更改':''}</p><div class="news-setup-content"><fieldset class="news-setup-fields" ${busy}>${body}</fieldset></div><p class="news-setup-error" role="alert" ${state.error?'':'hidden'}>${esc(state.error)}</p>${state.message?`<p role="status" class="news-setup-hint">${esc(state.message)}</p>`:''}<footer class="news-setup-footer">${state.step>1?`<button data-news-setup-back ${busy}>上一步</button>`:'<span></span>'}<div>${state.error?`<button data-news-setup-reload ${busy}>重新读取设置</button>`:''}<button class="primary" data-news-setup-next ${busy}>${state.busy?'正在处理…':state.step===1?(state.sourceDirty?'保存共享清单，下一步':'确认信源，下一步'):state.step===2?'保存检索词并预览':uncertain?'核对上次生成请求':'生成今日日报'}</button></div></footer></div>`;
+  const saved='<p role="status">已保存信源与检索词。可以在叙事发现中生成 ETF 日报。</p>';
+  const body=state.step===1?sectorNewsSetupSourcesHTML(state):state.step===2?sectorNewsSetupQueriesHTML(state):state.settingsOnly?saved:sectorNewsSetupPreviewHTML(state),busy=state.busy?'disabled':'',uncertain=typeof sectorNewsOnlineDesk!=='undefined'&&sectorNewsOnlineDesk.attempts.get(state.sectorId)?.uncertain;
+  return `<div class="news-setup" id="sector-news-setup" data-setup-sector="${esc(state.sectorId)}">${sectorNewsSetupStepHTML(state)}<p class="news-setup-scope">${esc(state.view.profile_label||state.view.label||state.view.etf_symbol||state.sectorId)}${state.dirty?' · 有未保存更改':''}</p><div class="news-setup-content"><fieldset class="news-setup-fields" ${busy}>${body}</fieldset></div><p class="news-setup-error" role="alert" ${state.error?'':'hidden'}>${esc(state.error)}</p>${state.message?`<p role="status" class="news-setup-hint">${esc(state.message)}</p>`:''}<footer class="news-setup-footer">${state.previewOnly?'<a href="#settings/news" data-settings-close-dialog>采集设置 →</a>':state.step>1?`<button data-news-setup-back ${busy}>上一步</button>`:'<span></span>'}<div>${state.error?`<button data-news-setup-reload ${busy}>重新读取设置</button>`:''}<button class="primary" data-news-setup-next ${busy}>${state.busy?'正在处理…':state.step===1?(state.sourceDirty?'保存共享清单，下一步':'确认信源，下一步'):state.step===2?(state.settingsOnly?'保存设置':'保存检索词并预览'):state.settingsOnly?'完成':uncertain?'核对上次生成请求':'生成今日日报'}</button></div></footer></div>`;
 }
 function sectorNewsSetupPaint(state){if(sectorNewsSetupOwns(state))$('sector-news-setup').outerHTML=sectorNewsSetupRender(state)}
-async function sectorNewsSetupOpen(sector=typeof sectorNewsDesk!=='undefined'?sectorNewsDesk.sectorId:null,{refresh=false,step=null}={}){
+async function sectorNewsSetupOpen(sector=typeof sectorNewsDesk!=='undefined'?sectorNewsDesk.sectorId:null,{refresh=false,step=null,previewOnly=false,settingsOnly=false}={}){
   if(!sectorNewsSetupId(sector))throw Error('请先选择一只有效ETF。');
   const serial=++sectorNewsSetupDesk.serial;sectorNewsSetupDesk.active=sector;
   let state=sectorNewsSetupDesk.drafts.get(sector);
-  if(state&&!refresh){if(step)state.step=step;modal('ETF日报 · 生成设置',sectorNewsSetupRender(state));return state}
+  const present=draft=>{
+    const uncertain=typeof sectorNewsOnlineDesk!=='undefined'&&sectorNewsOnlineDesk.attempts.get(sector)?.uncertain;
+    if(previewOnly&&!uncertain&&(!draft.saved||draft.dirty||draft.sourceDirty)){
+      $('dialog')?.close();location.hash='settings/news';return;
+    }
+    draft.previewOnly=previewOnly;
+    draft.settingsOnly=settingsOnly;
+    if(previewOnly)draft.step=3;else if(step)draft.step=step;
+    modal(previewOnly?'ETF日报 · 确认生成':'ETF日报 · 生成设置',sectorNewsSetupRender(draft));
+    return draft;
+  };
+  if(state&&!refresh)return present(state);
   modal('ETF日报 · 生成设置','<div class="news-setup" id="sector-news-setup"><p role="status">正在读取这只ETF的信源和中英文检索词…</p></div>');
   try{
     const result=await api('/api/sector-news/settings?sector_id='+encodeURIComponent(sector)),view=sectorNewsSetupValidate(result.settings||result,sector);
     if(serial!==sectorNewsSetupDesk.serial||sectorNewsSetupDesk.active!==sector||!$('dialog')?.open||!$('sector-news-setup'))return;
-    sectorNewsSetupDesk.cache.set(sector,sectorNewsSetupCopy(view));state=sectorNewsSetupDraft(view);if(step)state.step=step;sectorNewsSetupDesk.drafts.set(sector,state);$('sector-news-setup').outerHTML=sectorNewsSetupRender(state);return state;
+    sectorNewsSetupDesk.cache.set(sector,sectorNewsSetupCopy(view));state=sectorNewsSetupDraft(view);sectorNewsSetupDesk.drafts.set(sector,state);return present(state);
   }catch(error){
     if(serial===sectorNewsSetupDesk.serial&&sectorNewsSetupDesk.active===sector&&$('dialog')?.open&&$('sector-news-setup'))$('sector-news-setup').innerHTML=`<p class="news-setup-error" role="alert">${esc(error.message||'设置暂不可读；现有日报保留。')}</p><button data-news-setup-retry="${esc(sector)}">重新读取设置</button>`;
   }
@@ -101,6 +113,7 @@ async function sectorNewsSetupNext(){
       if(!view.configured||view.needs_confirmation)throw Error('设置仍需核对，请保留当前草稿并检查基础资料。');
       state.view=sectorNewsSetupCopy(view);state.sources=sectorNewsSetupCopy(view.source_lists.find(list=>list.id===view.source_list_id));state.sourceListId=view.source_list_id;state.queries=sectorNewsSetupCopy(view.queries);state.methodIds=sectorNewsSetupSelectedMethods(view);state.dirty=false;state.saved=true;state.step=3;sectorNewsSetupDesk.cache.set(state.sectorId,sectorNewsSetupCopy(view));
     }else{
+      if(state.settingsOnly){if(sectorNewsSetupOwns(state))$('dialog').close();return}
       const uncertain=typeof sectorNewsOnlineDesk!=='undefined'&&sectorNewsOnlineDesk.attempts.get(state.sectorId)?.uncertain;
       if(!uncertain&&(!state.saved||state.dirty||state.sourceDirty||!state.view.configured||state.view.needs_confirmation||!/^[a-f0-9]{64}$/.test(state.view.settings_hash||'')))throw Error('请先确认信源并保存这只ETF的中英文检索词。');
       if(typeof sectorNewsOnlineStart!=='function')throw Error('生成入口尚未就绪，请刷新页面后重试。');
@@ -142,13 +155,13 @@ document.addEventListener('change',event=>{
   else if(target.matches?.('[data-news-query-category]')){state.category=target.value;sectorNewsSetupPaint(state)}
 });
 document.addEventListener('click',guarded(async event=>{
-  const target=event.target,retry=target.closest?.('[data-news-setup-retry]');if(retry){await sectorNewsSetupOpen(retry.dataset.newsSetupRetry,{refresh:true});return}
+  const target=event.target,retry=target.closest?.('[data-news-setup-retry]');if(retry){const route=typeof page==='undefined'?'':page;await sectorNewsSetupOpen(retry.dataset.newsSetupRetry,{refresh:true,previewOnly:route==='subscriptions',settingsOnly:route==='settings',step:route==='settings'?1:null});return}
   const entry=target.closest?.('[data-sector-news-setup]');if(entry){await sectorNewsSetupOpen(entry.dataset.sectorNewsSetup||undefined);return}
   const state=sectorNewsSetupCurrent();if(!state||state.busy||!target.closest?.('#sector-news-setup'))return;
   if(target.closest('[data-news-setup-next]')){await sectorNewsSetupNext();return}
   if(target.closest('[data-news-setup-back]')){state.step=Math.max(1,state.step-1);state.error='';sectorNewsSetupPaint(state);return}
   const step=target.closest('[data-news-setup-step]');if(step){state.step=Number(step.dataset.newsSetupStep);state.error='';sectorNewsSetupPaint(state);return}
-  if(target.closest('[data-news-setup-reload]')){await sectorNewsSetupReload(state);return}
+  if(target.closest('[data-news-setup-reload]')){if(state.previewOnly)await sectorNewsSetupOpen(state.sectorId,{refresh:true,previewOnly:true});else await sectorNewsSetupReload(state);return}
   const language=target.closest('[data-news-query-language]');if(language){state.language=language.dataset.newsQueryLanguage;sectorNewsSetupPaint(state);return}
   const sourceFilter=target.closest('[data-news-source-filter]');if(sourceFilter){state.sourceFilter=sourceFilter.dataset.newsSourceFilter==='candidates'?'candidates':'enabled';sectorNewsSetupPaint(state);return}
   const sourceRemove=target.closest('[data-news-source-remove]');if(sourceRemove){state.sources.sources.splice(Number(sourceRemove.dataset.newsSourceRemove),1);state.sourceDirty=true;state.dirty=true;state.saved=false;sectorNewsSetupPaint(state);return}

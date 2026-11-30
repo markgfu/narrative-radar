@@ -9,6 +9,8 @@ import unittest
 from unittest.mock import patch
 
 from backend.adapters.public_discussion import capture
+from backend.product.forecast_operations import ForecastCollection
+from backend.product.forecast_replay import instant
 from backend.product.public_sources import PublicSources
 from backend.product.news_materials import NewsMaterials, pack, digest
 from backend.product.sector_news_collect import SectorNewsCollector
@@ -195,6 +197,43 @@ class NewsMaterialsTests(unittest.TestCase):
             saved = json.loads(db.execute('SELECT payload FROM scans').fetchone()[0])
         self.assertEqual(saved['evidence'][0]['document_ref'], 'corpus:old-news-1')
         self.assertEqual(saved['evidence'][0]['shared_material_snapshot']['material_id'], doc['material_id'])
+
+    def test_column_provenance_follows_shared_version_into_tracking_graph_and_forecast(self):
+        self.ingest()
+        doc = self.hub.documents()['documents'][0]
+        self.tracking.product = Product([{**doc, 'doc_id': 'old-news-1', 'platform': 'news'}])
+        reference = {'id': 'column-1', 'sector_id': 'semiconductor', 'day': '2026-10-20',
+                     'title': '芯片栏目日报', 'generated_at': '2026-10-22T12:00:00+08:00'}
+        calls = []
+
+        def provenance(ids, *, cutoff):
+            calls.append((ids, cutoff))
+            if doc['material_id'] in ids and instant(cutoff) >= instant(reference['generated_at']):
+                return {doc['material_id']: [reference]}
+            return {}
+
+        self.hub.columns = SimpleNamespace(provenance=provenance)
+        watch = self.watch()
+        self.tracking.scan(watch['id'], 1)
+        view = self.tracking.view(watch['id'])
+        evidence = view['evidence'][0]
+        self.assertEqual(evidence['document_ref'], 'corpus:old-news-1')
+        self.assertEqual(evidence['daily_columns'], [reference])
+        self.assertEqual(evidence['relation'], 'literal_match_pending_review')
+        graph_doc = next(node for node in view['graph']['nodes'] if node['kind'] == 'document')
+        self.assertEqual(graph_doc['daily_columns'], [reference])
+        self.assertEqual(calls[0], ([doc['material_id']], view['scan']['evidence_cutoff']))
+
+        collect = ForecastCollection(self.root, self.root, self.hub, online=False)
+        topic = {'id': 'test', 'title': 'AI', 'term_groups': [['AI']]}
+        for at, expected in ((AT, None), ('2026-10-23T12:00:00+08:00', [reference])):
+            with self.subTest(at=at):
+                documents, receipts = collect(topic, '2026-10-20', instant(at))
+                self.assertEqual(len(documents), 1)
+                self.assertEqual(documents[0].get('daily_columns'), expected)
+                self.assertEqual(documents[0]['body_hash'], doc['body_hash'])
+                self.assertEqual(receipts[0]['returned'], 1)
+                self.assertEqual(calls[-1], ([doc['material_id']], at))
 
     def test_standalone_daily_harness_uses_same_saved_hub(self):
         from harness.run_sector_news import run_sector_news

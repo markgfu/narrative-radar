@@ -199,7 +199,15 @@ class NarrativeComparison:
         scope, window = scope_value(scope), window_value(window)
         current = self.tracking.view(id)
         watch, scan = current['watch'], current.get('scan') or {}
-        definition = hashed(current.get('evidence_watch') or watch)
+        evidence_watch = current.get('evidence_watch') or watch
+        legacy_definition = hashed(evidence_watch)
+        registered = scan.get('mode') == 'registered_dossier_exact_links_not_keyword_scan'
+        definition = (hashed({'hash': evidence_watch['definition_hash'], 'version': evidence_watch['revision']})
+                      if registered else legacy_definition)
+        # Earlier receipts can still match the watch as originally projected.
+        # New registered receipts bind the definition and version, so an
+        # unrelated archive review does not remove a current sample judgment.
+        matching_definitions = {definition, legacy_definition}
         entries = current['evidence']
         selected, revision, affects, affect_revision = {}, 0, {}, 0
         with self.db() as db:
@@ -207,17 +215,22 @@ class NarrativeComparison:
                 review = self.unpack(row)
                 revision = row['seq']
                 entry = next((e for e in entries if e['id'] == review['evidence_id']), None)
-                if (entry and review['definition_hash'] == definition and review['body_hash'] == entry['body_hash']
+                if (entry and review['definition_hash'] in matching_definitions and review['body_hash'] == entry['body_hash']
                         and review['scope'] == scope):
                     selected[entry['id']] = review
             for row in db.execute('SELECT seq,payload,payload_hash FROM affect_reviews WHERE watch_id=? ORDER BY seq', (id,)):
                 review = self.unpack(row)
                 affect_revision = row['seq']
                 entry = next((e for e in entries if e['id'] == review['evidence_id']), None)
-                if entry and review['definition_hash'] == definition and review['body_hash'] == entry['body_hash']:
+                if entry and review['definition_hash'] in matching_definitions and review['body_hash'] == entry['body_hash']:
                     affects[entry['id']] = review
         source_rows = [{k:e.get(k) for k in ('id','document_ref','source_document_key','body_hash','platform','published_at','available_at','body_complete','provider_identity','source_kind')} for e in entries]
-        token = hashed({'definition': definition, 'scan': scan, 'sources': source_rows, 'review_revision': revision,
+        scan_identity = scan
+        if registered:
+            # A dossier reports the read time here. Its scan ID already binds
+            # the catalogue revision, frozen evidence and exact originals.
+            scan_identity = {key: value for key, value in scan.items() if key != 'recorded_at'}
+        token = hashed({'definition': definition, 'scan': scan_identity, 'sources': source_rows, 'review_revision': revision,
                         'scope': scope, 'window': window, 'rule': RULE, 'affect_revision': affect_revision})
         summary = summarize(entries, selected, scope, window, current.get('definition_stale', False), affects)
         return {**summary, 'watch_id': id, 'watch_title': watch['title'], 'definition_hash': definition,

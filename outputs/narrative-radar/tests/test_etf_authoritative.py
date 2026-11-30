@@ -89,6 +89,14 @@ class ETFAuthoritativeTests(unittest.TestCase):
             self.assertIsNone(parsed["published_at"])
             self.assertEqual(parsed["published_at_reported"], "2026-10-14T14:30:15+08:00")
 
+    def test_forecast_target_day_preserves_body_budget_for_that_beijing_date(self):
+        self.news = [{**news_row(1),"date":"2026-10-13 23:59:59"}, news_row(2)]
+        result = self.client.collect(["半导体"],target_day="2026-10-14")
+        bodies = [url for url,operation in self.calls if operation=="authority_news_body"]
+        self.assertEqual(len(bodies),1)
+        self.assertIn(news_row(2)["code"],bodies[0])
+        self.assertEqual([item["published_at"] for item in result["records"] if item["body"]],["2026-10-14T14:30:15+08:00"])
+
     def test_mismatch_publisher_label_retained_as_conflict(self):
         parsed = parse_news_body(article_bytes(label="其他来源"), "2026-10-14T14:30:15+08:00", "中国证券报")
         self.assertFalse(parsed["reported_publisher_consistent"])

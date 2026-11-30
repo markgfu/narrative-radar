@@ -45,6 +45,22 @@ def article_url(value):
         return None
 
 
+def publication_day(row):
+    published = instant(row.get('published_at'))
+    if published:
+        return published.astimezone(CN).date().isoformat()
+    kind = row['origin']['kind']
+    if ((kind == 'daily' and row.get('publication_precision') == 'day')
+            or (kind == 'channels' and row.get('publication_status') == 'published_in_day')):
+        return row.get('published_date')
+    return None
+
+
+def material_version(platform, url, body_hash, *, source_identity=None, origin=None):
+    identity = article_url(url) or platform + ':' + str(source_identity or pack(origin))
+    return 'material-' + digest(pack([platform, identity, body_hash]))[:32]
+
+
 def sync_saved(owner):
     """A derived-index failure must not relabel a successful original capture."""
     hub = getattr(owner, 'materials', None)
@@ -102,8 +118,8 @@ class NewsMaterials:
                 url = article_url(row.get('url'))
                 platform = row.get('platform') or 'news'
                 origin = row['origin']
-                identity = url or platform + ':' + str(row.get('source_identity') or pack(origin))
-                version = 'material-' + digest(pack([platform, identity, row['body_hash']]))[:32]
+                version = material_version(platform, url, row['body_hash'],
+                                           source_identity=row.get('source_identity'), origin=origin)
                 value = {k: v for k, v in row.items() if k != 'body'}
                 value.update(material_id=version, url=url, platform=platform,
                              metric_eligible=False, research_denominator_eligible=False,
@@ -237,26 +253,31 @@ class NewsMaterials:
             result['daily_settings'] = self.settings.view(sector_id)
         return result
 
-    def documents(self, *, purpose='narrative', limit=1500, cutoff=None):
+    def documents(self, *, purpose='narrative', limit=1500, cutoff=None, day=None, material_id=None,
+                  origin=None, refresh=True):
         if purpose not in {'narrative', 'brief'} or type(limit) is not int or not 1 <= limit <= 1500:
             raise ValueError('资料用途或读取上限不合法')
         cutoff = instant(cutoff) if cutoff else datetime.now(CN)
         if cutoff is None:
             raise ValueError('资料截止时间需要时区')
-        sync = self.sync()
+        sync = self.sync() if refresh else {**self.status(), 'errors': []}
         permissions = {s['source_id']: s for s in self.subscriptions.list()} if self.subscriptions else {}
         errors, verified, originals, groups, raw_cache = list(sync['errors']), {}, {}, {}, {}
         with closing(self.db()) as db:
             # Filtering runs over metadata first; expensive original reads are
             # bounded by distinct versions and explicitly reported when omitted.
-            candidates = db.execute('SELECT o.*,b.body FROM observations o JOIN bodies b ON o.body_hash=b.hash ORDER BY o.rowid DESC').fetchall()
+            statement = 'SELECT o.*,b.body FROM observations o JOIN bodies b ON o.body_hash=b.hash'
+            where, args = (' WHERE o.version_id=?', (material_id,)) if material_id else ('', ())
+            candidates = db.execute(statement + where + ' ORDER BY o.rowid DESC', args).fetchall()
         omitted = unknown_availability = future_availability = purpose_excluded = 0
         for saved in candidates:
             try:
                 value = json.loads(saved['payload'])
                 if digest(saved['payload']) != saved['hash'] or digest(saved['body']) != saved['body_hash'] or value['body_hash'] != saved['body_hash']:
                     raise ValueError('共享资料校验失败')
-                origin = value['origin']; kind, key = saved['batch_id'].split(':', 1)
+                observed_origin = value['origin']; kind, key = saved['batch_id'].split(':', 1)
+                if (origin is not None and observed_origin != origin) or (day is not None and publication_day(value) != day):
+                    continue
                 available = instant(value.get('available_at'))
                 if not available:
                     unknown_availability += 1
@@ -264,7 +285,7 @@ class NewsMaterials:
                 if available > cutoff:
                     future_availability += 1
                     continue
-                subscription_id = origin.get('source_id') if kind == 'subscription' else value.get('subscription_source_id')
+                subscription_id = observed_origin.get('source_id') if kind == 'subscription' else value.get('subscription_source_id')
                 if subscription_id:
                     source = permissions.get(subscription_id, {})
                     if not source.get('active') or not source.get('use_' + purpose):
@@ -286,7 +307,7 @@ class NewsMaterials:
                         raise ValueError('原始回执变化')
                     originals[saved['batch_id']] = {pack(r['origin']): r for r in rows}
                     verified[saved['batch_id']] = True
-                original = originals[saved['batch_id']][pack(origin)]
+                original = originals[saved['batch_id']][pack(observed_origin)]
                 if original['body'] != saved['body'] or any(original.get(k) != value.get(k) for k in
                         ('published_at', 'published_date', 'available_at', 'captured_at', 'body_complete', 'source_kind', 'raw_sha256')):
                     raise ValueError('原始正文变化')
@@ -317,11 +338,9 @@ class NewsMaterials:
         terms = scope.get('theme_terms', [])
         rows = []
         for doc in result['documents']:
-            published = instant(doc.get('published_at'))
-            publication_day = published.astimezone(CN).date().isoformat() if published else (
-                doc.get('published_date') if doc['origin']['kind'] == 'daily' and doc.get('publication_precision') == 'day' else None)
             if (doc['platform'] not in {'news', 'wechat'} or not doc['url'] or not allowed_url(scope, doc['url'])
-                    or publication_day != scope['day']
+                    or publication_day(doc) != scope['day']
+                    or not doc.get('published_at') and doc['origin']['kind'] != 'daily'
                     or not any(term.casefold() in (doc.get('title', '') + doc['body']).casefold() for term in terms)):
                 continue
             rows.append({k: doc.get(k) for k in ('material_id', 'title', 'url', 'published_at', 'body_hash', 'source_snapshot')})

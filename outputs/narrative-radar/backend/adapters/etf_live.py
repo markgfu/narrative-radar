@@ -17,6 +17,7 @@ import time as walltime
 import urllib.error
 import urllib.request
 from uuid import uuid4
+from urllib.parse import urlencode
 
 CN = timezone(timedelta(hours=8))
 MAX_SYMBOLS = 8
@@ -32,6 +33,9 @@ UNIVERSE_URL = (
 QUOTE_BASE = "https://qt.gtimg.cn/q="
 QUOTE_PROVIDER = "tencent_public_quote"
 UNIVERSE_PROVIDER = "sina_etf_category_node"
+DAILY_EM = "https://push2his.eastmoney.com/api/qt/stock/kline/get"
+DAILY_TENCENT = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
+CSI300 = "000300.SH"
 
 
 def aware(value):
@@ -306,6 +310,72 @@ class ETFLive:
                 raise ValueError("ETF must be unique and observed in the cached ETF list")
             result.append(symbol)
         return result
+
+    def daily(self, symbol, dates, *, index=False):
+        """Read completed unadjusted ETF or CSI 300 index bars with provenance."""
+        dates = sorted(set(dates))
+        if not dates or len(dates) > 800 or any(
+                not isinstance(day,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",day) for day in dates):
+            raise ValueError("请选择有交易日历的行情范围")
+        start, end = dates[0], dates[-1]
+        if index and symbol != CSI300:
+            raise ValueError("当前日线来源只支持沪深 300 价格指数")
+        if not index and symbol != self.validate_symbols([symbol])[0]:
+            raise ValueError("请使用目录中的 ETF 代码和交易所")
+        code, exchange = symbol.split(".")
+        market = int(exchange == "SH")
+        ticker = exchange.lower() + code
+        sources = (
+            ("东方财富", DAILY_EM + "?" + urlencode({
+                "secid": f"{market}.{code}", "klt": 101, "fqt": 0, "lmt": 800,
+                "beg": start.replace("-", ""), "end": end.replace("-", ""),
+                "fields1": "f1,f2,f3,f4,f5,f6", "fields2": "f51,f52,f53,f54,f55",
+            })),
+            ("腾讯", DAILY_TENCENT + "?" + urlencode({"param": f"{ticker},day,{start},{end},800,none"})),
+        )
+        if index:
+            sources = sources[1:]
+        quotes, reports = {}, []
+        for provider, url in sources:
+            if len(quotes) == len(dates):
+                break
+            report = {"source": f"{symbol} {provider}", "status": "request_failed"}
+            reports.append(report)
+            try:
+                raw = self._fetch(url, 512_000)
+                report["proof"] = self._save_raw(raw)
+                stamp = self._now()
+                payload = json.loads(raw)
+                if provider == "东方财富":
+                    data = payload["data"]
+                    if payload["rc"] != 0 or data["code"] != code or data["market"] != market:
+                        raise ValueError("ETF daily response identity")
+                    rows = (line.split(",") for line in data["klines"])
+                else:
+                    if payload["code"] != 0:
+                        raise ValueError("ETF daily response status")
+                    # Use only the plain day series, even if adjusted data is present.
+                    rows = payload["data"][ticker].get("day", [])
+                bars = {}
+                for day, opening, close, high, low, *_ in rows:
+                    if day not in dates or stamp < day + "T15:00:00":
+                        continue
+                    o, c, h, l = (finite(x, positive=True) for x in (opening, close, high, low))
+                    if day in bars or not l <= min(o, c) <= max(o, c) <= h:
+                        raise ValueError("Invalid daily ETF OHLC")
+                    name = "沪深 300 价格指数日线" if index else "ETF 日线 · 不复权"
+                    bars[day] = {"open": o, "close": c, "basis": "unadjusted_price",
+                                 "source": f"{provider} {name}", "source_at": stamp,
+                                 "proof": report["proof"]}
+                if any((row["open"], row["close"]) != (quotes[day]["open"], quotes[day]["close"])
+                       for day, row in bars.items() if day in quotes):
+                    report["status"] = "price_conflict"
+                    continue
+                quotes.update({day: row for day, row in bars.items() if day not in quotes})
+                report["status"] = "ok" if len(quotes) == len(dates) else "partial" if bars else "empty"
+            except (OSError, KeyError, ValueError, TypeError) as exc:
+                report["error_type"] = type(exc).__name__
+        return quotes, reports
 
     def quotes(self, symbols):
         with self.lock:

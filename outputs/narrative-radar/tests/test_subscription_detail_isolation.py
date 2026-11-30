@@ -19,7 +19,7 @@ from backend.subscriptions.updates import SubscriptionUpdates
 
 
 class FixedCatalogue:
-    def summary(self):
+    def summary(self, *, include_history=True):
         return {'records': [], 'candidates': [], 'revision': 7,
                 'scope': {'dataset_id': 'isolated-fixture', 'as_of': '2026-10-18T12:00:00+08:00'}}
 

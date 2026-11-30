@@ -109,5 +109,30 @@ class SourcePositionTests(unittest.TestCase):
             db.execute('UPDATE events SET payload=? WHERE seq=?',(canonical(value),seq))
         with self.assertRaises(ValueError):self.store.frozen(self.nid)
 
+    def test_tracking_projection_uses_current_evidence_and_only_archive_markers(self):
+        self.store.annotate_source(**self.arguments())
+        plan = self.store.preview('revise', narrative_id=self.nid,
+                                  definition={**self.definition,'condition':'在测试条件下'},
+                                  reason='修订测试条件', reviewer='fixture')
+        self.store.confirm(plan['plan_id'],plan['confirmations'])
+        history = self.store.frozen(self.nid)
+        summary = self.store.summary(include_history=False)
+        for record in (summary['records'][0], self.store.tracking_record(self.nid, summary['revision'])['record']):
+            self.assertNotIn('source_observations',record)
+            self.assertNotIn('checks',record)
+            self.assertEqual(record['evidence'],history['record']['evidence'])
+        current = self.store.tracking_record(self.nid, summary['revision'])
+        self.assertEqual(current['timeline'], [{key: event[key] for key in ('seq','recorded_at','kind','version')}
+                                              for event in history['timeline']])
+        with self.assertRaises(ValueError):self.store.tracking_record(self.nid, summary['revision']-1)
+
+        with self.store.db() as db:
+            seq, raw = db.execute("SELECT seq,payload FROM events WHERE kind='source_observation_review'").fetchone()
+            event = json.loads(raw)
+            event['review']['evidence'][0]['quote'] = '仅篡改历史事件中的引文'
+            db.execute('UPDATE events SET payload=? WHERE seq=?',(canonical(event),seq))
+        self.assertEqual(self.store.tracking_record(self.nid, summary['revision']),current)
+        with self.assertRaisesRegex(ValueError,'Archive review differs'):self.store.frozen(self.nid)
+
 
 if __name__ == '__main__':unittest.main()

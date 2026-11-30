@@ -3,6 +3,7 @@ import argparse
 from contextlib import closing
 import json
 from pathlib import Path
+import re
 import secrets
 import sqlite3
 import uuid
@@ -19,11 +20,15 @@ from backend.subscriptions.research import PersonalResearch
 from backend.subscriptions.briefs import latest_personal_result,personal_brief_text,latest_saved_brief
 from backend.product.chat import freeze_chat_context
 from backend.product.reader_chat import freeze_reader_selection
+from backend.product.reader_associations import reader_associations
 from backend.product.headlines import Headlines
 from backend.subscriptions.browse import SubscriptionBrowser
 from backend.adapters.etf_live import ETFLive
 from backend.product.etf_monitor import ETFMonitor
 from backend.product.etf_research import ETFResearch
+from backend.product.forecast_replay import ForecastReplay, MAX_BYTES as FORECAST_REPLAY_BYTES
+from backend.product.forecast_operations import ForecastCollection, ForecastOperations, ForecastPriceSource
+from backend.adapters.forecast_news import FORECAST_SOURCE_LABELS
 from backend.product.etf_analytics_service import ETFAnalyticsService
 from backend.product.etf_company_mentions import ETFCompanyMentions
 from backend.product.collection_registry import CollectionRegistry
@@ -51,6 +56,7 @@ from backend.product.agent_knowledge import AgentKnowledge
 from backend.product.sector_news_plan import SectorNewsPlan
 from backend.product.sector_news_collect import SectorNewsCollector
 from backend.product.sector_news_brief import SectorNewsBrief
+from backend.product.sector_news_columns import SectorNewsColumns
 from backend.product.sector_news_jobs import SectorNewsOnlineJobs,build_sector_scope,online_configuration
 from backend.product.etf_news_profiles import ETFNewsProfiles
 from backend.product.sector_news_settings import SectorNewsSettings
@@ -98,6 +104,7 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
     etf_data=etf_provider or ETFLive(root)
     monitor=ETFMonitor(etf_root or (Path(db).parent/'etf-test-runtime' if paths else root),etf_data)
     etf_research=ETFResearch(root,server.store,monitor,path=monitor.path.parent/'research.sqlite')
+    forecast_replay=ForecastReplay(root,monitor.path.parent/'forecast-replay.sqlite',built_in=paths is None)
     etf_analytics=ETFAnalyticsService(root,etf_research.require_symbol)
     seed_private=None if paths is None else monitor.path.parent/'seed-test'
     registry=CollectionRegistry(root,path=None if seed_private is None else seed_private/'collection-list.sqlite',
@@ -145,7 +152,32 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
         path=None if seed_private is None else seed_private/'sector-news-settings.sqlite')
     news_materials=NewsMaterials(root/'.private-social/news-materials/materials.sqlite' if seed_private is None else seed_private/'news-materials.sqlite',
         daily=sector_news,public=public_sources,subscriptions=subscriptions,registry=registry,settings=news_settings)
+    columns=SectorNewsColumns(sector_brief.path.with_name('columns.sqlite'),news_materials,news_profiles,sector_brief,
+        settings=news_settings)
+    original_knowledge_resolver=knowledge.resolver
+    def resolve_knowledge_source(selection):
+        if isinstance(selection,dict) and selection.get('kind') in ('sector_column','sector_column_article'):
+            return columns.resolve(selection)
+        return original_knowledge_resolver(selection)
+    knowledge.resolver=resolve_knowledge_source
+    news_materials.columns=columns
     tracking.materials=news_materials
+    forecast_private=monitor.path.parent/'forecast-operations'
+    forecast_operations=ForecastOperations(forecast_replay,forecast_private/'receipts.sqlite',
+        ForecastCollection(root,forecast_private,news_materials,online=paths is None),
+        ForecastPriceSource(root,forecast_private,online=paths is None,etfs=etf_data))
+    forecast_fields={'id','topic_id','day'}
+    forecast_actions={
+        'inspect':(forecast_operations.inspect,set(),{'scope'}),
+        'collect':(forecast_operations.collect,{'request_id'},{'article_urls'}),
+        'document':(forecast_operations.document,{'candidate'},set()),
+        'review':(forecast_operations.review,{'candidate','decision','reason'},{'complete','tags'}),
+        'coverage':(forecast_operations.coverage,{'receipt'},set()),
+        'prices':(forecast_operations.prices,set(),set()),
+        'price-entry':(forecast_operations.price_entry,{'price_day','symbol','field','value','companion','url'},set()),
+        'freeze':(forecast_operations.freeze,set(),{'historical','scope','layout','offset','penalty'}),
+        'settle':(forecast_operations.settle,set(),set()),
+    }
     public_sources.materials=news_materials
     subscriptions.materials=news_materials
     sector_news.materials=news_materials
@@ -234,10 +266,11 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                 if self.path=='/':
                     page=(root/'frontend/radar.html').read_text(encoding='utf8').replace('__CSRF__',server.review_token)
                     self.send(page,content_type='text/html; charset=utf-8')
-                elif self.path in {'/workspace-system.css','/workspace-home.css','/etf-analytics.js','/etf-analytics.css','/discovery-reader.css','/discovery-news.css','/sector-news-setup.js','/sector-news-setup.css','/discovery-selection.js','/discovery-selection.css','/agent-actions.js','/subscription-autocheck.js','/subscription-autocheck.css','/metric-evidence.js','/metric-evidence.css','/ai-labor-history.js','/ai-labor-history.css','/ai-labor-source-pools.js','/ai-labor-direction.js','/ai-labor-direction.css','/wechat-import.js','/wechat-import.css','/radar.css','/radar.js','/research-workbench.js','/subscription-research.js','/context-chat.js','/attention.js','/headlines.js','/subscription-library.js','/podcast-player.js','/etf-monitor.js','/etf-alignment.js','/etf-library.js','/collection-list.js','/narrative-comparison.js','/narrative-insights.js','/public-sources.js','/narrative-comparison.css','/narrative-tracking.js','/narrative-tracking.css','/narrative-notes.js','/narrative-notes.css','/knowledge-library.js','/knowledge-library.css','/narrative-study.js','/narrative-study.css','/workspace-pages.js','/workspace-pages.css','/etf-workspace.css'}:
+                elif self.path in {'/sector-columns.js','/workspace-settings.js','/workspace-system.css','/workspace-home.css','/etf-analytics.js','/etf-analytics.css','/discovery-reader.css','/discovery-news.css','/sector-news-setup.js','/sector-news-setup.css','/discovery-selection.js','/discovery-selection.css','/agent-actions.js','/subscription-autocheck.js','/subscription-autocheck.css','/metric-evidence.js','/metric-evidence.css','/ai-labor-history.js','/ai-labor-history.css','/ai-labor-source-pools.js','/ai-labor-direction.js','/ai-labor-direction.css','/wechat-import.js','/wechat-import.css','/radar.css','/radar.js','/research-workbench.js','/subscription-research.js','/context-chat.js','/attention.js','/headlines.js','/subscription-library.js','/podcast-player.js','/etf-monitor.js','/etf-alignment.js','/etf-library.js','/collection-list.js','/narrative-comparison.js','/narrative-insights.js','/public-sources.js','/narrative-comparison.css','/narrative-tracking.js','/narrative-network.js','/motion-14.11.1.js','/reader-associations.js','/narrative-tracking.css','/narrative-notes.js','/narrative-notes.css','/knowledge-library.js','/knowledge-library.css','/narrative-study.js','/narrative-study.css','/workspace-pages.js','/workspace-pages.css','/etf-workspace.css'}:
                     name=self.path[1:];value=(root/'frontend'/name).read_text(encoding='utf8')
                     self.send(value,content_type='text/css; charset=utf-8' if name.endswith('.css') else 'text/javascript; charset=utf-8')
                 elif self.path=='/api/product/state':self.send(view.snapshot())
+                elif self.path=='/api/catalog/summary':self.send(server.store.summary(include_history=False))
                 elif self.path=='/api/subscriptions':self.send({'sources':subscriptions.list()})
                 elif self.path=='/api/subscriptions/werss/qr/image':
                     image=werss.qr_image()
@@ -300,6 +333,7 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
             try:
                 size=int(self.headers.get('Content-Length','0'))
                 limit=180000 if self.path in {'/api/sector-news/settings/save','/api/sector-news/source-list/save'} else 1500000 if self.path in {'/api/subscriptions/import','/api/subscriptions/wechat/preview'} else 800000 if self.path in {'/api/tracking/ai-labor/daily/review/save','/api/tracking/ai-labor/direction/save'} else 200000 if self.path=='/api/sector-news/brief/publish-reviewed' else 40000 if self.path in {'/api/notes/create','/api/notes/review','/api/subscriptions/wechat/confirm'} else 12000
+                if self.path=='/api/etf/forecast-replay/import':limit=FORECAST_REPLAY_BYTES
                 if self.headers.get('Transfer-Encoding') or self.headers.get('Content-Type')!='application/json' or not 0<size<=limit:
                     raise ValueError('Bounded JSON body required')
                 self.connection.settimeout(10);a=json.loads(self.rfile.read(size))
@@ -427,6 +461,11 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                 elif self.path=='/api/sector-news/document' and set(a)=={'run_id','document_id'}:result={'document':sector_news.document(a['run_id'],a['document_id'])}
                 elif self.path=='/api/sector-news/brief/build' and {'run_id','day','document_ids'}<=set(a)<={'run_id','day','document_ids','selection_reason','excerpt_spans'}:result={'brief':sector_brief.build(**a)}
                 elif self.path=='/api/sector-news/brief/publish-reviewed' and set(a)=={'run_id','day','items','headline','overview','review_reason'}:result={'brief':sector_brief.publish_reviewed(**a)}
+                elif self.path=='/api/sector-news/columns/search' and set(a)<={'sector_id','day','query','id'}:result=columns.search(**a)
+                elif self.path=='/api/sector-news/columns/build' and set(a)=={'sector_id','day'}:result=columns.build(**a)
+                elif self.path=='/api/sector-news/columns/document' and set(a)=={'id'}:result={'document':columns.document(**a)}
+                elif self.path=='/api/etf/forecast-columns/context' and {'symbol','day'}<=set(a)<={'symbol','day','report_id'}:
+                    result=forecast_operations.collector.column_context(**a)
                 elif self.path=='/api/sector-news/settings/save' and {'sector_id','expected_revision','source_list_id','source_list_revision','profile_hash','queries'}<=set(a)<={'sector_id','expected_revision','source_list_id','source_list_revision','profile_hash','queries','method_ids'}:result={'settings':news_settings.save(a)}
                 elif self.path=='/api/sector-news/source-list/save' and set(a)=={'id','name','sources','expected_revision'}:result={'source_list':news_settings.save_source_list(a)}
                 elif self.path=='/api/sector-news/online/start' and {'sector_id','request_id'}<=set(a)<={'sector_id','request_id','settings_hash'}:result={'job':sector_online.start(**a)}
@@ -476,6 +515,56 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                 elif self.path=='/api/etf/acknowledge' and set(a)=={'alert_id'}:result=monitor.acknowledge(a['alert_id'])
                 elif self.path=='/api/etf/research' and set(a)<= {'symbol','narrative_id'} and 'symbol' in a:
                     result=etf_research.view(a['symbol'],a.get('narrative_id'))
+                elif self.path=='/api/etf/forecast-replay/list' and not a:
+                    result=forecast_operations.listing()
+                    if result['snapshots']:
+                        result['source_options']=[{'id':key,'title':title} for key,title in FORECAST_SOURCE_LABELS.items()]
+                elif self.path=='/api/etf/forecast-replay/latest' and not a:
+                    result=forecast_operations.latest()
+                elif self.path=='/api/etf/forecast-replay/watches' and not a:
+                    result={'items':[{k:w[k] for k in ('id','title')} for w in tracking.listing()['items'] if w['kind']=='topic']}
+                elif self.path=='/api/etf/forecast-replay/import':
+                    result={'snapshot':forecast_replay.import_snapshot(a)}
+                elif self.path=='/api/etf/forecast-replay/export' and set(a)=={'id'}:
+                    result=forecast_operations.export(**a)
+                elif self.path=='/api/etf/forecast-replay/benchmark-template' and set(a)=={'id','asset','topic_id'}:
+                    result=forecast_replay.benchmark_template(**a)
+                elif self.path=='/api/etf/forecast-replay/prepare' and set(a)=={'id','asset','topic_id'}:
+                    if not isinstance(a['asset'],str) or not re.fullmatch(r'\d{6}(?:\.(?:SH|SZ))?',a['asset']):
+                        raise ValueError('请填写沪深 ETF 的六位代码')
+                    candidates=etf_data.search(a['asset'])
+                    if not candidates['count'] and paths is None:
+                        etf_data.refresh_universe()
+                        candidates=etf_data.search(a['asset'])
+                    match=next((r for r in candidates['rows'] if a['asset'] in (r['code'],r['symbol'])),None)
+                    if match is None:
+                        raise ValueError('目录里没有这只沪深 ETF，请核对代码')
+                    result=forecast_operations.prepare(a['id'],match['symbol'],a['topic_id'],match['name'])
+                elif self.path=='/api/etf/forecast-replay/refresh-prices' and set(a)=={'id','topic_id'}:
+                    result=forecast_operations.refresh_prices(**a)
+                elif self.path=='/api/etf/forecast-replay/draft' and set(a)=={'id','watch_id'}:
+                    result=forecast_replay.draft(a['id'],*tracking.forecast_candidates(a['watch_id']))
+                elif (self.path=='/api/etf/forecast-replay/configure-sources' and
+                      {'id','topic_id','sources','queries'}<=set(a)<={'id','topic_id','sources','queries','article_urls'}):
+                    result=forecast_operations.configure_sources(**a)
+                elif self.path=='/api/etf/forecast-replay/start-topic' and set(a)=={'id','watch_id'}:
+                    watch=tracking.get_watch(a['watch_id'])
+                    if watch.get('kind')!='topic':
+                        raise ValueError('请选择在叙事跟踪中建立的主题')
+                    result={'snapshot':forecast_operations.start_topic(a['id'],watch)}
+                elif self.path=='/api/etf/forecast-replay/run' and {'id','topic_id'}<=set(a)<={'id','topic_id','scope','layout','offset','penalty','saved_prices'}:
+                    use_saved=a.pop('saved_prices',False)
+                    if type(use_saved) is not bool:
+                        raise ValueError('请指定是否使用已保存的行情')
+                    result=(forecast_operations if use_saved else forecast_replay).run(**a)
+                elif self.path.startswith('/api/etf/forecast-operations/'):
+                    action=self.path.rsplit('/',1)[1]
+                    if action not in forecast_actions:
+                        raise ValueError('未知的日期操作')
+                    function,required,optional=forecast_actions[action]
+                    if not (forecast_fields|required) <= set(a) <= (forecast_fields|required|optional):
+                        raise ValueError('日期操作参数不完整')
+                    result=function(**a)
                 elif self.path=='/api/etf/analytics' and set(a)=={'symbol'}:result=etf_analytics.view(a['symbol'])
                 elif self.path=='/api/etf/analytics/refresh' and set(a)=={'symbol'}:result=etf_analytics.refresh(a['symbol'])
                 elif self.path=='/api/etf/literature' and not a:result=etf_research.literature()
@@ -525,6 +614,8 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                     result=subscriptions.ingest(a['source_id'],a['xml'].encode('utf8'))
                 elif self.path=='/api/brief' and set(a)=={'cadence'}:
                     d=subscriptions.digest(a['cadence']);result={**d,'download_text':brief_text(d)}
+                elif self.path=='/api/chat/associations' and set(a)=={'selection','use_knowledge'}:
+                    result=reader_associations(a['selection'],a['use_knowledge'],source_resolver(view,headlines,tracking),knowledge,sector_news)
                 elif self.path=='/api/chat/context' and set(a)<= {'selection','action','use_knowledge','expected_knowledge_revision','study_id','reading_selection'} and 'selection' in a:
                     kb_snapshot=freeze_knowledge(a,a['selection'])
                     result=freeze_chat_context(root,server.store,a['selection'],a.get('action','research'),knowledge_snapshot=kb_snapshot,study_snapshot=freeze_study(a,a['selection']),reader_snapshot=freeze_reading(a))
@@ -571,7 +662,8 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                                     studies.record_answer(study_id,jid,answer,receipts,context,question)
                                     studies.finish_job(study_id,'ask',jid,out.name,'succeeded')
                             with chat_job_lock:chat_jobs[jid]={'status':'failed' if 'error' in report else 'completed',
-                                **common,'answer':answer,'run_id':out.name,'error_type':report.get('error',{}).get('type')}
+                                **common,'answer':answer,'run_id':out.name,'error_type':report.get('error',{}).get('type'),
+                                'error':report.get('error',{}).get('message') if 'error' in report else None}
                         except Exception as e:
                             if study_id:
                                 previous=studies.view(study_id)['jobs']['ask']
@@ -618,6 +710,8 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
             except AILaborRuntimeError as exc:
                 self.send({'error':str(exc),'error_type':'CollectionRuntimeUnavailable','network_requests':0,'daily_slot_reserved':False},400)
             except ValueError as exc:
+                if self.path.startswith(('/api/etf/forecast-replay/','/api/etf/forecast-operations/','/api/etf/forecast-columns/','/api/sector-news/columns/')):
+                    self.send({'error':str(exc)[:500]},400);return
                 if self.path=='/api/sector-news/online/start' and getattr(exc,'code',None) in {'news_setup_required','news_setup_changed'}:
                     self.send({'error':str(exc)[:500],'code':exc.code,'task_started':False},409);return
                 if self.path in {'/api/subscriptions/wechat/preview','/api/subscriptions/wechat/confirm','/api/sector-news/settings/save','/api/sector-news/source-list/save','/api/sector-news/online/start'} or self.path.startswith('/api/subscriptions/werss/') or self.path.startswith('/api/tracking/ai-labor/direction/') or self.path.startswith('/api/tracking/ai-labor/history/') or self.path.startswith('/api/comparison/'):
@@ -634,6 +728,9 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
     server.etf_news_profiles=news_profiles
     server.sector_news_settings=news_settings
     server.news_materials=news_materials
+    server.sector_news_columns=columns
+    server.forecast_replay=forecast_replay
+    server.forecast_operations=forecast_operations
     server.social_collection_jobs=social_jobs
     if paths is None and startup_jobs:
         for watched in monitor.state()['watchlist']:

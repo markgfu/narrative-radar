@@ -88,6 +88,41 @@ class KnowledgeGatewayTests(unittest.TestCase):
         self.assertEqual(archived['items'][0]['id'],identifier)
         restored=self.post('/api/knowledge/update',{'id':identifier,'changes':{'active':True},'expected_revision':archive['state']['revision']})
         self.assertFalse(restored['item']['use_agent']);self.assertEqual(self.server.store.summary()['revision'],before)
+
+    def association_source(self, kind, title, body):
+        source=self.post('/api/subscriptions/add',{'name':title,'kind':kind,'url':f'https://example.org/{kind}.xml','tags':[]})
+        xml=f'<rss><channel><item><guid>one</guid><title>{title}</title><description>{body}</description></item></channel></rss>'
+        self.post('/api/subscriptions/import',{'source_id':source['source_id'],'xml':xml})
+        item=self.post('/api/subscriptions/source',{'source_id':source['source_id']})['items'][0]
+        return {'kind':'subscription','id':item['item_id'],'version_id':item['version_id']}
+
+    def test_reader_associations_respect_knowledge_permission_and_original_version(self):
+        selection=self.association_source('blog','德州数据中心许可','德州数据中心许可暂停，项目方需要核对并网安排。')
+        allowed=self.save(True,'德州数据中心许可仍待复核，项目并网时间要以电网记录为准。')['item']
+        private=self.save(False,'德州数据中心许可与并网：只供我阅读的笔记。')['item']
+        own=self.post('/api/knowledge/save',{'selection':selection,'tags':[],'use_agent':True})['item']
+        revision=self.get('/api/knowledge/state')['revision']
+        args={'selection':selection,'use_knowledge':True}
+        with patch('harness.run_chat.run') as model,patch('backend.subscriptions.feeds.fetch_feed') as fetch:
+            result=self.post('/api/chat/associations',args)
+            self.assertEqual(result['selection'],selection)
+            self.assertEqual([card['id'] for card in result['matches']],[allowed['id']])
+            self.assertNotIn(private['id'],json.dumps(result));self.assertNotIn(own['id'],json.dumps(result))
+            self.assertEqual(self.post('/api/chat/associations',{**args,'use_knowledge':False})['matches'],[])
+            with self.assertRaises(HTTPError):self.post('/api/chat/associations',args,csrf=False)
+            with self.assertRaises(HTTPError):self.post('/api/chat/associations',{**args,'selection':{**selection,'version_id':'0'*64}})
+            model.assert_not_called();fetch.assert_not_called()
+        self.assertEqual(self.get('/api/knowledge/state')['revision'],revision)
+
+    def test_reader_associations_find_direct_episode_notes_and_label_show_description(self):
+        selection=self.association_source('podcast','产业访谈','这是访谈节目的节目介绍。')
+        note=self.post('/api/notes/create',{'kind':'podcast_note','text':'我记下了第三段里提到的并网条件。','comment':'',
+            'selection':selection,'source_start':None,'source_end':None,'playback_seconds':75})['note']
+        saved=self.post('/api/knowledge/save',{'selection':{'kind':'note','id':note['id']},'tags':[],'use_agent':True})['item']
+        result=self.post('/api/chat/associations',{'selection':selection,'use_knowledge':True})
+        self.assertEqual(result['body_kind'],'description_not_transcript')
+        self.assertEqual(result['matches'][0],{'id':saved['id'],'title':saved['title'],'excerpt':saved['body'],
+            'body_kind':'user_hearing_paraphrase','basis':'同一期播客随记','playback_seconds':75})
     def test_unknown_fields_csrf_and_stale_revision_cannot_launch_model(self):
         saved=self.save()
         with patch('harness.run_chat.run') as model:

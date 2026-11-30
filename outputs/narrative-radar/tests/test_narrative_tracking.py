@@ -26,8 +26,15 @@ class Catalog:
         self.documents = {d["doc_id"]: d for d in docs}
         self.records = []
         self.revision = 13
-    def summary(self):
+    def summary(self, *, include_history=True):
         return {"records": self.records, "revision": self.revision}
+    def tracking_record(self, identifier, expected_revision):
+        if expected_revision != self.revision:
+            raise ValueError("已建档叙事读取期间发生变化，请重开")
+        record = next(r for r in self.records if r["narrative_id"] == identifier)
+        current = {k: v for k, v in record.items() if k not in {"source_observations", "checks"}}
+        return {"record": current, "catalog_as_of": WHEN, "evidence_as_of": WHEN,
+                "timeline": [{"seq": 1, "recorded_at": WHEN, "kind": "register", "version": 1}]}
     def frozen(self, identifier):
         record = next(r for r in self.records if r["narrative_id"] == identifier)
         return {"record": record, "snapshot_id": "frozen-original", "catalog_as_of": WHEN,
@@ -307,7 +314,15 @@ class NarrativeTrackingTests(unittest.TestCase):
         v = self.service.view("narrative-existing", "159995.SZ")
         self.assertEqual(v["watch"]["kind"], "registered")
         self.assertEqual(v["evidence"][0]["relation"], "same_claim")
-        reader = self.service.document("narrative-existing", v["evidence"][0]["id"], v["scan"]["id"])
+        evidence_id = v["evidence"][0]["id"]
+        _, legacy_scan, _ = self.service._registered_entries(v["watch"], legacy_archive=True)
+        self.assertNotEqual(v["scan"]["id"],legacy_scan["id"])
+        with patch.object(self.product.catalog, "frozen", wraps=self.product.catalog.frozen) as archive:
+            reader = self.service.document("narrative-existing", evidence_id, v["scan"]["id"])
+            archive.assert_not_called()
+            legacy_reader = self.service.document("narrative-existing", evidence_id, legacy_scan["id"])
+            archive.assert_called_once_with("narrative-existing")
+        self.assertEqual(legacy_reader["document"],reader["document"])
         self.assertEqual(reader["document"]["body"], d["body"])
         with self.assertRaises(ValueError): self.service.scan("narrative-existing", 1)
         self.assertEqual(self.product.catalog.revision, 13)
@@ -320,10 +335,10 @@ class NarrativeTrackingTests(unittest.TestCase):
                       "doc_id": d["doc_id"], "body_hash": d["body_hash"], "edge": {"evidence": [{
                           "quote": d["body"], "start": 0, "end": len(d["body"])}]}}}]}
         cutoff = {"value": WHEN}
-        frozen = self.product.catalog.frozen
-        def read_dossier(identifier):
-            return {**frozen(identifier), "evidence_as_of": cutoff["value"]}
-        with patch.object(self.product.catalog, "frozen", side_effect=read_dossier):
+        tracking_record = self.product.catalog.tracking_record
+        def read_dossier(identifier, revision):
+            return {**tracking_record(identifier, revision), "evidence_as_of": cutoff["value"]}
+        with patch.object(self.product.catalog, "tracking_record", side_effect=read_dossier):
             for change in ("catalogue", "definition_version", "definition_hash", "source_body", "source_url", "quote", "cutoff"):
                 with self.subTest(change=change):
                     self.product.catalog.records = [deepcopy(record)]

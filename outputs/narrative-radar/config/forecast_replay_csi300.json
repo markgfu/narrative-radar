@@ -1,0 +1,3540 @@
+{
+  "schema": "etf-forecast-replay-v1",
+  "title": "芯片 ETF · 沪深 300 价格指数（000300）",
+  "as_of": "2026-11-13T21:32:56.511748+08:00",
+  "timing": "public_history",
+  "asset": "159995.SZ",
+  "benchmark": "000300.SH",
+  "price_basis": "unadjusted_price",
+  "price_source": "目标 ETF 沿用原不复权行情。000300 前 38 日为中证指数开收盘点位，11 月 12、13 日为腾讯日线，40 日均以新浪交叉核对。",
+  "calendar_source": "原两月回放交易日历。交易所 2026 年休市公告与项目两只 ETF 日线交叉核对，待到期的后续交易日保留。；后续 2026 年交易日按上交所休市通知 https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+  "collection": "以沪深 300 价格指数为基准，沿用已复核的 AI 工作替代与存储供需报道及原时间口径。",
+  "calendar": [
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "days": [
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12"
+  ],
+  "bars": {
+    "2026-09-11": [
+      1.078,
+      1.077,
+      4514.3,
+      4510.16
+    ],
+    "2026-09-14": [
+      1.063,
+      1.056,
+      4474.95,
+      4480.08
+    ],
+    "2026-09-15": [
+      1.048,
+      1.077,
+      4473.81,
+      4450.04
+    ],
+    "2026-09-16": [
+      1.077,
+      1.124,
+      4449.88,
+      4480.27
+    ],
+    "2026-09-17": [
+      1.118,
+      1.114,
+      4463.62,
+      4460.16
+    ],
+    "2026-09-18": [
+      1.134,
+      1.152,
+      4492.32,
+      4507.39
+    ],
+    "2026-09-21": [
+      1.164,
+      1.157,
+      4524.34,
+      4539.57
+    ],
+    "2026-09-22": [
+      1.188,
+      1.167,
+      4569.87,
+      4544.59
+    ],
+    "2026-09-23": [
+      1.166,
+      1.161,
+      4547.61,
+      4517.28
+    ],
+    "2026-09-24": [
+      1.154,
+      1.132,
+      4499.86,
+      4439.14
+    ],
+    "2026-09-28": [
+      1.12,
+      1.079,
+      4423.82,
+      4340.76
+    ],
+    "2026-09-29": [
+      1.073,
+      1.088,
+      4335.81,
+      4345.21
+    ],
+    "2026-09-30": [
+      1.09,
+      1.053,
+      4356.8,
+      4357.62
+    ],
+    "2026-10-08": [
+      1.05,
+      1.005,
+      4354.93,
+      4310.28
+    ],
+    "2026-10-09": [
+      0.991,
+      0.999,
+      4297.25,
+      4317.25
+    ],
+    "2026-10-12": [
+      0.99,
+      0.973,
+      4305.91,
+      4287.98
+    ],
+    "2026-10-13": [
+      0.948,
+      0.971,
+      4236.95,
+      4275.68
+    ],
+    "2026-10-14": [
+      0.963,
+      0.939,
+      4259.33,
+      4217.68
+    ],
+    "2026-10-15": [
+      0.9,
+      0.923,
+      4145.95,
+      4166.01
+    ],
+    "2026-10-16": [
+      0.933,
+      0.917,
+      4189.26,
+      4170.61
+    ],
+    "2026-10-19": [
+      0.909,
+      0.897,
+      4148.35,
+      4174.53
+    ],
+    "2026-10-20": [
+      0.89,
+      0.903,
+      4157.93,
+      4152.11
+    ],
+    "2026-10-21": [
+      0.914,
+      0.906,
+      4161.26,
+      4111.93
+    ],
+    "2026-10-22": [
+      0.908,
+      0.882,
+      4110.65,
+      4036.3
+    ],
+    "2026-10-23": [
+      0.866,
+      0.909,
+      3992.9,
+      4105.33
+    ],
+    "2026-10-26": [
+      0.898,
+      0.875,
+      4078.57,
+      4103.54
+    ],
+    "2026-10-27": [
+      0.886,
+      0.834,
+      4105.48,
+      4049.55
+    ],
+    "2026-10-28": [
+      0.851,
+      0.868,
+      4084.62,
+      4083.87
+    ],
+    "2026-10-29": [
+      0.86,
+      0.825,
+      4075.47,
+      4041.84
+    ],
+    "2026-10-30": [
+      0.8,
+      0.783,
+      3985.24,
+      3985.5
+    ],
+    "2026-11-02": [
+      0.798,
+      0.799,
+      4005.94,
+      4016.92
+    ],
+    "2026-11-03": [
+      0.79,
+      0.76,
+      4005.25,
+      4008.87
+    ],
+    "2026-11-04": [
+      0.761,
+      0.836,
+      4007.35,
+      4101.34
+    ],
+    "2026-11-05": [
+      0.817,
+      0.858,
+      4065.72,
+      4113.41
+    ],
+    "2026-11-06": [
+      0.811,
+      0.832,
+      4017.94,
+      4054.28
+    ],
+    "2026-11-09": [
+      0.845,
+      0.833,
+      4066.28,
+      4056.11
+    ],
+    "2026-11-10": [
+      0.854,
+      0.841,
+      4089.05,
+      4059.11
+    ],
+    "2026-11-11": [
+      0.833,
+      0.871,
+      4049.43,
+      4075.71
+    ],
+    "2026-11-12": [
+      0.872,
+      0.881,
+      4063.25,
+      4043.93
+    ],
+    "2026-11-13": [
+      0.898,
+      0.863,
+      4047.77,
+      4016.29
+    ]
+  },
+  "topics": [
+    {
+      "id": "ai-work",
+      "title": "AI 工作替代",
+      "definition": "AI 接手人类工作任务或压缩岗位、招聘的讨论",
+      "sampling_rule": "两个月历史回采，沿用前轮原始正文、时间复核及补采口径。以下为固定采样的检索式参考，11/11有六式重采回执，其他日期缺统一逐日回执。",
+      "review_rule": "可回读正文，首发日归属该批次，且实质讨论 AI 对工作任务、岗位、雇佣、招聘技能、培训或分工的影响。 T 的规则为：正文明确讨论 AI 接手具体的人类工作任务，或因此减少岗位、招聘。质疑、预测和反例可计为讨论，标出主张状态。 历史回放保留上轮逐篇 T 标注，不用这一版规则倒改旧样本。",
+      "search_queries": [
+        "人工智能 AI 职场 工作方式 岗位 就业 技能 新闻 报告",
+        "AI artificial intelligence workplace workers job roles hiring skills news report",
+        "人工智能 AI 员工 工作任务 工作流程 人机协作 自动化 应用 新闻",
+        "AI workplace employees work tasks workflow automation delegation report news",
+        "人工智能 AI 员工培训 招聘 技能 劳动力 职业 就业 变化 报道",
+        "artificial intelligence AI workforce training hiring employment job market career skills coverage"
+      ],
+      "documents": [
+        {
+          "id": "O3",
+          "day": "2026-10-14",
+          "publisher": "新华社",
+          "url": "https://www.xinhuanet.com/tech/20261014/8a1343627d6c4a4cbe6c012a44f34e0a/c.html",
+          "title": "AI时代，谁将赢得职业新优势？",
+          "visible_by": "2026-10-14T11:28:03+08:00",
+          "reason": "发布页时间折算为北京时间。 正文 IMF 研究段，一些岗位招聘需求约少一成。 同段说明雇主未直接撤销该组岗位，优先招聘会使用 AI 的人。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O10",
+          "day": "2026-10-15",
+          "publisher": "American Staffing Association",
+          "url": "https://americanstaffing.net/posts/2026/10/15/new-asa-ai-impact-index/",
+          "title": "New ASA AI Impact Index Reveals the Jobs Most Impacted by AI - American Staffing Association",
+          "visible_by": "2026-10-15T03:02:00+08:00",
+          "reason": "发布方同文新闻稿于 10/14 15:02 EDT 公开，等于北京时间 10/15 03:02，归组一致。 新闻稿指数和职业举例；自动化与辅助分开，未追踪人数变化。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O11",
+          "day": "2026-10-15",
+          "publisher": "资诚 PwC 台湾",
+          "url": "https://www.pwc.tw/zh/publications/events-and-trends/c413.html",
+          "title": "資誠通訊第413期：AI擴大職場分化 全員賦能打造企業競爭力",
+          "visible_by": "2026-10-15T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 调研结果与资诚建议部分。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O13",
+          "day": "2026-10-15",
+          "publisher": "未来式智能",
+          "url": "https://agentspro.cn/about/blog/human-agent-collaboration/",
+          "title": "AI 接手哪一步，员工保留哪一步？ | 未来式智能",
+          "visible_by": "2026-10-15T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 开头采购申请例，供应商及金额由人核验。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O177",
+          "day": "2026-10-16",
+          "publisher": "36氪",
+          "url": "https://www.36kr.com/p/4028378674205313",
+          "title": "老板向AI许愿，员工让AI滚蛋｜深氪",
+          "visible_by": "2026-10-16T18:43:00+08:00",
+          "reason": "原站署名调查，记录企业将具体工作交给智能体的诉求，并有企业通过 AI 工具缩减开发团队的受访者案例。 开发工具应用与制造企业数据例。 末节“算不清的账”，人数变化未独立核验。 “裁员阴影下的拉锯”，日志、人力和调用成本制约。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O178",
+          "day": "2026-10-16",
+          "publisher": "知新闻",
+          "url": "https://www.knews.com.tw/news/64BAF9D70DDC43707D6C7296F0C140C4",
+          "title": "消彌AI轉型代溝！南分署輔導上千企業育才",
+          "visible_by": "2026-10-16T17:08:00+08:00",
+          "reason": "台南原站发布，台湾时间与北京时间一致。正文报道职能培养和企业培训，提到人际能力但没有具体任务交接或减员案例。 青年职能及企业培训成果段；未提具体减岗断言。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O27",
+          "day": "2026-10-19",
+          "publisher": "中国教育报",
+          "url": "https://paper.jyb.cn/zgjyb/h5/html5/2026-10/19/content_144741_19949928.htm",
+          "title": "积极应对AI时代的技能要求变化",
+          "visible_by": "2026-10-19T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 技能速成培训段。 开篇以及劳动者所从事的职业段。 同段指出创造、现场操作与人际互动使相关岗位较难替代。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O34",
+          "day": "2026-10-20",
+          "publisher": "上海证券报",
+          "url": "https://www.cnstock.com/commonDetail/805125",
+          "title": "高盛施南德：AI重塑而非取代劳动力市场 应对重在岗位创造速度与再培训-上海证券报·中国证券网",
+          "visible_by": "2026-10-20T12:13:00+08:00",
+          "reason": "发布页时间折算为北京时间。 上证报同文，预测段提到至多约 9% 的劳动者。 上证报同文，强调当时实际进展与未来风险的区别。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O38",
+          "day": "2026-10-20",
+          "publisher": "倍智人才测评",
+          "url": "https://www.talebase.com/insights/ai-widens-the-gap/",
+          "title": "AI 让一些人更强，也让差距更大 — 倍智人才测评",
+          "visible_by": "2026-10-20T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 人效分化、工时与校验负担部分。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O43",
+          "day": "2026-10-21",
+          "publisher": "Axios",
+          "url": "https://www.axios.com/2026/10/21/ai-trust-executives-survey",
+          "title": "Executives are more likely to trust AI over themselves",
+          "visible_by": "2026-10-21T17:30:06+08:00",
+          "reason": "原站新闻索引明示 10/21 09:30:06 UTC，换算北京时间。 管理者与普通员工比较，无具体岗位人数机制。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O33",
+          "day": "2026-10-22",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2610.28830",
+          "title": "Artificial Intelligence and Job Design",
+          "visible_by": "2026-10-22T08:00:00+08:00",
+          "reason": "v1 投稿 10/20 18:55 UTC；常规公告折算为北京时间 10/22 08:00，日级公告索引也列 10/22。 v1 第 9–10 页的 Basic Automation，员工可把时间转向非常规判断。 AI-Job Dynamics Framework；自主权变化与岗位人数分别记录。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O56",
+          "day": "2026-10-23",
+          "publisher": "国务院办公厅",
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=7384c7b5df55400f994ea641653427a5",
+          "title": "关于适应人工智能技术发展助力构建就业友好型发展方式的意见",
+          "visible_by": "2026-10-23T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 《意见》第六项，缓冲期与受影响劳动者转岗。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J"
+          ],
+          "events": []
+        },
+        {
+          "id": "O52",
+          "day": "2026-10-26",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2610.33102",
+          "title": "The Capability Transfer",
+          "visible_by": "2026-10-26T08:00:00+08:00",
+          "reason": "v1 投稿 10/22 15:08 UTC；日榜镜像列 10/26 周一批次，按美东周日公告换算为北京时间 10/26 08:00。 v1 第 1 页，codified frontier 与无辅助练习。 v1 第 1 页和 Cohort Reversal，模型中可见早期谷底。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J"
+          ],
+          "events": []
+        },
+        {
+          "id": "O66",
+          "day": "2026-10-26",
+          "publisher": "India Today",
+          "url": "https://www.indiatoday.in/education-today/news/story/ai-impact-indian-jobs-task-based-iit-madras-whitepaper-3025279-2026-10-26",
+          "title": "IIT Madras study says AI’s impact on Indian jobs must be measured task by task - India Today",
+          "visible_by": "2026-10-26T18:55:00+08:00",
+          "reason": "印度标准时间 16:25，折算北京时间 18:55。 客服和工厂实例。 岗位由多项任务组成，其他职责继续由人承担。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O67",
+          "day": "2026-10-26",
+          "publisher": "金融界",
+          "url": "https://finance.jrj.com.cn/2026/10/26102958864892.shtml",
+          "title": "人工智能走进岗位，产业升级开始计算人的变化-财经-金融界",
+          "visible_by": "2026-10-26T10:29:14+08:00",
+          "reason": "发布页时间折算为北京时间。 人机重新分工、人工审核和例外干预段。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O62",
+          "day": "2026-10-27",
+          "publisher": "Axios",
+          "url": "https://www.axios.com/2026/10/26/ai-jobs-men-women",
+          "title": "Women's jobs show greater vulnerability to AI than men's",
+          "visible_by": "2026-10-27T06:23:00+08:00",
+          "reason": "原站新闻索引明示 10/26 22:23 UTC，换算北京时间为次日 06:23。 职业构成与研究限制部分；职业暴露未编码为 AI 造成减员。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O73",
+          "day": "2026-10-27",
+          "publisher": "新京报",
+          "url": "https://www.bjnews.com.cn/detail/1793089174129810.html",
+          "title": "国务院部署应对AI替岗，劳动者转型能获得什么政策支持？",
+          "visible_by": "2026-10-27T16:39:00+08:00",
+          "reason": "发布页时间折算为北京时间。 “岗位是怎样变化的”开篇短剧案例。 同一案例，企业以减少用工成本为由取消岗位。 客服转为训练师留在企业，另有专家指出多数岗位仍需人处理复杂环节。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O80",
+          "day": "2026-10-28",
+          "publisher": "界面新闻（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-10-28/doc-iniwuvct9394983.shtml",
+          "title": "老干妈用AI就裁员的传闻，戳中餐饮业真实焦虑_新浪财经_新浪网",
+          "visible_by": "2026-10-28T19:54:00+08:00",
+          "reason": "可核全文的刊载时间，作为最晚可见上界。 老干妈质检、海底捞 AI 巡检段。 报道核实，未把传闻计为减岗。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O83",
+          "day": "2026-10-28",
+          "publisher": "OpenAI / ServiceNow",
+          "url": "https://openai.com/zh-Hans-CN/index/openai-servicenow-partnership-expansion/",
+          "title": "OpenAI 与 ServiceNow 深化企业工作流领域合作 | OpenAI",
+          "visible_by": "2026-10-28T21:15:00+08:00",
+          "reason": "第三方复核记录给出 OpenAI 官方 RSS 时间 13:15 GMT。折成北京时间 21:15，早于次日冻结。 公告工作流范围及落地段。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O90",
+          "day": "2026-10-29",
+          "publisher": "SHL（Business Wire 经 AOL 刊载）",
+          "url": "https://www.aol.com/articles/workers-replaced-ai-demand-higher-120200000.html",
+          "title": "Workers Replaced by AI Would Demand Higher Pay and Greater Job Security to Return, SHL Research Finds - AOL",
+          "visible_by": "2026-10-29T20:02:00+08:00",
+          "reason": "新闻稿 PUB 08:02 EDT（12:02 UTC），AOL 12:03 UTC 为更新。 AI rebounding 段，调查口径含直接、间接经历。 调查解读中的失去专家后重新招聘。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O91",
+          "day": "2026-10-29",
+          "publisher": "兰台律师事务所",
+          "url": "https://www.lantai.cn/news_view.aspx?id=1885&nid=2&typeid=5",
+          "title": "国办发〔2026〕29号文对企业应用人工智能调整用工的影响及应对 - 北京市兰台律师事务所",
+          "visible_by": "2026-10-29T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 撤岗和解除劳动合同案例段。 同一案例；裁决结果独立。 提要与实务部分要求分别判断任务、撤岗和解约。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O92",
+          "day": "2026-10-29",
+          "publisher": "江苏省人社厅",
+          "url": "https://jshrss.jiangsu.gov.cn/art/2026/10/29/art_78498_11851029.html",
+          "title": "江苏省人力资源和社会保障厅 市县动态 课堂“按需定制”！镇江市“技能夜校”走进香江科技，AI赋能职场提质增效！",
+          "visible_by": "2026-10-29T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 技能夜校及前置需求问卷。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O93",
+          "day": "2026-10-29",
+          "publisher": "上海市人社局",
+          "url": "https://rsj.sh.gov.cn/ttpxw_17107/20261029/t0035_1444440.html",
+          "title": "黄浦：数智赋能拓新岗，试听课点亮就业路_图片新闻_上海市人力资源和社会保障局",
+          "visible_by": "2026-10-29T16:27:00+08:00",
+          "reason": "发布页时间折算为北京时间。 三门试听课及现场演示。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O99",
+          "day": "2026-10-30",
+          "publisher": "Associated Press",
+          "url": "https://apnews.com/article/04662acffb7beba822129118dde3f0a7",
+          "title": "What to consider if a company that made AI-related job cuts wants you back",
+          "visible_by": "2026-10-30T01:22:46+08:00",
+          "reason": "原检索记录 10/29 17:22:46 UTC；同文佛州载于 13:22 EDT。原表已折成 10/30。 Klarna 和 Ford 段。 招聘经理调查，限称因自动化撤岗的案例。 恢复岗位原因与 Klarna/Ford 案例。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O100",
+          "day": "2026-11-02",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2610.41866",
+          "title": "AI evaluators favor job applications written by certain AI models",
+          "visible_by": "2026-11-02T09:00:00+08:00",
+          "reason": "v1 投稿 30 Oct 2026 15:18:29 UTC；按美东工作日公告时段推定最早公开时点，待逐篇历史列表确认。 二级索引亦列 11/02。 摘要与论文引言区分现实应用背景、模拟实验和录用结果。 实验比较，未观察企业用工数量。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O111",
+          "day": "2026-11-03",
+          "publisher": "第一财经",
+          "url": "https://www.yicai.com/news/103423089.html",
+          "title": "密切关注人工智能对就业影响，发改委明确应对举措",
+          "visible_by": "2026-11-03T12:00:12+08:00",
+          "reason": "发布页时间折算为北京时间。 正文就业影响段，未报告具体减岗。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O182",
+          "day": "2026-11-04",
+          "publisher": "新京报",
+          "url": "https://www.bjnews.com.cn/detail/1793760068129735.html",
+          "title": "出门问问将Agent正式写入员工手册",
+          "visible_by": "2026-11-04T10:41:00+08:00",
+          "reason": "原站全文讨论实际组织分工，明确把页面制作、代码实现与数据分析等工作环节分给智能体。 Code Banana 项目与员工手册段。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O183",
+          "day": "2026-11-04",
+          "publisher": "新华网",
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=20261104a0d3ab493b8841619337e6f11ba8d29a",
+          "title": "人工智能通识教育试点建设项目推进会在扬州工业职业技术学院举办",
+          "visible_by": "2026-11-04T09:38:18+08:00",
+          "reason": "原站全文列出 AI 承担讲解、批阅、资源生成与学情分析，教师保留答疑与田间指导的案例。协会为同文转载。 北京农业职业学院段，教师保留答疑与实操指导。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O184",
+          "day": "2026-11-04",
+          "publisher": "劳动观察",
+          "url": "https://www.51ldb.com/shsldb/zg/content/01a1a5b52439c001000066d533acd97d.html",
+          "title": "人工智能培训热多缘于就业焦虑",
+          "visible_by": "2026-11-04T16:51:00+08:00",
+          "reason": "原站署名调查，聚焦培训市场、转岗意愿与课程匹配。泛指岗位替代焦虑，未给出具体任务接手或 AI 减岗案例。 学员采访及专家关于课程匹配的判断。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O185",
+          "day": "2026-11-04",
+          "publisher": "红星新闻（澎湃号刊载）",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34403888",
+          "title": "AI短剧《持械入宋》爆火，总策划辟谣",
+          "visible_by": "2026-11-04T14:26:00+08:00",
+          "reason": "北京时间同日全文刊载。受访者讲 AI 短剧带来的新就业和兼职转型，未报告由 AI 接替既有岗位。每经同题转载一次。 团队成员背景和兼职试水段；辟谣对象是成员履历。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O186",
+          "day": "2026-11-05",
+          "publisher": "威海市人力资源和社会保障局",
+          "url": "https://rsj.weihai.gov.cn/art/2026/11/5/art_45562_6727246.html",
+          "title": "市人社部门组织开展AI认知及企业AI落地专题培训",
+          "visible_by": "2026-11-05T10:12:00+08:00",
+          "reason": "发布方标北京时间 11/05，11/02 是培训活动日。报道企业负责人、行政人员和业务骨干的培训。 培训课程与对象段。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O135",
+          "day": "2026-11-06",
+          "publisher": "北京日报",
+          "url": "https://news.bjd.com.cn/2026/11/06/12020010.shtml",
+          "title": "应对人工智能就业冲击务必要“早一步”",
+          "visible_by": "2026-11-06T10:43:00+08:00",
+          "reason": "发布页时间折算为北京时间。 关于技术性失业、脑力劳动与替代扩展段。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J"
+          ],
+          "events": []
+        },
+        {
+          "id": "O139",
+          "day": "2026-11-09",
+          "publisher": "人民日报",
+          "url": "https://cpc.people.com.cn/n1/2026/1109/c64387-40830287.html",
+          "title": "下好职业供给“先手棋”",
+          "visible_by": "2026-11-09T08:37:00+08:00",
+          "reason": "发布页时间折算为北京时间。 发布新职业及四个“快”段。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "O143",
+          "day": "2026-11-10",
+          "publisher": "中国农村金融杂志社",
+          "url": "https://finance.sina.com.cn/money/bank/2026-11-10/doc-iniyfzhw2665492.shtml",
+          "title": "让AI融入业务流程——科大讯飞金融数字员工的探索与实践_新浪财经_新浪网",
+          "visible_by": "2026-11-10T17:51:00+08:00",
+          "reason": "发布页时间折算为北京时间。 业务本体与岗位治理，人工处理高风险异常。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O144",
+          "day": "2026-11-10",
+          "publisher": "澎湃新闻",
+          "url": "https://k.sina.com.cn/article_5044281310_12ca99fde02002ltj6.html",
+          "title": "当AI接手了入门工作，中国企业如何培养新人？|国务院办公厅|应届毕业生|教育部|实习生|岗位_新浪新闻",
+          "visible_by": "2026-11-10T07:14:00+08:00",
+          "reason": "可核全文的刊载时间，作为最晚可见上界。 基础工作与新人培养段。 “少招一届新人”段，不当作实测裁员。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J"
+          ],
+          "events": []
+        },
+        {
+          "id": "O145",
+          "day": "2026-11-10",
+          "publisher": "腾讯云开发者社区（署名作者）",
+          "url": "https://cloud.tencent.com/developer/article/2780178",
+          "title": "从会话到单据：企业微信 AI 履约链路的架构拆解-腾讯云开发者社区-腾讯云",
+          "visible_by": "2026-11-10T09:54:00+08:00",
+          "reason": "发布页时间折算为北京时间。 找钢网数字员工与会话履约链。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O146",
+          "day": "2026-11-10",
+          "publisher": "人人都是产品经理",
+          "url": "https://www.woshipm.com/ai/6491851.html",
+          "title": "千问办公 2.0 发布：个人效率之外，还有组织效率这道题 | 人人都是产品经理",
+          "visible_by": "2026-11-10T23:59:59+08:00",
+          "reason": "原站索引确认 11/10；产品 11/09 发布，本文不同。 千问办公 2.0 的协作和自动任务段。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O155",
+          "day": "2026-11-11",
+          "publisher": "中国教育报",
+          "url": "https://news.ruc.edu.cn/2120313080944717826.html",
+          "title": "中国教育报 · 正文",
+          "visible_by": "2026-11-12T13:12:10+08:00",
+          "reason": "次日 13:12:10 的回执已核到正文，早于模拟冻结；仅原刊日期用于归组。 企业责任段。 对各行业就业替代与风险的论述。 企业可通过重分工保留人工职责。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O156",
+          "day": "2026-11-11",
+          "publisher": "CIO Dive",
+          "url": "https://www.ciodive.com/news/Ai-jobs-boost-changes-IT/874452/",
+          "title": "AI will drive a 1.7M job boost, with big changes ahead for IT | CIO Dive",
+          "visible_by": "2026-11-12T13:12:10+08:00",
+          "reason": "次日 13:12:10 的回执已核到正文，早于模拟冻结；仅原刊日期用于归组。 对 2030 年直接失业的估算。 预测新岗位数多于消失岗位数。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "O157",
+          "day": "2026-11-11",
+          "publisher": "封面新闻",
+          "url": "https://cbgc.scol.com.cn/news/8133188",
+          "title": "“团队智能体”入场 Agent办公赛道竞争转入协作场景丨新经济观察|川观新闻",
+          "visible_by": "2026-11-11T09:34:00+08:00",
+          "reason": "发布页时间折算为北京时间。 千问办公 2.0 的产品描述。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O158",
+          "day": "2026-11-11",
+          "publisher": "IBM 中国",
+          "url": "https://china.newsroom.ibm.com/2026-11-11-IBM-AI-,",
+          "title": "IBM陈旭东：走出AI应用困境，企业必须跨过数据、流程与组织三道关 - Nov 11, 2026",
+          "visible_by": "2026-11-12T13:12:10+08:00",
+          "reason": "次日 13:12:10 的回执已核到正文，早于模拟冻结；仅原刊日期用于归组。 管理类需求与流程重塑段。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O159",
+          "day": "2026-11-11",
+          "publisher": "德州晚报",
+          "url": "https://k.sina.com.cn/article_1827021883_6ce6243b00102lfd8.html",
+          "title": "2026年企业AI应用实例盘点，四个场景看AI如何进入真实业务|Agent|智能体|系统|质检|数据_新浪新闻",
+          "visible_by": "2026-11-11T10:34:00+08:00",
+          "reason": "可核全文的刊载时间，作为最晚可见上界。 财务生产环境部分，人员负责异常复核。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O160",
+          "day": "2026-11-11",
+          "publisher": "星云 PLUS",
+          "url": "https://www.xingyunzuo.cn/blog/articles/2026-11-enterprise-agent-field-execution-governance.html",
+          "title": "星云 PLUS · 正文",
+          "visible_by": "2026-11-12T13:12:10+08:00",
+          "reason": "次日 13:12:10 的回执已核到正文，早于模拟冻结；仅原刊日期用于归组。 桌面演练明确为假设，人工确认后推进。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O161",
+          "day": "2026-11-11",
+          "publisher": "The Washington Post",
+          "url": "https://www.washingtonpost.com/technology/2026/11/11/middle-aged-workers-are-doing-better-than-young-people-job-market/",
+          "title": "Middle-aged workers are doing better than young people in the job market - The Washington Post",
+          "visible_by": "2026-11-11T18:00:00+08:00",
+          "reason": "原站明示 05:00 EST，折算北京时间 18:00。 公司案例与经验结构，未把全国年龄相关性当因果。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J"
+          ],
+          "events": []
+        },
+        {
+          "id": "O168",
+          "day": "2026-11-12",
+          "publisher": "新华社（凤凰网刊载）",
+          "url": "https://news.ifeng.com/c/8xzanocduxv",
+          "title": "智能体加速落地，“数字员工”走进千行百业_凤凰网",
+          "visible_by": "2026-11-12T14:28:14+08:00",
+          "reason": "可核全文的刊载时间，作为最晚可见上界。 基地调度及 80 多个数字员工段。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "O169",
+          "day": "2026-11-12",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/12/fewer-hours-and-higher-wages-or-more-burnout-and-surveillance-employers-told-to-prepare-for-ai",
+          "title": "Fewer hours and higher wages – or more burnout and surveillance: employers told to prepare for AI | Australian politics | The Guardian",
+          "visible_by": "2026-11-12T14:55:00+08:00",
+          "reason": "原站 01:55 EST，折算北京时间 14:55；同日更新。 指南、Qantas 和 Canva 重组段。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "J"
+          ],
+          "events": []
+        },
+        {
+          "id": "O174",
+          "day": "2026-11-12",
+          "publisher": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm",
+          "title": "Speech by Governor Barr on artificial intelligence and inequality - Federal Reserve Board",
+          "visible_by": "2026-11-12T23:00:00+08:00",
+          "reason": "美联储讲稿注明 10:00 EST 随演讲发布；折算北京时间 23:00。 正文转述迄今替代较少、生产率和用工需求并存。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N0",
+          "day": "2026-09-14",
+          "publisher": "华宇元典（新浪刊载）",
+          "url": "https://finance.sina.com.cn/hy/hyjz/2026-09-14/doc-iniruark4836840.shtml",
+          "title": "法律智能体实践",
+          "visible_by": "2026-09-14T09:56:00+08:00",
+          "reason": "纳入。合同审查案例及案例末段，智能体处理重复核查和拟写，法务保留专业判断。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N1",
+          "day": "2026-09-14",
+          "publisher": "羊城晚报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-14/doc-inirtwin4899226.shtml",
+          "title": "国家发布11个新职业、23个新工种，都跟AI有关？_新浪财经_新浪网",
+          "visible_by": "2026-09-14T06:57:00+08:00",
+          "reason": "纳入。新职业列表及培训展望，仅说明智能体开发等新增工种。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N2",
+          "day": "2026-09-15",
+          "publisher": "中国经营报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-15/doc-inirwwmy3778285.shtml",
+          "title": "不怕AI抢饭碗 人社部发布适应人工智能发展促就业行动_新浪财经_新浪网",
+          "visible_by": "2026-09-15T16:00:00+08:00",
+          "reason": "纳入。受访会计师段，AI 承接文案、代码、客服等，使创业者可减少对团队的用工需求，属条件性判断。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J"
+          ],
+          "events": []
+        },
+        {
+          "id": "N3",
+          "day": "2026-09-15",
+          "publisher": "硬码科技派（新浪刊载）",
+          "url": "https://finance.sina.com.cn/cj/2026-09-15/doc-inirwsee3856492.shtml",
+          "title": "从数据到智能体：玻璃工厂如何把AI做成真正的生产力",
+          "visible_by": "2026-09-15T12:22:00+08:00",
+          "reason": "纳入。玻璃质检由系统识别缺陷，方案称减少人工检测投入，未报告裁人。结尾明确反驳把工厂智能体价值等同于替人。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N4",
+          "day": "2026-09-16",
+          "publisher": "时代周报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/relnews/hk/2026-09-16/doc-iniryzkw6675106.shtml",
+          "title": "巨头激烈混战AI办公：梁汝波公开现身，字节盯上“企业最基础需求”_新浪财经_新浪网",
+          "visible_by": "2026-09-16T14:30:00+08:00",
+          "reason": "纳入。飞书 8.0 演示与授权段，智能体接手改稿、处理资料和文件，属产品能力。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N5",
+          "day": "2026-09-16",
+          "publisher": "华西都市报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-16/doc-inirxxxq3381133.shtml",
+          "title": "建“仿真工厂”，让AI在真实业务中暴露问题_新浪财经_新浪网",
+          "visible_by": "2026-09-16T02:19:00+08:00",
+          "reason": "纳入。仿真工厂与智能体授权安全段，关注自主动作和测试，未提供可定位的人类任务交接或岗位影响。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N6",
+          "day": "2026-09-17",
+          "publisher": "IT之家（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/digi/2026-09-17/doc-iniscvha9129314.shtml",
+          "title": "OpenAI 最新报告：企业员工用上 AI 后，逐渐开始处理本职范围外的任务_新浪科技_新浪网",
+          "visible_by": "2026-09-17T19:43:00+08:00",
+          "reason": "纳入。OpenAI 使用记录研究，员工将部分核验与跨职业任务交由工具协作执行，仍由员工承担职责。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N7",
+          "day": "2026-09-17",
+          "publisher": "光明网（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-17/doc-iniscqyc0290983.shtml",
+          "title": "《Agent重置职场——AI人才流动报告》：AI能力正进入招聘门槛、薪资定价和组织管理_新浪财经_新浪网",
+          "visible_by": "2026-09-17T15:10:00+08:00",
+          "reason": "纳入。脉脉调查提到 AI 技能成为招聘门槛，统计新发职位与管理动作。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N8",
+          "day": "2026-09-18",
+          "publisher": "IT之家（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/digi/2026-09-18/doc-inishent3187719.shtml",
+          "title": "优步全球范围裁员 10%，被裁员工称 AI 已大举渗透日常工作_新浪科技_新浪网",
+          "visible_by": "2026-09-18T20:51:00+08:00",
+          "reason": "纳入。优步员工称内部答疑和客服初稿交给 AI，CEO 将该批减员解释为压缩管理层级。R 记替代解释受到限制，未把并列裁员归因于 AI。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N9",
+          "day": "2026-09-18",
+          "publisher": "电子产品世界（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-09-18/doc-inisfprh8537302.shtml",
+          "title": "AI智能体走进施工一线，英特尔发布行业大模型一体机方案_新浪科技_新浪网",
+          "visible_by": "2026-09-18T13:36:00+08:00",
+          "reason": "纳入。施工场景的产品发布，AI 识别隐患并生成告警，承担部分人工巡检环节。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N10",
+          "day": "2026-09-21",
+          "publisher": "杭州网（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-21/doc-inisqzxz6015079.shtml",
+          "title": "AI开始“组队”干活了？记者探营2026云栖大会：看智能体如何重塑生产力_新浪财经_新浪网",
+          "visible_by": "2026-09-21T21:54:00+08:00",
+          "reason": "纳入。云栖探营演示中三个智能体分头处理饮食、运动和排课，属展台演示。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N11",
+          "day": "2026-09-22",
+          "publisher": "证券时报（东方财富刊载）",
+          "url": "https://finance.eastmoney.com/a/202609223881587237.html",
+          "title": "2026云栖大会观察：AI从“能生成”走向“能交付” _ 东方财富网",
+          "visible_by": "2026-09-22T22:56:00+08:00",
+          "reason": "纳入。会场案例与职业场景段，报道代理交付工作产物的演示。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N12",
+          "day": "2026-09-22",
+          "publisher": "浙江日报（浙江在线）",
+          "url": "https://zjnews.zjol.com.cn/zjnews/202609/t20260922_31924938.shtml",
+          "title": "从“换人”到“育人”，超百万个岗位正在招手",
+          "visible_by": "2026-09-22T07:16:43+08:00",
+          "reason": "纳入。具身智能行业扩张带动新岗与人才培训，未讨论既有工作交给 AI。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N13",
+          "day": "2026-09-23",
+          "publisher": "第一财经",
+          "url": "https://www.yicai.com/news/103375640.html",
+          "title": "对话国际劳工组织官员：AI不是替代，是技能升级",
+          "visible_by": "2026-09-23T15:27:50+08:00",
+          "reason": "纳入。ILO 官员回应替代判断，称 AI 带来机会与技能升级，范围为劳动力总体。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N14",
+          "day": "2026-09-23",
+          "publisher": "用友（新浪刊载）",
+          "url": "https://finance.sina.com.cn/roll/2026-09-23/doc-inisvcpz8585744.shtml",
+          "title": "从AI问答到任务执行 | YonWork 企业AI训练营·武汉站圆满举办_新浪财经_新浪网",
+          "visible_by": "2026-09-23T17:00:00+08:00",
+          "reason": "纳入。训练营演示智能费控、取数和采购价格分析，属于任务配置和实操示例。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N15",
+          "day": "2026-09-24",
+          "publisher": "中新经纬（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-09-24/doc-inisxafc8259225.shtml",
+          "title": "云栖大会一年观察：从“我们需要怎样的AI”到“与Agent一起工作”_新浪财经_新浪网",
+          "visible_by": "2026-09-24T13:32:00+08:00",
+          "reason": "纳入。参展记者用智能体接手采访录音录像，会场功能演示。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N16",
+          "day": "2026-09-24",
+          "publisher": "运营商财经网（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-09-24/doc-iniswvxf8302511.shtml",
+          "title": "苏州电信推出AI办公超级智能体 在当地企业中一下子火了 限时免费体验！_新浪科技_新浪网",
+          "visible_by": "2026-09-24T11:43:00+08:00",
+          "reason": "纳入。产品部分列举文案、表格分析及代码，后台可持续执行并交付。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N17",
+          "day": "2026-09-28",
+          "publisher": "智元活动报道（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-09-28/doc-initkpfa2993121.shtml",
+          "title": "100台人形机器人“上岗”门店导购，与消费者面对面_新浪财经_新浪网",
+          "visible_by": "2026-09-28T18:03:00+08:00",
+          "reason": "纳入。爱仕达线下场景，机器人接手迎宾、商品讲解和选品推荐，未披露员工数变化。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N18",
+          "day": "2026-09-29",
+          "publisher": "腾讯云（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/relnews/hk/2026-09-29/doc-initpauc2890163.shtml",
+          "title": "国企技术骨干和腾讯云FDE“结对子”，全面落地WorkBuddy_新浪财经_新浪网",
+          "visible_by": "2026-09-29T19:39:00+08:00",
+          "reason": "纳入。鲁信集团部署案例，WorkBuddy 在多个业务场景承接职员发起的流程。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N19",
+          "day": "2026-09-29",
+          "publisher": "齐鲁晚报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-29/doc-initmeau2838751.shtml",
+          "title": "青岛本土科创企业一步一个“脚印”打通智能体应用落地“最后一公里”_新浪财经_新浪网",
+          "visible_by": "2026-09-29T00:15:00+08:00",
+          "reason": "纳入。五个智能体承担订单核对，原人工工作量用于说明效率，未见财务岗位数减少。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N20",
+          "day": "2026-09-30",
+          "publisher": "中国经营报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-30/doc-initqzmc5815143.shtml",
+          "title": "走出“聊天框”：智能体进入供应链核心业务_新浪财经_新浪网",
+          "visible_by": "2026-09-30T17:41:00+08:00",
+          "reason": "纳入。科捷物流将仓库规则交给捷小果用于答疑及经营流程，老员工的复杂经验作为知识来源。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N21",
+          "day": "2026-09-30",
+          "publisher": "人民邮电报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/roll/2026-09-30/doc-initqefp2306379.shtml",
+          "title": "福建移动AI智能体“入职”车企_新浪财经_新浪网",
+          "visible_by": "2026-09-30T06:51:00+08:00",
+          "reason": "纳入。金龙汽车把部分检索、文档研读和督办环节交给智能体，保留人员监督。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N22",
+          "day": "2026-09-30",
+          "publisher": "TechWeb（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-09-30/doc-initqkpm5809929.shtml",
+          "title": "会主动汇报、能提交PR：OpenAI的“数字员工”Dot正式上岗_新浪科技_新浪网",
+          "visible_by": "2026-09-30T10:22:00+08:00",
+          "reason": "纳入。Dot 发布报道，可执行连续工作并主动汇报，敏感操作由用户审批，属产品能力。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N23",
+          "day": "2026-10-08",
+          "publisher": "华商韬略（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-10-08/doc-iniupaez7656927.shtml",
+          "title": "上班了！认识下新同事：24小时待命，干多拿少，态度好_新浪科技_新浪网",
+          "visible_by": "2026-10-08T16:56:00+08:00",
+          "reason": "纳入。除回顾飞书发布外，正文分析智能体充当组织成员并独立接续任务。与 9/16 时代周报为独立编排。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N24",
+          "day": "2026-10-08",
+          "publisher": "天富信息科技（新浪刊载）",
+          "url": "https://finance.sina.com.cn/wm/2026-10-08/doc-iniupnvc7565886.shtml",
+          "title": "以培促技 | 天富信息科技公司举办“AI通识公开课” 提升员工数字素养与实操能力_新浪财经_新浪网",
+          "visible_by": "2026-10-08T20:48:00+08:00",
+          "reason": "纳入。企业内部 AI 通识培训，目的为学习工具，无明确任务转交或减岗。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N25",
+          "day": "2026-10-09",
+          "publisher": "虎嗅（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-10-09/doc-iniupxkx3436504.shtml",
+          "title": "AI让年轻人更难进入职场？_新浪财经_新浪网",
+          "visible_by": "2026-10-09T00:57:00+08:00",
+          "reason": "纳入。ADP 访谈称简单代码、文档、例行客服可交 AI，提出入门机会收窄机制，并明确反驳把 4.4% 的变化全归因于 AI。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N26",
+          "day": "2026-10-09",
+          "publisher": "环球市场播报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-10-09/doc-iniurmnk1062139.shtml",
+          "title": "谷歌发布通用Gemini工作智能体，可跨应用执行任务并调用Claude模型_新浪财经_新浪网",
+          "visible_by": "2026-10-09T16:40:00+08:00",
+          "reason": "纳入。Gemini 私测示例，员工可将项目文稿与会议协调交给智能体。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N27",
+          "day": "2026-10-12",
+          "publisher": "工信头条（新浪刊载）",
+          "url": "https://finance.sina.com.cn/roll/2026-10-12/doc-iniuyhwz5263358.shtml",
+          "title": "原创｜AI驱动组织重塑：现状与对策_新浪财经_新浪网",
+          "visible_by": "2026-10-12T17:00:00+08:00",
+          "reason": "纳入。组织重塑与生产环节，AI 承担报告生成和协调；压缩层级没有直接换算成岗位数量。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N28",
+          "day": "2026-10-13",
+          "publisher": "观察者网（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-10-13/doc-inivamwf7356850.shtml",
+          "title": "CIIF观察|热闹背后，AI进厂干活还缺啥？_新浪财经_新浪网",
+          "visible_by": "2026-10-13T17:34:00+08:00",
+          "reason": "纳入。现场案例，代理解析图纸和排产，机器人根据目标完成电机装配。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A"
+          ],
+          "events": []
+        },
+        {
+          "id": "N29",
+          "day": "2026-10-13",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/oct/13/ai-companies-rushed-workers-fallout",
+          "title": "Companies rushed in on AI. Now some are pulling back | AI (artificial intelligence) | The Guardian",
+          "visible_by": "2026-10-13T23:00:00+08:00",
+          "reason": "待证，网页冻结后更新。原站 13 日 11:00 EDT。报道企业曾实施或拟实施 AI 减岗，Meta 因人工返工缩小计划，另有岗位回补。原文有后续更新，需核旧版本。 最后更新换算为 10/15 03:39，北京时间冻结为 10/14 21:00。",
+          "target": true,
+          "status": "pending",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N30",
+          "day": "2026-09-28",
+          "publisher": "Investing.com 中文",
+          "url": "https://cn.investing.com/news/stock-market-news/article-93CH-3586274",
+          "title": "ServiceNow 股价下跌，裁员生效与市场低迷",
+          "visible_by": "2026-09-28T22:09:00+08:00",
+          "reason": "纳入。管理层称削减部分岗位是向 AI 岗位倾斜的内部重配，并以总人数不变为目标。R 限定总用工，未声称任务被 AI 接管。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N31",
+          "day": "2026-09-30",
+          "publisher": "IT之家",
+          "url": "https://m.ithome.com/html/1008544.htm",
+          "title": "苹果已搁置 AI 替代 AppleCare 客服计划",
+          "visible_by": "2026-09-30T06:29:00+08:00",
+          "reason": "纳入。媒体称 AI 可接听部分售后电话，苹果因此曾拟减少客服岗位，后搁置。J 只表示曾拟减岗，R 记录未实施。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N32",
+          "day": "2026-10-12",
+          "publisher": "观察者网编译（新浪刊载）",
+          "url": "https://finance.sina.com.cn/roll/2026-10-12/doc-iniuxmtr7184264.shtml",
+          "title": "九成高管说 AI 没影响，年轻人却少了 19% 的岗位",
+          "visible_by": "2026-10-12T08:36:00+08:00",
+          "reason": "纳入。AI 客服接手对话、企业称 AI 是减岗原因，并用 Klarna 既有招聘冻结、行业周期反驳人数变化可全归于 AI。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J",
+            "R"
+          ],
+          "events": []
+        },
+        {
+          "id": "N33",
+          "day": "2026-10-12",
+          "publisher": "产业评论（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-10-12/doc-iniuyhxf7320657.shtml",
+          "title": "AI 办公大战，盯上了企业的人力预算",
+          "visible_by": "2026-10-12T17:55:00+08:00",
+          "reason": "纳入。麦肯锡问卷和用工预算段，部分公司称 AI 承担工作后减员，另有冻结招聘机制及效率未能兑现的条件。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "A",
+            "J"
+          ],
+          "events": []
+        }
+      ],
+      "coverage": {
+        "2026-11-11": {
+          "status": "complete",
+          "recorded_at": "2026-11-12T13:12:10+08:00",
+          "receipt": "11/11 不限条数重采回执。以下六式均取得结果，未见后续页入口。",
+          "queries": [
+            {
+              "query_id": "zh-work",
+              "query": "人工智能 AI 职场 工作方式 岗位 就业 技能 新闻 报告 2026年11月11日 after:2026-11-10 before:2026-11-12",
+              "returned_count": 17,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "en-work",
+              "query": "AI artificial intelligence workplace workers job roles hiring skills news report November 11, 2026 after:2026-11-10 before:2026-11-12",
+              "returned_count": 18,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "zh-tasks",
+              "query": "人工智能 AI 员工 工作任务 工作流程 人机协作 自动化 应用 新闻 2026年11月11日 after:2026-11-10 before:2026-11-12",
+              "returned_count": 20,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "en-tasks",
+              "query": "AI workplace employees work tasks workflow automation delegation report news November 11, 2026 after:2026-11-10 before:2026-11-12",
+              "returned_count": 20,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "zh-labor",
+              "query": "人工智能 AI 员工培训 招聘 技能 劳动力 职业 就业 变化 报道 2026年11月11日 after:2026-11-10 before:2026-11-12",
+              "returned_count": 14,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "en-labor",
+              "query": "artificial intelligence AI workforce training hiring employment job market career skills coverage November 11, 2026 after:2026-11-10 before:2026-11-12",
+              "returned_count": 19,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            }
+          ]
+        }
+      },
+      "features": {
+        "chain": {
+          "title": "行情 + 任务接手／减岗／反驳",
+          "kind": "tags",
+          "pool": "base",
+          "columns": [
+            {
+              "A": 1
+            },
+            {
+              "J": 1
+            },
+            {
+              "R": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "memory-supply",
+      "title": "AI 服务器与存储供需",
+      "definition": "AI 服务器需求使 DRAM/HBM 供给趋紧并推高价格",
+      "sampling_rule": "两个月历史回采，沿用前轮原始正文、时间复核及补采口径。以下为固定采样的检索式参考，11/11有六式重采回执，其他日期缺统一逐日回执。",
+      "review_rule": "首发日可核且有完整正文，实质讨论 DRAM/HBM 需求、订单、产能分配、供给、库存或价格。 T 的规则为：明确把 AI 服务器或数据中心需求和 DRAM/HBM 供给趋紧、交期延长或价格压力联系起来；反驳、缓和条件和质疑也计入讨论，分别注明。仅讨论存储行业的正文可以进入 N；纯产品发布、行情复盘和摘要排除。 历史回放保留上轮逐篇 T 标注，不用这一版规则倒改旧样本。",
+      "search_queries": [
+        "DRAM HBM 内存 存储芯片 服务器 行情 供需 价格 新闻",
+        "DRAM HBM server memory market supply demand pricing news",
+        "内存 DRAM HBM 存储 芯片 产能 库存 合约价 企业 新闻",
+        "memory chip DRAM HBM capacity output inventory contract prices industry report",
+        "AI 服务器 数据中心 内存 DRAM HBM 采购 厂商 产业链",
+        "AI servers data center memory DRAM HBM purchasing suppliers shipments coverage"
+      ],
+      "documents": [
+        {
+          "id": "O1",
+          "day": "2026-10-14",
+          "publisher": "DRAMeXchange",
+          "url": "https://dramexchange.com/WeeklyResearch/PrinterFriendly/3/12864.html",
+          "title": "DRAMeXchange · 正文",
+          "visible_by": "2026-10-14T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 日评仅用于对齐报价，未编码可定位的内存价格成因。 核证：DRAMeXchange 现货记录，缺篮内交易主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O175",
+          "day": "2026-10-15",
+          "publisher": "证券时报",
+          "url": "https://stcn.com/article/detail/4219403.html",
+          "title": "三星电子、SK海力士大跌！长鑫科技新型架构撼动存储市场",
+          "visible_by": "2026-10-15T09:49:00+08:00",
+          "reason": "原站署名报道。AI 算力绑定 HBM 订单、产能优先配置与传统服务器 DDR5 紧平衡有明确联系。 订单绑定、海外厂商投片和长约。 传统 DDR5 与 18–24 个月验证段；定价权变化未编码为降价。 核证：长鑫4F²技术与海外原厂反应，缺篮内扩产或订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O176",
+          "day": "2026-10-15",
+          "publisher": "电子产品世界",
+          "url": "https://www.eepw.com.cn/article/202610/484030.htm",
+          "title": "十年老将跑赢新一代：DDR4涨幅反超DDR5的背后",
+          "visible_by": "2026-10-15T13:57:00+08:00",
+          "reason": "原站署名行业正文，将 AI 算力需求、产能转向 HBM 和 DDR5 与通用 DDR4 缺口相连。 DDR4 价格跑赢 DDR5 的成因段。 涨幅与产能转移段。 核证：DDR4/DDR5相对价格与行业供给，缺篮内实际交易报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O17",
+          "day": "2026-10-16",
+          "publisher": "闪德资讯",
+          "url": "https://www.0101ssd.com/a/14314.html",
+          "title": "闪德资讯〖四十二周〗越来越贵的存储游戏，有人被骗，有人减速，有人掉头 ssd新闻 存储新闻 - 闪德资讯",
+          "visible_by": "2026-10-16T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 现货市场段，上游资源坚挺，不能把股票调整当成内存降价。 核证：供应链与渠道周报，缺篮内公司可核合同。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O18",
+          "day": "2026-10-16",
+          "publisher": "Maeil Business Newspaper",
+          "url": "https://www.mk.co.kr/en/business/12178104",
+          "title": "Server-focused production leaves general-purpose DRAM running dry ... Q4 prices set to rise by up to 15% - MK",
+          "visible_by": "2026-10-16T16:56:00+08:00",
+          "reason": "同文韩语原站首发时间，韩国时间减一小时。 服务器优先生产、一般型 DRAM 变少两段。 正文通用内存供给段。 报道四季度合约价预估。 核证：韩媒报道通用DRAM紧缺和四季度预测，缺篮内报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O24",
+          "day": "2026-10-19",
+          "publisher": "XPSEN 源汇",
+          "url": "https://xpsen.com/articles/weekly-market-2026-10-19/",
+          "title": "一张表看本周芯片行情：DRAM现货横盘，功率与MCU还在排队涨 - XPSEN 源汇",
+          "visible_by": "2026-10-19T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 “存储：现货横盘”部分的库存消化与现货报价，压力方向为下。 核证：本周DRAM等现货价格表，缺篮内报价主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O25",
+          "day": "2026-10-19",
+          "publisher": "硬件世界（电子工程专辑刊载）",
+          "url": "https://www.eet-china.com/mp/a532228.html",
+          "title": "终于，DDR5内存价格涨不动了-电子工程专辑",
+          "visible_by": "2026-10-19T18:43:00+08:00",
+          "reason": "可核全文的刊载时间，作为最晚可见上界。 德国 3DCenter 价格统计；显卡段成因独立。 核证：DDR5价格涨势及停顿，缺篮内合同。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O26",
+          "day": "2026-10-19",
+          "publisher": "半导纵横",
+          "url": "https://www.icviews.cn/news/36765/7",
+          "title": "人工智能需求挤压内存供应，服务器价格飙升了四倍",
+          "visible_by": "2026-10-19T17:26:00+08:00",
+          "reason": "发布页时间折算为北京时间。 开头资源分流与供给转移段。 Gartner 预测和云厂商成本段。 整机价格、交付和机房更新段。 核证：AI挤压供应与服务器价上涨，未落实到篮内订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "U+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O30",
+          "day": "2026-10-20",
+          "publisher": "The National",
+          "url": "https://www.thenationalnews.com/news/2026/10/20/ai-has-developed-a-memory-problem/",
+          "title": "AI has developed a memory problem | The National",
+          "visible_by": "2026-10-20T14:38:00+08:00",
+          "reason": "阿联酋原站当日 10:38 已更新，换算为北京时间 14:38，分钟是上界。 正文“Why does AI need so much memory?” 正文产能分配、PC DRAM、亚马逊零售价。 供货紧张与终端价段。 核证：AI导致内存供给吃紧，未定位篮内具体合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O31",
+          "day": "2026-10-20",
+          "publisher": "CFM 闪存市场",
+          "url": "https://chinaflashmarket.com/a/184352",
+          "title": "本周部分渠道DDR5内存条继续小涨，但近期个别资源价格出现松动涨价后劲存疑！_CFM闪存市场",
+          "visible_by": "2026-10-20T18:54:00+08:00",
+          "reason": "发布页时间折算为北京时间。 现货分化段，16GB/32GB 规格。 现货分化段，8GB 规格。 资源端段，512Gb TLC 和 1Tb QLC。 核证：CFM DDR5渠道周报，相关文章栏的其他公司信息不进入正文配对。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O32",
+          "day": "2026-10-20",
+          "publisher": "TrendForce 新闻",
+          "url": "https://www.trendforce.com/news/2026/10/20/news-dram-prices-seen-rising-20-qoq-in-4q26-despite-slower-gains-ai-demand-tight-supply-support-outlook/",
+          "title": "[News] DRAM Prices Seen Rising 20% QoQ in 4Q26 Despite Slower Gains; AI Demand, Tight Supply Support Outlook",
+          "visible_by": "2026-10-20T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 AI 资本支出、供需及四季度价格段；涨幅收窄与价格下跌分开。 核证：TrendForce 第四季度DRAM预测，缺篮内报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O179",
+          "day": "2026-10-21",
+          "publisher": "电子工程专辑",
+          "url": "https://www.eet-china.com/news/202610216898.html",
+          "title": "内存短缺难解！戴尔CEO预警：2027年形势更糟",
+          "visible_by": "2026-10-21T09:22:04+08:00",
+          "reason": "原站综合报道有独立编排，明确讨论 AI 服务器订单积压、HBM 与 DRAM 约束及扩产滞后。 服务器订单与内存交付限制段。 价格数据及厂商供给策略段。 核证：戴尔管理层对2027供给的判断，缺篮内同一订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O180",
+          "day": "2026-10-21",
+          "publisher": "半导纵横",
+          "url": "https://www.icviews.cn/news/36842/7",
+          "title": "存储涨价潮按下暂停键，预计Q4各市场涨幅集体收窄",
+          "visible_by": "2026-10-21T11:49:00+08:00",
+          "reason": "原站分析 CFM 报告，讨论 AI 推理投资、北美服务器 DDR5 采购、存储产能转移，亦注明地区与规格差异。 服务器与四季度价格展望。 移动市场部分。 移动市场段，压低涨价幅度，不是观察到价格下跌。 核证：各产品市场预测与涨幅收窄，缺篮内具体报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "C-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O181",
+          "day": "2026-10-21",
+          "publisher": "深圳商报·读创（东方财富刊载）",
+          "url": "https://finance.eastmoney.com/a/202610213902780710.html",
+          "title": "存储芯片股暴跌，华强北内存条价格依然坚挺",
+          "visible_by": "2026-10-21T18:37:00+08:00",
+          "reason": "北京时间同日全文刊载已证实。实地走访写 DDR4/DDR5 渠道价格与供需。AI 涨价段针对显卡，未明确归因所报道的 DRAM 紧缺。搜狐同文一次。 第 69 行附近，AI 和停产传言针对显卡；不把其归给内存报价。 核证：华强北渠道价格与板块下跌，缺篮内交易。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O47",
+          "day": "2026-10-22",
+          "publisher": "证券时报网（同花顺刊载）",
+          "url": "https://field.10jqka.com.cn/20261022/c680995789.shtml",
+          "title": "长鑫4F 架构突破，美光为何选择不跟进？ 分析师：全球存储市场步入分层博弈",
+          "visible_by": "2026-10-22T21:31:29+08:00",
+          "reason": "发布页时间折算为北京时间。 架构突围与服务器验证周期段。 同段，价格涨跌另需证据，定价权变化本身不计价。 核证：长鑫4F与美光技术路线比较，缺篮内扩产或订单。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O53",
+          "day": "2026-10-23",
+          "publisher": "与非网 · 鸣思泽科技",
+          "url": "https://www.eefocus.com/article/2106759.html",
+          "title": "产业观察｜美光公布 DDR6、vHBM、G11 NAND 技术路线，存储 Q4 行情呈现结构性分化 - 与非网",
+          "visible_by": "2026-10-23T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 Q4 结构性分化与供给预判部分。 供需预判和采购建议。 核证：美光技术路线与行业行情，缺篮内公司同一动作。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O54",
+          "day": "2026-10-23",
+          "publisher": "全芯联储",
+          "url": "https://www.qxlc.chat/news/39",
+          "title": "10月23日算力硬件行情日报 - 全芯联储",
+          "visible_by": "2026-10-23T19:39:00+08:00",
+          "reason": "发布页时间折算为北京时间。 内存与算力硬件报价板。 核证：算力硬件行情日报，缺篮内交易主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O61",
+          "day": "2026-10-26",
+          "publisher": "HGCHIPS 产品组",
+          "url": "https://www.hgtech.cc/article-detail/q4-memory-price-surge-procurement-playbook-2026-10",
+          "title": "Q4 存储涨价 DRAM NAND 合约价 采购应对 国产替代｜HGCHIPS",
+          "visible_by": "2026-10-26T14:28:32+08:00",
+          "reason": "发布页时间折算为北京时间。 结构性紧张段。 四季度展望与暂停报价段。 核证：行业价格及采购建议，缺篮内具体合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O70",
+          "day": "2026-10-27",
+          "publisher": "Maeil Business Newspaper",
+          "url": "https://www.mk.co.kr/en/business/12187432",
+          "title": "[Exclusive] “Chinese chips alone are a concern for AI” ... Scramble to secure high-performance South Korean DRAM - MK",
+          "visible_by": "2026-10-27T16:44:00+08:00",
+          "reason": "同文韩语原站首发时间，韩国时间减一小时。 中国云厂商争取韩国 DRAM 供应部分。 本地性能和供货条件段；没有把转向采购直接编码成涨价。 核证：韩国DRAM采购渠道，缺篮内供应商或订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O71",
+          "day": "2026-10-27",
+          "publisher": "芯极速（电子工程专辑刊载）",
+          "url": "https://www.eet-china.com/mp/a534049.html",
+          "title": "内存销量跌30%，渠道商被迫降价-电子工程专辑",
+          "visible_by": "2026-10-27T10:57:00+08:00",
+          "reason": "发布页时间折算为北京时间。 销量下滑与商家主动降价段。 全球服务器内存缺口与长协锁量段。 核证：渠道销量下降与降价，缺篮内厂商报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O72",
+          "day": "2026-10-27",
+          "publisher": "CFM 闪存市场",
+          "url": "https://www.chinaflashmarket.com/a/184373",
+          "title": "部分存储厂商杀价激进叠加资源价格松动令市场卖压加重，本周渠道SSD价格全面下调！_CFM闪存市场",
+          "visible_by": "2026-10-27T16:44:00+08:00",
+          "reason": "发布页时间折算为北京时间。 海外 DDR 颗粒与国产资源分化段。 促销、竞价与本周渠道 SSD 调价段。 核证：渠道SSD价格下调，缺篮内交易主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O75",
+          "day": "2026-10-28",
+          "publisher": "SK hynix",
+          "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+          "title": "SK hynix Announces 3Q26 Financial Results – SK hynix Newsroom",
+          "visible_by": "2026-10-28T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 需求和供给展望，长期采购协议。 扩产和投产部分。 核证：SK海力士三季报，不能归属篮内公司。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O76",
+          "day": "2026-10-28",
+          "publisher": "21 世纪经济报道（新浪刊载）",
+          "url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuqvv9476959.shtml",
+          "title": "HBM将持续涨价，或撬动DRAM全局_新浪财经_新浪网",
+          "visible_by": "2026-10-28T17:45:00+08:00",
+          "reason": "可核全文的刊载时间，作为最晚可见上界。 开头机构预测，价格向 ASP 传导部分。 “物理性挤出”部分，区分标准内存与 HBM。 晶圆挤出是供给机制，HBM 份额和售价另影响加权 ASP。 核证：德明利CTO解释HBM挤占通用DRAM供给，未披露德明利自身扩产或合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "U+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O77",
+          "day": "2026-10-28",
+          "publisher": "北京君正 · 巨潮资讯",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225637336.PDF",
+          "title": "北京君正 · 巨潮资讯 · 正文",
+          "visible_by": "2026-10-28T19:02:00+08:00",
+          "reason": "公开披露目录为 10/28，PDF 内 10/27 是会议日。公告平台的零点显示按日期精度处理。 巨潮资讯记录，端侧 AI 对 DRAM 需求问答。 核证：君正称DRAM代工成本上涨并已通过产品调价传导，AI服务器业务订单更新。未披露具体报价或订单，原文就是公司记录。 同期三季报亦独立披露DRAM产品涨价。方向检验只取两份披露的交集。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O84",
+          "day": "2026-10-29",
+          "publisher": "Samsung Newsroom",
+          "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results",
+          "title": "Samsung Electronics Announces Third Quarter 2026 Results – Samsung Global Newsroom",
+          "visible_by": "2026-10-29T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 Memory Business 业绩段。 核证：三星三季报，不能归属篮内公司。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "U+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O96",
+          "day": "2026-10-30",
+          "publisher": "EDAILY",
+          "url": "https://en.edaily.co.kr/news/eda202610305581/",
+          "title": "DRAM Prices to Rise by Up to 18% in the Fourth Quarter… Due to Supply Cuts by Samsung and SK - EDAILY",
+          "visible_by": "2026-10-30T15:08:35+08:00",
+          "reason": "韩国发布方页面时间，换算为北京时间。 开头与四季度预测。 核证：三星、SK供给削减与DRAM价格预测，缺篮内报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O97",
+          "day": "2026-10-30",
+          "publisher": "中国战略新兴产业（搜狐刊载）",
+          "url": "https://m.sohu.com/a/1094976868_120690910",
+          "title": "手机电脑卖不动，存储芯片为何还在涨？_搜狐网",
+          "visible_by": "2026-10-30T16:19:00+08:00",
+          "reason": "发布页时间折算为北京时间。 正文模型训练、推理及其存储需求。 开篇解释，终端需求平淡仍出现涨价。 手机和 PC 调低采购规格段。 核证：佰维业务与营收、库存传导解释，缺指定合同或扩产动作。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O98",
+          "day": "2026-10-30",
+          "publisher": "CFM 闪存市场",
+          "url": "https://www.chinaflashmarket.com/a/184388",
+          "title": "长鑫科技三季报：AI算力拉动DRAM需求，毛利率升至89.5%_CFM闪存市场",
+          "visible_by": "2026-10-30T19:43:00+08:00",
+          "reason": "发布页时间折算为北京时间。 公司对营收变化的解释段。 核证：长鑫三季报，缺篮内同一业务事件。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "U+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O102",
+          "day": "2026-11-02",
+          "publisher": "大广网（署网易）",
+          "url": "https://news.t0001.com/newsflash/202611/1458628.html",
+          "title": "存储行业货源持续紧张，内存价格大幅回落暂时难以实现_大广网",
+          "visible_by": "2026-11-02T12:31:23+08:00",
+          "reason": "发布页时间折算为北京时间。 开头供给优先级及规格对照；抗跌记为上行压力。 核证：库存紧张与价格展望，缺篮内实际报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O103",
+          "day": "2026-11-02",
+          "publisher": "半导纵横",
+          "url": "https://www.icviews.cn/news/37299/7",
+          "title": "三星存储业务挤压代工，2027年产能告急",
+          "visible_by": "2026-11-02T10:59:00+08:00",
+          "reason": "发布页时间折算为北京时间。 HBM4 逻辑底片与代工瓶颈；没有映射到内存价格。 核证：三星对存储/代工产能分配，缺篮内同一事件。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O108",
+          "day": "2026-11-03",
+          "publisher": "StreetInsider",
+          "url": "https://new.streetinsider.com/General%2BNews/Citi%2Bexpects%2B%E2%80%99continued%2Bmemory%2Bundersupply%E2%80%99%2Bin%2B2027/27279423.html",
+          "title": "Citi expects ’continued memory undersupply’ in 2027",
+          "visible_by": "2026-11-03T23:57:00+08:00",
+          "reason": "原站 10:57 EST，折算北京时间 23:57。 同比供需增长预测段。 新旧缺口数字；不是价格下跌。 核证：花旗2027行业供不应求预测，缺篮内订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O110",
+          "day": "2026-11-03",
+          "publisher": "澎湃号·湃客",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34389331?commTag=true",
+          "title": "存储价格还在疯涨，深圳华强北老板囤货更猛了_澎湃号·湃客_澎湃新闻-The Paper",
+          "visible_by": "2026-11-03T14:19:00+08:00",
+          "reason": "发布页时间折算为北京时间。 业绩与价格涨幅部分。 “中间商”与囤货段。 核证：佰维、德明利三季报能核存货与营收。模组商长协是概括描述，未指明厂商的哪一笔合同。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O113",
+          "day": "2026-11-04",
+          "publisher": "TrendForce 新闻",
+          "url": "https://www.trendforce.com/news/2026/11/04/insights-memory-spot-price-update-mainstream-ddr4-prices-dip-0-09-as-spot-premium-keeps-buyers-on-sidelines/",
+          "title": "[Insights] Memory Spot Price Update: Mainstream DDR4 Prices Dip 0.09% as Spot Premium Keeps Buyers on Sidelines",
+          "visible_by": "2026-11-04T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 DRAM spot 部分。 DDR4 主流规格和 TLC 现货部分。 核证：TrendForce DDR4现货指数，缺篮内交易主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O114",
+          "day": "2026-11-04",
+          "publisher": "财联社",
+          "url": "https://api3.cls.cn/share/article/2525143?app=&os=android&selected=&source=&sv=859",
+          "title": "10月DRAM价格再创新高！机构：四季度涨价态势延续",
+          "visible_by": "2026-11-04T17:30:00+08:00",
+          "reason": "发布页时间折算为北京时间。 DRAM 持续上涨成因段。 结尾 MLC 与 SLC 分化段。 正文 SLC 产品均价段。 核证：10月市场价格与四季度展望，缺篮内同一报价。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "C-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O115",
+          "day": "2026-11-04",
+          "publisher": "上海证券报（同花顺刊载）",
+          "url": "https://field.10jqka.com.cn/20261104/c681426721.shtml",
+          "title": "内存现货市场涨势如何？记者实探",
+          "visible_by": "2026-11-04T07:00:57+08:00",
+          "reason": "发布页时间折算为北京时间。 现场报价之后的行业解释。 全球头部原厂与远期供需段。 核证：德明利访谈判断需求结构，未披露德明利交易或扩产。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "U+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O122",
+          "day": "2026-11-05",
+          "publisher": "Aju Press",
+          "url": "https://www.ajupress.com/view/20261105164870862",
+          "title": "Global DRAM Sales Surge Fivefold Amid Supercycle, Samsung Leads with 38% Market Share | Aju Press",
+          "visible_by": "2026-11-05T15:48:00+08:00",
+          "reason": "韩国发布方页面时间，换算为北京时间。 成交价、议价和通用品涨价部分。 核证：DRAM行业销售额和三星份额，缺篮内公司订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "U+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O123",
+          "day": "2026-11-05",
+          "publisher": "壹蘋新聞網",
+          "url": "https://news.nextapple.com/finance/20261105/09EF26C905105E3EA7F028D0748D94EB",
+          "title": "news.nextapple.com",
+          "visible_by": "2026-11-05T13:57:00+08:00",
+          "reason": "发布页时间折算为北京时间。 服务器 CPU、RDIMM 与供给位元数据。 后段产能组合、2027 年占比。 核证：海外存储景气与供货判断，缺篮内订单、扩产或报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O124",
+          "day": "2026-11-05",
+          "publisher": "Cerametronics",
+          "url": "https://www.cmtelec.com/component-market-radar-2026-11-05/",
+          "title": "Component Market Radar: Memory Shortage Runs Into 2030",
+          "visible_by": "2026-11-05T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 第二小节；预测性质。 DDR4/DDR5 与短期供货小节。 核证：行业供货紧缺延续预期，缺篮内具体事件。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O125",
+          "day": "2026-11-05",
+          "publisher": "财联社",
+          "url": "https://m.cls.cn/detail/2526547",
+          "title": "海外研选 | 摩根大通：存储股估值与基本面背离 行业景气或延续至2028年",
+          "visible_by": "2026-11-05T20:22:00+08:00",
+          "reason": "发布页时间折算为北京时间。 HBM 价格预测及需求反应段。 明确归属投资者的下行情景，正文另有券商的需求判断。 结尾关于 AI 和 NAND 的段落。 核证：海外投行行业景气与估值判断，缺篮内具体交易。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "U-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O130",
+          "day": "2026-11-06",
+          "publisher": "闪德资讯",
+          "url": "https://www.0101ssd.com/a/14463",
+          "title": "闪德资讯〖四十五周〗现货渠道遇冷，内存、SSD市场两极分化加剧 ssd新闻 存储新闻 - 闪德资讯",
+          "visible_by": "2026-11-06T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 产品分化段，保留 DRAM 仍在高位的条件。 智能手机出货与手机涨价段。 核证：内存/SSD现货周报，缺篮内合约报价。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O131",
+          "day": "2026-11-06",
+          "publisher": "21 世纪经济报道（同花顺刊载）",
+          "url": "https://stock.10jqka.com.cn/20261106/c681571611.shtml",
+          "title": "存储芯片涨价潮分化，产能扩张难解近渴",
+          "visible_by": "2026-11-06T22:25:27+08:00",
+          "reason": "发布页时间折算为北京时间。 引言、产能扩张与 DRAM 再创新高部分。 价格分化与下游需求部分。 核证：分品类涨价与行业扩产预期，缺篮内同一扩产事件。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O132",
+          "day": "2026-11-06",
+          "publisher": "中关村在线",
+          "url": "https://diy.zol.com.cn/1269/12696621.html",
+          "title": "十铨CEO预警：DRAM/NAND价格持续飙升至2027年底，内存与SSD成本大涨_游戏硬件显卡-中关村在线",
+          "visible_by": "2026-11-06T15:43:46+08:00",
+          "reason": "发布页时间折算为北京时间。 供应紧张和 16GB DDR5 单价段。 终端影响段；计内存条及 SSD。 核证：十铨CEO对DRAM/NAND价格展望，缺篮内同一报价。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O187",
+          "day": "2026-11-09",
+          "publisher": "全芯联储",
+          "url": "https://www.qxlc.chat/news/56",
+          "title": "11月9日算力硬件行情日报",
+          "visible_by": "2026-11-09T19:39:00+08:00",
+          "reason": "深圳原站行情日报，包含内存指数及具体 DDR 报价。按原表同系列 10/23 行情正文口径计入。 分类指数与报价表。 核证：算力硬件报价日报，缺篮内交易主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "O141",
+          "day": "2026-11-10",
+          "publisher": "CFM 闪存市场",
+          "url": "https://chinaflashmarket.com/a/184403",
+          "title": "26Q4 DDR5 RDIMM合约价强势上涨10%至15%，CFM上调本月DDR5价格_CFM闪存市场",
+          "visible_by": "2026-11-10T19:26:00+08:00",
+          "reason": "发布页时间折算为北京时间。 开篇价格、长协与非长协价差。 渠道现货与 SSD 市场部分。 核证：DDR5 RDIMM行业合约价，无法归为篮内某家公司的报价。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O142",
+          "day": "2026-11-10",
+          "publisher": "VLSI Korea",
+          "url": "https://www.vlsi.kr/en/daily-silicon-2026-11-10-en/",
+          "title": "Nvidia Board Probe and Shareholder Suit, Samsung Seeks HBM4 Price Parity, Legacy DRAM Stocks at Two Weeks",
+          "visible_by": "2026-11-10T19:48:00+08:00",
+          "reason": "韩国发布方页面时间，换算为北京时间。 第 2 节，供货与价格。 第 2 节末，区分出货减少和报价上涨。 核证：三星HBM4议价及海外库存，缺篮内报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O148",
+          "day": "2026-11-11",
+          "publisher": "东方财富研究中心",
+          "url": "https://finance.eastmoney.com/a/202611113928357381.html",
+          "title": "存储酝酿新一轮涨价！渠道价格已先动 多股获融资客抢筹(名单) _ 东方财富网",
+          "visible_by": "2026-11-11T15:05:00+08:00",
+          "reason": "发布页时间折算为北京时间。 口头提价通知和省代逐级调价。 核证：渠道涨价、公司交易榜单与概念行情，缺篮内同一合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O149",
+          "day": "2026-11-11",
+          "publisher": "科创板日报",
+          "url": "https://m.cls.cn/detail/2531968",
+          "title": "存储市场罕见错位！产能排到2029，消费级却涨不动了",
+          "visible_by": "2026-11-11T22:59:00+08:00",
+          "reason": "发布页时间折算为北京时间。 上下游错位和 DDR4 合约数据。 MLC 持平及上行动能不足，记录压力方向。 核证：兆易、佰维、德明利披露营收盈利，行业长期锁产未定位到这几家的同一交易。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "C-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O150",
+          "day": "2026-11-11",
+          "publisher": "蓝鲸新闻",
+          "url": "https://www.lanjinger.com/d/1794373911905311294",
+          "title": "存储厂商酝酿新一轮涨价，先涨的是企业级_资讯-蓝鲸财经",
+          "visible_by": "2026-11-11T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 原厂通知、代理商和省代段。 核证：德明利CTO谈HBM挤占，缺德明利自身订单、扩产或报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O152",
+          "day": "2026-11-11",
+          "publisher": "21 世纪经济报道",
+          "url": "https://finance.eastmoney.com/a/202611113928384953.html",
+          "title": "远期产能锁定，存储芯片涨价预期再起！概念股集体异动拉升 _ 东方财富网",
+          "visible_by": "2026-11-11T15:42:00+08:00",
+          "reason": "发布页时间折算为北京时间。 远期产能锁定段。 合约到流通渠道传导段。 核证：成分股出现在概念股涨幅名单，远期锁产没有对应到其具体合同。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O154",
+          "day": "2026-11-11",
+          "publisher": "科技区角",
+          "url": "https://m.x-techcon.com/article/208416.html",
+          "title": "科技区角 · 正文",
+          "visible_by": "2026-11-12T13:12:10+08:00",
+          "reason": "次日 13:12:10 的回执已核到正文，早于模拟冻结；仅原刊日期用于归组。 第 1 节，缓存按冷热跨层分配。 摘要和国内产业链段。 摘要的周期分化。 核证：科技区角原文回执提及澜起CXL受服务器CPU供应制约。公开订单披露为互连芯片总量，无法验证该CXL说法。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "O162",
+          "day": "2026-11-12",
+          "publisher": "Cerametronics",
+          "url": "https://www.cmtelec.com/component-market-radar-2026-11-12/",
+          "title": "Memory Sold Out for Years as AI Demand Climbs",
+          "visible_by": "2026-11-12T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 签约、缺口与合约价段。 核证：全球原厂产能预订与AI需求，缺篮内订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O163",
+          "day": "2026-11-12",
+          "publisher": "TrendForce 新闻",
+          "url": "https://www.trendforce.com/news/2026/11/12/news-memory-makers-reportedly-plan-new-price-hikes-while-ai-demand-widens-enterprise-consumer-divide/",
+          "title": "[News] Memory Makers Reportedly Plan New Price Hikes While AI Demand Widens Enterprise-Consumer Divide",
+          "visible_by": "2026-11-12T23:59:59+08:00",
+          "reason": "依据发布方日级日期；分钟未知。 开头行业访谈和两级市场部分。 模组商供应和终端传递有限段。 核证：全球原厂后续调价说法，缺篮内具体报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O164",
+          "day": "2026-11-12",
+          "publisher": "东方财富研究中心",
+          "url": "https://finance.eastmoney.com/a/202611113928834587.html",
+          "title": "NAND合约价单月涨50%！存储超级周期延续 5股调研度居前(名单) _ 东方财富网",
+          "visible_by": "2026-11-12T06:25:00+08:00",
+          "reason": "发布页时间折算为北京时间。 行情数据及供需缺口预期部分。 单独的闪迪报价段不把股票上涨当作内存成因。 核证：50%是行业NAND价；澜起披露对应DDR5互连出货及营收，和本篇的NAND报价无关。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O165",
+          "day": "2026-11-12",
+          "publisher": "Aju Press",
+          "url": "https://www.ajupress.com/view/20261112173270381",
+          "title": "NVIDIA Faces Rising Costs for AI Data Centers Amid Export Control Scandal | Aju Press",
+          "visible_by": "2026-11-12T16:32:00+08:00",
+          "reason": "韩国发布方页面时间，换算为北京时间。 合约价及需求部分。 机柜与 1GW 项目成本估算。 核证：英伟达数据中心成本与出口，缺篮内公司对应合同。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "O166",
+          "day": "2026-11-12",
+          "publisher": "CFM 闪存市场",
+          "url": "https://www.chinaflashmarket.com/a/184410",
+          "title": "三星新厂动工：瞄准HBM先进封装，目标2028年6月投产_CFM闪存市场",
+          "visible_by": "2026-11-12T15:33:00+08:00",
+          "reason": "发布页时间折算为北京时间。 投产时间和产能规模。 未给出对应价格。 核证：三星HBM封装厂开工。侧栏中芯财报与正文所述扩产不是同一事实。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N0",
+          "day": "2026-09-14",
+          "publisher": "快科技（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-09-14/doc-iniruhxh4741838.shtml",
+          "title": "2027年DRAM大缺货！存储原厂突发“友善通知”：下游厂商要跪着求货了_新浪科技_新浪网",
+          "visible_by": "2026-09-14T11:06:00+08:00",
+          "reason": "纳入。原厂货源通知，AI 资本开支与 DRAM 供给缺口、采购成本相连。未明确价是合约还是现货。 核证：原厂缺货预期与AI需求，未定位到篮内厂商的具体合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N1",
+          "day": "2026-09-14",
+          "publisher": "199IT（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-09-14/doc-inirveaq9292975.shtml",
+          "title": "TrendForce：2026年Q1全球DRAM合约价环比上涨90%至95%_新浪科技_新浪网",
+          "visible_by": "2026-09-14T20:52:00+08:00",
+          "reason": "纳入。旧季度合约涨幅与当前手机减配，未给出该报价形成机制。 核证：TrendForce 全球一季度预测，缺篮内公司与同一交易报价。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N2",
+          "day": "2026-09-15",
+          "publisher": "界面新闻（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-15/doc-inirwmvy8765685.shtml",
+          "title": "苹果接受三星明年一季度存储报价_新浪财经_新浪网",
+          "visible_by": "2026-09-15T10:27:00+08:00",
+          "reason": "纳入。原厂减消费级存储并转向服务器与 HBM，苹果接受三星更高的季度供货价。 核证：苹果与三星报价，未披露篮内厂商参与。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N3",
+          "day": "2026-09-15",
+          "publisher": "CFM 闪存市场",
+          "url": "https://www.chinaflashmarket.com/a/184278",
+          "title": "资源价格已攀升至历史峰值，本周行业DDR5内存条跟随成本上涨而小幅调涨_CFM闪存市场",
+          "visible_by": "2026-09-15T18:48:00+08:00",
+          "reason": "纳入。资源成本推高 DDR5 行业模组报价，需求承受力及 LPDDR 替代方案压低部分现货。 核证：渠道及行业DDR5模组调价，未注明篮内报价主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N4",
+          "day": "2026-09-15",
+          "publisher": "快科技（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/discovery/2026-09-15/doc-inirxats8588072.shtml",
+          "title": "内存降价不可能！硅晶圆缺口明年扩大到15%：HBM晶圆消耗是DDR5三倍_新浪科技_新浪网",
+          "visible_by": "2026-09-15T18:03:00+08:00",
+          "reason": "纳入。AI/HBM 扩大晶圆使用、内存成本承压，未定位到具体交易价格类型。 核证：晶圆缺口与HBM晶圆用量推算，未指向篮内扩产项目。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N6",
+          "day": "2026-09-16",
+          "publisher": "市场资讯（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-09-16/doc-iniryvce3039153.shtml",
+          "title": "苹果罕见让步：2.0美元/Gb锁定三星存储，2027年缺货战提前打响_新浪财经_新浪网",
+          "visible_by": "2026-09-16T11:04:00+08:00",
+          "reason": "同一报道事实去重。苹果原厂合约与 AI 产能重新分配。与界面新闻使用同一苹果三星报价，主样本保留 9/15。 核证：苹果原厂合约与 AI 产能重新分配。与界面新闻使用同一苹果三星报价，主样本保留 9/15。",
+          "target": true,
+          "status": "duplicate",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N7",
+          "day": "2026-09-17",
+          "publisher": "砍柴网（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-09-17/doc-inisayai3575564.shtml",
+          "title": "手机想降价难！三星又要上调内存、闪存价格 长鑫等乐见其成_新浪科技_新浪网",
+          "visible_by": "2026-09-17T10:16:00+08:00",
+          "reason": "纳入。AI 采购扩大、晶圆优先供 HBM、消费 DRAM/NAND 减产，推升手机厂商谈判报价。 核证：三星报价、长鑫可能受益，未指向兆易创新采购协议。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N8",
+          "day": "2026-09-17",
+          "publisher": "辰芯伟业",
+          "url": "https://www.szcxwykj.com/news/n1789628261386.html",
+          "title": "存储芯片市场「DRAM强、NAND弱」：2026年9月价格分化与芯片采购应对策略 - 辰芯伟业华强北元器件",
+          "visible_by": "2026-09-17T23:59:59+08:00",
+          "reason": "纳入。署名产业解读。AI 挤占 DRAM 产能而现货走强，消费疲软令 NAND 现货下跌及合约价涨幅收窄。 核证：渠道商对DRAM/NAND价格和采购策略的观察，未定位篮内合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+",
+            "S-",
+            "C-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N9",
+          "day": "2026-09-18",
+          "publisher": "闪德资讯",
+          "url": "https://www.0101ssd.com/a/14173",
+          "title": "闪德资讯〖三十八周〗存储现货市场热度回落，市场焦点转向“明年还有没有货” ssd新闻 存储新闻 - 闪德资讯",
+          "visible_by": "2026-09-18T23:59:59+08:00",
+          "reason": "纳入。周评现货段，询单与补货转弱后 DDR4 回调，长约锁量另解释未来流通货源偏紧。 核证：现货周报及锁货预期，未提到佰维两份采购合同。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N10",
+          "day": "2026-09-21",
+          "publisher": "市场资讯（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/2026-09-21/doc-inisqmac7782401.shtml",
+          "title": "美银最新存储调研：内存从周期反弹到AI超级周期！（深度解读）_新浪财经_新浪网",
+          "visible_by": "2026-09-21T11:30:00+08:00",
+          "reason": "纳入。美银调研，持续短缺及 CSP、OEM 争抢使云厂商接受更高的季度合同价。 核证：美银供应链调研及预期，未定位到篮内同一订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N11",
+          "day": "2026-09-21",
+          "publisher": "中国金融信息网（新浪刊载）",
+          "url": "https://finance.sina.com.cn/money/bond/2026-09-21/doc-inispuef2155839.shtml",
+          "title": "国产内存迎高端化突破 长鑫科技第五代技术平台量产_新浪财经_新浪网",
+          "visible_by": "2026-09-21T07:32:00+08:00",
+          "reason": "纳入。长鑫 G5 工艺单位晶圆产量增加，业内预计制造成本可降，良率仍是条件。 核证：长鑫第五代技术平台量产，未披露篮内公司承接的具体订单。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N12",
+          "day": "2026-09-22",
+          "publisher": "上海有色网 SMM",
+          "url": "https://news.smm.cn/news/104129253",
+          "title": "〖SMM算力日报〗DDR5价差腰斩 PRO6000报价差2.4倍__上海有色网",
+          "visible_by": "2026-09-22T19:28:00+08:00",
+          "reason": "纳入。供方让价和买方意愿下降压低 DDR5 64G 渠道卖价。原厂合约涨价为并列事实。 核证：SMM DDR5价差与渠道报价，缺篮内交易对手。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N13",
+          "day": "2026-09-22",
+          "publisher": "闪德资讯",
+          "url": "https://www.0101ssd.com/a/14197",
+          "title": "DRAM、NAND出口价格暴涨250% ssd新闻 存储新闻 - 闪德资讯",
+          "visible_by": "2026-09-22T23:59:59+08:00",
+          "reason": "纳入。韩国银行出口价格统计，正文判断 AI 投资可延续紧缺，出口价格不分市场类型。 核证：韩国出口均价的统计，未披露篮内公司合约单价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N14",
+          "day": "2026-09-23",
+          "publisher": "经济日报（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-23/doc-inisuaap8659513.shtml",
+          "title": "“存储通胀”波及面正在扩大_新浪财经_新浪网",
+          "visible_by": "2026-09-23T06:04:00+08:00",
+          "reason": "纳入。AI 投资吸收服务器内存，传统产能缩量，报道对照服务器 DRAM 现货与 DDR4 价格。 核证：行业存储通胀及终端传导，未定位到佰维三期或德明利扩产。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N15",
+          "day": "2026-09-23",
+          "publisher": "TrendForce 台湾",
+          "url": "https://www.trendforce.com/news/2026/09/23/insights-memory-spot-price-update-dram-spot-prices-hold-cautious-tone-ddr4-2gx8-drops-3-6/",
+          "title": "[Insights] Memory Spot Price Update: DRAM Spot Prices Hold Cautious Tone; DDR4 2Gx8 Drops 3.6%",
+          "visible_by": "2026-09-23T23:59:59+08:00",
+          "reason": "纳入。DDR4 不同规格报价分化，卖方提价、持货及买方观望；企业 SSD 需求支撑 NAND 现货。 核证：DDR4现货报价，未披露篮内报价主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N16",
+          "day": "2026-09-24",
+          "publisher": "市场资讯（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-09-24/doc-inisxhnx5250996.shtml",
+          "title": "存储涨价拦不住！中国移动直接砸近10亿元：采购4000万片存储芯片_新浪财经_新浪网",
+          "visible_by": "2026-09-24T14:33:00+08:00",
+          "reason": "纳入。存储涨价背景促使中国移动以框架采购锁定供应。未给出采购如何改变合约价或现货价。 核证：中国移动采购招标，未确认篮内公司获得订单。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N17",
+          "day": "2026-09-28",
+          "publisher": "财闻（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-09-28/doc-initktpc3645713.shtml",
+          "title": "机构：云厂商追加采购，四季度存储价格有望延续强势_新浪财经_新浪网",
+          "visible_by": "2026-09-28T20:04:00+08:00",
+          "reason": "纳入。北美云厂上修企业级 SSD 订单，支撑 NAND/企业 SSD 季度合约报价。 核证：云厂商采购及四季度价格预期，未确认篮内供应商或合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N18",
+          "day": "2026-09-28",
+          "publisher": "东方财富财富号",
+          "url": "https://caifuhao.eastmoney.com/news/20260928115753950327500",
+          "title": "DDR5现货一周涨约25%，三大原厂暂停10月合约报价存储芯片市场正在经历一轮罕_财富号_东方财富网",
+          "visible_by": "2026-09-28T11:57:00+08:00",
+          "reason": "纳入。原厂停止部分合约报价、AI 抢产能；正文将即时供给趋紧连接至 DDR5 现货价格，另有企业 SSD 合约价。 核证：三大原厂暂停报价与DDR5现货周涨幅，未定位篮内公司报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N19",
+          "day": "2026-09-29",
+          "publisher": "智通财经（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-09-29/doc-initphzx2715242.shtml",
+          "title": "存储芯片行情持续火热！伯恩斯坦：DRAM、NAND三季度价格或涨近20% 2028年周期或开始“正常化”_新浪财经_新浪网",
+          "visible_by": "2026-09-29T22:46:00+08:00",
+          "reason": "纳入。伯恩斯坦预计长约上限抑制合约涨幅，ASP 变化按未指明市场价处理。 核证：伯恩斯坦行业价格估计，未定位篮内公司交易。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N20",
+          "day": "2026-09-29",
+          "publisher": "国际电子商情（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/relnews/cn/2026-09-29/doc-initnfqm6159988.shtml",
+          "title": "长鑫存储宣布349亿元重大项目投资_新浪财经_新浪网",
+          "visible_by": "2026-09-29T11:44:00+08:00",
+          "reason": "纳入。AI 服务器需求推动高性能 DRAM 研发，后道产能投资缓解测试瓶颈，未定位价格类型。 核证：长鑫349亿元项目与兆易DRAM采购涨价是两件事。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N21",
+          "day": "2026-09-30",
+          "publisher": "TrendForce 台湾",
+          "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
+          "title": "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists, Says TrendForce",
+          "visible_by": "2026-09-30T23:59:59+08:00",
+          "reason": "纳入。服务器需求及先进制程优先分配支撑合约上涨，弱消费采购与长约约束部分产品涨幅。 核证：TrendForce 第四季度行业合约价预测，不能归为兆易对长鑫的报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "C-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N22",
+          "day": "2026-09-30",
+          "publisher": "TrendForce 台湾",
+          "url": "https://www.trendforce.com/news/2026/09/30/insights-memory-spot-price-update-dram-market-quiet-amid-holidays-nand-buying-stays-weak/",
+          "title": "[Insights] Memory Spot Price Update: DRAM Market Quiet Amid Holidays; NAND Buying Stays Weak",
+          "visible_by": "2026-09-30T23:59:59+08:00",
+          "reason": "纳入。区域假期及保守需求拖累成交，NAND 卖方让价，TLC 晶圆现货下跌。 核证：假期DRAM/NAND现货报价，缺篮内报价主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N23",
+          "day": "2026-09-30",
+          "publisher": "半导体产业纵横",
+          "url": "https://www.icviews.cn/news/36277/7",
+          "title": "10个月涨超5倍，DDR5服务器内存突破2000美元",
+          "visible_by": "2026-09-30T16:24:00+08:00",
+          "reason": "纳入。AI 推理增加服务器 RDIMM 需求，HBM 挤占共享晶圆，现货紧张和报价上涨向后续合约谈判传导。 核证：服务器DDR5模组的市场价格，未披露篮内公司对手方。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N24",
+          "day": "2026-10-08",
+          "publisher": "界面新闻（新浪刊载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-10-08/doc-iniunvxc7660880.shtml",
+          "title": "内存条价格持续“狂飙”，华强北一年涨超300%_新浪财经_新浪网",
+          "visible_by": "2026-10-08T14:58:00+08:00",
+          "reason": "纳入。采访商家及电商自查。AI 算力分流产能、供需失衡和原料涨价共同推升内存条渠道价格。 核证：华强北渠道内存条涨幅，未披露篮内公司报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N25",
+          "day": "2026-10-08",
+          "publisher": "21ic 电子网（新浪刊载）",
+          "url": "https://finance.sina.com.cn/wm/2026-10-08/doc-iniuphnz4397709.shtml",
+          "title": "存储太贵，马斯克也扛不住了！_新浪财经_新浪网",
+          "visible_by": "2026-10-08T18:58:00+08:00",
+          "reason": "纳入。AI 服务器、HBM 优先吸收晶圆资源，传统 DRAM 供给收紧并支撑季度合约。 核证：终端厂商应对存储成本，未定位篮内合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+"
+          ],
+          "events": []
+        },
+        {
+          "id": "N26",
+          "day": "2026-10-09",
+          "publisher": "闪德资讯",
+          "url": "https://www.0101ssd.com/a/14263.html",
+          "title": "闪德资讯〖四十一周〗DRAM涨价再起，SSD却开始“停涨”，AI还能托住存储行情吗？ ssd新闻 存储新闻 - 闪德资讯",
+          "visible_by": "2026-10-09T23:59:59+08:00",
+          "reason": "纳入。南亚科拟调价、AI 需求和供应紧张支撑 DRAM 合约。假后需求使部分 DRAM 现货偏强，消费闪存接货弱带来局部松动。 核证：DRAM、SSD行情周报，缺篮内具体订单、产能或合约报价。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "S+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N28",
+          "day": "2026-10-12",
+          "publisher": "新京报贝壳财经（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-10-12/doc-iniuxmtr7288730.shtml",
+          "title": "手机又涨1000块，供货商称“内存条像黄金一天一个价”_新浪科技_新浪网",
+          "visible_by": "2026-10-12T09:43:00+08:00",
+          "reason": "纳入。AI 服务器挤压消费内存供给并推高设备成本。整机零售价不计入存储现货，单独的渠道内存涨价预期缺具体传导定位。 核证：终端与渠道调价，缺篮内同一合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N29",
+          "day": "2026-10-12",
+          "publisher": "市场资讯（新浪刊载）",
+          "url": "https://finance.sina.com.cn/stock/t/2026-10-12/doc-iniuyarc5282761.shtml",
+          "title": "长鑫存储加速4F² DRAM开发：今年末推出融合混合键合技术的新一代DDR5内存_新浪财经_新浪网",
+          "visible_by": "2026-10-12T14:42:00+08:00",
+          "reason": "纳入。长鑫 4F² 架构与验证计划，主要是新工艺及单位面积供给，不把密度当价格。 核证：长鑫4F²开发和新品计划，缺篮内公司同一动作。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N30",
+          "day": "2026-10-12",
+          "publisher": "快科技（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-10-12/doc-iniuyarc5297005.shtml",
+          "title": "明年内存已被锁死80%！英伟达谷歌微软抢签5年长约：剩下20%靠抢_新浪科技_新浪网",
+          "visible_by": "2026-10-12T14:57:00+08:00",
+          "reason": "纳入。大型云商长期协议锁量、其他买家可用产能减少，正文未给出实际价格方向。 核证：海外云厂商与原厂长约说法，缺篮内对手方的合同。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N31",
+          "day": "2026-10-13",
+          "publisher": "IT之家（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/digi/2026-10-13/doc-iniuzzhk0415990.shtml",
+          "title": "内存倒挂情况加剧：巴克莱银行称近 3 个月 DDR4 合约价环比涨幅 24% 超 DDR5_新浪科技_新浪网",
+          "visible_by": "2026-10-13T11:06:00+08:00",
+          "reason": "纳入。巴克莱对合约、现货上涨的回顾与合同机制变化，文中供应缺口为并列，未清楚解释两路价格变化。 核证：巴克莱行业DDR4/DDR5合约均价，缺篮内公司报价。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N32",
+          "day": "2026-10-13",
+          "publisher": "CFM 闪存市场",
+          "url": "https://m.chinaflashmarket.com/news/analysis/weekly/184334",
+          "title": "每周点评 资源成本高企带动多数渠道/行业内存条价格续涨，但64GB及以下容量eMMC承压下行_行情分析",
+          "visible_by": "2026-10-13T19:03:00+08:00",
+          "reason": "纳入。上游资源成本传至 DDR4/DDR5 渠道，eMMC/UFS 终端库存和低买盘使贸易及渠道价下行。 核证：内存条、eMMC等分品类市场行情，缺篮内具体报价主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S+",
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N33",
+          "day": "2026-09-16",
+          "publisher": "快科技（新浪刊载）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-09-16/doc-iniryqve3350979.shtml",
+          "title": "DDR5 内存指数破 544% 纪录",
+          "visible_by": "2026-09-16T09:25:00+08:00",
+          "reason": "纳入。德国 3DCenter 与 Geizhals 内存条零售统计。正文称高频套装价格成因未明，报价与设备价格分开。 核证：内存指数，缺篮内公司合同。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N34",
+          "day": "2026-09-22",
+          "publisher": "CFM 闪存市场",
+          "url": "https://www.chinaflashmarket.com/a/184295",
+          "title": "假期临近存储现货整体横盘整理",
+          "visible_by": "2026-09-22T16:16:00+08:00",
+          "reason": "纳入。假期前交易偏淡，NAND 库存出售推动晶圆贸易价下滑，SSD/eMMC 弱需求与现货让价。原厂官价与合约价分开。 核证：节前市场现货横盘，缺篮内具体报价主体。",
+          "target": false,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "S-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N35",
+          "day": "2026-09-24",
+          "publisher": "TrendForce 台湾",
+          "url": "https://www.trendforce.com/research/download/RP260924PL",
+          "title": "4Q26 Memory Price Forecast",
+          "visible_by": "2026-09-24T23:59:59+08:00",
+          "reason": "待证，付费正文不可核。公开报告摘要与图表区分 AI 服务器及云厂商 KV Cache 增量支撑合约价，消费需求和利润约束压缩涨幅。全文付费，仅公开可读内容用于标注。 核证：公开报告摘要与图表区分 AI 服务器及云厂商 KV Cache 增量支撑合约价，消费需求和利润约束压缩涨幅。全文付费，仅公开可读内容用于标注。",
+          "target": true,
+          "status": "pending",
+          "pool": "base",
+          "tags": [
+            "C+",
+            "C-"
+          ],
+          "events": []
+        },
+        {
+          "id": "N36",
+          "day": "2026-09-21",
+          "publisher": "TrendForce 台湾",
+          "url": "https://insights.trendforce.com/p/weekly-radar-002",
+          "title": "Weekly Radar 002: eSSD Demand is Reshaping NAND Supply",
+          "visible_by": "2026-09-21T23:59:59+08:00",
+          "reason": "纳入。云厂上修企业级 SSD 需求、供应商调产且交付偏紧。正文有供需方向，未给出明确合约或现货价格传导。 核证：企业级SSD需求重塑NAND供给，缺篮内公司同一订单。",
+          "target": true,
+          "status": "included",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N5",
+          "day": "2026-09-16",
+          "publisher": "上海有色网 SMM",
+          "url": "https://news.smm.cn/news/7OCETV2RDXA4DKAPCDPERBWX4RBMZSJCPKTDHUQ",
+          "title": "5090 整机 62 万 H200 HGX 涨 6%",
+          "visible_by": "2026-09-16T18:02:00+08:00",
+          "reason": "排除，缺存储专题正文。报价对象为加速卡和服务器，内存仅为配置。 核证：报价对象为加速卡和服务器，内存仅为配置。",
+          "target": false,
+          "status": "excluded",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "N27",
+          "day": "2026-10-09",
+          "publisher": "闪德资讯",
+          "url": "https://www.0101ssd.com/a/14265",
+          "title": "存储圈热门资源供应信息更新汇总",
+          "visible_by": "2026-10-09T23:59:59+08:00",
+          "reason": "待证，正文不可核。候选检索有标题，复核链接未显示可核正文。 核证：候选检索有标题，复核链接未显示可核正文。",
+          "target": false,
+          "status": "pending",
+          "pool": "base",
+          "tags": [
+            "O"
+          ],
+          "events": []
+        },
+        {
+          "id": "S01",
+          "day": "2026-09-18",
+          "publisher": "英才商业",
+          "url": "https://finance.sina.com.cn/roll/2026-09-18/doc-inisfyfa8379357.shtml",
+          "title": "存储退潮前夜，江波龙和佰维存储各押了什么？",
+          "visible_by": "2026-09-18T17:00:00+08:00",
+          "reason": "两份采购和既有封测计划在9月媒体正文再次出现。江波龙段未计。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": [
+            "BW1",
+            "BW2",
+            "BW12"
+          ]
+        },
+        {
+          "id": "S02",
+          "day": "2026-09-22",
+          "publisher": "长江商报",
+          "url": "https://finance.sina.com.cn/roll/2026-09-22/doc-inissitf7025369.shtml",
+          "title": "德明利32亿定增扩产获深交所通过",
+          "visible_by": "2026-09-22T09:50:00+08:00",
+          "reason": "审核进展可以核实，扩产仍在规划。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": [
+            "DM"
+          ]
+        },
+        {
+          "id": "S03",
+          "day": "2026-09-22",
+          "publisher": "证券时报·e公司",
+          "url": "https://finance.sina.com.cn/stock/zqgd/2026-09-22/doc-inistexc1957585.shtml",
+          "title": "A股存储龙头，拟投资45亿元加码先进封测",
+          "visible_by": "2026-09-22T20:35:00+08:00",
+          "reason": "采用当晚首篇已查到的正式报道。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": [
+            "BW3"
+          ]
+        },
+        {
+          "id": "S04",
+          "day": "2026-09-23",
+          "publisher": "集邦咨询",
+          "url": "https://www.trendforce.cn/industry-news/semiconductors/20260923-8200.html",
+          "title": "佰维存储拟投45亿元建设晶圆级先进封测制造项目三期",
+          "visible_by": "2026-09-23T23:59:00+08:00",
+          "reason": "与9/22为同一事件，重复报道保留在逐篇审计。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": [
+            "BW3"
+          ]
+        },
+        {
+          "id": "S05",
+          "day": "2026-09-29",
+          "publisher": "CFM闪存市场",
+          "url": "https://www.chinaflashmarket.com/a/184309",
+          "title": "DRAM代工涨价，兆易创新今年采购预算增至78.54亿元",
+          "visible_by": "2026-09-29T18:55:00+08:00",
+          "reason": "媒体正文日为9/29。9/28公告已可见，未将该篇正文倒填9/28。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "S06",
+          "day": "2026-10-21",
+          "publisher": "金桔网",
+          "url": "https://finance.sina.com.cn/roll/2026-10-21/doc-inivysyn8180844.shtml",
+          "title": "佰维存储：研发体系持续夯实，松山湖三期封测项目蓄势待发",
+          "visible_by": "2026-10-21T18:59:00+08:00",
+          "reason": "前四项已出现。宏碁授权合作另记，未见订单量或价格。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": [
+            "BW1",
+            "BW2",
+            "BW12",
+            "BW3"
+          ]
+        },
+        {
+          "id": "S07",
+          "day": "2026-10-28",
+          "publisher": "每日经济新闻",
+          "url": "https://www.nbd.com.cn/articles/2026-10-27/4622261.html",
+          "title": "君正股份三季报及存储业务",
+          "visible_by": "2026-10-28T09:01:03+08:00",
+          "reason": "可核报告期内调价方向。页面地址为10/27，采用页面正文的10/28刊载时刻。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": []
+        },
+        {
+          "id": "S08",
+          "day": "2026-10-29",
+          "publisher": "第一财经",
+          "url": "https://www.yicai.com/news/103415964.html",
+          "title": "澜起科技预计四季度交付互连类芯片在手订单25亿–27.9亿元",
+          "visible_by": "2026-10-29T20:18:21+08:00",
+          "reason": "按新闻首次可见日归10/29。没有回填到订单统计日10/26或前一正文归组日。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": [
+            "MC"
+          ]
+        },
+        {
+          "id": "S09",
+          "day": "2026-11-04",
+          "publisher": "长江商报",
+          "url": "https://finance.sina.com.cn/roll/2026-11-04/doc-inixpmfh1776716.shtml",
+          "title": "澜起科技预计四季度交付互连芯片订单超25亿",
+          "visible_by": "2026-11-04T08:06:00+08:00",
+          "reason": "同一订单快照，后续报道补充DDR5为主要增量。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": [
+            "MC"
+          ]
+        },
+        {
+          "id": "S10",
+          "day": "2026-11-11",
+          "publisher": "证券之星",
+          "url": "https://stock.stockstar.com/KX2026111100039715.shtml",
+          "title": "君正股份：DRAM产能紧张，已对大部分客户完成调价",
+          "visible_by": "2026-11-11T18:46:27+08:00",
+          "reason": "公司公开调价进展，单笔合约价未公布。",
+          "target": false,
+          "status": "included",
+          "pool": "extra",
+          "tags": [],
+          "events": []
+        }
+      ],
+      "coverage": {
+        "2026-11-11": {
+          "status": "complete",
+          "recorded_at": "2026-11-12T13:12:10+08:00",
+          "receipt": "11/11 不限条数重采回执。以下六式均取得结果，未见后续页入口。",
+          "queries": [
+            {
+              "query_id": "zh-market",
+              "query": "DRAM HBM 内存 存储芯片 服务器 行情 供需 价格 新闻 2026年11月11日 after:2026-11-10 before:2026-11-12",
+              "returned_count": 20,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "en-market",
+              "query": "DRAM HBM server memory market supply demand pricing news November 11, 2026 after:2026-11-10 before:2026-11-12",
+              "returned_count": 19,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "zh-capacity",
+              "query": "内存 DRAM HBM 存储 芯片 产能 库存 合约价 企业 新闻 2026年11月11日 after:2026-11-10 before:2026-11-12",
+              "returned_count": 20,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "en-capacity",
+              "query": "memory chip DRAM HBM capacity output inventory contract prices industry report November 11, 2026 after:2026-11-10 before:2026-11-12",
+              "returned_count": 17,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "zh-demand",
+              "query": "AI 服务器 数据中心 内存 DRAM HBM 采购 厂商 产业链 2026年11月11日 after:2026-11-10 before:2026-11-12",
+              "returned_count": 16,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            },
+            {
+              "query_id": "en-demand",
+              "query": "AI servers data center memory DRAM HBM purchasing suppliers shipments coverage November 11, 2026 after:2026-11-10 before:2026-11-12",
+              "returned_count": 17,
+              "result_boundary": "搜索接口的长响应，未提供后续页入口"
+            }
+          ]
+        }
+      },
+      "features": {
+        "chain": {
+          "title": "行情 + 合约价／现货价",
+          "kind": "tags",
+          "pool": "base",
+          "columns": [
+            {
+              "C+": 1,
+              "C-": -1
+            },
+            {
+              "S+": 1,
+              "S-": -1
+            }
+          ]
+        },
+        "verified": {
+          "title": "行情 + 严格核实叙事",
+          "kind": "verified",
+          "pool": "all"
+        }
+      }
+    }
+  ],
+  "events": {
+    "BW1": {
+      "title": "佰维存储 · 采购合同",
+      "visible_by": "2026-03-24T22:39:14+08:00",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12015474&stockid=688525",
+      "note": "采购某款存储晶圆，承诺15亿美元、24个月。单价、交易对手未公开。"
+    },
+    "BW2": {
+      "title": "佰维存储 · 采购合同",
+      "visible_by": "2026-06-10T23:59:00+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-06-10/1225361437.PDF",
+      "note": "合同承诺18.608亿美元，2026Q3—2028Q2分批采购，单价和对手方未公开。"
+    },
+    "BW12": {
+      "title": "佰维存储 · 产能规划",
+      "visible_by": "2026-09-09T23:59:00+08:00",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12591342&stockid=688525",
+      "note": "一期、二期的产能计划为2026年底5000片/月、2027年底10000片/月。披露为计划。"
+    },
+    "DM": {
+      "title": "德明利 · 扩产融资里程碑",
+      "visible_by": "2026-09-20T16:33:00+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-09-21/1225573537.PDF",
+      "note": "深交所审核通过，SSD/DRAM扩产拟使用募资9.84/6.64亿元。32亿元为全部拟募资，属于审核进展。"
+    },
+    "BW3": {
+      "title": "佰维存储 · 扩产公告",
+      "visible_by": "2026-09-22T20:35:00+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-09-23/1225577397.PDF",
+      "note": "三期拟投资45亿元含固定资产40亿元，覆盖晶圆级先进封测。披露为拟投与拟签合作协议。"
+    },
+    "MC": {
+      "title": "澜起科技 · 在手订单",
+      "visible_by": "2026-10-29T20:18:21+08:00",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901404.pdf",
+      "note": "截至10/26，预计四季度交付在手互连芯片订单25.0–27.9亿元，10/29才可见。后续IR披露主要增量来自DDR5，未分拆金额。"
+    }
+  },
+  "benchmark_type": "index",
+  "replay_defaults": {
+    "scope": "selected",
+    "layout": "score_only",
+    "offset": 2,
+    "penalty": 1
+  },
+  "rolling_calendar": true
+}

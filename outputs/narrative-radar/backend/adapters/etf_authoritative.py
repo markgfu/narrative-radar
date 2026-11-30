@@ -309,7 +309,7 @@ class ETFAuthoritative:
         except (OSError, ValueError, KeyError, TypeError):
             return None
 
-    def collect(self, keywords, profile=None):
+    def collect(self, keywords, profile=None, *, target_day=None):
         keywords = normalize_keywords(keywords)
         if profile is not None and not isinstance(profile, dict):
             raise ValueError("Profile must be a bounded dictionary")
@@ -319,6 +319,10 @@ class ETFAuthoritative:
         selection = normalize_selection(profile)
         selected_media = set(selection["media_names"])
         spec = {"adapter_version": VERSION, "keywords": keywords, "profile": profile, "selection_config": selection}
+        if target_day is not None:
+            if not isinstance(target_day,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",target_day):
+                raise ValueError("Target day must be YYYY-MM-DD")
+            spec["body_target_day_AsiaShanghai"] = target_day
         if self.article_redirect_policy is not None:
             spec["article_redirect_policy"] = self.article_redirect_policy
         fingerprint = digest(serialized(spec))
@@ -389,7 +393,8 @@ class ETFAuthoritative:
                               **publisher_identity(url, label)}
                     records.append(record)
                     rows_kept.append(record)
-                    if filter_label in AUTHORITY_LABELS and url:
+                    if (filter_label in AUTHORITY_LABELS and url and
+                        (target_day is None or (record["published_at_reported"] or "")[:10] == target_day)):
                         candidates.append(record)
                 if len(rows) < 10:
                     break

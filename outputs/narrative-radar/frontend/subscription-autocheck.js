@@ -143,7 +143,7 @@
  }
  const checker=createSubscriptionAutoChecker({enabled:persisted,visible:!document.hidden,request,onProjection:project,onState:()=>renderSubscriptionAutocheckHosts()});
  function renderSubscriptionAutocheckHosts(){
-  const wanted=page==='overview'?document.getElementById('workspace-home-subscription-updates'):page==='subscriptions'?(document.getElementById('subscription-source-options')||document.querySelector('.subscription-workspace')):null;
+  const wanted=page==='settings'?document.getElementById('settings-subscription-options'):null;
   let host=document.getElementById('subscription-autocheck');
   if(!wanted){host?.remove();return}
   if(!host){host=document.createElement('section');host.id='subscription-autocheck';host.className='subscription-autocheck';host.setAttribute('aria-label','RSS自动更新');wanted.before(host)}

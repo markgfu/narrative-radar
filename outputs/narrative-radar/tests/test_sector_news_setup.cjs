@@ -25,6 +25,20 @@ test('first generation must confirm sources and save bilingual terms before expl
 test('configured ETF opens compact preview, retains reader, and settings edits stay unpaid',async()=>{
   const f=fixture(()=>({settings:view('semiconductor',true)}));f.context.immutableReader={body:'原文完整保留',scrollTop:300};await f.open();assert.equal(f.code('sectorNewsSetupCurrent().step'),3);assert.match(f.html,/调整信源/);assert.match(f.html,/调整检索词/);await f.click('[data-news-setup-step]',{newsSetupStep:'2'});f.mutate('query',0,'text','半导体 芯片 设备');assert.equal(f.code('sectorNewsSetupCurrent().queries[0].text'),'半导体 芯片 设备');assert.equal(f.starts,0);assert.deepEqual(f.context.immutableReader,{body:'原文完整保留',scrollTop:300});
 });
+test('settings save closes without generating, and discovery offers only confirmation',async()=>{
+  const f=fixture();
+  await f.open('semiconductor',{settingsOnly:true,step:1});
+  await f.next();
+  await f.next();
+  assert.match(f.html,/已保存信源与检索词/);
+  await f.next();
+  assert.equal(f.dialog.open,false);
+  assert.equal(f.starts,0);
+  await f.open('semiconductor',{previewOnly:true});
+  assert.match(f.html,/href="#settings\/news"/);
+  assert.match(f.html,/生成今日日报/);
+  assert.doesNotMatch(f.html,/data-news-setup-step|data-news-setup-back/);
+});
 test('shared source changes save with expected revision before ETF-specific settings',async()=>{
   const f=fixture();await f.open();f.mutate('source',0,'domain','updated.example.com');await f.next();assert.equal(f.calls[1].url,'/api/sector-news/source-list/save');assert.equal(f.calls[1].args.expected_revision,1);assert.equal(f.calls[1].args.sources[0].domain,'updated.example.com');assert.equal(f.code('sectorNewsSetupCurrent().sources.revision'),2);await f.next();assert.equal(f.calls[2].url,'/api/sector-news/settings/save');assert.equal(f.calls[2].args.source_list_revision,2);assert.equal(f.calls[2].args.source_list_id,'source-list-shared');assert.equal(f.starts,0);
 });

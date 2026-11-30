@@ -111,6 +111,43 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(read['document']['body_hash'],e['body_hash'])
         with self.service.db() as db:
             with self.assertRaises(Exception):db.execute('DELETE FROM comparison_snapshots')
+    def test_registered_comparison_token_ignores_read_clock_but_binds_catalogue_revision(self):
+        catalogue = self.product.catalog
+        original = doc()
+        watch_id = 'narrative-existing'
+        catalogue.records = [{
+            'narrative_id': watch_id, 'version': 1, 'first_registered_at': WHEN,
+            'definition': {'title': 'AI就业解释', 'cause': 'AI', 'effect': '就业'},
+            'evidence': [{'version': 1, 'relation': 'same_claim', 'candidate_id': 'candidate-existing',
+                          'candidate': {'doc_id': original['doc_id'], 'edge': {'evidence': [
+                              {'quote': original['body'], 'start': 0, 'end': len(original['body'])}]}}}],
+        }]
+        read_time = WHEN
+        tracking_record = catalogue.tracking_record
+        catalogue.tracking_record = lambda identifier, revision: {
+            **tracking_record(identifier, revision), 'catalog_as_of': read_time}
+        first = self.service.view(watch_id, SCOPE, WINDOW)
+        read_time = '2026-10-14T17:01:00+08:00'
+        second = self.service.view(watch_id, SCOPE, WINDOW)
+        self.assertEqual(first['scan_id'], second['scan_id'])
+        self.assertEqual(first['token'], second['token'])
+        snapshot = self.service.freeze(watch_id, first['token'], SCOPE, WINDOW)['snapshot']
+        reviewed = self.service.review(watch_id, first['evidence'][0]['id'], first['token'], SCOPE, WINDOW,
+                                       'undetermined', 'author', {'start': 0, 'end': len(original['body']), 'text': original['body']},
+                                       '测试当前口径的作者复核')
+        catalogue.revision += 1
+        with self.assertRaisesRegex(ValueError, '材料或定义已变化'):
+            self.service.freeze(watch_id, reviewed['token'], SCOPE, WINDOW)
+        still_reviewed = self.service.view(watch_id, SCOPE, WINDOW)
+        self.assertEqual(still_reviewed['definition_hash'], reviewed['definition_hash'])
+        self.assertEqual(sum(p['reviewed_bodies'] for p in still_reviewed['platforms']), 1)
+        catalogue.records[0]['definition']['condition'] = '仅限部分岗位'
+        catalogue.records[0]['version'] = 2
+        catalogue.records[0]['evidence'][0]['version'] = 2
+        changed = self.service.view(watch_id, SCOPE, WINDOW)
+        self.assertNotEqual(changed['definition_hash'], reviewed['definition_hash'])
+        self.assertEqual(sum(p['reviewed_bodies'] for p in changed['platforms']), 0)
+        self.assertEqual(self.service.snapshot(watch_id, snapshot['id'])['snapshot'], snapshot)
     def test_snapshot_cross_watch_read_rejected(self):
         v=self.view();snap=self.service.freeze(self.watch['id'],v['token'],SCOPE,WINDOW)['snapshot']
         other=self.tracking.create('另一条','另一个命题',[['AI']],'原因','结果',[],'研究观察')['watch']

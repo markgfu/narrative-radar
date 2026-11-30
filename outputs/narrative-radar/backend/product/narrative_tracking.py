@@ -222,8 +222,9 @@ class NarrativeTracking:
             raise ValueError("没有这个个人叙事观察")
         return json.loads(row[0])
 
-    def _registered(self, identifier):
-        summary = self.product.catalog.summary()
+    def _registered(self, identifier, summary=None):
+        if summary is None:
+            summary = self.product.catalog.summary(include_history=False)
         record = next((r for r in summary["records"] if r["narrative_id"] == identifier), None)
         if not record:
             raise ValueError("没有这个叙事档案")
@@ -254,7 +255,8 @@ class NarrativeTracking:
     def list(self):
         with self.db() as db:
             personal = [json.loads(row[0]) for row in db.execute("SELECT payload FROM watches ORDER BY rowid DESC")]
-        registered = [self._registered(r["narrative_id"]) for r in self.product.catalog.summary()["records"]]
+        summary = self.product.catalog.summary(include_history=False)
+        registered = [self._registered(r["narrative_id"], summary) for r in summary["records"]]
         return {"items": personal + registered, "watchlist": self._watchlist(), "model_calls": 0,
                 "collection_started": False, "catalogue_mutated": False}
 
@@ -884,6 +886,7 @@ class NarrativeTracking:
                             "relation": (d["relation"] if watch["revision"] == d["origin_definition_revision"] else "origin_for_previous_definition") if personal else "literal_match_pending_review", "review": None,
                             "recall_basis": "personal_seed_exact_frozen_quote_not_keyword_match" if personal else "one_hop_provider_reference_context_not_shared_claim" if context_only else "literal_AND_groups_OR_terms",
                             "provider_identity": d["provider_identity"] if personal else identities.get(d['document_ref']) or self._identity(d)})
+        self._link_daily_columns(entries, cutoff)
         at = self.now()
         snapshot = {"id": "scan-" + uuid4().hex[:24], "watch_id": id, "definition_revision": watch["revision"],
                     "definition": watch, "recorded_at": at, "evidence_cutoff": cutoff, "input_scope": scopes,
@@ -903,6 +906,27 @@ class NarrativeTracking:
             db.execute("INSERT INTO scans VALUES(?,?,?,?,?,?)", (snapshot["id"], id, watch["revision"], at, raw, digest(raw)))
         return {"watch": watch, "scan": self._scan_summary(snapshot), "evidence_count": len(entries), "model_calls": 0,
                 "collection_started": False, "catalogue_mutated": False}
+
+    def _link_daily_columns(self, entries, cutoff):
+        columns = getattr(getattr(self, 'materials', None), 'columns', None)
+        if columns is None:
+            return
+        by_material = defaultdict(list)
+        for entry in entries:
+            source = entry.get('shared_material_snapshot') or entry.get('source_snapshot') or {}
+            if source.get('material_id'):
+                by_material[source['material_id']].append(entry)
+        if not by_material:
+            return
+        try:
+            references = columns.provenance(list(by_material), cutoff=cutoff)
+        except (ValueError, OSError, sqlite3.Error):
+            # Report references are optional context for verified original text.
+            return
+        for material_id, matching_entries in by_material.items():
+            if reports := references.get(material_id):
+                for entry in matching_entries:
+                    entry['daily_columns'] = reports[:3]
 
     @staticmethod
     def _scan_summary(scan):
@@ -999,10 +1023,12 @@ class NarrativeTracking:
             entries.append({**e, "review": review, "relation": review["relation"] if review else e["relation"]})
         return entries
 
-    def _registered_entries(self, watch):
-        dossier = self.product.catalog.frozen(watch["id"])
-        if (dossier["record"]["version"] != watch["revision"] or digest(pack(dossier["record"]["definition"])) != watch["definition_hash"]
-                or self.product.catalog.summary()["revision"] != watch["catalogue_revision"]):
+    def _registered_entries(self, watch, *, legacy_archive=False):
+        catalogue = self.product.catalog
+        dossier = (catalogue.frozen(watch["id"]) if legacy_archive else
+                   catalogue.tracking_record(watch["id"], watch["catalogue_revision"]))
+        if (dossier["record"]["version"] != watch["revision"]
+                or digest(pack(dossier["record"]["definition"])) != watch["definition_hash"]):
             raise ValueError("已建档叙事读取期间发生变化，请重开")
         entries, grouped = [], {}
         for link in dossier["record"]["evidence"]:
@@ -1035,7 +1061,7 @@ class NarrativeTracking:
                 entries.append(entry)
         archive = [{"id": "archive-" + str(e["seq"]), "at": e["recorded_at"], "kind": "catalogue_" + e["kind"],
                     "label": "档案操作：" + e["kind"], "evidence_id": None, "version": e["version"]} for e in dossier["timeline"]]
-        if self.product.catalog.summary()["revision"] != watch["catalogue_revision"]:
+        if catalogue.summary(include_history=False)["revision"] != watch["catalogue_revision"]:
             raise ValueError("已建档叙事读取期间发生变化，请重开")
         # A fresh dossier includes the current read cutoff in its snapshot hash.
         # Keep that global snapshot semantics, but bind the reader to actual
@@ -1045,6 +1071,8 @@ class NarrativeTracking:
             "dossier": {k: v for k, v in dossier.items() if k not in {"snapshot_id", "catalog_as_of"}},
             "sources": [{k: v for k, v in entry.items() if k != "body"} for entry in entries],
         }))
+        if not legacy_archive:
+            reader_identity = "registered-" + reader_identity
         return entries, {"id": reader_identity, "watch_id": watch["id"], "definition_revision": watch["revision"],
                          "recorded_at": dossier["catalog_as_of"], "evidence_cutoff": dossier["evidence_as_of"],
                          "matched_candidates": len(entries), "mode": "registered_dossier_exact_links_not_keyword_scan",
@@ -1190,6 +1218,8 @@ class NarrativeTracking:
         for e in entries:
             doc = "doc:" + e["id"]
             nodes[doc] = {"id": doc, "kind": "document", "label": e["title"], "evidence_id": e["id"], "platform": e["platform"]}
+            if e.get("daily_columns"):
+                nodes[doc]["daily_columns"] = e["daily_columns"]
             personal = e.get("source_kind") == "personal_discovery_seed_not_market_document"
             material_only = e.get("evidence_kind") == "personal_material"
             edge(topic, doc, "personal_material_attachment" if material_only else "personal_seed_candidate" if personal else "candidate_topic_match" if e["relation"] == "literal_match_pending_review" else "reviewed_claim_relationship",
@@ -1402,7 +1432,12 @@ class NarrativeTracking:
                 identity = scan["id"] if scan else None
         else:
             watch = self._registered(id)
-            entries, summary, _ = self._registered_entries(watch)
+            # Saved snapshots and excerpts can carry the original archive-based ID.
+            legacy = isinstance(scan_id, str) and re.fullmatch(r"[a-f0-9]{64}", scan_id) is not None
+            entries, summary, _ = self._registered_entries(watch, legacy_archive=legacy)
+            identity = summary["id"]
+            if scan_id is not None and scan_id != identity:
+                raise ValueError("档案快照已变化，请重新打开")
             with self.db() as db:
                 seeds = self._note_seeds(db, id)
             for seed in seeds:
@@ -1411,11 +1446,19 @@ class NarrativeTracking:
                 if not seed["target_definition_current"]:
                     seed["relation"] = "origin_for_previous_definition"
             entries.extend(seeds)
-            identity = summary["id"]
-            if scan_id is not None and scan_id != identity:
-                raise ValueError("档案快照已变化，请重新打开")
         row = next((e for e in entries if e["id"] == evidence_id), None)
         if not row:
             raise ValueError("这份证据不属于当前观察与扫描")
         return {"watch_id": id, "scan_id": identity, "document": row, "model_calls": 0,
                 "catalogue_mutated": False, "external_requests": 0}
+
+    def forecast_candidates(self, id):
+        """Expose the frozen source references without promoting tracking labels."""
+        with self.db() as db:
+            watch = self._personal(db, id)
+            scan = self._scan(db, watch)
+            if scan is None or scan["definition_revision"] != watch["revision"]:
+                raise ValueError("请先按当前叙事定义扫描已存原文")
+            return watch, scan["id"], [public_evidence(e) for e in scan["evidence"]
+                if e.get("source_kind") != "personal_discovery_seed_not_market_document"
+                and e.get("evidence_kind") != "personal_material"]

@@ -130,7 +130,7 @@ class ProductView:
             interval=(parse_aware(later['started_at'])-parse_aware(earlier['started_at'])).total_seconds()/3600
             overlap=max(0,(min(parse_aware(earlier['publication_window_end']),parse_aware(later['publication_window_end']))-
                 max(parse_aware(earlier['publication_window_start']),parse_aware(later['publication_window_start']))).total_seconds()/3600)
-        catalog=self.catalog.summary()
+        catalog=self.catalog.summary(include_history=False)
         return {'etf':{'symbol':'159995.SZ','name':'华夏国证半导体芯片ETF','benchmark':'510300.SH'},
             'latest_run':None if not latest else {k:latest.get(k) for k in ['run_id','state','started_at','finished_at','observation_day','publication_window_start','publication_window_end']},
             'inventory':{'captured_text_versions':len(text),'in_window_text_versions':sum(r['publication_window_member'] and r['usable_captured_text'] for r in text.values()),

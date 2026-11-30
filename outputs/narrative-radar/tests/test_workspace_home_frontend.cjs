@@ -13,9 +13,9 @@ function fixture(){
 }
 const entry=(kind,extra={})=>({kind,id:kind+'-id',version_id:kind==='subscription'?'v1':undefined,title:'AI工作变化',summary:'来源提出的解释。',source_count:2,published_at:'2026-10-15T07:00:00+08:00',...extra});
 
-test('context tools remain available under the original five workspace mapping',()=>{
+test('context tools remain available in their research workspaces',()=>{
  const f=fixture();
- for(const [main,tools] of [['subscriptions',['narratives','evidence','collection-list','sources']],['etfs',['market','etf-library','methodology','forecast']],['tracking',['study']]]){
+ for(const [main,tools] of [['subscriptions',['narratives','evidence']],['etfs',['market','etf-library']],['tracking',['study']]]){
   const html=f.run(`renderWorkspaceContextNav('${main}')`),start=html.indexOf('<details class="workspace-context-tools">'),end=html.indexOf('</details>',start);
   assert.ok(start>0);assert.match(html.slice(0,start),new RegExp(`data-page="${main}"`));
   for(const tool of tools)assert.match(html.slice(start,end),new RegExp(`data-page="${tool}"`));
@@ -24,8 +24,6 @@ test('context tools remain available under the original five workspace mapping',
  const auxiliary=f.run("renderWorkspaceContextNav('evidence')");
  assert.match(auxiliary,/<summary>相关工具 · 原文检索<\/summary>/);
  assert.match(auxiliary,/data-page="evidence" class="is-current" aria-current="page"/);
- const alias=f.run("renderWorkspaceContextNav('linkage')");
- assert.match(alias,/data-page="etfs" class="is-current" aria-current="page"/);
 });
 
 test('discovery mounts the shared ETF brief before its reader and binds only on discovery',()=>{

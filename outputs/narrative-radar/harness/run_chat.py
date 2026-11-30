@@ -96,7 +96,7 @@ def run(context,corpus_path,scope_path,index_path,question,history=None,deadline
             rules={'chat_context_id':'get_chat_context原样值','answer_chinese':'中文回答，尽量500字以内；仅描述已有资料，不猜数字或未来涨跌。',
                 'citations':[{'library':'evidence、methods、knowledge或reader','item_id':'工具值','body_hash':'工具值','start':0,'end':1,'quote':'原文工具值','url':'片段恢复工具根对象的url原样值；仅工具返回null时用null'}],
                 'limitations':['来源及研究局限']}
-            prompt='先调用get_chat_context。最多6次只读工具调用（包括检索和片段恢复）。问题：'+question
+            prompt='先调用get_chat_context。最多6次只读工具调用（包括检索和片段恢复）。每条放入citations的引用都必须先调用get_passage（或get_knowledge_passage/get_reader_passage），并逐字原样复制该工具返回的library、item_id、body_hash、start、end、quote与url（不得增删标点空格，不得把search_evidence/search_methods摘要直接放入citations）；若仅依据get_chat_context回答或未调用片段恢复工具，citations返回空数组[]。问题：'+question
             if knowledge_enabled:
                 prompt+='\n当前已启用个人知识库。读完上下文后必须用本次问题中的简短中文主题词实际调用search_knowledge（query最多200字，limit建议2）。对于相关结果，用get_knowledge_passage恢复精确偏移后引用knowledge；不相关或没有结果时，说明知识库未找到支持，不强行引用。保留总共6次工具预算给当前对象要求的原文核对。'
             if reader_enabled:

@@ -1,10 +1,10 @@
 'use strict';
 
 // Read-only home projections: catalogue/homeFeed/feeds come from refresh(); the
-// only additional requests are tracking/list and etf/state. A watch's updated_at
+// additional requests read tracking, market and saved forecast summaries. A watch's updated_at
 // describes its saved definition/catalogue, never a new scan or a market trend.
 // RSS reading, audio controls and explicit AI actions keep their existing hosts.
-const workspaceHomeDesk={items:null,watchlist:[],etfs:null,loading:false,error:null,serial:0};
+const workspaceHomeDesk={items:null,watchlist:[],etfs:null,forecasts:null,forecastComparison:null,forecastError:false,loading:false,error:null,serial:0};
 const workspaceWelcomeKey='narrative-radar.ui.welcome-dismissed';
 let workspaceWelcomeShown=false;
 function maybeShowWorkspaceWelcome(){
@@ -19,18 +19,17 @@ const workspaceNumber=value=>typeof value==='number'&&Number.isFinite(value)?val
 
 function workspaceContextGroup(currentPage){
  const groups=[
-  {main:'subscriptions',title:'叙事发现',tabs:[['subscriptions','阅读与播客'],['narratives','候选线索'],['evidence','原文检索'],['collection-list','研究采集清单'],['sources','覆盖记录']]},
-  {main:'etfs',title:'我的ETF',aliases:['linkage'],tabs:[['etfs','自选与提醒'],['market','行情与持仓'],['etf-library','资料底库'],['methodology','论文与指标'],['forecast','预测实验']]},
+  {main:'subscriptions',title:'叙事发现',tabs:[['subscriptions','阅读与播客'],['narratives','候选线索'],['evidence','原文检索']]},
+  {main:'etfs',title:'我的ETF',tabs:[['etfs','自选与提醒'],['market','行情与持仓'],['etf-library','资料底库']]},
   {main:'tracking',title:'叙事跟踪',tabs:[['tracking','我的叙事'],['study','使用指引']]}
  ];
- return groups.find(group=>group.tabs.some(([key])=>key===currentPage)||group.aliases?.includes(currentPage))||null;
+ return groups.find(group=>group.tabs.some(([key])=>key===currentPage))||null;
 }
 
 function renderWorkspaceContextNav(currentPage){
  const group=workspaceContextGroup(currentPage);if(!group)return '';
- const activePage=group.aliases?.includes(currentPage)?group.main:currentPage;
- const primary=group.tabs.find(([key])=>key===group.main),tools=group.tabs.filter(([key])=>key!==group.main),active=group.tabs.find(([key])=>key===activePage);
- return `<nav class="workspace-context-nav" aria-label="${esc(group.title)}内导航"><div class="workspace-context-tabs"><button type="button" data-page="${group.main}" class="${activePage===group.main?'is-current':''}" ${activePage===group.main?'aria-current="page"':''}>${activePage===group.main?'':'‹ '}${esc(primary[1])}</button><details class="workspace-context-tools"><summary>相关工具${activePage!==group.main?` · ${esc(active?.[1]||group.title)}`:''}</summary><div class="workspace-tool-menu">${tools.map(([key,label])=>`<button type="button" data-page="${key}" class="${key===activePage?'is-current':''}" ${key===activePage?'aria-current="page"':''}>${esc(label)}</button>`).join('')}</div></details></div></nav>`;
+ const primary=group.tabs.find(([key])=>key===group.main),tools=group.tabs.filter(([key])=>key!==group.main),active=group.tabs.find(([key])=>key===currentPage);
+ return `<nav class="workspace-context-nav" aria-label="${esc(group.title)}内导航"><div class="workspace-context-tabs"><button type="button" data-page="${group.main}" class="${currentPage===group.main?'is-current':''}" ${currentPage===group.main?'aria-current="page"':''}>${currentPage===group.main?'':'‹ '}${esc(primary[1])}</button><details class="workspace-context-tools"><summary>相关工具${currentPage!==group.main?` · ${esc(active?.[1]||group.title)}`:''}</summary><div class="workspace-tool-menu">${tools.map(([key,label])=>`<button type="button" data-page="${key}" class="${key===currentPage?'is-current':''}" ${key===currentPage?'aria-current="page"':''}>${esc(label)}</button>`).join('')}</div></details></div></nav>`;
 }
 
 function workspaceHomeWatches(){
@@ -59,21 +58,75 @@ function workspaceRelatedETFs(){
  return `<section class="surface workspace-home-etfs"><div class="section-title"><h2>我的ETF观察</h2><button type="button" class="subtle" data-page="etfs">查看自选 →</button></div><p class="workspace-section-note">已存行情与个人关注关系，实际持仓与影响仍需核对。</p>${rows||'<div class="workspace-soft-empty">尚未读取自选ETF。<button type="button" data-page="etfs">查看我的ETF →</button></div>'}</section>`;
 }
 
+function workspaceForecastDifference(value){
+ if(!Number.isFinite(value))return '暂无';
+ const rounded=Math.abs(value).toFixed(2);
+ return Number(rounded)===0?'与基准基本持平':`${value>0?'领先':'落后'} ${rounded} 个百分点`;
+}
+function workspaceForecastLink(id,topic,day){
+ return '#forecast/'+encodeURIComponent(id)+'/'+encodeURIComponent(topic)+'/'+encodeURIComponent(day);
+}
+function workspaceForecastComparison(comparison){
+ if(!comparison?.rows?.length)return '';
+ const benchmark=typeof forecastBenchmarkName==='function'?forecastBenchmarkName(comparison):comparison.benchmark;
+ const rows=comparison.rows.map(row=>{
+  const asset=typeof forecastAssetName==='function'?forecastAssetName(row.asset):row.asset;
+  const href=workspaceForecastLink(row.id,comparison.topic_id,comparison.day);
+  return `<tr><th scope="row"><a href="${esc(href)}">${esc(asset)}</a></th>
+    <td>${workspaceForecastDifference(row.predictions.tn)}</td><td>${workspaceForecastDifference(row.actual)}</td></tr>`;
+ }).join('');
+ return `<div class="workspace-forecast-comparison"><h3>行业 ETF 对照 <span class="chip grey">历史回放</span></h3>
+   <p class="small muted">${esc(comparison.title)} · 共同基准 ${esc(benchmark)} · ${esc(comparison.entry)} 至 ${esc(comparison.exit)}</p>
+   <div class="workspace-forecast-table"><table><thead><tr><th scope="col">研究对象</th>
+     <th scope="col">行情＋报道占比预测</th><th scope="col">实际表现</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function workspaceForecastCards(){
+ const items=workspaceArray(workspaceHomeDesk.forecasts).filter(item=>item.benchmark==='000300.SH'&&item.benchmark_type==='index');
+ const comparison=workspaceForecastComparison(workspaceHomeDesk.forecastComparison);
+ if(!items?.length&&!comparison&&!workspaceHomeDesk.forecastError)return '';
+ const cards=workspaceArray(items).map(item=>{
+  const methods=Object.entries(item.predictions).filter(([key])=>key!=='zero');
+  const details=methods.map(([key,value])=>{
+   const name=typeof forecastModelName==='function'?forecastModelName(key,item.model_labels[key]):item.model_labels[key];
+   return `<div><dt>${esc(name)}</dt><dd>${workspaceForecastDifference(value)}</dd></div>`;
+  }).join('');
+  const href=workspaceForecastLink(item.id,item.topic_id,item.day);
+  const asset=typeof forecastAssetName==='function'?forecastAssetName(item.asset):item.asset;
+  const benchmark=typeof forecastBenchmarkName==='function'?forecastBenchmarkName(item):item.benchmark;
+  const status=item.status==='settled'?'已结算':item.status==='awaiting_score'?'已到期 · 待结算':'未到期';
+  return `<article><span class="chip">${status}</span><h3><a href="${esc(href)}">${esc(item.title)}</a></h3>
+    <p>${esc(asset)} 相对 ${esc(benchmark)}</p>
+    <dl aria-label="预测收益差">${details}</dl>
+    ${item.status==='settled'?`<p><b>实际 ${workspaceForecastDifference(item.actual)}</b></p>`:''}
+    <p class="small muted">${esc(item.entry)} 开盘至 ${esc(item.exit)} 收盘</p></article>`;
+ }).join('');
+ return `<section class="surface workspace-home-forecasts"><div class="section-title"><h2>ETF 预测实验</h2><a href="#forecast">查看全部 →</a></div>
+   ${workspaceHomeDesk.forecastError?'<p class="small muted" role="status">本次未能读取预测记录，可到实验页查看。</p>':''}
+   ${comparison}
+   ${cards?`<details class="workspace-forecast-live" ${comparison?'':'open'}><summary>已保存的前瞻预测</summary><div class="workspace-forecast-grid">${cards}</div></details>`:''}</section>`;
+}
+
 function renderWorkspaceHome(){
- return `<div id="workspace-home" class="workspace-home"><header class="workspace-home-heading"><div><h1>叙事动态</h1><p>关注的解释、ETF与信源，今天有什么值得继续看。</p></div><button type="button" data-page="subscriptions">发现新线索 →</button></header><div id="workspace-home-headline">${typeof renderHeadlineHero==='function'?renderHeadlineHero():'<div class="empty">正在读取已保存的头条…</div>'}</div><div class="workspace-home-columns">${workspaceTrackingUpdates()}${workspaceRelatedETFs()}</div><div id="workspace-home-subscription-updates">${typeof renderSubscriptionUpdates==='function'?renderSubscriptionUpdates():''}</div></div>`;
+ return `<div id="workspace-home" class="workspace-home"><header class="workspace-home-heading"><div><h1>叙事动态</h1><p>关注的解释、ETF与信源，今天有什么值得继续看。</p></div><button type="button" data-page="subscriptions">发现新线索 →</button></header><div id="workspace-home-headline">${typeof renderHeadlineHero==='function'?renderHeadlineHero():'<div class="empty">正在读取已保存的头条…</div>'}</div>${workspaceForecastCards()}<div class="workspace-home-columns">${workspaceTrackingUpdates()}${workspaceRelatedETFs()}</div><div id="workspace-home-subscription-updates">${typeof renderSubscriptionUpdates==='function'?renderSubscriptionUpdates():''}</div></div>`;
 }
 
 async function loadWorkspaceHome(){
  if(page!=='overview')return;
  const serial=++workspaceHomeDesk.serial;workspaceHomeDesk.loading=true;workspaceHomeDesk.error=null;
- const results=await Promise.allSettled([api('/api/tracking/list'),api('/api/etf/state')]);
+ const forecastRequest=window.guestShare?Promise.resolve({items:[]}):api('/api/etf/forecast-replay/latest',{});
+ const results=await Promise.allSettled([api('/api/tracking/list'),api('/api/etf/state'),forecastRequest]);
  if(serial!==workspaceHomeDesk.serial)return;
- const [tracking,etfs]=results;
+ const [tracking,etfs,forecasts]=results;
  if(tracking.status==='fulfilled'){
   workspaceHomeDesk.items=workspaceArray(tracking.value.items);
   workspaceHomeDesk.watchlist=workspaceArray(tracking.value.watchlist);
  }else workspaceHomeDesk.error='部分观察未能读取；可打开叙事跟踪重试。';
  if(etfs.status==='fulfilled')workspaceHomeDesk.etfs=etfs.value;
+ workspaceHomeDesk.forecastError=forecasts.status!=='fulfilled';
+ if(forecasts.status==='fulfilled'){
+  workspaceHomeDesk.forecasts=workspaceArray(forecasts.value.items);
+  workspaceHomeDesk.forecastComparison=forecasts.value.comparison||null;
+ }
  workspaceHomeDesk.loading=false;
  if(page==='overview')render();
 }
@@ -145,7 +198,8 @@ function discoveryRestorePanel(mode){
 }
 function discoverySizeWorkspace(){
  const root=document.getElementById('workspace-discovery');if(!root?.querySelector||typeof window==='undefined')return;
- const mode=discoveryActiveMode(),panel=document.getElementById('discovery-mode-'+mode),desk=panel?.querySelector('.discovery-news-workspace,.discovery-reader-workspace');
+ const mode=discoveryActiveMode(),panel=document.getElementById('discovery-mode-'+mode);
+ const desk=panel?.querySelector('#sector-column-workspace:not([hidden]) .sector-column-reader-grid')||panel?.querySelector('.discovery-news-workspace,.discovery-reader-workspace');
  if(!desk?.getBoundingClientRect||!root.style)return;
  const top=Math.max(0,desk.getBoundingClientRect().top);
  root.style.setProperty('--discovery-available-height',Math.max(280,Math.floor(window.innerHeight-top-24))+'px');
@@ -184,7 +238,11 @@ function discoveryShowList(mode=discoveryActiveMode()){
 function renderDiscoveryWorkspace(){
  const mode=discoveryActiveMode(),sectorBrief=typeof sectorNewsPanel==='function'?sectorNewsPanel({discovery:true}):'<div class="empty">正在读取ETF资讯…</div>';
  const reader=typeof renderSubscriptionWorkspace==='function'?renderSubscriptionWorkspace('',{embedded:true}):'<div class="empty">正在读取订阅与播客…</div>';
- return `<div id="workspace-discovery" class="workspace-discovery discovery-unified" data-discovery-mode="${mode}"><header class="discovery-heading"><div><h1>叙事发现</h1><p>从关切的市场与信源，发现值得跟踪的线索。</p></div><details class="discovery-more"><summary>更多</summary><div class="discovery-more-menu"><button type="button" data-discovery-brief-tools data-discovery-only="sources" ${mode==='sources'?'':'hidden'}>整理信源日报 / 周报</button><button type="button" data-page="narratives">候选线索</button><button type="button" data-page="evidence">原文检索</button><button type="button" data-page="collection-list">研究采集清单</button><button type="button" data-page="sources">覆盖记录</button></div></details></header><div class="discovery-mode-bar"><div class="discovery-mode-tabs" role="tablist" aria-label="发现内容"><button type="button" id="discovery-tab-etf" role="tab" aria-selected="${mode==='etf'}" aria-controls="discovery-mode-etf" data-discovery-mode="etf" tabindex="${mode==='etf'?0:-1}">ETF资讯</button><button type="button" id="discovery-tab-sources" role="tab" aria-selected="${mode==='sources'}" aria-controls="discovery-mode-sources" data-discovery-mode="sources" tabindex="${mode==='sources'?0:-1}">我的信源</button></div><button type="button" class="discovery-manage-sources" data-manage-sources data-discovery-only="sources" ${mode==='sources'?'':'hidden'}>管理信源</button></div><section id="discovery-mode-etf" class="discovery-mode-panel ${discoveryWorkspaceDesk.mobileReading.etf?'is-mobile-reading':''}" role="tabpanel" aria-labelledby="discovery-tab-etf" ${mode==='etf'?'':'hidden inert'}>${sectorBrief}</section><section id="discovery-mode-sources" class="discovery-mode-panel ${discoveryWorkspaceDesk.mobileReading.sources?'is-mobile-reading':''}" role="tabpanel" aria-labelledby="discovery-tab-sources" ${mode==='sources'?'':'hidden inert'}>${reader}</section></div>`;
+ const columnsAvailable=typeof renderSectorColumnsWorkspace==='function';
+ const columnsOpen=columnsAvailable&&sectorColumns.open;
+ const columnsToggle=columnsAvailable?`<button type="button" id="sector-column-toggle" class="discovery-manage-sources" data-discovery-only="etf" aria-controls="sector-column-workspace" aria-expanded="${columnsOpen}" ${mode==='etf'?'':'hidden'}>${columnsOpen?'返回ETF资讯':'栏目日报'}</button>`:'';
+ const etfContent=columnsAvailable?`<div id="sector-column-existing-news" ${columnsOpen?'hidden inert':''}>${sectorBrief}</div>${renderSectorColumnsWorkspace()}`:sectorBrief;
+ return `<div id="workspace-discovery" class="workspace-discovery discovery-unified" data-discovery-mode="${mode}"><header class="discovery-heading"><div><h1>叙事发现</h1><p>从关切的市场与信源，发现值得跟踪的线索。</p></div><details class="discovery-more"><summary>更多</summary><div class="discovery-more-menu"><button type="button" data-discovery-brief-tools data-discovery-only="sources" ${mode==='sources'?'':'hidden'}>整理信源日报 / 周报</button><button type="button" data-page="narratives">候选线索</button><button type="button" data-page="evidence">原文检索</button></div></details></header><div class="discovery-mode-bar"><div class="discovery-mode-tabs" role="tablist" aria-label="发现内容"><button type="button" id="discovery-tab-etf" role="tab" aria-selected="${mode==='etf'}" aria-controls="discovery-mode-etf" data-discovery-mode="etf" tabindex="${mode==='etf'?0:-1}">ETF资讯</button><button type="button" id="discovery-tab-sources" role="tab" aria-selected="${mode==='sources'}" aria-controls="discovery-mode-sources" data-discovery-mode="sources" tabindex="${mode==='sources'?0:-1}">我的信源</button></div>${columnsToggle}<button type="button" class="discovery-manage-sources" data-manage-sources data-discovery-only="sources" ${mode==='sources'?'':'hidden'}>选择信源</button></div><section id="discovery-mode-etf" class="discovery-mode-panel ${discoveryWorkspaceDesk.mobileReading.etf?'is-mobile-reading':''}" role="tabpanel" aria-labelledby="discovery-tab-etf" ${mode==='etf'?'':'hidden inert'}>${etfContent}</section><section id="discovery-mode-sources" class="discovery-mode-panel ${discoveryWorkspaceDesk.mobileReading.sources?'is-mobile-reading':''}" role="tabpanel" aria-labelledby="discovery-tab-sources" ${mode==='sources'?'':'hidden inert'}>${reader}</section></div>`;
 }
 
 function bindDiscoveryWorkspace(){

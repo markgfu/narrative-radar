@@ -27,16 +27,15 @@ function fixture(apiImpl){
   return {c,run,calls,nodes,historyCalls,draw:()=>{c.render();return c.html},click:async(attribute,value='')=>{for(const fn of events.get('click')||[])await fn({target:target(attribute,value)})},toggle:(identity,open,isConnected=true)=>{for(const fn of events.get('toggle')||[])fn({target:{dataset:{trackingDisclosure:identity},open,isConnected}})}};
 }
 
-test('one long-lived detail has four accessible tabs and the actual shared ETF renderer',()=>{
+test('one long-lived detail has three accessible tabs and the shared ETF renderer',()=>{
   const f=fixture(),html=f.draw();
-  assert.equal((html.match(/role="tab" /g)||[]).length,4);
+  assert.equal((html.match(/role="tab" /g)||[]).length,3);
   assert.match(html,/tracking-panel-overview" role="tabpanel"[^>]*>(?![\s\S]*$a)/);
-  for(const tab of ['evidence','spread','notes'])assert.match(html,new RegExp('id="tracking-panel-'+tab+'"[^>]* hidden'));
-  assert.equal((html.match(/class="surface aligned-desk"/g)||[]).length,1);
+  for(const tab of ['evidence','spread'])assert.match(html,new RegExp('id="tracking-panel-'+tab+'"[^>]* hidden'));
+  assert.match(html,/tracking-price-preview/);assert.doesNotMatch(html,/class="surface aligned-desk"/);f.toggle('topic-one/aligned',true);assert.equal((f.draw().match(/class="surface aligned-desk"/g)||[]).length,1);
   assert.doesNotMatch(html,/data-study-watch|打开统一详情/);
   assert.match(html,/data-tracking-doc="e-one"/);
-  assert.match(html,/id="existing-notes-panel"/);
-  assert.match(html,/全部叙事共用/);
+  assert.doesNotMatch(html,/tracking-tab-notes|tracking-panel-notes|existing-notes-panel/);
   assert.equal(f.calls.length,0);
 });
 
@@ -62,10 +61,10 @@ test('a default price background is hidden when the narrative has no saved ETF a
 });
 
 test('the ETF selector admits saved hypotheses only and preserves the independent ETF selection',()=>{
-  const f=fixture(),before=f.run('JSON.stringify(fixtureView)'),html=f.draw();
-  const selector=html.match(/<select id="tracking-etf">([\s\S]*?)<\/select>/)[1];
-  assert.match(selector,/159995.SZ/);assert.doesNotMatch(selector,/510300.SH|999999.SH/);
-  assert.match(html,/<span class="legend-price">半导体ETF<\/span>/);
+  const f=fixture();f.run("fixtureView.watch.symbols.push('510300.SH')");const before=f.run('JSON.stringify(fixtureView)'),html=f.draw();
+  const selector=html.match(/<select id="tracking-etf"[^>]*>([\s\S]*?)<\/select>/)[1];
+  assert.match(selector,/159995.SZ/);assert.match(selector,/510300.SH/);assert.doesNotMatch(selector,/999999.SH/);
+  assert.match(html,/半导体ETF的已存收盘走势/);
   assert.equal(f.run('etfDesk.selected'),'510300.SH');assert.equal(f.run('JSON.stringify(fixtureView)'),before);
 });
 
@@ -77,7 +76,7 @@ test('the adapter retains exact source clocks, archive receipts and observed cou
   assert.ok(r.alignment.modes.daily.events.some(e=>e.id==='saved-definition'));
   assert.deepEqual(r.alignment.metrics.map(m=>m.points.map(p=>p.value)),[[2],[1]]);
   assert.equal(r.alignment.modes.intraday.points.length,0);
-  const html=f.draw();assert.match(html,/已存行情提供方/);assert.match(html,/2026-10-13T17:00:00\+08:00/);assert.match(html,/个人随记不进入来源计数/);assert.match(html,/当前相关系数与滞后相关尚未输出/);
+  assert.equal(r.alignment.modes.daily.points.at(-1).provenance.bar_available_at,'2026-10-13T17:00:00+08:00');assert.doesNotMatch(f.draw(),/当前相关系数与滞后相关尚未输出/);
 });
 
 test('opening a narrative synchronizes page, history, selected watch and loaded detail',async()=>{
@@ -111,8 +110,8 @@ test('an explicit return to the list stays unselected through a refresh',async()
 });
 
 test('switching panels retains manual observation and review drafts and does not call an API',async()=>{
-  const f=fixture();f.run("trackingDesk.draft={title:'手写观察草稿'};trackingDesk.reviewDraft={reason:'手写复核理由'}");await f.click('tracking-tab','notes');
-  assert.equal(f.run('trackingDesk.tab'),'notes');assert.equal(f.run('trackingDesk.draft.title'),'手写观察草稿');assert.equal(f.run('trackingDesk.reviewDraft.reason'),'手写复核理由');assert.equal(f.calls.length,0);
+  const f=fixture();f.run("trackingDesk.draft={title:'手写观察草稿'};trackingDesk.reviewDraft={reason:'手写复核理由'}");await f.click('tracking-tab','evidence');
+  assert.equal(f.run('trackingDesk.tab'),'evidence');assert.equal(f.run('trackingDesk.draft.title'),'手写观察草稿');assert.equal(f.run('trackingDesk.reviewDraft.reason'),'手写复核理由');assert.equal(f.calls.length,0);
 });
 
 test('the same alignment adapter accepts an independent ETF workspace without borrowing tracking selection',()=>{
@@ -156,27 +155,213 @@ test('opening from ETF preserves its saved association and falls back when the r
 
 test('linked personal and registered overviews explicitly return to the same selected ETF and registered audit keeps the real id',async()=>{
   const f=fixture();f.run("fixtureView.watch.symbols=['159995.SZ','510300.SH'];fixtureView.etf_links.push({symbol:'510300.SH',reason:'已存宽基观察'});trackingDesk.symbol='510300.SH';fixtureView.etf_alignment.symbol='510300.SH';globalThis.openETFWorkspace=async(symbol,id)=>{globalThis.openedETF={symbol,id}}");
-  assert.match(f.draw(),/<button data-tracking-etf-open>在我的ETF查看 →<\/button>/);await f.click('tracking-etf-open');assert.deepEqual(clone(f.run('openedETF')),{symbol:'510300.SH',id:'topic-one'});
-  f.run("fixtureView.watch.kind='registered'");const html=f.draw();assert.match(html,/data-record-audit="topic-one"/);assert.doesNotMatch(html,/data-record-audit="\$\{/);assert.match(html,/<button data-tracking-etf-open>在我的ETF查看 →<\/button>/);
+  assert.match(f.draw(),/<button[^>]+data-tracking-etf-open>查看 ETF →<\/button>/);await f.click('tracking-etf-open');assert.deepEqual(clone(f.run('openedETF')),{symbol:'510300.SH',id:'topic-one'});
+  f.run("fixtureView.watch.kind='registered'");const html=f.draw();assert.match(html,/data-tracking-archive-open="topic-one"/);assert.match(html,/<button[^>]+data-tracking-etf-open>查看 ETF →<\/button>/);
   await f.click('tracking-etf-open');assert.deepEqual(clone(f.run('openedETF')),{symbol:'510300.SH',id:'topic-one'});assert.equal(f.calls.length,0);
 });
 
-test('overview leads with exact source and clocks while maintenance remains accessible on demand',()=>{
+test('overview puts the claim, recent originals and saved ETF trend before the graph',()=>{
   const f=fixture(),before=f.run('JSON.stringify(fixtureView)'),html=f.draw();
-  assert.ok(html.indexOf('tracking-current-state')<html.indexOf('class="surface aligned-desk"'));
-  assert.match(html,/data-tracking-disclosure="topic-one\/setup"\s*><summary>观察设定、材料范围与维护/);
-  assert.match(html,/data-tracking-edit/);assert.match(html,/data-tracking-scan/);
+  const order=['id="tracking-claim-title"','id="tracking-recent-title"','id="tracking-market-title"','id="tracking-graph-title"'].map(token=>html.indexOf(token));
+  assert.ok(order.every((position,index)=>position>=0&&(!index||position>order[index-1])));
+  assert.match(html,/<section class="surface tracking-knowledge" data-tracking-graph[^>]*><div class="section-title"><h2 id="tracking-graph-title">关系图谱<\/h2>/);
+  assert.doesNotMatch(html,/data-tracking-disclosure="topic-one\/graph"|指标依据与数据条件|计算口径、文献与缺失/);
   const snapshot=f.run('trackingWorkspaceSnapshot(fixtureView)');
-  assert.match(snapshot,/带有条件的解释原句/);assert.match(snapshot,/2026-10-13T19:00:00\+08:00/);assert.match(snapshot,/2026-10-14T08:00:00\+08:00/);assert.match(snapshot,/2026-10-14T10:00:00\+08:00/);
-  assert.match(snapshot,/连续指标仍需固定采集范围/);assert.equal(f.run('JSON.stringify(fixtureView)'),before);assert.equal(f.calls.length,0);
+  assert.match(snapshot,/带有条件的解释原句/);assert.match(snapshot,/2026-10-13T19:00:00\+08:00/);assert.match(snapshot,/2026-10-14T08:00:00\+08:00/);
+  assert.equal(f.run('JSON.stringify(fixtureView)'),before);assert.equal(f.calls.length,0);
+});
+
+test('the cross-narrative case is offered once, on the list without an open narrative',()=>{
+  const f=fixture();
+  f.run("globalThis.renderNarrativeNetwork=()=>'<div>跨叙事示例</div>'");
+  assert.doesNotMatch(f.draw(),/跨叙事图谱 · 德州数据中心/);
+  f.run('trackingDesk.view=null;trackingDesk.id=null');
+  assert.equal((f.draw().match(/跨叙事图谱 · 德州数据中心/g)||[]).length,1);
+});
+
+test('overview, evidence cards and propagation each preserve their own route to the same original',()=>{
+  const f=fixture();
+  f.run("fixtureView.earliest_observed={publication:{at:'2026-10-13T19:00:00+08:00',evidence_id:'e-one'},availability:{at:'2026-10-14T08:00:00+08:00',evidence_id:'e-one'}}");
+  const [,overview,evidence,spread]=f.draw().split(/id="tracking-panel-(?:overview|evidence|spread)"/);
+  assert.match(overview,/data-tracking-tab="evidence">查看全部证据/);
+  assert.match(overview,/tracking-recent-list[\s\S]*data-tracking-doc="e-one"/);
+  assert.doesNotMatch(overview,/class="surface tracking-origin"/);
+  assert.equal((evidence.match(/data-tracking-doc="e-one"/g)||[]).length,1);
+  assert.match(evidence,/data-tracking-review="e-one"/);
+  assert.match(spread,/data-tracking-event="source-pub"/);
+  assert.match(spread,/data-tracking-event="source-avail"/);
+  assert.match(spread,/叙事缘起/);
+  assert.equal((spread.match(/data-tracking-doc="e-one"/g)||[]).length,1);
+});
+
+test('propagation opens the shared platform comparison while study still shows its archived counts',()=>{
+  const f=fixture();
+  f.run("globalThis.insightWorkspace=()=>'<section class=\"comparison-panel\">平台分布</section>';globalThis.comparisonRender=insightWorkspace;fixtureView.spread.platform_documents={news:1,weibo:2};trackingDesk.tab='spread'");
+  const spread=f.run('trackingSpread(fixtureView)');
+  assert.match(spread,/data-comparison-open>查看平台分布与立场/);
+  assert.doesNotMatch(spread,/财经新闻|微博/);
+  assert.match(spread,/data-tracking-event="source-pub"/);
+  assert.match(spread,/data-tracking-event="source-avail"/);
+  assert.match(spread,/已恢复账号|可核引用/);
+  f.run('openTrackingComparison()');
+  assert.equal(f.run('trackingDesk.tab'),'evidence');
+  assert.match(f.draw(),/data-tracking-disclosure="topic-one\/comparison" open/);
+  f.run("page='study'");
+  const study=f.run('trackingSpread(fixtureView)');
+  assert.match(study,/财经新闻 <b>1<\/b> 份/);
+  assert.match(study,/微博 <b>2<\/b> 份/);
+  assert.doesNotMatch(study,/data-comparison-open/);
+});
+
+test('comparison waits for the open evidence panel and shares one read per tracking load',async()=>{
+  const requests=[];
+  const f=fixture(async(url,args)=>{
+    if(url==='/api/tracking/list')return {items:[view().watch],watchlist};
+    if(url==='/api/tracking/view')return view(args.id);
+    if(url==='/api/comparison/view')return new Promise((resolve,reject)=>requests.push({resolve,reject}));
+  });
+  vm.runInContext(read('narrative-comparison.js'),f.c);
+  f.run("globalThis.insightWorkspace=()=>comparisonDesk.view?'<p>对照已读</p>':'<p>'+esc(comparisonDesk.error||'读取中')+'</p>'");
+  const host={innerHTML:'',closest:()=>null};
+  f.nodes.set('tracking-comparison-content',host);
+  await f.run("loadNarrativeTracking('topic-one')");
+  assert.equal(requests.length,0);
+  await f.click('tracking-tab','evidence');
+  await f.run('ensureTrackingComparison()');
+  assert.equal(requests.length,0);
+  f.toggle('topic-one/comparison',true);
+  await f.run('ensureTrackingComparison()');
+  assert.equal(requests.length,1);
+  requests[0].resolve({watch_id:'topic-one'});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(host.innerHTML,/对照已读/);
+  f.toggle('topic-one/comparison',false);
+  f.toggle('topic-one/comparison',true);
+  assert.equal(requests.length,1);
+
+  await f.click('tracking-tab','overview');
+  await f.run("loadNarrativeTracking('topic-one')");
+  await f.run('ensureTrackingComparison()');
+  assert.equal(requests.length,1);
+  f.run("trackingDesk.tab='spread';openTrackingComparison()");
+  const second=f.run('ensureTrackingComparison()');
+  assert.equal(requests.length,2);
+  requests[1].reject(Error('暂未读出'));
+  await second;
+  assert.match(host.innerHTML,/暂未读出[\s\S]*重试读取/);
+  const retry=f.run('ensureTrackingComparison({retry:true})');
+  requests[2].resolve({watch_id:'topic-one'});
+  await retry;
+  assert.match(host.innerHTML,/对照已读/);
+  assert.equal(requests.length,3);
+});
+
+test('registered evidence and propagation open a single archive history while topic operations stay in propagation',()=>{
+  const f=fixture();
+  f.run("fixtureView.watch.kind='registered'");
+  const [,evidence,spread]=f.draw().split(/id="tracking-panel-(?:evidence|spread)"/);
+  assert.match(evidence,/data-tracking-disclosure="topic-one\/archive"\s*><summary>档案版本与历史记录/);
+  assert.match(spread,/data-tracking-archive-open="topic-one">档案版本与历史记录/);
+  assert.doesNotMatch(spread,/保存的观察操作/);
+  assert.match(spread,/data-tracking-event="source-pub"/);
+  assert.match(spread,/data-tracking-event="source-avail"/);
+  f.run("fixtureView.watch.kind='topic'");
+  assert.match(f.run('trackingSpread(fixtureView)'),/保存的观察操作/);
+  assert.doesNotMatch(f.run('trackingSpread(fixtureView)'),/data-tracking-archive-open/);
+});
+
+test('archive reads only when open and uses the same evidence panel from propagation',async()=>{
+  const requests=[];
+  const f=fixture(async(url,args)=>{
+    if(url==='/api/tracking/list')return {items:[{...view().watch,kind:'registered'}],watchlist};
+    if(url==='/api/tracking/view')return {...view(args.id),watch:{...view(args.id).watch,kind:'registered'}};
+    if(url==='/api/catalog/dossier')return new Promise((resolve,reject)=>requests.push({resolve,reject}));
+  });
+  const radar=read('radar.js');
+  vm.runInContext(radar.slice(radar.indexOf('async function readNarrativeArchive('),radar.indexOf('async function openNarrativeHistory(')),f.c);
+  f.c.renderNarrativeArchiveHistory=dossier=>'<p>'+dossier.record.definition.title+'</p>';
+  const host={innerHTML:'',closest:()=>null};
+  f.nodes.set('tracking-archive-content',host);
+  const dossier={narrative_id:'topic-one',record:{narrative_id:'topic-one',definition:{title:'档案标题'}},timeline:[]};
+
+  await f.run("loadNarrativeTracking('topic-one')");
+  await f.click('tracking-tab','evidence');
+  await f.run('ensureTrackingArchive()');
+  assert.equal(requests.length,0);
+  f.toggle('topic-one/archive',true);
+  await f.run('ensureTrackingArchive()');
+  assert.equal(requests.length,1);
+  requests[0].resolve(dossier);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(host.innerHTML,/档案标题/);
+  f.toggle('topic-one/archive',false);
+  f.toggle('topic-one/archive',true);
+  assert.equal(requests.length,1);
+
+  await f.click('tracking-tab','overview');
+  await f.run("loadNarrativeTracking('topic-one')");
+  assert.equal(requests.length,1);
+  await f.click('tracking-tab','spread');
+  await f.click('tracking-archive-open','topic-one');
+  assert.equal(f.run('trackingDesk.tab'),'evidence');
+  const failed=f.run('ensureTrackingArchive()');
+  requests[1].reject(Error('档案暂未读出'));
+  await failed;
+  assert.match(host.innerHTML,/档案暂未读出[\s\S]*重试读取/);
+  await f.click('tracking-archive-retry');
+  requests[2].resolve(dossier);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(host.innerHTML,/档案标题/);
+  assert.equal(requests.length,3);
+});
+
+test('archive history keeps historical definitions and exact earlier review passages',()=>{
+  const f=fixture(),radar=read('radar.js');
+  const declarations=radar.split('\n').filter(line=>/^const (positionNames|specified)=/.test(line)).join('\n');
+  vm.runInContext(declarations+'\n'+radar.slice(radar.indexOf('function positionReviewEntry('),radar.indexOf('function provenanceHtml(')),f.c);
+  const first={title:'旧版解释',cause:'原因',effect:'结果',condition:'旧条件',horizon:'一年'};
+  const second={...first,title:'新版解释',condition:'新条件'};
+  f.c.dossier={record:{narrative_id:'topic-one',version:2,definition:second},evidence_as_of:'2026-10-15T09:00:00+08:00',timeline:[
+    {seq:1,kind:'register',version:1,definition:first},
+    {seq:2,kind:'source_observation_review',version:1,definition:first,
+      review:{definition_version:1,target:first,position:'undetermined',reviewer:'本机复核',reason:'旧版理由',evidence:[{quote:'旧版引用 <原文>'}]}},
+    {seq:3,kind:'revise',version:2,definition:second,review:{reason:'新版本理由',reviewer:'本机复核'}},
+    {seq:4,kind:'tracking_check',version:2,definition:second,check:{reading_candidate_count:2}}
+  ]};
+  const html=f.run('renderNarrativeArchiveHistory(dossier,true)');
+  assert.equal((html.match(/data-archive-event=/g)||[]).length,4);
+  assert.equal((html.match(/该版本名称/g)||[]).length,2);
+  assert.match(html,/当前档案版本 v2/);
+  assert.match(html,/作者片段立场复核 · 档案版本 v1[\s\S]*旧版理由[\s\S]*旧版引用 &lt;原文&gt;/);
+  assert.match(html,/修订定义 · 档案版本 v2[\s\S]*新条件[\s\S]*新版本理由/);
+  assert.match(html,/本次检查记录 2 篇待读材料/);
+});
+
+test('each eligible registered explanation opens its own author review from the evidence card',()=>{
+  const f=fixture();
+  f.run(`fixtureView.watch.kind='registered';fixtureView.evidence[0].explanations=[
+    {candidate_id:'candidate-one',relation:'same_claim',evidence:[{quote:'第一段可定位的引文'}]},
+    {candidate_id:'candidate-two',relation:'same_claim',evidence:[{quote:'第二段可定位的引文'}]},
+    {candidate_id:'candidate-context',relation:'related_context'}
+  ]`);
+  const evidence=()=>f.run('trackingEvidence(fixtureView)');
+  const html=evidence();
+  assert.match(html,/data-position="candidate-one" data-narrative="topic-one" data-position-evidence="e-one">核对作者立场 · 「第一段可定位的引文」/);
+  assert.match(html,/data-position="candidate-two"[^>]*>核对作者立场 · 「第二段可定位的引文」/);
+  assert.doesNotMatch(html,/data-position="candidate-context"|data-tracking-review/);
+  f.run("fixtureView.evidence[0].relation='related_context'");
+  assert.doesNotMatch(evidence(),/data-position=/);
+  f.run("fixtureView.watch.kind='topic';fixtureView.evidence[0].relation='same_claim'");
+  assert.doesNotMatch(evidence(),/data-position=/);
+  assert.match(evidence(),/data-tracking-review="e-one"/);
 });
 
 test('explicit disclosure choices persist per narrative through tab refresh and detached toggles are ignored',async()=>{
-  const f=fixture();f.toggle('topic-one/methods',true);await f.click('tracking-tab','spread');await f.click('tracking-tab','overview');
-  assert.match(f.draw(),/data-tracking-disclosure="topic-one\/methods" open/);
-  f.toggle('topic-one/methods',false,false);assert.match(f.draw(),/data-tracking-disclosure="topic-one\/methods" open/);
-  f.toggle('topic-one/methods',false);assert.doesNotMatch(f.draw(),/data-tracking-disclosure="topic-one\/methods" open/);
-  f.toggle('topic-two/methods',true);assert.doesNotMatch(f.draw(),/data-tracking-disclosure="topic-one\/methods" open/);assert.equal(f.calls.length,0);
+  const f=fixture();f.toggle('topic-one/origin',true);await f.click('tracking-tab','spread');await f.click('tracking-tab','overview');
+  assert.match(f.draw(),/data-tracking-disclosure="topic-one\/origin" open/);
+  f.toggle('topic-one/origin',false,false);assert.match(f.draw(),/data-tracking-disclosure="topic-one\/origin" open/);
+  f.toggle('topic-one/origin',false);assert.doesNotMatch(f.draw(),/data-tracking-disclosure="topic-one\/origin" open/);
+  f.toggle('topic-two/origin',true);assert.doesNotMatch(f.draw(),/data-tracking-disclosure="topic-one\/origin" open/);assert.equal(f.calls.length,0);
 });
 
 test('active daily collection and unsaved daily review cannot disappear inside a collapsed workflow',()=>{
@@ -188,8 +373,13 @@ test('active daily collection and unsaved daily review cannot disappear inside a
   assert.equal(f.calls.length,0);
 });
 
-test('global notes inbox is folded until requested but an open note or pending extraction remains visible',()=>{
-  const f=fixture();assert.doesNotMatch(f.draw(),/data-tracking-disclosure="topic-one\/notes-inbox" open/);
-  f.run("globalThis.narrativeNotesDesk={activeDraft:null,details:new Map(),jobs:new Map([['note-one',{job_id:'pending-extraction',done:false,running:false}]])}");
-  const html=f.draw();assert.match(html,/data-tracking-disclosure="topic-one\/notes-inbox" open/);assert.match(html,/id="existing-notes-panel"/);assert.equal(f.calls.length,0);
+test('attached personal material remains in evidence without a separate notes tab',()=>{
+  const f=fixture();
+  f.run("fixtureView.personal_seeds=[{...fixtureView.evidence[0],evidence_kind:'personal_material',note_id:'note-123'}]");
+  const html=f.draw();
+  assert.doesNotMatch(html,/tracking-tab-notes|existing-notes-panel|notes-inbox/);
+  assert.match(html,/data-note-target-watch="topic-one"/);
+  assert.equal((html.match(/tracking-personal-seed/g)||[]).length,1);
+  assert.match(html,/data-chat-open-note="note-123"/);
+  assert.equal(f.calls.length,0);
 });

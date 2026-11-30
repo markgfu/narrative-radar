@@ -13,7 +13,7 @@ const catalogue={scope:{dataset_id:'scope-one'},candidates:[],records:[],revisio
 function fixture(handlers={}){
  const calls=[],renders=[],routes=[],errors=[],events=[],timers=new Map(),nodes=new Map();let timerId=0;
  const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',hidden:true});return nodes.get(id)};
- const defaults={'/api/product/state':product,'/api/catalog/state':catalogue,'/api/subscriptions':{sources:[]},'/api/headlines/list':{items:[]}};
+ const defaults={'/api/product/state':product,'/api/catalog/summary':catalogue,'/api/subscriptions':{sources:[]},'/api/headlines/list':{items:[]}};
  const context=vm.createContext({page:'etfs',state:null,catalogue:null,feeds:[],homeFeed:null,AbortController,Event,
   $:node,esc:s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])),
   document:{addEventListener(){}},window:{dispatchEvent:e=>events.push(e.type)},
@@ -37,7 +37,7 @@ test('failed subscriptions and a pending headline do not block initial ETF rende
  head.resolve({items:[]});await pending;
 });
 test('missing product and catalogue still allow an independent knowledge workspace',async()=>{
- const f=fixture({'/api/product/state':()=>Promise.reject(Error('bad product')),'/api/catalog/state':()=>Promise.reject(Error('bad catalogue'))});
+ const f=fixture({'/api/product/state':()=>Promise.reject(Error('bad product')),'/api/catalog/summary':()=>Promise.reject(Error('bad catalogue'))});
  f.context.page='knowledge';await f.run('refresh()');
  assert.equal(f.routes[0].page,'knowledge');assert.ok(f.renders.length);assert.equal(f.context.state,null);assert.equal(f.context.catalogue,null);
  assert.equal(f.run('workspaceBootstrapDependency()'),null);
@@ -45,7 +45,7 @@ test('missing product and catalogue still allow an independent knowledge workspa
  assert.match(f.run('workspaceLoadPlaceholder("product")'),/重试读取/);
 });
 test('a catalogue-dependent route loads when its own data arrives without waiting for headlines',async()=>{
- const cat=deferred(),head=deferred(),f=fixture({'/api/catalog/state':()=>cat.promise,'/api/headlines/list':()=>head.promise});
+ const cat=deferred(),head=deferred(),f=fixture({'/api/catalog/summary':()=>cat.promise,'/api/headlines/list':()=>head.promise});
  f.context.page='story';const pending=f.run('refresh()');await flush();assert.equal(f.routes.length,0);
  cat.resolve(catalogue);await flush();assert.equal(f.routes.length,1);assert.equal(f.routes[0].page,'story');
  head.resolve({items:[]});await pending;

@@ -1,2 +1,14 @@
-# Local runtime for explicit social browser intake.
-.venv-social/
+# Local runtimes, private stores, credentials, caches, and build tarballs.
+.venv-*/
+.harness-home/
+.private-*/
+config/*.local.json
+harness/.env.local
+harness/.env
+*.tar.gz
+__pycache__/
+*.pyc
+tmp/
+artifacts/
+data/
+research/etf_analytics_audit_20261016_v1/

@@ -307,12 +307,19 @@ class GuestTests(unittest.TestCase):
         self.assertIn("connect-src 'self'",response[1]['Content-Security-Policy'])
         self.assertEqual(self.request('POST','/api/notes/create','[]',{'Origin':self.origin,'Content-Type':'application/json','X-Narrative-CSRF':self.csrf})[0],400)
         self.assertEqual(self.request('POST','/api/notes/create','{}',{'Origin':self.origin,'Content-Type':'text/plain','X-Narrative-CSRF':self.csrf})[0],400)
-        # Every product's literal /api path is covered; new model starts need explicit review.
+        # Keep owner-only material routes out of the guest allowlist.
+        owner_only = {'/api/tracking/public-sources/collect', '/api/news-materials/status',
+                      '/api/news-materials/sync', '/api/news-materials/catalog'}
+        self.assertFalse(owner_only & (GET_API | POST_API))
+        for route in owner_only:
+            self.assertEqual(self.post(route,{})[0],403)
+        self.assertEqual(self.request(path='/api/catalog/summary')[0],200)
+        self.assertEqual(self.requests[-1],('/api/catalog/summary',None))
         import re
         root=Path(__file__).resolve().parents[1]
         for source in ('radar_server.py','narrative_server.py'):
             paths=set(re.findall(r"self\.path\s*==\s*['\"](/api/[^'\"]+)", (root/source).read_text(encoding='utf8')))
-            self.assertFalse(paths-(GET_API|POST_API),paths-(GET_API|POST_API))
+            self.assertFalse(paths-(GET_API|POST_API|owner_only),paths-(GET_API|POST_API|owner_only))
         with self.assertRaises(ValueError):
             create_guest_server(self.directory/'bad',port=0,upstream_port=8785)
 

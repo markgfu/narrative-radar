@@ -179,11 +179,12 @@ class NarrativeStore:
                 imported.append(cid)
         return imported
 
-    def summary(self):
+    def summary(self, *, include_history=True):
+        record_payload = 'payload' if include_history else "json_remove(payload,'$.source_observations','$.checks')"
         with self.db() as db:
             return {'revision': self.revision(db), 'scope': self.scope,
                 'candidates': [json.loads(r[0]) for r in db.execute('SELECT payload FROM candidates ORDER BY id')],
-                'records': [json.loads(r[0]) for r in db.execute('SELECT payload FROM records ORDER BY id')],
+                'records': [json.loads(r[0]) for r in db.execute(f'SELECT {record_payload} FROM records ORDER BY id')],
                 **BOUNDARY}
 
     def preview(self, operation, candidate_id=None, narrative_id=None, definition=None,
@@ -413,6 +414,42 @@ class NarrativeStore:
             return {'annotation_id': payload['annotation_id'], 'recorded_at': now,
                     'revision': self.revision(db), 'reused': False}
 
+    def tracking_record(self, narrative_id, expected_revision):
+        """Read current evidence and operation dates without replaying archive payloads."""
+        cutoff = self.clock()
+        instant = parse_aware(cutoff)
+        with self.db() as db:
+            if self.revision(db) != expected_revision:
+                raise ValueError('已建档叙事读取期间发生变化，请重开')
+            timeline = []
+            version = 0
+            for seq, recorded, kind in db.execute(
+                'SELECT seq,recorded_at,kind FROM events WHERE narrative_id=? ORDER BY seq', (narrative_id,)):
+                if parse_aware(recorded) > instant:
+                    continue
+                if kind in {'register', 'branch', 'revise'}:
+                    version += 1
+                timeline.append({'seq': seq, 'recorded_at': recorded, 'kind': kind, 'version': version})
+            if not timeline:
+                raise ValueError('Narrative was not registered by the catalogue cutoff')
+            payload, = db.execute(
+                """SELECT json_remove(json_extract(payload,'$.record'),'$.source_observations','$.checks')
+                   FROM events WHERE seq=?""", (timeline[-1]['seq'],)).fetchone()
+            record = json.loads(payload)
+        self._validate_record_evidence(record, self.scope['as_of'])
+        return {'record': record, 'timeline': timeline, 'catalog_as_of': cutoff, 'evidence_as_of': self.scope['as_of']}
+
+    def _validate_record_evidence(self, record, evidence_as_of):
+        for e in record['evidence']:
+            candidate = e['candidate']
+            doc = self.documents.get(candidate['doc_id'])
+            if (not doc or not eligible_at(doc, evidence_as_of)[0]
+                or candidate['body_hash'] != doc['body_hash'] or candidate['url'] != doc['url']
+                or candidate['available_at'] != doc['available_at']):
+                raise ValueError('Catalogue original version, provenance or evidence cutoff changed')
+            for span in candidate['edge']['evidence'] + candidate['edge'].get('attribution_evidence',[]):
+                QuoteSpan(**span).validate_against(doc['body'])
+
     def frozen(self, narrative_id, catalog_as_of=None):
         """Project only catalogue events known at the separate catalogue cutoff."""
         cutoff = catalog_as_of or self.clock()
@@ -427,16 +464,9 @@ class NarrativeStore:
                 raise ValueError('Narrative was not registered by the catalogue cutoff')
             record = events[-1]['payload']['record']
             evidence_scope = events[-1]['payload'].get('evidence_scope',self.scope) if catalog_as_of else self.scope
-        for e in record['evidence']:
-            candidate = e['candidate']
-            doc = self.documents.get(candidate['doc_id'])
-            if (not doc or not eligible_at(doc, evidence_scope['as_of'])[0]
-                or candidate['body_hash'] != doc['body_hash'] or candidate['url'] != doc['url']
-                or candidate['available_at'] != doc['available_at']):
-                raise ValueError('Catalogue original version, provenance or evidence cutoff changed')
-            for span in candidate['edge']['evidence'] + candidate['edge'].get('attribution_evidence',[]):
-                QuoteSpan(**span).validate_against(doc['body'])
-        for review in record.get('source_observations', []):
+        self._validate_record_evidence(record, evidence_scope['as_of'])
+        reviews = {review['annotation_id']: review for review in record.get('source_observations', [])}
+        for review in reviews.values():
             doc = self.documents.get(review['doc_id'])
             if (not doc or review['body_hash'] != doc['body_hash']
                     or not eligible_at(doc, evidence_scope['as_of'])[0]
@@ -444,6 +474,11 @@ class NarrativeStore:
                 raise ValueError('Source review original or target changed')
             for span in review['evidence']:
                 QuoteSpan(**span).validate_against(doc['body'])
+        for event in events:
+            if event['kind'] == 'source_observation_review':
+                review = event['payload']['review']
+                if reviews.get(review['annotation_id']) != review:
+                    raise ValueError('Archive review differs from the saved source review')
         timeline = [{'seq': e['seq'], 'recorded_at': e['recorded_at'], 'kind': e['kind'],
             'version': e['payload']['record']['version'], 'definition': e['payload']['record']['definition'],
             'review': e['payload'].get('review'), 'check': e['payload'].get('check')} for e in events]

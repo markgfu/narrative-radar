@@ -25,10 +25,10 @@ function readerNode(detail,top=0){
  return node;
 }
 function deferred(){let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no});return {promise,resolve,reject}}
-test('reader shell keeps a stable two-column surface and puts source management in a closed dialog',()=>{
+test('reader shell keeps a stable two-column surface and uses a closed, reading-only source picker',()=>{
  const f=fixture(),html=f.run('renderSubscriptionWorkspace()');
  assert.match(html,/discovery-reader-toolbar/);assert.match(html,/discovery-reader-workspace/);assert.match(html,/id="subscription-library"/);assert.match(html,/id="subscription-reading"/);
- const dialog=html.match(/<dialog id="subscription-manager"[\s\S]*?<\/dialog>/)[0];assert.match(dialog,/id="subscription-source-rail"/);assert.match(dialog,/id="feed-form"/);assert.doesNotMatch(dialog,/<dialog[^>]*\sopen[\s>]/);
+ const dialog=html.match(/<dialog id="subscription-manager"[\s\S]*?<\/dialog>/)[0];assert.match(dialog,/id="subscription-source-rail"/);assert.doesNotMatch(dialog,/id="feed-form"/);assert.match(dialog,/href="#settings\/subscriptions"/);assert.doesNotMatch(dialog,/<dialog[^>]*\sopen[\s>]/);
  assert.ok(html.indexOf('id="subscription-source-rail"')>html.indexOf('<dialog id="subscription-manager"'));
  assert.match(html,/<details class="discovery-brief-tools" >/);assert.match(html,/id="personal-research"/);assert.equal(f.calls.length,0);
  assert.match(css,/grid-template-columns:minmax\(220px,1fr\) minmax\(0,2fr\)/);assert.match(css,/\.discovery-reader-workspace\.is-reading-focused>\.subscription-library\{display:none\}/);

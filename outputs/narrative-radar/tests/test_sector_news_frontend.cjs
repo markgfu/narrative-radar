@@ -345,7 +345,7 @@ test('opening web reviewed source quotes stays read-only and uses exact Unicode 
 
 test('discovery checks online configuration without a paid start and preserves its existing saved daily result',async()=>{
   const old=webReviewedView(),c=catalogue();c.recent_runs=[old.run];const f=fixture(url=>url.endsWith('/catalogue')?c:url.endsWith('/online/status')?onlineConfiguration():old);
-  f.code("page='subscriptions';sectorNewsPanel({discovery:true})");await f.code('bindSectorNewsBrief()');await flush();assert.match(f.host.innerHTML,/搜索并生成日报/);assert.match(f.code('sectorNewsReading.managementHTML'),/在线搜索已就绪/);assert.match(f.code('sectorNewsReading.managementHTML'),/DeepSeek官方搜索与网页读取/);assert.doesNotMatch(f.host.innerHTML,/迁入本机来源清单|采集记录与缺口/);assert.equal(f.code('sectorNewsDesk.run.run_id'),old.run.run_id);assert.equal(f.calls.filter(c=>c.url.endsWith('/online/start')).length,0);
+  f.code("page='subscriptions';sectorNewsPanel({discovery:true})");await f.code('bindSectorNewsBrief()');await flush();assert.match(f.host.innerHTML,/搜索并生成日报/);assert.doesNotMatch(f.host.innerHTML,/data-sector-discovery-more|检查配置|迁入本机来源清单/);assert.match(f.code('sectorNewsOnlinePanel(sectorNewsProfile(),{settings:true})'),/在线搜索已就绪.*DeepSeek官方搜索与网页读取/);assert.doesNotMatch(f.host.innerHTML,/迁入本机来源清单|采集记录与缺口/);assert.equal(f.code('sectorNewsDesk.run.run_id'),old.run.run_id);assert.equal(f.calls.filter(c=>c.url.endsWith('/online/start')).length,0);
   await f.code('bindSectorNewsBrief()');assert.equal(f.calls.filter(c=>c.url.endsWith('/online/status')).length,1);
 });
 

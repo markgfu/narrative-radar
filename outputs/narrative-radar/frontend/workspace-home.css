@@ -1,5 +1,18 @@
 /* Home is a reading queue. Research detail stays one deliberate step away. */
 .workspace-home{color:#283f32}
+.workspace-home-forecasts{margin:16px 0}
+.workspace-forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
+.workspace-forecast-grid article{padding:12px 14px;border:1px solid #d9e3d9;border-radius:6px;min-width:0}
+.workspace-forecast-grid h3,.workspace-forecast-grid p,.workspace-forecast-grid dl{margin:6px 0}
+.workspace-forecast-grid dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.workspace-forecast-grid dd{margin:0;font-variant-numeric:tabular-nums}
+.workspace-forecast-comparison h3{margin:0 0 4px}
+.workspace-forecast-comparison p{margin:0 0 8px}
+.workspace-forecast-table th,.workspace-forecast-table td{white-space:normal;padding:8px 12px}
+.workspace-forecast-table td{font-variant-numeric:tabular-nums}
+.workspace-forecast-live{margin-top:12px}
+.workspace-forecast-live summary{cursor:pointer}
+.workspace-forecast-live[open]>.workspace-forecast-grid{margin-top:10px}
 .workspace-home .workspace-home-heading{margin:24px 0 20px;align-items:center}
 .workspace-home .workspace-home-heading h1{font-size:24px!important;line-height:1.5;letter-spacing:0;margin:0;font-weight:600;color:#243e30}
 .workspace-home .workspace-home-heading p{font-size:13px;color:#586d5f;line-height:1.8;margin:7px 0 0}

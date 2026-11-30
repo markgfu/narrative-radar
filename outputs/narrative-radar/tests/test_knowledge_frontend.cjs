@@ -25,25 +25,21 @@ test('library rendering and reading use saved text without automatically collect
  const html=f.run('renderKnowledgeLibrary()');assert.match(html,/&lt;script&gt;AI与岗位&lt;\/script&gt;/);assert.doesNotMatch(html,/<script>/);assert.match(html,/播客随记保存的是用户转述/);assert.match(html,/2025-09-25（时分未知）/);assert.match(html,/页面编辑 2025-09-26/);assert.match(html,/随记收听位置 01:11/);assert.match(html,/助手可检索/);assert.equal(f.calls.length,0);
 });
 
-test('saved text stays exact and reader settings preserve a dirty draft across projections',()=>{
+test('saved text stays exact and the settings form preserves a dirty draft',()=>{
  const f=fixture();f.set('testItem',{...item,body:'原文😀\n第二段 & <文本>'});
  f.run('knowledgeDesk.document=testItem;knowledgeDesk.id=testItem.id');
  let html=f.run('knowledgeReaderHtml()');
  assert.match(html,/aria-label="已收藏文字">原文😀\n第二段 &amp; &lt;文本&gt;<\/div>/);
- assert.match(html,/<details class="knowledge-settings"[^>]* >|<details class="knowledge-settings"[^>]*" >/);
- assert.doesNotMatch(html,/<details class="knowledge-settings"[^>]*\bopen/);
- f.run("knowledgeDraft(testItem).tags='未保存主题'");html=f.run('knowledgeReaderHtml()');
- assert.match(html,/<details class="knowledge-settings"[^>]*\bopen/);
- assert.match(html,/有未保存修改/);assert.match(html,/value="未保存主题"/);
+ assert.match(html,/href="#settings\/knowledge\/kb-one"/);
+ assert.doesNotMatch(html,/id="knowledge-edit-form"/);
+ f.run("knowledgeDraft(testItem).tags='未保存主题'");html=f.run('knowledgeSettingsForm(testItem)');
+ assert.match(html,/有未保存的修改/);assert.match(html,/value="未保存主题"/);
  assert.equal(f.calls.length,0);
 });
 
-test('explicit settings disclosure choice is retained without changing library permissions',()=>{
- const f=fixture();f.set('testItem',item);f.run('knowledgeDesk.document=testItem;knowledgeDesk.id=testItem.id');
- for(const fn of f.events.get('toggle')||[])fn({target:{dataset:{knowledgeSettings:item.id},open:true}});
- assert.match(f.run('knowledgeReaderHtml()'),/<details class="knowledge-settings"[^>]*\bopen/);
- for(const fn of f.events.get('toggle')||[])fn({target:{dataset:{knowledgeSettings:item.id},open:false}});
- assert.doesNotMatch(f.run('knowledgeReaderHtml()'),/<details class="knowledge-settings"[^>]*\bopen/);
+test('opening the knowledge settings form reflects the saved permission without writing',()=>{
+ const f=fixture();f.set('testItem',item);
+ assert.match(f.run('knowledgeSettingsForm(testItem)'),/id="knowledge-item-use-agent" type="checkbox" checked/);
  assert.equal(f.run('knowledgeDraft(testItem).use_agent'),true);assert.equal(f.calls.length,0);
 });
 
@@ -128,7 +124,7 @@ test('querying personal material uses an explicit local search and a global revi
  const f=fixture();f.run("knowledgeDesk.query='AI任务';knowledgeDesk.kind='note';knowledgeDesk.tag='AI'");await f.run('loadKnowledgeLibrary()');assert.deepEqual(f.calls[0],{url:'/api/knowledge/list',args:{query:'AI任务',kind:'note',tag:'AI'}});assert.equal(f.run('knowledgeDesk.state.revision'),3);assert.equal(f.calls.length,1);
 });
 test('editing tags and the assistant scope preserves unsaved item-specific changes across rereads',()=>{
- const f=fixture();f.set('testItem',item);f.run("knowledgeDesk.document=testItem;knowledgeDesk.state={revision:3};knowledgeDraft(testItem).tags='手写未保存';knowledgeDraft(testItem).use_agent=false");const html=f.run('knowledgeReaderHtml()');assert.match(html,/value="手写未保存"/);assert.doesNotMatch(html,/id="knowledge-item-use-agent" type="checkbox" checked/);assert.equal(f.calls.length,0);
+ const f=fixture();f.set('testItem',item);f.run("knowledgeDesk.document=testItem;knowledgeDesk.state={revision:3};knowledgeDraft(testItem).tags='手写未保存';knowledgeDraft(testItem).use_agent=false");const html=f.run('knowledgeSettingsForm(testItem)');assert.match(html,/value="手写未保存"/);assert.doesNotMatch(html,/id="knowledge-item-use-agent" type="checkbox" checked/);assert.equal(f.calls.length,0);
 });
 test('archive requests carry optimistic revision, leave original content intact and remove active projection',async()=>{
  const f=fixture();f.set('testItem',item);f.run('knowledgeDesk.document=testItem;knowledgeDesk.id=testItem.id;knowledgeDesk.state={revision:3}');await f.events.get('click')[0]({target:clickTarget('[data-knowledge-archive]',{knowledgeArchive:'kb-one'})});

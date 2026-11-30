@@ -25,7 +25,16 @@ function selected(bodyText,start,end,{outside=false,changedText=null}={}){
 test('rendering the inbox and candidates never calls an API or a model and escapes text',()=>{
  const f=fixture();f.set('testNote',note);f.set('testExtraction',extraction);
  f.run('narrativeNotesDesk.items=[testNote];narrativeNotesDesk.details.set(testNote.id,{note:testNote,extractions:[testExtraction]})');
- const html=f.run('narrativeNotesPanel()');assert.match(html,/&lt;script&gt;原文标题&lt;\/script&gt;/);assert.match(html,/叙事与ETF同轴跟踪/);assert.match(html,/附条件解释/);assert.match(html,/随记文字位置 0–12/);assert.match(html,/AI提取与引用/);assert.equal(f.calls.length,0);
+ const html=f.run('narrativeNotesPanel()');assert.match(html,/&lt;script&gt;原文标题&lt;\/script&gt;/);assert.match(html,/data-note-new/);assert.match(html,/附条件解释/);assert.match(html,/随记文字位置 0–12/);assert.match(html,/data-notes-reload/);assert.equal(f.calls.length,0);
+});
+test('the shared inbox opens from knowledge and only reads saved notes',async()=>{
+ const f=fixture();
+ f.run("page='knowledge'");
+ const target={closest:selector=>selector==='[data-notes-inbox]'?target:null};
+ for(const handler of f.events.get('click'))await handler({target});
+ assert.equal(f.modals.at(-1).title,'我的随记');
+ assert.match(f.node('narrative-notes-list').innerHTML,/AI可能替代部分任务/);
+ assert.deepEqual(f.calls.map(call=>call.url),['/api/notes/list']);
 });
 test('note source dates retain day and minute precision and separate editing from availability',()=>{
  const f=fixture();f.set('testNote',{source:{title:'日期原文',published_date:'2025-09-25',time_precision:'day',edited_at:'2025-09-26T10:00:00+08:00',captured_at:'2026-10-14T18:00:00+08:00',available_at:'2026-10-14T19:00:00+08:00'}});

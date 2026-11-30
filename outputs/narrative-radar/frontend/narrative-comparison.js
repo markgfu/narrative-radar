@@ -1,8 +1,79 @@
 'use strict';
 const comparisonLabels={support:'支持',oppose:'反对',report:'转述',mixed:'混合',undetermined:'无法判断'};
 const comparisonFields={target:'比较对象',variable:'结果变量',condition:'适用条件',horizon:'预期／解释期限'};
-const comparisonDesk={id:null,serial:0,view:null,error:null,busy:false,profiles:new Map(),historical:null,changes:null,readerSerial:0,panel:'platforms',filter:{platform:'all',label:'all'},limit:12,setupOpen:false};
-function comparisonCurrent(id,serial){return page==='tracking'&&trackingDesk.id===id&&comparisonDesk.id===id&&comparisonDesk.serial===serial;}
+const comparisonDesk={id:null,serial:0,trackingSerial:null,view:null,error:null,busy:false,profiles:new Map(),historical:null,changes:null,readerSerial:0,panel:'platforms',filter:{platform:'all',label:'all'},limit:12,setupOpen:false};
+function sameStanceOriginal(original,source){
+  const saved=original?.source;
+  return Boolean(saved?.scanId&&saved.bodyHash&&saved.watchId===source.watchId&&saved.scanId===source.scanId&&
+    saved.evidenceId===source.evidenceId&&saved.bodyHash===source.bodyHash);
+}
+async function readStanceOriginal(source,cached=null){
+  if(sameStanceOriginal(cached,source))return cached;
+  const {watchId,scanId,evidenceId,bodyHash}=source;
+  const result=await api('/api/tracking/document',{id:watchId,scan_id:scanId,evidence_id:evidenceId});
+  const doc=result.document;
+  if(result.watch_id!==watchId||doc?.id!==evidenceId||doc.body_hash!==bodyHash||
+    (scanId&&result.scan_id!==scanId)||typeof doc.body!=='string'){
+    throw Error('原文身份或版本发生变化，请刷新。');
+  }
+  return {source,doc,drafts:new Map()};
+}
+function stanceQuoteSpan(body,quote){
+  const at=body.indexOf(quote);
+  if(!quote||at<0||body.indexOf(quote,at+1)>=0){
+    throw Error('引用须在原文中唯一出现，请保留原换行或补充上下文。');
+  }
+  const start=[...body.slice(0,at)].length;
+  return {quote,start,end:start+[...quote].length};
+}
+function presentStanceReview(options){
+  const {original,prefix,title,scope,history='',fields,extra='',quote='',quoteLimit,submitLabel,
+    current,save,afterSave,alternatives=[],draftKey,openOriginal=false}=options;
+  const doc=original.doc,formId=prefix==='position'?'position-form':'comparison-review-form';
+  modal(title,`<h3>${esc(doc.title||'已存原文')}</h3>${alternatives.length?`<nav class="actions" aria-label="切换复核口径">${alternatives.map((item,index)=>`<button type="button" class="subtle" data-stance-review-switch="${index}">${esc(item.label)}</button>`).join('')}</nav>`:''}
+    ${scope}<details id="stance-original-details" ${openOriginal?'open':''}><summary>阅读已存原文</summary><div class="original comparison-body" id="stance-review-original">${esc(doc.body)}</div></details>${history}
+    <form id="${formId}">${fields}<label for="${prefix}-quote">原文引文（保留原始换行）</label><textarea id="${prefix}-quote" maxlength="${quoteLimit}" required>${esc(quote)}</textarea>
+    <label for="${prefix}-reason">复核理由</label><textarea id="${prefix}-reason" maxlength="1000" required placeholder="说明表达主体、条件与期限"></textarea>${extra}
+    <div class="actions"><button type="submit" class="primary">${submitLabel}</button></div><p id="${prefix}-review-error" role="alert"></p></form>`);
+  const form=$(formId),submit=form.querySelector('button[type="submit"]');
+  const inputs=[...form.querySelectorAll('input[id],select[id],textarea[id]')];
+  const owns=()=>Boolean($('dialog')?.open&&$(formId)===form);
+  const saved=original.drafts.get(draftKey);
+  if(saved)for(const input of inputs){
+    if(saved.has(input.id))input[input.type==='checkbox'?'checked':'value']=saved.get(input.id);
+  }
+  $('dialog-body')?.querySelectorAll('[data-stance-review-switch]').forEach(button=>{
+    button.onclick=guarded(async()=>{
+      if(!owns()||submit.disabled)return;
+      original.drafts.set(draftKey,new Map(inputs.map(input=>[input.id,input[input.type==='checkbox'?'checked':'value']])));
+      await alternatives[Number(button.dataset.stanceReviewSwitch)].open();
+    });
+  });
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(!owns()||submit.disabled)return;
+    const error=$(`${prefix}-review-error`);
+    error.textContent='';
+    try{
+      if(!current())throw Error('原文或复核范围已变化，请重新打开。');
+      const span=stanceQuoteSpan(doc.body,$(`${prefix}-quote`).value);
+      submit.disabled=true;
+      const result=await save(span,$(`${prefix}-reason`).value);
+      original.drafts.delete(draftKey);
+      if(owns())$('dialog').close();
+      await afterSave(result);
+    }catch(err){
+      if(owns())error.textContent=err.message;
+      else if(submit.disabled)notice(err.message,true);
+    }finally{
+      if(owns())submit.disabled=false;
+    }
+  };
+}
+function comparisonCurrent(id,serial){
+  return page==='tracking'&&trackingDesk.id===id&&comparisonDesk.id===id&&comparisonDesk.serial===serial&&
+    (comparisonDesk.trackingSerial===null||trackingDesk.serial===comparisonDesk.trackingSerial);
+}
 function comparisonProfileKey(id){const watch=trackingDesk.view?.watch;return id+'@'+(watch?.id===id?watch.revision:'unresolved');}
 function comparisonProfile(id){
   const key=comparisonProfileKey(id);
@@ -17,7 +88,7 @@ function comparisonRememberProfile(id){try{sessionStorage.setItem('narrative-com
 function comparisonArgs(id){const p=comparisonProfile(id),values=Object.keys(comparisonFields).map(k=>p[k].trim());if(values.some(Boolean)&&!values.every(Boolean))throw Error('请完整填写对象、变量、条件与期限。');if(Boolean(p.start)!==Boolean(p.end))throw Error('请同时填写观察窗起止日期。');return {id,scope:values.every(Boolean)?Object.fromEntries(Object.keys(comparisonFields).map(k=>[k,p[k].trim()])):null,window:p.start&&p.end?{start:p.start+'T00:00:00+08:00',end:p.end+'T00:00:00+08:00'}:null};}
 async function loadNarrativeComparison(id,trackingSerial){
   const changed=comparisonDesk.id!==id;if(changed){comparisonDesk.filter={platform:'all',label:'all'};comparisonDesk.limit=12;comparisonDesk.panel='platforms';comparisonDesk.setupOpen=false;comparisonDesk.historyPair=null;}
-  const serial=++comparisonDesk.serial;comparisonDesk.id=id;comparisonDesk.view=null;comparisonDesk.historical=null;comparisonDesk.changes=null;comparisonDesk.error=null;comparisonDesk.busy=true;
+  const serial=++comparisonDesk.serial;comparisonDesk.id=id;comparisonDesk.trackingSerial=trackingSerial;comparisonDesk.view=null;comparisonDesk.historical=null;comparisonDesk.changes=null;comparisonDesk.error=null;comparisonDesk.busy=true;
   const requestedProfile={...comparisonProfile(id)};
   try{const result=await api('/api/comparison/view',comparisonArgs(id));if(!comparisonCurrent(id,serial)||trackingSerial!==trackingDesk.serial)return;if(result.watch_id!==id)throw Error('对照结果与当前叙事不匹配。');comparisonDesk.view=result;if(Object.keys(requestedProfile).every(k=>requestedProfile[k]===comparisonProfile(id)[k]))comparisonRememberProfile(id);}
   catch(error){if(comparisonCurrent(id,serial))comparisonDesk.error=error.message;}
@@ -40,29 +111,99 @@ function comparisonRender(v){
   const history=(state.view?.history||[]),hist=history.map(s=>`<button data-comparison-history="${esc(s.id)}">${esc(s.recorded_at)} · 定义 v${s.definition_revision}</button>`).join('');
   return `<section class="surface comparison-panel"><div class="section-title"><div><h2>跨平台主张对照</h2><p class="small muted">${historical?'历史冻结快照':'当前已存样本'} · ${total}份平台内去重正文 · ${reviewed}份作者立场复核</p></div><button data-comparison-save ${state.busy||historical||data.definition_stale?'disabled':''}>保存观察快照</button></div>${state.error?`<p class="notice warm" role="alert">${esc(state.error)}</p>`:''}<p class="notice">样本描述，不代表全平台情绪或投资者人数。A／S／G保持原有资格门槛。${data.definition_stale?'当前定义已变化，请重新扫描并复核。':''}</p>${historical?`<p>保存时间 ${esc(data.recorded_at)} · 定义 v${data.definition_revision} <button data-comparison-current>返回当前样本</button></p>`:controls}<p class="small muted">比较对象 ${esc(data.scope?.target||'未设置')} · 变量 ${esc(data.scope?.variable||'未设置')} · 条件 ${esc(data.scope?.condition||'未设置')} · 期限 ${esc(data.scope?.horizon||'未设置')}<br>观察窗口 ${data.window?esc(data.window.start)+' 至 '+esc(data.window.end)+'（不含结束时点）':'全部关联已存材料，尚未指定可比时间窗'}</p><div class="comparison-grid">${cards}</div><div class="comparison-divergence"><b>平台间支持份额差距 ${data.divergence===null?'—':(data.divergence*100).toFixed(1)+' 个百分点'}</b><p class="small muted">${data.divergence===null?'至少需要两个满足比较条件的平台。':'仅比较这批可用样本：'+data.divergence_platforms.map(esc).join('、')+'；不套用强弱分档阈值。'} 不把“长期盈利改善”与“短期股价回调”自动判作矛盾。</p></div>${data.source_gaps?.length?`<details><summary>本次材料范围的来源缺口</summary><pre>${esc(JSON.stringify(data.source_gaps,null,2))}</pre></details>`:''}<details class="comparison-history"><summary>已保存观察快照 ${history.length}</summary>${hist||'<p class="small muted">尚未保存快照。</p>'}${history.length>=2?'<button data-comparison-diff>核对最近两次变化</button>':''}${state.changes?`<p>已存条目变化 ${state.changes.sample_changes.saved_records} · 去重正文变化 ${state.changes.sample_changes.unique_bodies} · 已复核变化 ${state.changes.sample_changes.reviewed_bodies}</p><p class="small muted">${state.changes.reasons.map(esc).join('；')}。不据此判定情绪转向或生命周期变化。</p>`:''}</details></section>`;
 }
-async function comparisonRead(evidenceId,review=false){
-  const id=comparisonDesk.id,serial=comparisonDesk.serial,reader=++comparisonDesk.readerSerial,data=comparisonDesk.historical||comparisonDesk.view;
-  if(!data?.evidence.some(e=>e.id===evidenceId))throw Error('请选择本次对照中的原文。');
-  const scope=review===true?comparisonArgs(id):null;if(review===true&&!scope.scope)throw Error('请先填写并应用比较对象、变量、条件和期限。');
-  if(review===true&&Object.keys(comparisonFields).some(k=>scope.scope[k]!==data.scope?.[k]))throw Error('比较设定已编辑，请先应用到当前样本。');
-  if(review&&comparisonDesk.historical)throw Error('历史快照只读，请返回当前样本核对。');
+function comparisonStanceScope(id,data){
+  const args=comparisonArgs(id);
+  if(!args.scope)throw Error('请先填写并应用比较对象、变量、条件和期限。');
+  const sameWindow=args.window?data.window&&['start','end'].every(key=>Date.parse(args.window[key])===Date.parse(data.window[key])):!data.window;
+  if(!sameWindow||Object.keys(comparisonFields).some(key=>args.scope[key]!==data.scope?.[key])){
+    throw Error('比较设定已编辑，请先应用到当前样本。');
+  }
+  return args;
+}
+function comparisonStanceAlternative(original){
+  const source=original.source,data=comparisonDesk.view;
+  if(!source||!data||comparisonDesk.historical||!comparisonCurrent(source.watchId,comparisonDesk.serial)||data.definition_stale)return [];
+  const evidence=data.evidence.find(item=>item.id===source.evidenceId);
+  if(!sameStanceOriginal(original,{watchId:data.watch_id,scanId:data.scan_id,evidenceId:evidence?.id,bodyHash:evidence?.body_hash})||
+    !data.platforms.some(platform=>platform.units.some(unit=>unit.evidence_ids.includes(evidence.id))))return [];
+  try{comparisonStanceScope(source.watchId,data)}catch{return []}
+  return [{label:'跨平台主张立场',open:()=>comparisonRead(evidence.id,true,original)}];
+}
+function presentComparisonStance(original,data,scope,current){
+  const {watchId:id,evidenceId}=original.source;
+  const {doc}=original;
+  const previous=data.platforms.flatMap(platform=>platform.units).flatMap(unit=>unit.reviews).find(review=>review.evidence_id===evidenceId);
+  const history=previous?`<details><summary>当前范围的已保存复核</summary><div class="scope-note">
+    <p>${previous.perspective==='author'?'作者立场':'被引说话人立场'} · ${esc(comparisonLabels[previous.label])} · ${esc(previous.recorded_at)}</p>
+    <p>${esc(previous.reason)}</p><blockquote>${esc(previous.quote?.text)}</blockquote></div></details>`:'';
+  presentStanceReview({
+    original,prefix:'comparison',title:'核对主张立场',draftKey:'comparison:'+data.token,openOriginal:true,
+    scope:`<p class="small muted">发表 ${esc(doc.published_at||'未知')} · 项目可得 ${esc(doc.available_at||'未知')}<br>
+      比较对象 ${esc(scope.scope.target)} · 变量 ${esc(scope.scope.variable)} · 条件 ${esc(scope.scope.condition)} · 期限 ${esc(scope.scope.horizon)}<br>
+      观察窗口 ${data.window?esc(data.window.start)+' 至 '+esc(data.window.end)+'（不含结束时点）':'全部关联已存材料'}</p>`,
+    history,fields:`<label>表达主体<select id="comparison-perspective"><option value="author">本文作者对这条主张的立场</option><option value="attributed_speaker">仅被引说话人的立场</option></select></label>
+      <label>立场<select id="comparison-label">${Object.entries(comparisonLabels).map(([key,label])=>`<option value="${key}" ${key==='undetermined'?'selected':''}>${label}</option>`).join('')}</select></label>`,
+    extra:'<p class="small muted">仅被引说话人的意见不计为作者支持。标注只用于当前样本。</p>',
+    quoteLimit:5000,submitLabel:'保存立场复核',current,
+    alternatives:typeof trackingStanceAlternatives==='function'?trackingStanceAlternatives(original):[],
+    save:async({quote,start,end},reason)=>{
+      const refreshed=await api('/api/comparison/review',{...scope,evidence_id:evidenceId,expected_token:data.token,
+        label:$('comparison-label').value,perspective:$('comparison-perspective').value,quote:{start,end,text:quote},reason});
+      if(refreshed.watch_id!==id)throw Error('复核回执身份不匹配。');
+      return refreshed;
+    },
+    afterSave:refreshed=>{
+      if(!current())return;
+      comparisonDesk.view=refreshed;
+      render();
+    }
+  });
+}
+async function comparisonRead(evidenceId,review=false,cached=null){
+  const id=comparisonDesk.id,serial=comparisonDesk.serial,reader=++comparisonDesk.readerSerial;
+  const historical=comparisonDesk.historical,data=historical||comparisonDesk.view;
+  const evidence=data?.evidence.find(item=>item.id===evidenceId);
+  if(!evidence)throw Error('请选择本次对照中的原文。');
+  if(review&&historical)throw Error('历史快照只读，请返回当前样本核对。');
+  const scope=review===true?comparisonStanceScope(id,data):null;
+  const current=()=>comparisonCurrent(id,serial)&&reader===comparisonDesk.readerSerial&&
+    (comparisonDesk.historical||comparisonDesk.view)===data;
   modal('读取原文','<p id="comparison-reader-loading" role="status">正在校验已保存原文…</p>');
   const marker=$('comparison-reader-loading');
   try{
-    const result=await api(comparisonDesk.historical?'/api/comparison/document':'/api/tracking/document',comparisonDesk.historical?{id,snapshot_id:data.id,evidence_id:evidenceId}:{id,scan_id:data.scan_id,evidence_id:evidenceId});
-    if(!comparisonCurrent(id,serial)||reader!==comparisonDesk.readerSerial||!$('dialog')?.open||$('comparison-reader-loading')!==marker)return;
-    const doc=result.document,original=data.evidence.find(e=>e.id===evidenceId);if(result.watch_id!==id||doc.id!==evidenceId||doc.body_hash!==original.body_hash)throw Error('原文身份或版本发生变化，请刷新。');
+    const proof=review===true?await readStanceOriginal({watchId:id,scanId:data.scan_id,evidenceId,bodyHash:evidence.body_hash},cached):null;
+    const result=proof?null:await api(historical?'/api/comparison/document':'/api/tracking/document',
+      historical?{id,snapshot_id:data.id,evidence_id:evidenceId}:{id,scan_id:data.scan_id,evidence_id:evidenceId});
+    if(!current()||!$('dialog')?.open||$('comparison-reader-loading')!==marker)return;
+    if(proof){presentComparisonStance(proof,data,scope,current);return}
+    const doc=result.document;
+    if(result.watch_id!==id||doc.id!==evidenceId||doc.body_hash!==evidence.body_hash)throw Error('原文身份或版本发生变化，请刷新。');
     if(review==='affect'){insightReviewAffect(doc,data,id,serial,reader);return;}
-    if(!review){globalThis.narrativeTrackingReader=doc.platform==='personal_note'?null:{...doc,selection:{kind:'tracking',id,evidence_id:evidenceId,scan_id:data.scan_id}};presentNarrativeTrackingDocument(doc);return;}
-    modal('核对主张立场',`<p><b>${esc(doc.title)}</b></p><p class="small muted">发表 ${esc(doc.published_at||'未知')} · 项目可得 ${esc(doc.available_at||'未知')}<br>比较对象 ${esc(scope.scope.target)} · 变量 ${esc(scope.scope.variable)} · 条件 ${esc(scope.scope.condition)} · 期限 ${esc(scope.scope.horizon)}</p><div class="original comparison-body">${esc(doc.body)}</div><form id="comparison-review-form"><label>表达主体<select id="comparison-perspective"><option value="author">本文作者对这条主张的立场</option><option value="attributed_speaker">仅被引说话人的立场</option></select></label><label>立场<select id="comparison-label">${Object.entries(comparisonLabels).map(([k,l])=>`<option value="${k}" ${k==='undetermined'?'selected':''}>${l}</option>`).join('')}</select></label><label>复制一段完整原文作为依据<textarea id="comparison-quote" maxlength="5000" required></textarea></label><label>判断理由 包括主体 条件与期限<textarea id="comparison-reason" maxlength="1000" required></textarea></label><p class="small muted">引文必须在正文中唯一匹配；仅被引说话人的意见不计为作者支持。标注只用于当前样本。</p><button type="submit">保存立场复核</button><p id="comparison-review-error" role="alert"></p></form>`);
-    const form=$('comparison-review-form');form.onsubmit=async event=>{event.preventDefault();if(form.dataset.saving||!comparisonCurrent(id,serial))return;const error=$('comparison-review-error');try{const quote=$('comparison-quote').value,at=doc.body.indexOf(quote);if(!quote||at<0||doc.body.indexOf(quote,at+1)!==-1)throw Error('请复制可在正文中唯一定位的完整片段。');const start=Array.from(doc.body.slice(0,at)).length;form.dataset.saving='true';form.querySelector('button').disabled=true;const refreshed=await api('/api/comparison/review',{...scope,evidence_id:evidenceId,expected_token:data.token,label:$('comparison-label').value,perspective:$('comparison-perspective').value,quote:{start,end:start+Array.from(quote).length,text:quote},reason:$('comparison-reason').value});if(!comparisonCurrent(id,serial)||reader!==comparisonDesk.readerSerial)return;if(refreshed.watch_id!==id)throw Error('复核回执身份不匹配。');comparisonDesk.view=refreshed;if($('comparison-review-form')===form)$('dialog')?.close();render();}catch(err){if(form.isConnected)error.textContent=err.message;}finally{delete form.dataset.saving;if(form.isConnected)form.querySelector('button').disabled=false;}};
-  }catch(error){if(comparisonCurrent(id,serial)&&reader===comparisonDesk.readerSerial&&$('comparison-reader-loading')===marker)modal('原文暂不可读',`<p role="alert">${esc(error.message)}</p>`);}
+    globalThis.narrativeTrackingReader=doc.platform==='personal_note'?null:{...doc,selection:{kind:'tracking',id,evidence_id:evidenceId,scan_id:data.scan_id}};
+    presentNarrativeTrackingDocument(doc);
+  }catch(error){
+    if(current()&&$('dialog')?.open&&$('comparison-reader-loading')===marker)modal('原文暂不可读',`<p role="alert">${esc(error.message)}</p>`);
+  }
 }
 document.addEventListener('input',e=>{const field=e.target.closest?.('[data-comparison-field]');if(field&&page==='tracking'&&comparisonDesk.id===trackingDesk.id)comparisonProfile(comparisonDesk.id)[field.dataset.comparisonField]=field.value;});
 document.addEventListener('click',guarded(async e=>{
-  if(page!=='tracking'||comparisonDesk.id!==trackingDesk.id)return;const target=e.target.closest?.('[data-comparison-open],[data-comparison-apply],[data-comparison-save],[data-comparison-read],[data-comparison-review],[data-comparison-history],[data-comparison-current],[data-comparison-diff]');if(!target)return;
+  if(page!=='tracking'||!trackingDesk.id)return;
+  const target=e.target.closest?.('[data-comparison-open],[data-comparison-retry],[data-comparison-apply],[data-comparison-save],[data-comparison-read],[data-comparison-review],[data-comparison-history],[data-comparison-current],[data-comparison-diff]');
+  if(!target)return;
+  if(target.hasAttribute('data-comparison-open')){
+    if(comparisonDesk.id===trackingDesk.id){
+      if(comparisonDesk.historical)comparisonDesk.readerSerial++;
+      comparisonDesk.historical=null;
+      comparisonDesk.panel='platforms';
+    }
+    if(typeof openTrackingComparison==='function')openTrackingComparison();
+    else{trackingDesk.tab='evidence';render()}
+    return;
+  }
+  if(target.hasAttribute('data-comparison-retry')){await ensureTrackingComparison({retry:true});return;}
+  if(comparisonDesk.id!==trackingDesk.id)return;
   const id=comparisonDesk.id,serial=comparisonDesk.serial;
-  if(target.hasAttribute('data-comparison-open')){trackingDesk.tab='evidence';render();return;}
+  if(!comparisonCurrent(id,serial))return;
   if(target.hasAttribute('data-comparison-read'))return comparisonRead(target.dataset.comparisonRead);
   if(target.hasAttribute('data-comparison-review'))return comparisonRead(target.dataset.comparisonReview,true);
   if(comparisonDesk.busy)return;

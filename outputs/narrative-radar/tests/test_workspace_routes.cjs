@@ -19,7 +19,7 @@ const candidate='candidate-'+ 'c'.repeat(24);
 const item='subscription-item-'+ 'd'.repeat(24);
 const version='e'.repeat(64);
 const deferred=()=>{let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no});return {promise,resolve,reject}};
-const loaderNames=['loadMarket','loadWorkspaceHome','loadStory','loadSubscriptionSource','loadETFResearch','loadPapers','loadSeedLibrary','loadCollectionList','loadNarrativeTracking','loadKnowledgeLibrary','loadNarrativeStudy'];
+const loaderNames=['loadMarket','loadWorkspaceHome','loadStory','loadSubscriptionSource','loadETFResearch','loadPapers','loadSeedLibrary','loadCollectionList','loadNarrativeTracking','loadKnowledgeLibrary','loadNarrativeStudy','loadForecastReplay'];
 
 function fixture({hash='#overview',page='overview',handlers={}}={}){
  const calls=[],events=[],pushes=[];
@@ -63,6 +63,15 @@ test('saved study sessions and old watch study paths retain their complete loade
  }
 });
 
+test('home forecast links load the exact saved experiment, narrative and date',async()=>{
+ const f=fixture(),date='2026-11-12';
+ const route=f.parse('#forecast/'+version+'/'+topic+'/'+date);
+ assert.equal(route.page,'forecast');
+ f.context.page=route.page;await f.load(route);
+ assert.deepEqual(f.calls,[{name:'loadForecastReplay',args:[{id:version,topic,day:date}]}]);
+ assert.equal(f.parse('#forecast/'+version+'/bad!/'+date).forecast,undefined);
+});
+
 test('RSS detail links keep their item version while pending candidates keep their own reader',async()=>{
  const f=fixture(),route=f.parse('#story/subscription/'+item+'/'+version);
  assert.equal(route.page,'story');assert.deepEqual(route.story,{kind:'subscription',id:item,version_id:version});
@@ -73,13 +82,22 @@ test('RSS detail links keep their item version while pending candidates keep the
  for(const hash of ['#story/subscription/'+item,'#story/subscription/'+item+'/invalid','#story/narrative/invalid','#unknown'])assert.equal(f.parse(hash).page,'overview');
 });
 
-test('all fifteen established static routes belong to the five primary workspaces',()=>{
+test('established routes and settings belong to the six primary workspaces',()=>{
  const f=fixture();
- const groups={overview:['overview'],subscriptions:['subscriptions','narratives','evidence','sources','collection-list'],tracking:['tracking','study'],etfs:['etfs','market','linkage','methodology','forecast','etf-library'],knowledge:['knowledge']};
- assert.equal(Object.values(groups).flat().length,15);
+ const groups={overview:['overview'],subscriptions:['subscriptions','narratives','evidence','sources'],tracking:['tracking','study'],etfs:['etfs','market','methodology','forecast','etf-library'],knowledge:['knowledge'],settings:['settings','collection-list']};
+ assert.equal(f.parse('#settings/knowledge/kb-one').page,'settings');
  for(const [primary,routes] of Object.entries(groups))for(const route of routes){
   assert.equal(f.parse('#'+route).page,route,route+' remains routable');
   f.context.testPage=route;assert.equal(f.run('workspacePrimaryPage(testPage)'),primary,route+' primary workspace');
+ }
+});
+
+test('old linkage bookmarks and ETF comparison links open the same workspace',async()=>{
+ for(const hash of ['#linkage','#etfs/research']){
+  const f=fixture(),route=f.parse(hash);
+  assert.equal(route.page,'etfs');
+  f.context.page=route.page;await f.load(route);
+  assert.deepEqual(f.calls,[{name:'loadETFResearch',args:[]}]);
  }
 });
 
@@ -126,5 +144,5 @@ test('leaving a study saves its draft before replacing the page and rendering',a
 test('subscription navigation reloads only an already selected local source',async()=>{
  const f=fixture({page:'subscriptions'});await f.load({page:'subscriptions'});assert.deepEqual(f.calls,[]);
  f.context.sourceDesk.id='saved-source';await f.load({page:'subscriptions'});
- assert.deepEqual(f.calls,[{name:'loadSubscriptionSource',args:['saved-source']}]);
+ assert.deepEqual(JSON.parse(JSON.stringify(f.calls)),[{name:'loadSubscriptionSource',args:['saved-source',{keepReader:true}]}]);
 });

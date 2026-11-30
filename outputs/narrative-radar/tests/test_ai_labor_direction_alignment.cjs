@@ -50,7 +50,7 @@ test('actual direction availability determines the shared x coordinate rather th
   assert.equal(metrics[0].at,p.feature_available_at);assert.ok(metrics[0].x>prices.at(-1).x);
   const expected=(Date.parse(p.feature_available_at)-Date.parse(prices[0].at))/(Date.parse(prices.at(-1).at)-Date.parse(prices[0].at));
   assert.ok(Math.abs((metrics[0].x-prices[0].x)/(prices.at(-1).x-prices[0].x)-expected)<1e-10);
-  assert.match(html,/分母为目标讨论材料 T=4/);assert.match(html,/尚无之后行情/);assert.match(html,/不会回填到此前收盘/);
+  assert.match(html,/相关讨论 4 篇/);assert.match(html,/尚无之后行情/);assert.match(html,/不会回填到此前收盘/);
   assert.equal(f.calls.length,0);
 });
 test('no released direction points leaves a visible empty lane without borrowing 11/24 or retrospective article counts',()=>{
