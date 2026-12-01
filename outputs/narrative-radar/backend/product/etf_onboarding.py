@@ -19,10 +19,12 @@ import threading
 from urllib.parse import urlsplit, parse_qsl
 from uuid import uuid4
 
+from backend.adapters.opencli_sources import MAX_OUTPUT_BYTES, OPENCLI_PLATFORMS, read_original
 from backend.collection.store import process_identity
 from backend.product.collection_registry import MAX_COLLECTION_BYTES, MAX_WORKER_SPEC_BYTES
 
 CN = timezone(timedelta(hours=8))
+OPENCLI_PLATFORM_MAP = {key: row["platform"] for key, row in OPENCLI_PLATFORMS.items()}
 GROUPS = ("profile", "authority", "xueqiu", "x", "subscription_rss")
 DEADLINES = {"profile": 75, "authority": 240, "xueqiu": 180, "x": 150, "subscription_rss": 45}
 FILTERS = {"all", "news", "authority", "research_report", "official", "xueqiu", "x", "subscription_rss", "text", "fragments"}
@@ -222,17 +224,22 @@ def normalize_record(row, group, source_id, position):
     platform = row.get("platform") if group == "authority" else group
     if platform not in {"news", "research_report", "official_document", "xueqiu", "x", "subscription_rss"}:
         platform = "news" if group == "authority" else group
+    platform = OPENCLI_PLATFORM_MAP.get(group, platform)
     supplied = row.get("engagement") if isinstance(row.get("engagement"), dict) else {}
     engagement = {k: _count(supplied.get(k)) for k in ("comments", "likes", "reposts", "views")}
-    kind = _text(row.get("source_kind"), 120) if group in {"authority", "subscription_rss"} else "social_discussion_text_candidate"
+    kind = _text(row.get("source_kind"), 120) if group in {"authority", "subscription_rss", *OPENCLI_PLATFORM_MAP} else "social_discussion_text_candidate"
+    publication = {}
+    if group in OPENCLI_PLATFORM_MAP:
+        publication = {"published_at_reported": _text(row.get("published_at_reported"), 100),
+                       "publication_precision": _text(row.get("publication_precision"), 40)}
     return {"doc_id": doc_id, "source_identity": _text(identity, 200), "source_id": source_id,
             "source_name": _text(row.get("source_name"), 120) or {"xueqiu": "雪球", "x": "X"}.get(platform, "来源未标明"),
             "source_kind": kind or "news_aggregator_candidate", "platform": platform,
             "title": _text(row.get("title"), 500) or "", "url": safe_url(row.get("url")),
-            "body": body, "body_hash": digest, "body_complete": row.get("body_complete") is True,
+            "body": body, "body_hash": digest, "body_complete": group not in OPENCLI_PLATFORM_MAP and row.get("body_complete") is True,
             "quote_eligible": row.get("quote_eligible") is True and bool(body) and bool(safe_url(row.get("url"))),
             "published_at": stamp(row.get("published_at")), "published_date": _text(row.get("published_date"), 10),
-            "published_at_reported": stamp(row.get("published_at_reported")),
+            "published_at_reported": stamp(row.get("published_at_reported")), **publication,
             "publication_basis": _text(row.get("publication_basis") or row.get("time_precision"), 250),
             "published_time_raw": _text(row.get("published_at"), 100) if row.get("published_at") and not stamp(row.get("published_at")) else None,
             "edited_at": stamp(row.get("edited_at")), "captured_at": stamp(row.get("captured_at")),
@@ -447,15 +454,24 @@ class ETFOnboarding:
             raise ValueError("Source original must stay in private workspace")
         proofs, seen = [], set()
         for receipt in requests:
+            if group in OPENCLI_PLATFORM_MAP and receipt.get("markdown_file"):
+                filename, checksum = receipt["markdown_file"], receipt.get("markdown_sha256")
+                read_original(base, filename, checksum)
+                proofs.append({"path": str(base / filename), "sha256": checksum})
             filename = receipt.get("private_response_file") or receipt.get("private_snapshot")
             digest = receipt.get("response_sha256") or receipt.get("sha256")
             if not filename or not digest:
                 continue
-            filename_ok = re.fullmatch(r"raw/[a-f0-9]{32}\.xml", filename) if group == "subscription_rss" else re.fullmatch(r"(?:raw/)?[A-Za-z0-9_.-]{1,80}\.(?:raw|bin)", filename)
+            pattern, maximum = (
+                (r"raw/[a-f0-9]{32}\.xml", 10_485_760) if group == "subscription_rss" else
+                (r"(?:raw/)?[A-Za-z0-9_.-]{1,80}\.(?:raw|bin|json|md)", MAX_OUTPUT_BYTES) if group in OPENCLI_PLATFORM_MAP else
+                (r"(?:raw/)?[A-Za-z0-9_.-]{1,80}\.(?:raw|bin)", 4_000_000)
+            )
+            filename_ok = re.fullmatch(pattern, filename)
             if not filename_ok or not re.fullmatch(r"[a-f0-9]{64}", digest):
                 raise ValueError("Invalid source original identity")
             path = (base / filename).resolve()
-            if not path.is_relative_to(base) or not path.is_file() or path.stat().st_size > (10_485_760 if group == "subscription_rss" else 4_000_000):
+            if not path.is_relative_to(base) or not path.is_file() or path.stat().st_size > maximum:
                 raise ValueError("Source original unavailable")
             if sha256(path.read_bytes()).hexdigest() != digest:
                 raise ValueError("Source original hash mismatch")
@@ -534,8 +550,8 @@ class ETFOnboarding:
         source_rows = result.get("sources", [])
         if not isinstance(source_rows, list) or len(source_rows) > 64:
             raise ValueError("Bounded source summaries required")
-        flat = result.get("records") if group in {"authority", "subscription_rss"} else None
-        if flat is not None and (not isinstance(flat, list) or len(flat) > (20 if group == "subscription_rss" else 150)):
+        flat = result.get("records") if group in {"authority", "subscription_rss", *OPENCLI_PLATFORM_MAP} else None
+        if flat is not None and (not isinstance(flat, list) or len(flat) > (20 if group == "subscription_rss" else 30 if group in OPENCLI_PLATFORM_MAP else 150)):
             raise ValueError("Bounded authority records required")
         for index, source in enumerate(source_rows):
             if not isinstance(source, dict):
@@ -551,7 +567,7 @@ class ETFOnboarding:
                             "subscription_source_id": source.get("subscription_source_id") if re.fullmatch(r"subscription-[a-f0-9]{16}", str(source.get("subscription_source_id"))) else None,
                             "coverage_complete": False, "metric_eligible": False,
                             "source_window": {k: result["requested_window"].get(k) for k in ("symbol", "start", "end", "lookback_days", "coverage")} if isinstance(result.get("requested_window"), dict) else None})
-            if group not in {"authority", "subscription_rss"}:
+            if group not in {"authority", "subscription_rss", *OPENCLI_PLATFORM_MAP}:
                 rows = source.get("records", [])
                 if not isinstance(rows, list) or len(rows) > 10:
                     raise ValueError("Social response exceeds the requested source cap")

@@ -8,9 +8,11 @@ import sqlite3
 import tempfile
 import threading
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
+from backend.adapters.opencli_sources import collect_platform
 from backend.product.agent_actions import AgentActions, parse_workspace_action
+from tests.test_opencli_sources import AT as OPENCLI_AT, WX_URL, envelope, markdown_reply
 
 
 FEED = "https://example.org/private/rss?token=FICTIONAL_PRIVATE_FEED"
@@ -35,6 +37,56 @@ class AgentActionsTests(unittest.TestCase):
 
     def act(self, message=FEED, request_id="request-fixture-0001", context=None, **kwargs):
         return self.agent.act(request_id, message, {} if context is None else context, **kwargs)
+
+    def test_opencli_intents_preserve_wechat_save_xhs_and_questions(self):
+        for message in ('/wx 半导体', '/wx ' + WX_URL, '用OpenCLI搜索公众号 半导体',
+                        '读取这篇公众号文章 ' + WX_URL, '获取公众号正文：' + WX_URL):
+            self.assertEqual(parse_workspace_action(message)['action'], 'opencli_collect', message)
+        self.assertEqual(parse_workspace_action('/opencli xueqiu 159995.SZ')['args']['query'], 'SZ159995')
+        self.assertEqual(parse_workspace_action('/opencli zsxq 123:芯片')['args']['query'], '123:芯片')
+        self.assertEqual(parse_workspace_action('/opencli zhihu')['action'], 'clarify')
+        self.assertEqual(parse_workspace_action('/opencli unknown 芯片')['action'], 'clarify')
+        self.assertEqual(parse_workspace_action(WX_URL)['action'], 'save_link')
+        self.assertEqual(parse_workspace_action('把以下公众号文章收藏到知识库 ' + WX_URL)['action'], 'save_link_to_knowledge')
+        self.assertEqual(parse_workspace_action('/xhs 芯片')['action'], 'xiaohongshu_collect')
+        for message in ('如何用OpenCLI搜索公众号 芯片？', '用OpenCLI搜索公众号 芯片可以吗？',
+                        '不要读取这篇公众号文章 ' + WX_URL, '读取这篇公众号文章到知识库 ' + WX_URL):
+            self.assertNotEqual((parse_workspace_action(message) or {}).get('action'), 'opencli_collect', message)
+
+    def test_opencli_agent_batch_is_immutable_and_reuses_receipt(self):
+        runner = Mock(side_effect=lambda command, **kwargs: markdown_reply(command))
+        self.agent.opencli_collector = lambda *args, **kwargs: collect_platform(
+            *args, **kwargs, runner=runner, clock=lambda: OPENCLI_AT)
+        with patch('backend.adapters.opencli_sources.resolve_opencli_command', return_value=['stub']):
+            result = self.act('/wx ' + WX_URL + '?signature=private-fixture')
+            self.assertEqual(self.act('/wx ' + WX_URL + '?signature=private-fixture'), result)
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(result['items'][0]['excerpt'], '芯片行业正文。')
+        self.assertNotIn('private-fixture', str(result))
+        runner.assert_called_once()
+        with closing(sqlite3.connect(self.path)) as db:
+            saved, checksum = db.execute('SELECT payload,payload_hash FROM opencli_batches').fetchone()
+            self.assertEqual(json.loads(saved)['records'][0]['body_hash'], result['items'][0]['body_hash'])
+            self.assertEqual(len(checksum), 64)
+            for operation in ('UPDATE opencli_batches SET payload = payload', 'DELETE FROM opencli_batches'):
+                with self.assertRaises(sqlite3.IntegrityError):
+                    db.execute(operation)
+        self.sources.execute.assert_not_called()
+
+    def test_opencli_disabled_and_refusal_are_explicit(self):
+        runner = Mock(return_value=envelope(error={'code': 'AUTH_REQUIRED'}, code=1))
+        collector = Mock(side_effect=lambda *args, **kwargs: collect_platform(*args, **kwargs, runner=runner, clock=lambda: OPENCLI_AT))
+        self.agent.opencli_collector = collector
+        self.agent.opencli_enabled = False
+        self.assertEqual(self.act('/opencli zhihu 芯片')['status'], 'disabled')
+        collector.assert_not_called()
+        self.agent.opencli_enabled = True
+        with patch('backend.adapters.opencli_sources.resolve_opencli_command', return_value=['stub']):
+            result = self.act('/opencli zhihu 芯片', request_id='agent-opencli-refused')
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['gaps'][0]['code'], 'auth_required')
+        self.assertEqual(result['items'], [])
+        runner.assert_called_once()
 
     def test_questions_and_record_remain_legacy_without_receipt_or_side_effect(self):
         for message in ("AI会替代工作吗？", "/record", "/record 这是我的线索", "请记录线索：人工智能改变任务", "这个RSS怎么添加？ https://example.org/feed.xml"):

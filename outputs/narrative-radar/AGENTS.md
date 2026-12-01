@@ -71,6 +71,7 @@
     - `& '.\.venv-harness\Scripts\python.exe' -X utf8 -B -m unittest tests.test_forecast_replay tests.test_news_materials`
     - `node --test tests/test_workspace_routes.cjs tests/test_workspace_home_frontend.cjs tests/test_workspace_bootstrap.cjs`
 - **Harness 与数据保护**：模型研究问答与抽取统一走 `harness/` 受控路径与只读工具，不绕过 Harness 编写直连模型循环；历史快照、复核表与原始资料库保持不可变/append-only，不做破坏性迁移。
+- **工具调用与 Token 成本控制**：**尽量避免使用 Computer Use / 图形界面截图类操作**（Token 消耗过高）；优先使用 CLI（如 `opencli`）、本地脚本、HTTP API、代码检索与自动化单测完成操作与验证，仅在用户明确要求或确实无法通过 CLI/API/单测替代时才启用浏览器视觉或 GUI 操作。
 - **验证汇报纪律**：修改后必须运行对应 Python 与 Node 定向测试；如实区分**离线/合成单测通过**与**真实信源/真实模型/真实浏览器验收**，不把重叠测试套数相加，也不隐瞒失败、跳过或未启动服务的事实。
 
 ---

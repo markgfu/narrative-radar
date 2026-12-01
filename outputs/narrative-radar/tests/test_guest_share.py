@@ -309,10 +309,24 @@ class GuestTests(unittest.TestCase):
         self.assertEqual(self.request('POST','/api/notes/create','{}',{'Origin':self.origin,'Content-Type':'text/plain','X-Narrative-CSRF':self.csrf})[0],400)
         # Keep owner-only material routes out of the guest allowlist.
         owner_only = {'/api/tracking/public-sources/collect', '/api/news-materials/status',
-                      '/api/news-materials/sync', '/api/news-materials/catalog'}
+                      '/api/news-materials/sync', '/api/news-materials/catalog',
+                      '/api/opencli/status', '/api/opencli/doctor',
+                      '/api/etf/forecast-columns/context',
+                      '/api/etf/forecast-replay/benchmark-template',
+                      '/api/etf/forecast-replay/configure-sources',
+                      '/api/etf/forecast-replay/draft', '/api/etf/forecast-replay/export',
+                      '/api/etf/forecast-replay/import', '/api/etf/forecast-replay/latest',
+                      '/api/etf/forecast-replay/list', '/api/etf/forecast-replay/prepare',
+                      '/api/etf/forecast-replay/refresh-prices', '/api/etf/forecast-replay/run',
+                      '/api/etf/forecast-replay/start-topic', '/api/etf/forecast-replay/watches'}
         self.assertFalse(owner_only & (GET_API | POST_API))
         for route in owner_only:
             self.assertEqual(self.post(route,{})[0],403)
+        self.assertEqual(self.request(path='/api/opencli/status')[0],403)
+        self.assertEqual(self.post('/api/opencli/doctor',{})[0],403)
+        before = list(self.requests)
+        self.assertEqual(self.post('/api/agent/act', {'message': '/wx 半导体', 'context': {}, 'request_id': 'guest-opencli-01'})[0], 403)
+        self.assertEqual(self.requests, before)
         self.assertEqual(self.request(path='/api/catalog/summary')[0],200)
         self.assertEqual(self.requests[-1],('/api/catalog/summary',None))
         import re

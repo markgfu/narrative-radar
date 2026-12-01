@@ -47,6 +47,7 @@ export function createWorkbenchComponent(React) {
     const [forecastLatest, setForecastLatest] = useState(null)
     const [knowledgeList, setKnowledgeList] = useState(null)
     const [knowledgeState, setKnowledgeState] = useState(null)
+    const [opencliStatus, setOpencliStatus] = useState(undefined)
 
     const [activeWatchId, setActiveWatchId] = useState('')
     const [activeEtfSymbol, setActiveEtfSymbol] = useState('')
@@ -139,6 +140,7 @@ export function createWorkbenchComponent(React) {
         apiGet('/api/knowledge/state', { timeoutMs: 35000 }),
         apiGet('/api/notes/list', { timeoutMs: 35000 }),
         apiGet('/api/sector-news/settings?sector_id=semiconductor', { timeoutMs: 35000 }),
+        apiGet('/api/opencli/status', { timeoutMs: 10000 }),
       ])
 
       const setters = [
@@ -153,6 +155,7 @@ export function createWorkbenchComponent(React) {
         setKnowledgeState,
         setNotesList,
         setSectorSettings,
+        setOpencliStatus,
       ]
       let anySuccess = false
       const errors = []
@@ -388,6 +391,7 @@ export function createWorkbenchComponent(React) {
                           sectorSettings,
                           trackingList,
                           knowledgeState,
+                          opencliStatus,
                           onRefreshAll: () => void loadAll(),
                         }),
         ),

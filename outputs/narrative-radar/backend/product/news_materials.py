@@ -13,9 +13,11 @@ import sqlite3
 import threading
 from urllib.parse import urlsplit, urlunsplit
 
+from backend.adapters.opencli_sources import OPENCLI_PLATFORMS, read_original
+
 CN = timezone(timedelta(hours=8))
 VERSION = 'shared-news-materials-v1'
-KINDS = {'daily', 'public', 'subscription', 'channels'}
+KINDS = {'daily', 'public', 'subscription', 'channels', 'agent'}
 
 
 def pack(value):
@@ -73,12 +75,13 @@ def sync_saved(owner):
 
 
 class NewsMaterials:
-    def __init__(self, path, *, daily=None, public=None, subscriptions=None, registry=None, settings=None):
+    def __init__(self, path, *, daily=None, public=None, subscriptions=None, registry=None, settings=None, agent=None):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.daily, self.public, self.subscriptions = daily, public, subscriptions
         self.registry, self.settings = registry, settings
         self.jobs = None
+        self.agent = agent
         self.lock = threading.RLock()
         with closing(self.db()) as db, db:
             db.executescript('''
@@ -190,11 +193,41 @@ class NewsMaterials:
         if not (job.get('channel_collection') or {}).get('available'):
             return None
         collection = SectorNewsChannels.public_result(self.jobs.channel_materials(job_id))
-        rows = [{**row, 'platform': row['method_id'] if row['method_id'] in {'x', 'xueqiu', 'xiaohongshu'} else 'news',
+        rows = [{**row, 'platform': OPENCLI_PLATFORMS.get(row['method_id'], {}).get('platform',
+                     row['method_id'] if row['method_id'] in {'x', 'xueqiu', 'xiaohongshu'} else 'news'),
                  'origin': {'kind': 'channels', 'job_id': job_id, 'document_id': row['id']}}
                 for row in collection['materials']]
         return {'job_id': job_id, 'collection_sha256': digest(pack(collection)), 'counts': collection['counts'],
                 'methods': collection['methods'], 'coverage_complete': False}, rows
+
+    def _agent_batch(self, batch_id):
+        path = Path(self.agent.path)
+        with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+            row = db.execute('SELECT payload,payload_hash FROM opencli_batches WHERE id=?', (batch_id,)).fetchone()
+        if not row or digest(row[0]) != row[1]:
+            raise ValueError('OpenCLI 助手采集批次校验失败')
+        batch = json.loads(row[0])
+        if batch['id'] != batch_id or batch['platform'] not in OPENCLI_PLATFORMS:
+            raise ValueError('OpenCLI 助手采集批次不匹配')
+        base = path.parent / 'opencli-originals' / batch_id
+        verified = set()
+        for request in batch['requests']:
+            for file_key, hash_key in (('private_response_file', 'response_sha256'), ('markdown_file', 'markdown_sha256')):
+                if name := request.get(file_key):
+                    checksum = request[hash_key]
+                    read_original(base, name, checksum)
+                    verified.add(checksum)
+        rows = []
+        platform = OPENCLI_PLATFORMS[batch['platform']]['platform']
+        for position, record in enumerate(batch['records']):
+            if (digest(record['body']) != record['body_hash'] or record.get('platform') != platform
+                    or (verified and record.get('raw_sha256') not in verified)):
+                raise ValueError('OpenCLI 助手采集正文校验失败')
+            public = {k: v for k, v in record.items() if k not in {'private_response_file', 'markdown_file'}}
+            rows.append({**public, 'body_complete': False, 'source_identity': record['id'],
+                         'origin': {'kind': 'agent', 'batch_id': batch_id, 'document_id': record['id'], 'position': position}})
+        return {'batch_id': batch_id, 'platform': platform, 'payload_hash': row[1],
+                'coverage_complete': False, 'document_count': len(rows)}, rows
 
     def sync(self, limit=200):
         """Index bounded missing saved batches, newest first; repeat to backfill."""
@@ -209,10 +242,13 @@ class NewsMaterials:
                 ('daily', self.daily, 'SELECT run_id AS id FROM sector_runs ORDER BY rowid DESC'),
                 ('public', self.public, 'SELECT id FROM runs ORDER BY rowid DESC'),
                 ('channels', self.jobs, 'SELECT job_id AS id FROM online_jobs ORDER BY rowid DESC'),
+                ('agent', self.agent, 'SELECT id FROM opencli_batches ORDER BY rowid DESC'),
                 ('subscription', self.subscriptions, "SELECT item_id || ':' || version_id AS id FROM versions ORDER BY rowid DESC")):
                 if owner is None or not owner.path.is_file():
                     continue
                 with closing(sqlite3.connect(owner.path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+                    if kind == 'agent' and not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='opencli_batches'").fetchone():
+                        continue
                     candidates.extend((kind, row[0]) for row in db.execute(sql) if kind + ':' + row[0] not in known)
             candidates.sort(key=lambda r: attempts.get(r[0] + ':' + r[1], -1))
             sequence = max(attempts.values(), default=0)
@@ -336,9 +372,12 @@ class NewsMaterials:
             return {'documents': [], 'reason': 'no_frozen_source_selection', 'external_requests': 0}
         result = self.documents(purpose='brief')
         terms = scope.get('theme_terms', [])
+        weixin_selected = 'weixin_opencli' in ((scope['collection_settings'].get('channels') or {}).get('method_ids') or [])
         rows = []
         for doc in result['documents']:
-            if (doc['platform'] not in {'news', 'wechat'} or not doc['url'] or not allowed_url(scope, doc['url'])
+            from_opencli = doc['platform'] == 'wechat' and doc.get('origin', {}).get('kind') in {'channels', 'agent'}
+            if (doc['platform'] not in {'news', 'wechat'} or not doc['url']
+                    or (not (from_opencli and weixin_selected) and not allowed_url(scope, doc['url']))
                     or publication_day(doc) != scope['day']
                     or not doc.get('published_at') and doc['origin']['kind'] != 'daily'
                     or not any(term.casefold() in (doc.get('title', '') + doc['body']).casefold() for term in terms)):

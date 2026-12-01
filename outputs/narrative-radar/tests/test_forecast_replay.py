@@ -202,7 +202,14 @@ class ForecastReplayTests(unittest.TestCase):
         self.assertEqual(set(payload["model_labels"]),{"zero","market","tn"})
         self.assertIsNone(payload["metrics"]["tn"])
         self.assertEqual(post("run",{"id":id,"topic_id":"ai-work","offset":7})[0],400)
-        for action in ("import","run","list","export","draft","watches","latest","benchmark-template","start-topic"):
+        standard = self.service.export(self.service.listing()["standard_id"])
+        standard_id = post("import", standard)[1]["snapshot"]["id"]
+        status, configured = post("configure-sources", {"id": standard_id, "topic_id": "ai-work",
+            "sources": ["weixin_opencli", "zhihu_opencli", "xueqiu_opencli"], "queries": ["人工智能就业"],
+            "article_urls": ["https://mp.weixin.qq.com/s/offlineForecast"]})
+        self.assertEqual(status, 200, configured)
+        self.assertTrue(configured["snapshot"]["detail_only"])
+        for action in ("import","run","list","export","draft","watches","latest","benchmark-template","start-topic","configure-sources"):
             self.assertNotIn("/api/etf/forecast-replay/"+action,POST_API)
         fields={"id":id,"topic_id":"ai-work","day":"2026-11-03"}
         def operation(action, args=fields, authorized=True):

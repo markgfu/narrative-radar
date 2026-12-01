@@ -1,8 +1,8 @@
-import { apiPost, fmtTime } from '../api.js'
+import { apiGet, apiPost, fmtTime, zhLabel } from '../api.js'
 
 export function SettingsView(React, props) {
   const h = React.createElement
-  const { useState } = React
+  const { useState, useEffect } = React
   const {
     hostStatus,
     subscriptions,
@@ -10,11 +10,39 @@ export function SettingsView(React, props) {
     sectorSettings,
     trackingList,
     knowledgeState,
+    opencliStatus,
     onRefreshAll,
   } = props
 
   const [restarting, setRestarting] = useState(false)
   const [restartMsg, setRestartMsg] = useState('')
+  const [localOpencliStatus, setLocalOpencliStatus] = useState(null)
+  const [doctorBusy, setDoctorBusy] = useState(false)
+  const [doctorResult, setDoctorResult] = useState(null)
+  const [doctorError, setDoctorError] = useState('')
+
+  useEffect(() => {
+    if (opencliStatus) return
+    let cancelled = false
+    apiGet('/api/opencli/status', { timeoutMs: 10000 })
+      .then((res) => { if (!cancelled) setLocalOpencliStatus(res) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [opencliStatus])
+
+  async function handleCheckOpencliDoctor() {
+    if (doctorBusy) return
+    setDoctorBusy(true)
+    setDoctorError('')
+    try {
+      const res = await apiPost('/api/opencli/doctor', {}, { timeoutMs: 20000 })
+      setDoctorResult(res)
+    } catch (err) {
+      setDoctorError(err?.message || '检查 OpenCLI 浏览器连接失败')
+    } finally {
+      setDoctorBusy(false)
+    }
+  }
 
   async function handleRestartBackend() {
     if (restarting) return
@@ -39,6 +67,15 @@ export function SettingsView(React, props) {
   const enabledNewsSources = allSources.filter((s) => s.enabled)
   const queries = Array.isArray(activeSettings.queries) ? activeSettings.queries : []
   const trackingItems = Array.isArray(trackingList?.items) ? trackingList.items : []
+  const effectiveOpencli = opencliStatus || localOpencliStatus
+  const opencliPlatforms = Array.isArray(effectiveOpencli?.platforms) ? effectiveOpencli.platforms : []
+  const boolText = (val) => (val === true ? '已就绪' : val === false ? '未连接' : '未取得')
+  const commandModeLabels = {
+    node_entry: '本地 Node 入口',
+    binary: '本地可执行文件',
+    unavailable: '未检测到可执行文件',
+  }
+  const commandModeText = commandModeLabels[effectiveOpencli?.command_mode] || (effectiveOpencli?.command_mode ? zhLabel(effectiveOpencli.command_mode, '未核') : '未核')
 
   return h('div', { className: 'nr-grid-2' },
     // Host managed backend status card
@@ -128,6 +165,45 @@ export function SettingsView(React, props) {
         `已建档叙事 ${trackingItems.length} 条；个人知识库 ${knowledgeState?.count ?? 0} 份在库，${knowledgeState?.agent_enabled_count ?? 0} 份允许 DeepSeek 协同检索，其余严格排除。`,
       ),
       h('div', { className: 'nr-quiet' }, '提示：两端工作台（DeepSeek Harness 插件与独立浏览器工作台）实时共享同一份本地私有数据库与权限规则。'),
+    ),
+
+    // OpenCLI read-only local status & explicit browser diagnostics
+    h('section', { className: 'nr-card' },
+      h('div', { className: 'nr-card-head' },
+        h('h2', { className: 'nr-card-title' }, 'OpenCLI 本机浏览器检索'),
+        h('span', { className: `nr-badge ${effectiveOpencli?.available ? 'is-green' : 'is-amber'}` },
+          effectiveOpencli ? (effectiveOpencli.available ? '本机可用' : '未检测到 OpenCLI') : '待读取',
+        ),
+      ),
+      h('div', { className: 'nr-quiet' },
+        `打开设置页仅检查本地命令（入口：${commandModeText} · 外部请求 ${effectiveOpencli?.external_requests ?? 0} 次 · ${effectiveOpencli?.browser_checked === false ? '未启动浏览器' : (effectiveOpencli?.browser_checked === true ? '已检查' : '待核')}），不自动触发外网请求。`,
+      ),
+      opencliPlatforms.length > 0
+        ? h('div', { className: 'nr-pills' },
+            ...opencliPlatforms.map((p) =>
+              h('span', { key: p.id, className: `nr-badge ${p.available ? 'is-green' : ''}` },
+                `${p.label || zhLabel(p.id, p.id)} · ${p.available ? '可用' : '不可用'}`,
+              ),
+            ),
+          )
+        : null,
+      h('div', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
+        h('button', {
+          type: 'button',
+          className: 'nr-btn is-primary',
+          disabled: doctorBusy,
+          onClick: () => void handleCheckOpencliDoctor(),
+        }, doctorBusy ? '正在检查浏览器连接…' : '检查 OpenCLI 浏览器连接'),
+      ),
+      doctorError ? h('div', { className: 'nr-up' }, doctorError) : null,
+      doctorResult
+        ? h('div', { className: 'nr-list', style: { fontSize: '12px', borderTop: '1px solid var(--nr-border)', paddingTop: '8px' } },
+            h('div', null, `诊断状态：${zhLabel(doctorResult.status, doctorResult.status)}${doctorResult.error_code ? `（${doctorResult.error_code}）` : ''}`),
+            doctorResult.message ? h('div', { className: 'nr-quiet' }, doctorResult.message) : null,
+            h('div', { className: 'nr-quiet' }, `CLI 版本：${doctorResult.cli_version || '未取得'} · 守护进程：${boolText(doctorResult.daemon_running)} · Chrome 扩展：${boolText(doctorResult.extension_connected)} · 连通性：${boolText(doctorResult.connectivity_ok)}`),
+            h('div', { className: 'nr-quiet' }, `检查时间：${fmtTime(doctorResult.checked_at)}`),
+          )
+        : null,
     ),
   )
 }

@@ -463,6 +463,12 @@ class GuestHandler(BaseHTTPRequestHandler):
             if not isinstance(body, dict):
                 raise ValueError('Object required')
             normalized = canonical(body).encode('utf8')
+            if self.path == '/api/agent/act' and body.get('choice') is None and isinstance(body.get('message'), str):
+                from backend.product.agent_actions import parse_workspace_action
+                intent = parse_workspace_action(body['message'])
+                if (intent or {}).get('action') == 'opencli_collect':
+                    self.send({'error': '访客工作区未开放 OpenCLI 读取。'}, 403)
+                    return
             paid = is_model_start(self.path, body)
         except Exception:
             self.send({'error': '请提交有效且大小适当的表单。'}, 400)

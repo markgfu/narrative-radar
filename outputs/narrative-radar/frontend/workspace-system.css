@@ -225,6 +225,15 @@ body.chat-open #context-chat-launch{display:none}
 .settings-watch-row p{margin:3px 0 0;color:var(--muted);overflow-wrap:anywhere}
 .settings-watch-row button{flex-shrink:0}
 .settings-content .knowledge-edit{padding:0}
+.settings-opencli-platforms{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}
+.settings-opencli-chip{display:grid;gap:3px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#f4f7f2;font-size:12px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.settings-opencli-chip.is-available{border-color:#c6d9ca;background:#eef5ef}
+.settings-opencli-chip b{color:#20563c;font-weight:600}
+.settings-opencli-chip span{color:#4d6558;font-size:11px}
+.settings-opencli-chip small{color:var(--muted);font-size:11px;line-height:1.5}
+.settings-opencli-result{margin-top:12px;padding:12px 14px;border:1px solid #d5e2d7;border-radius:8px;background:#f5f9f4;min-width:0;overflow-wrap:anywhere}
+.settings-opencli-result>b{display:block;color:#20563c;margin-bottom:4px}
+.settings-opencli-result>p{margin:4px 0 8px;color:#415b4b;font-size:13px}
 #subscription-manager .subscription-source-rail{max-height:min(56vh,420px);overflow:auto;border-right:0}
 .discovery-source-picker-footer{margin:0;padding:10px 16px;border-top:1px solid var(--line);text-align:right}
 @media(min-width:761px){.research-view:not(.sidebar-collapsed) .rail nav .settings-nav-entry{margin-top:12px}}

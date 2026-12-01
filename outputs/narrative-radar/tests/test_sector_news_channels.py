@@ -7,7 +7,9 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
+from backend.adapters.opencli_sources import collect_platform
 from backend.product.collection_registry import defaults
+from tests.test_opencli_sources import AT as OPENCLI_AT, WX_URL, envelope, markdown_reply
 from backend.product.sector_news_channels import SectorNewsChannels, ChannelWorkerNotIdle, digest, pack
 from backend.product import sector_news_channels_worker as worker
 from backend.subscriptions.store import SubscriptionStore
@@ -49,7 +51,9 @@ class ChannelTests(unittest.TestCase):
 
     def test_plan_has_every_old_route_with_browser_limits_and_no_secrets(self):
         plan = self.service.plan()
-        self.assertEqual([row["id"] for row in plan["methods"]], ["authority", "xueqiu", "x", "weibo", "xiaohongshu", "subscriptions"])
+        self.assertEqual([row["id"] for row in plan["methods"]], ["authority", "xueqiu", "x", "weibo", "xiaohongshu", "subscriptions",
+                          "weixin_opencli", "weibo_opencli", "xiaohongshu_opencli", "xueqiu_opencli",
+                          "twitter_opencli", "zhihu_opencli", "zsxq_opencli"])
         x = next(row for row in plan["methods"] if row["id"] == "x")
         self.assertEqual(x["method"], "twscrape")
         self.assertTrue(x["default_selected"])
@@ -59,6 +63,73 @@ class ChannelTests(unittest.TestCase):
         self.assertNotIn("cookie", pack(plan).lower())
         self.assertNotIn(str(self.root), pack(plan))
         self.assertEqual(plan["plan_hash"], self.service.plan()["plan_hash"])
+
+    def test_opencli_plan_is_local_and_preserves_legacy_frozen_hash(self):
+        with patch("backend.product.sector_news_channels.opencli_local_status", return_value={"available": True}):
+            plan = self.service.plan()
+            rows = plan["methods"][6:]
+            self.assertTrue(all(r["automatic"] and r["status"] == "available_not_tested" for r in rows))
+            self.assertEqual([r["id"] for r in rows if r["default_selected"]], ["weixin_opencli"])
+            legacy = {k: v for k, v in plan.items() if k != "plan_hash"}
+            legacy["methods"] = legacy["methods"][:6]
+            self.assertEqual(self.freeze(["xueqiu", "x"])["plan_hash"], digest(legacy))
+        with patch("backend.product.sector_news_channels.opencli_local_status", return_value={"available": False}):
+            self.assertTrue(all(r["status"] == "opencli_unavailable" and not r["default_selected"]
+                                for r in self.service.plan()["methods"][6:]))
+
+    def test_opencli_worker_daily_heat_exact_dates_and_raw_checks(self):
+        day, stamp = "2026-11-30", OPENCLI_AT.isoformat()
+        scope = {**SCOPE, "day": day, "scope_as_of": stamp}
+        spec = self.freeze(["weixin_opencli", "xueqiu_opencli", "twitter_opencli", "xiaohongshu_opencli"])
+        xueqiu_url = "https://xueqiu.com/123/456"
+        xhs_url = "https://www.xiaohongshu.com/explore/123"
+        calls = []
+        def run_cli(command, *, timeout, cwd):
+            site, verb, *args = command[1:]
+            calls.append((site, verb, args))
+            if site == "weixin":
+                return markdown_reply(command) if verb == "download" else envelope([{"url": WX_URL}])
+            if site == "xueqiu":
+                return envelope([{"url": xueqiu_url, "text": "芯片正文", "created_at": "2026-11-30 10:00", "likes": 20},
+                                 {"url": xueqiu_url + "7", "text": "未达门槛", "created_at": "2026-11-30 10:00", "likes": 19}])
+            if site == "xiaohongshu":
+                return envelope([{"url": xhs_url + "?xsec_token=fixture", "published_at": day}]) if verb == "search" else envelope(
+                    [{"field": "content", "value": "芯片笔记"}, {"field": "likes", "value": 0}])
+            return envelope(error={"code": "LOGIN_WALL"}, code=1)
+        def collect(*args, **kwargs):
+            return collect_platform(*args, **kwargs, runner=run_cli, clock=lambda: OPENCLI_AT)
+        service = SectorNewsChannels(self.root, executor=lambda kind, frozen, private: worker.run(self.root, kind, frozen, private))
+        job = self.root / ".private-social/job"
+        with (patch.object(worker, "collect_platform", side_effect=collect),
+              patch("backend.adapters.opencli_sources.resolve_opencli_command", return_value=["stub"])):
+            result = service.collect(scope, spec, job)
+        methods = {r["id"]: r for r in result["methods"]}
+        self.assertEqual(methods["twitter_opencli"]["status"], "auth_required")
+        self.assertIn("skipped_after_previous_refusal", [r["status"] for r in methods["twitter_opencli"]["source_receipts"]])
+        self.assertEqual(methods["xueqiu_opencli"]["heat_counts"]["selected"], 1)
+        self.assertEqual(result["heat_exclusions"][0]["reason"], "heat_counts_missing")
+        self.assertEqual([r[2][0] for r in calls if r[:2] == ("xueqiu", "comments")], ["SZ159995"])
+        materials = {r["method_id"]: r for r in result["materials"]}
+        self.assertEqual(materials["weixin_opencli"]["publication_status"], "published_in_day")
+        self.assertTrue(materials["weixin_opencli"]["original_response_hash_verified"])
+        self.assertEqual(materials["xiaohongshu_opencli"]["url"], xhs_url)
+        self.assertEqual(materials["xiaohongshu_opencli"]["publication_status"], "publication_pending")
+        self.assertNotIn("heat_status", materials["xiaohongshu_opencli"])
+        self.assertFalse(any(r["body_complete"] for r in materials.values()))
+        self.assertEqual(service.public_result(result), result)
+
+    def test_opencli_worker_rejects_non_ascii_etf_symbol(self):
+        method = "xueqiu_opencli"
+        private_dir = self.root / ".private-social/job"
+        spec = {"day": SCOPE["day"], "publication_window_start": "2026-10-19T00:00:00+08:00",
+                "publication_window_end": AT, "frozen": self.freeze([method]), "official_documents": []}
+        with patch.object(worker, "collect_platform", return_value={"channel_receipts": []}) as collect:
+            for symbol in ("１５９９９５.SZ", "١٥٩٩٩٥.SH", "1５9995.SZ"):
+                with self.subTest(symbol=symbol):
+                    with self.assertRaisesRegex(ValueError, "Frozen method and ETF identity required"):
+                        worker.run(self.root, method, {**spec, "symbol": symbol}, private_dir)
+            collect.assert_not_called()
+        self.assertFalse(private_dir.exists())
 
     def test_frozen_complete_queries_and_registry_cannot_drift(self):
         frozen = self.freeze(["xueqiu", "x"])

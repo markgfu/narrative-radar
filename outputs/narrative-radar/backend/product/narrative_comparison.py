@@ -12,11 +12,14 @@ from pathlib import Path
 import sqlite3
 import threading
 
+from backend.adapters.opencli_sources import OPENCLI_PLATFORMS
+
 RULE = 'claim-source-comparison-v2'
 PLATFORMS = {'news': '新闻', 'xueqiu': '雪球', 'x': 'X', 'xiaohongshu': '小红书', 'wechat': '公众号'}
 LABELS = ('support', 'oppose', 'report', 'mixed', 'undetermined')
 SCOPE_FIELDS = ('target', 'variable', 'condition', 'horizon')
 ALIASES = {'twitter': 'x', 'x.com': 'x', 'xhs': 'xiaohongshu', 'weixin': 'wechat', 'eastmoney': 'news'}
+ALIASES.update({key: row['platform'] for key, row in OPENCLI_PLATFORMS.items()})
 AFFECT_LABELS = ('worry','fear','panic','optimism','joy','anger','disappointment','other')
 
 
@@ -75,7 +78,7 @@ def summarize(entries, reviews, scope, window, stale=False, affects=None):
             platform = ALIASES.get(entry.get('platform'), entry.get('platform')) or 'unknown'
             buckets[platform].append(entry)
     platforms = dict(PLATFORMS)
-    extra_labels = {'reddit': 'Reddit', 'hackernews': 'Hacker News', 'v2ex': 'V2EX', 'rsshub': 'RSSHub 讨论', 'unknown': '平台待核'}
+    extra_labels = {'reddit': 'Reddit', 'hackernews': 'Hacker News', 'v2ex': 'V2EX', 'rsshub': 'RSSHub 讨论', 'weibo': '微博', 'zhihu': '知乎', 'zsxq': '知识星球', 'unknown': '平台待核'}
     platforms.update({key: extra_labels.get(key, key) for key in buckets if key not in platforms})
     result, qvalues = [], []
     for platform, label in platforms.items():

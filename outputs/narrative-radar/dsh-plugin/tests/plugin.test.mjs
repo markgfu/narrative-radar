@@ -10,6 +10,8 @@ import { RadarBackendManager, extractCsrfToken, resolveProjectRoot } from '../sr
 import { apply as applyHostPlugin } from '../src/host/index.mjs'
 import { createRadarProxyHandler } from '../src/host/proxy.mjs'
 import { zhLabel } from '../src/client/api.js'
+import { createEtfDailyModal } from '../src/client/components/DailyBriefModals.js'
+import { SettingsView } from '../src/client/views/SettingsView.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const pluginRoot = path.resolve(__dirname, '..')
@@ -242,4 +244,267 @@ test('host apply() creates a fresh manager per ctx.effect activation so re-activ
   const payload = JSON.parse(resObj.body)
   assert.notEqual(payload.host.status, 'stopped', 're-activated effect must not inherit stopped/disposed manager')
   cleanup2()
+})
+
+function flattenVNodeText(node, out = []) {
+  if (node === null || node === undefined || typeof node === 'boolean') return out
+  if (typeof node === 'string' || typeof node === 'number') {
+    out.push(String(node))
+    return out
+  }
+  if (Array.isArray(node)) {
+    for (const child of node) flattenVNodeText(child, out)
+    return out
+  }
+  if (typeof node === 'object') {
+    if (Array.isArray(node.children)) flattenVNodeText(node.children, out)
+    else if (node.props?.children) flattenVNodeText(node.props.children, out)
+  }
+  return out
+}
+
+function findVNodes(node, pred, out = []) {
+  if (!node || typeof node !== 'object') return out
+  if (Array.isArray(node)) {
+    for (const child of node) findVNodes(child, pred, out)
+    return out
+  }
+  if (pred(node)) out.push(node)
+  if (Array.isArray(node.children)) findVNodes(node.children, pred, out)
+  return out
+}
+
+test('zhLabel translates all 7 OpenCLI platforms and 12+ OpenCLI status/error codes cleanly', () => {
+  const platforms = [
+    ['weixin_opencli', '微信公众号（OpenCLI）'],
+    ['weibo_opencli', '微博（OpenCLI）'],
+    ['xiaohongshu_opencli', '小红书（OpenCLI）'],
+    ['xueqiu_opencli', '雪球（OpenCLI）'],
+    ['twitter_opencli', 'X / Twitter（OpenCLI）'],
+    ['zhihu_opencli', '知乎（OpenCLI）'],
+    ['zsxq_opencli', '知识星球（OpenCLI）'],
+  ]
+  for (const [key, expected] of platforms) {
+    assert.equal(zhLabel(key), expected)
+  }
+  const codes = [
+    ['ok', '本次读取成功'],
+    ['verified_empty', '本次检索返回空结果'],
+    ['opencli_unavailable', '本机未检测到 OpenCLI'],
+    ['opencli_browser_unavailable', 'OpenCLI 守护进程或浏览器扩展未连接'],
+    ['auth_required', '来源要求登录，本轮已停止'],
+    ['access_denied', '来源拒绝访问或要求验证，本轮已停止'],
+    ['rate_limited', '来源限流，本轮已停止'],
+    ['timeout', 'OpenCLI 调用超时'],
+    ['response_too_large', '响应超过 2MB 上限'],
+    ['schema_error', 'OpenCLI 响应结构与预期不符'],
+    ['opencli_error', 'OpenCLI 读取失败'],
+    ['skipped_after_previous_refusal', '同轮前序请求已停止，本项跳过'],
+    ['available_not_tested', '已有方式，本轮尚未核验'],
+  ]
+  for (const [code, expected] of codes) {
+    assert.equal(zhLabel(code), expected)
+  }
+})
+
+test('DailyBriefModals groups OpenCLI channels separately with Chrome extension and stop-on-refusal notice', () => {
+  const settings = {
+    revision: 1,
+    source_lists: [{ id: 's1', name: '默认信源', sources: [{ id: 'a', enabled: true }] }],
+    queries: [{ query: '半导体', language: 'zh', enabled: true }],
+    method_ids: ['authority', 'weixin_opencli'],
+    collection_channels: {
+      methods: [
+        { id: 'authority', label: '证券报、公告与研报目录', status: 'ready' },
+        { id: 'weixin_opencli', label: '微信公众号（OpenCLI）', status: 'available_not_tested', description: '只读检索与正文下载' },
+        { id: 'twitter_opencli', label: 'X / Twitter（OpenCLI）', status: 'opencli_browser_unavailable', description: '只读检索' },
+        { id: 'weibo_opencli', label: '微博（OpenCLI）', status: 'auth_required', description: '只读检索' },
+        { id: 'zhihu_opencli', label: '知乎（OpenCLI）', status: 'opencli_unavailable', description: '只读检索与回答详情' },
+      ],
+    },
+  }
+  let stateIdx = 0
+  const stateValues = ['settings', 'semiconductor', { configured: true }, settings, false, '', false, false, null, '', null, false, settings.queries, '', 'zh', ['authority', 'weixin_opencli'], false, '']
+  const fakeReact = {
+    createElement: (type, props, ...children) => ({ type, props, children }),
+    useState: (init) => [stateValues[stateIdx++] ?? (typeof init === 'function' ? init() : init), () => {}],
+    useEffect: () => {},
+  }
+  const Modal = createEtfDailyModal(fakeReact)
+  const tree = Modal({ profiles: [{ sector_id: 'semiconductor', symbol: '159995.SZ', label: '芯片ETF' }], initialTab: 'settings', onClose: () => {} })
+  const text = flattenVNodeText(tree).join(' ')
+  assert.match(text, /补充采集渠道（按标的勾选，保存后生效）/)
+  assert.match(text, /OpenCLI 公众号与社交检索/)
+  assert.match(text, /Chrome 扩展在线/)
+  assert.match(text, /遇登录、验证码或限流立即停止/)
+  assert.match(text, /微信公众号（OpenCLI）/)
+  assert.match(text, /已有方式，本轮尚未核验/)
+  assert.match(text, /OpenCLI 守护进程或浏览器扩展未连接/)
+  assert.match(text, /本机未检测到 OpenCLI/)
+
+  const badges = findVNodes(tree, (n) => n.type === 'span' && String(n.props?.className || '').includes('nr-badge'))
+  const badgeByText = (pattern) => badges.find((b) => pattern.test(flattenVNodeText(b).join('')))
+  assert.match(badgeByText(/已有方式，本轮尚未核验/).props.className, /\bis-green\b/)
+  assert.match(badgeByText(/OpenCLI 守护进程或浏览器扩展未连接/).props.className, /\bis-amber\b/)
+  assert.match(badgeByText(/来源要求登录，本轮已停止/).props.className, /\bis-amber\b/)
+  assert.match(badgeByText(/本机未检测到 OpenCLI/).props.className, /\bis-amber\b/)
+})
+
+test('SettingsView renders OpenCLI local status and explicitly triggers POST /api/opencli/doctor only on button click', async () => {
+  const fetchCalls = []
+  const origFetch = globalThis.fetch
+  globalThis.fetch = async (url, opts) => {
+    fetchCalls.push({ url, method: opts?.method || 'GET', body: opts?.body || null, headers: opts?.headers || {} })
+    return {
+      ok: true,
+      status: 200,
+      text: async () => JSON.stringify({
+        status: 'ok',
+        cli_version: '2.0.3',
+        daemon_running: true,
+        extension_connected: true,
+        connectivity_ok: true,
+        checked_at: '2026-11-30T14:40:00+08:00',
+        error_code: null,
+        message: 'OpenCLI 守护进程与 Chrome 扩展均已连接。',
+      }),
+    }
+  }
+  try {
+    let doctorResState = null
+    const fakeReact = {
+      createElement: (type, props, ...children) => ({ type, props, children }),
+      useState: (init) => [typeof init === 'function' ? init() : init, (val) => {
+        if (val && typeof val === 'object' && 'cli_version' in val) doctorResState = val
+      }],
+      useEffect: () => {},
+    }
+    const opencliStatus = {
+      available: true,
+      command_mode: 'node_entry',
+      browser_checked: false,
+      external_requests: 0,
+      platforms: [
+        { id: 'weixin_opencli', label: '微信公众号（OpenCLI）', available: true },
+        { id: 'weibo_opencli', label: '微博（OpenCLI）', available: true },
+        { id: 'xiaohongshu_opencli', label: '小红书（OpenCLI）', available: true },
+        { id: 'xueqiu_opencli', label: '雪球（OpenCLI）', available: true },
+        { id: 'twitter_opencli', label: 'X / Twitter（OpenCLI）', available: true },
+        { id: 'zhihu_opencli', label: '知乎（OpenCLI）', available: true },
+        { id: 'zsxq_opencli', label: '知识星球（OpenCLI）', available: true },
+      ],
+    }
+    const tree = SettingsView(fakeReact, {
+      hostStatus: { ready: true, port: 8792 },
+      subscriptions: { sources: [] },
+      etfState: { watchlist: [], rules: {} },
+      sectorSettings: { settings: {} },
+      trackingList: { items: [] },
+      knowledgeState: { revision: 1, count: 0, agent_enabled_count: 0 },
+      opencliStatus,
+      onRefreshAll: () => {},
+    })
+    assert.equal(fetchCalls.length, 0, 'rendering SettingsView must not auto-call /api/opencli/doctor')
+    const text = flattenVNodeText(tree).join(' ')
+    assert.match(text, /OpenCLI 本机浏览器检索/)
+    assert.match(text, /本机可用/)
+    assert.match(text, /本地 Node 入口/)
+    assert.match(text, /外部请求 0 次/)
+    assert.doesNotMatch(text, /node_entry|external_requests/)
+    assert.match(text, /微信公众号（OpenCLI）/)
+    assert.match(text, /知识星球（OpenCLI）/)
+
+    const doctorButtons = findVNodes(tree, (n) => n.type === 'button' && flattenVNodeText(n).join('') === '检查 OpenCLI 浏览器连接')
+    assert.equal(doctorButtons.length, 1)
+    doctorButtons[0].props.onClick()
+    await new Promise((r) => setTimeout(r, 20))
+    assert.equal(fetchCalls.length, 1)
+    assert.equal(fetchCalls[0].url, '/api/narrative-radar/api/opencli/doctor')
+    assert.equal(fetchCalls[0].method, 'POST')
+    assert.equal(fetchCalls[0].body, '{}')
+    assert.equal(fetchCalls[0].headers['X-NR-Plugin'], '1')
+    assert.equal(doctorResState?.cli_version, '2.0.3')
+  } finally {
+    globalThis.fetch = origFetch
+  }
+})
+
+test('SettingsView falls back to GET /api/opencli/status when opencliStatus is null/undefined, and skips fetch when provided', async () => {
+  const fetchCalls = []
+  const origFetch = globalThis.fetch
+  const fallbackPayload = {
+    available: true,
+    command_mode: 'binary',
+    browser_checked: false,
+    external_requests: 0,
+    platforms: [{ id: 'weixin_opencli', label: '微信公众号（OpenCLI）', available: true }],
+  }
+  globalThis.fetch = async (url, opts) => {
+    fetchCalls.push({ url, method: opts?.method || 'GET' })
+    return {
+      ok: true,
+      status: 200,
+      text: async () => JSON.stringify(fallbackPayload),
+    }
+  }
+  try {
+    const states = []
+    let cursor = 0
+    const effects = []
+    const fakeReact = {
+      createElement: (type, props, ...children) => ({ type, props, children }),
+      useState: (init) => {
+        const idx = cursor++
+        if (!(idx in states)) states[idx] = typeof init === 'function' ? init() : init
+        return [states[idx], (val) => { states[idx] = val }]
+      },
+      useEffect: (fn) => { effects.push(fn) },
+    }
+    const baseProps = {
+      hostStatus: { ready: true, port: 8792 },
+      subscriptions: { sources: [] },
+      etfState: { watchlist: [], rules: {} },
+      sectorSettings: { settings: {} },
+      trackingList: { items: [] },
+      knowledgeState: { revision: 1, count: 0, agent_enabled_count: 0 },
+      onRefreshAll: () => {},
+    }
+
+    // 1. opencliStatus: null triggers fallback GET /api/opencli/status
+    SettingsView(fakeReact, { ...baseProps, opencliStatus: null })
+    assert.equal(effects.length, 1)
+    effects[0]()
+    await new Promise((r) => setTimeout(r, 20))
+    assert.equal(fetchCalls.length, 1)
+    assert.equal(fetchCalls[0].url, '/api/narrative-radar/api/opencli/status')
+    assert.equal(fetchCalls[0].method, 'GET')
+
+    // Re-render with updated state (still opencliStatus: null prop) -> shows fetched localOpencliStatus
+    cursor = 0
+    effects.length = 0
+    const rerendered = SettingsView(fakeReact, { ...baseProps, opencliStatus: null })
+    const rerenderedText = flattenVNodeText(rerendered).join(' ')
+    assert.match(rerenderedText, /本机可用/)
+    assert.match(rerenderedText, /本地可执行文件/)
+    assert.match(rerenderedText, /外部请求 0 次/)
+
+    // 2. Valid opencliStatus object triggers 0 extra fetches even when useEffect runs
+    fetchCalls.length = 0
+    cursor = 0
+    effects.length = 0
+    SettingsView(fakeReact, { ...baseProps, opencliStatus: fallbackPayload })
+    effects[0]()
+    await new Promise((r) => setTimeout(r, 20))
+    assert.equal(fetchCalls.length, 0)
+  } finally {
+    globalThis.fetch = origFetch
+  }
+})
+
+test('built lib/client.js contains OpenCLI labels and doctor button text', () => {
+  const clientCode = readFileSync(path.join(pluginRoot, 'lib', 'client.js'), 'utf8')
+  assert.match(clientCode, /weixin_opencli/)
+  assert.match(clientCode, /opencli_browser_unavailable/)
+  assert.match(clientCode, /OpenCLI 公众号与社交检索/)
+  assert.match(clientCode, /检查 OpenCLI 浏览器连接/)
 })

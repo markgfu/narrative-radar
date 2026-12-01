@@ -7,9 +7,14 @@ import re
 import sqlite3
 from uuid import uuid4
 
+from backend.adapters.opencli_sources import OPENCLI_PLATFORMS
 from backend.adapters.public_discussion import PROVIDERS, VERSION, capture, parse, plan, now
 
 LABELS = {'network_permission_denied': '本机网络权限阻止连接，未收到平台响应',
+          'opencli_unavailable': '本机未检测到 OpenCLI',
+          'opencli_browser_unavailable': 'OpenCLI 守护进程或浏览器扩展未连接',
+          'opencli_error': 'OpenCLI 读取失败，本轮未自动重试',
+          'skipped_after_previous_refusal': '同轮前序请求已拒访或限流，后续请求已跳过',
           'dns_error': '域名解析失败，未收到平台响应',
           'auth_required': '来源要求登录，已停止', 'access_denied': '来源拒绝访问，已停止',
           'rate_limited': '来源限流，已停止', 'redirect_stopped': '来源要求跳转，本轮未跟随',
@@ -67,10 +72,11 @@ def summary(payload):
 
 
 class PublicSources:
-    def __init__(self, tracking=None, path=None, collector=capture, enabled=True):
+    def __init__(self, tracking=None, path=None, collector=capture, enabled=True, *, opencli_runner=None):
         self.tracking = tracking
         self.path = Path(path) if path else tracking.path.parent / 'public-sources.sqlite'
         self.collector, self.enabled = collector, enabled
+        self.opencli_runner = opencli_runner
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(connect(self.path)) as db, db:
             db.executescript('''
@@ -139,7 +145,11 @@ class PublicSources:
             except sqlite3.IntegrityError:
                 raise ValueError('已有公开来源采集正在执行，请等待本轮回执') from None
         try:
-            result = self.collector(provider, parameter)
+            if provider in OPENCLI_PLATFORMS and self.collector is capture:
+                result = capture(provider, parameter, opencli_runner=self.opencli_runner,
+                                 private_dir=self.path.parent / 'opencli-originals' / run_id)
+            else:
+                result = self.collector(provider, parameter)
         except Exception:
             result = {'plan': spec, 'started_at': now(), 'finished_at': now(), 'status': 'failed', 'responses': [],
                       'documents': [], 'markets': [], 'failures': [{'code': 'collector_error', 'http_status': None}], 'model_calls': 0, 'paid_api_calls': 0}

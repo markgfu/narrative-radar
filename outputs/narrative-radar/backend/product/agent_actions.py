@@ -14,9 +14,14 @@ import sqlite3
 import time
 from urllib.parse import urlsplit
 
+from backend.adapters.opencli_sources import (
+    MESSAGES, OPENCLI_PLATFORMS, collect_platform, platform_parameter, wechat_article_url,
+)
+
 
 CONTEXT_KEYS = {"reader_selection", "last_note_id", "knowledge_id", "last_knowledge_id", "sector_id", "etf_symbol"}
 CAPABILITIES = [
+    {"name": "opencli_collect", "label": "通过 OpenCLI 检索公众号与社交内容", "example": "/wx 半导体设备 / /opencli zhihu AI就业", "writes": True},
     {"name": "xiaohongshu_collect", "label": "采集小红书文字讨论", "example": "/xhs 半导体ETF", "writes": True},
     {"name": "sector_news_generate", "label": "搜索ETF板块资讯并生成日报", "example": "搜索半导体今天的政策、产业链和持仓公司资讯并生成日报", "writes": True},
     {"name": "subscribe_rss", "label": "添加RSS / 播客订阅", "example": "直接发送RSS链接", "writes": True},
@@ -35,6 +40,50 @@ def pack(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+_OPENCLI_ALIASES = {alias.casefold(): key for key, row in OPENCLI_PLATFORMS.items()
+                    for alias in (key, key.removesuffix("_opencli"), row["platform"], row["label"].split("（")[0])}
+_OPENCLI_ALIASES.update(wx="weixin_opencli", xhs="xiaohongshu_opencli", 公众号="weixin_opencli")
+
+
+def _opencli_intent(platform, argument):
+    if platform in OPENCLI_PLATFORMS:
+        if platform == "weixin_opencli" and (url := wechat_article_url(argument)):
+            return {"action": "opencli_collect", "args": {"platform": platform, "query_or_url": url}}
+        try:
+            query, group = platform_parameter(platform, argument)
+        except ValueError:
+            pass
+        else:
+            key = "query_or_url" if platform == "weixin_opencli" else "query"
+            return {"action": "opencli_collect", "args": {"platform": platform, key: f"{group}:{query}" if group else query}}
+    return {"action": "clarify", "args": {"message": "请指定 OpenCLI 来源和检索词，例如 /opencli zhihu AI就业 或 /wx 半导体设备。"}}
+
+
+def _explicit_opencli(text):
+    match = re.fullmatch(r"/wx(?:\s+(.+))?", text, re.I)
+    if match:
+        return _opencli_intent("weixin_opencli", match[1] or "")
+    match = re.fullmatch(r"/opencli(?:\s+(\S+)(?:\s+(.+))?)?", text, re.I)
+    if match:
+        return _opencli_intent(_OPENCLI_ALIASES.get((match[1] or "").casefold()), match[2] or "")
+    request = re.sub(r"^(?:(?:请|麻烦|帮我|替我)\s*)+", "", text)
+    wording = re.sub(r"https?://[^\s<>\"]+", "", request, flags=re.I)
+    if re.search(r"不要|别|不必|不用|禁止|停止|取消|如何|怎么|为什么|是否|能否|能不能|可不可以|可以吗|[？?]|吗[。！!]?$", wording):
+        return None
+    match = re.fullmatch(r"用\s*opencli\s*(?:搜索|检索|读取|采集|搜)\s*(?:在|从)?\s*(.+)", request, re.I)
+    if match:
+        content = match[1].strip(" 。！!")
+        for alias in sorted(_OPENCLI_ALIASES, key=len, reverse=True):
+            part = re.match(re.escape(alias) + (r"(?=$|[\s:：])" if alias.isascii() else ""), content, re.I)
+            if part:
+                return _opencli_intent(_OPENCLI_ALIASES[alias], content[part.end():].lstrip(" 的中里：:"))
+        return {"action": "clarify", "args": {"message": "请指定 OpenCLI 来源，例如“用 OpenCLI 搜索公众号 半导体设备”。"}}
+    match = re.fullmatch(r"(?:读取|抓取|获取|下载)\s*[^。！？<>]{0,40}公众号\s*(?:文章|正文)\s*[:：]?\s*(https://\S+)", request)
+    if match and not re.search(r"收藏|保存|记录|存到|存进|放到|放进|知识库", wording):
+        return _opencli_intent("weixin_opencli", match[1].rstrip("。！!）)"))
+    return None
+
+
 def parse_workspace_action(message):
     """Recognize explicit operations; ambiguous research questions stay questions."""
     text = message.strip()
@@ -42,6 +91,8 @@ def parse_workspace_action(message):
         return None  # Existing exact-source recording adapter.
     if re.fullmatch(r"(?:/help|/tools|你能做什么[？?]?|查看助手功能|助手功能)", text, re.I):
         return {"action": "help", "args": {}}
+    if intent := _explicit_opencli(text):
+        return intent
     urls = re.findall(r"https?://[^\s<>\"'，。；！？]+", text, flags=re.I)
     if urls:
         if len(urls) != 1:
@@ -153,11 +204,14 @@ def parse_workspace_action(message):
 
 
 class AgentActions:
-    def __init__(self, path, sources, knowledge, clock=None, news=None,news_profiles=None,social=None):
+    def __init__(self, path, sources, knowledge, clock=None, news=None,news_profiles=None,social=None,
+                 opencli_collector=None, opencli_enabled=True, materials=None):
         self.path, self.sources, self.knowledge = Path(path), sources, knowledge
         self.news=news
         self.news_profiles=news_profiles
         self.social=social
+        self.opencli_collector = opencli_collector or collect_platform
+        self.opencli_enabled, self.materials = opencli_enabled, materials
         self.clock = clock or time.time
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.db() as db:
@@ -165,7 +219,13 @@ class AgentActions:
                 id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, status TEXT NOT NULL,
                 created REAL NOT NULL, result TEXT);
                 CREATE TABLE IF NOT EXISTS choices(
-                id TEXT PRIMARY KEY, expires REAL NOT NULL, payload TEXT NOT NULL, result TEXT);""")
+                id TEXT PRIMARY KEY, expires REAL NOT NULL, payload TEXT NOT NULL, result TEXT);
+                CREATE TABLE IF NOT EXISTS opencli_batches(
+                id TEXT PRIMARY KEY, payload TEXT NOT NULL, payload_hash TEXT NOT NULL);
+                CREATE TRIGGER IF NOT EXISTS opencli_batches_no_update BEFORE UPDATE ON opencli_batches
+                BEGIN SELECT RAISE(ABORT,'immutable OpenCLI batch'); END;
+                CREATE TRIGGER IF NOT EXISTS opencli_batches_no_delete BEFORE DELETE ON opencli_batches
+                BEGIN SELECT RAISE(ABORT,'immutable OpenCLI batch'); END;""")
             if "selected_id" not in {row[1] for row in db.execute("PRAGMA table_info(choices)")}:
                 db.execute("ALTER TABLE choices ADD COLUMN selected_id TEXT")
 
@@ -336,6 +396,43 @@ class AgentActions:
             db.execute("UPDATE choices SET result=? WHERE id=?", (pack(result), choice["continuation_id"]))
         return result
 
+    def _opencli_collect(self, args, request_id):
+        platform = args["platform"]
+        label = OPENCLI_PLATFORMS[platform]["label"]
+        argument = args.get("query_or_url", args.get("query", ""))
+        receipt = {"platform": platform, "platform_label": label, "query": argument, "items": [], "gaps": []}
+        if not self.opencli_enabled:
+            return {**receipt, "status": "disabled", "message": "当前工作区未启用 OpenCLI 读取。"}
+        direct = wechat_article_url(argument) if platform == "weixin_opencli" else None
+        query, group = ("", None) if direct else platform_parameter(platform, argument)
+        directory = self.path.parent / "opencli-originals" / request_id
+        try:
+            result = self.opencli_collector(platform, [query] if query else [], directory,
+                                           explicit_urls=[direct] if direct else [], group_id=group)
+            records = result["records"]
+            if len(records) > 30 or any(sha256(row["body"].encode()).hexdigest() != row.get("body_hash") for row in records):
+                raise ValueError("OpenCLI 正文校验失败")
+            statuses = dict.fromkeys(row["status"] for row in result.get("channel_receipts", result.get("sources", [])))
+            gaps = [{"code": code, "message": MESSAGES[code]} for code in statuses if code in MESSAGES and code not in {"ok", "verified_empty"}]
+            if records:
+                payload = pack({"id": request_id, "platform": platform, "records": records, "requests": result.get("requests", []),
+                                "channel_receipts": result.get("channel_receipts", [])})
+                with self.db() as db:
+                    db.execute("INSERT INTO opencli_batches VALUES(?,?,?)",
+                               (request_id, payload, sha256(payload.encode()).hexdigest()))
+                from backend.product.news_materials import sync_saved
+                synced = sync_saved(self)
+                if synced and (synced.get("status") == "index_unavailable" or synced.get("errors") or synced.get("remaining_batches")):
+                    gaps.append({"code": "shared_index_pending", "message": "原件已保存，共享资料索引仍待核对。"})
+            items = [{"title": row["title"], "author": row.get("publisher_reported"), "url": row.get("url"),
+                      "published_at": row.get("published_at"), "published_date": row.get("published_date"),
+                      "excerpt": row["body"][:240], "body_hash": row["body_hash"]} for row in records if row["body"].strip()]
+            status = ("partial" if gaps else "completed") if items else "failed" if gaps else "verified_empty" if not records else "partial"
+            message = f"已通过 OpenCLI 保存{len(items)}篇{label}文字材料。" if items else "本轮未取得可保存的正文。"
+            return {**receipt, "status": status, "items": items, "gaps": gaps, "message": message}
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+            return {**receipt, "status": "failed", "message": "OpenCLI 读取或保存未完成，本轮未自动重试。"}
+
     def act(self, request_id, message, context, choice=None,*,allow_model=True):
         if not isinstance(request_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{12,96}", request_id):
             raise ValueError("助手请求身份不合法")
@@ -361,6 +458,8 @@ class AgentActions:
                 result = self._choose(choice)
             elif action == "help":
                 result = {"status": "completed", "message": "可以搜索ETF板块资讯并生成日报、用 /xhs 半导体ETF 采集小红书文字讨论，也可以发RSS或公众号链接、收藏资料、查找知识库，或用 /record 记录线索。", "capabilities": CAPABILITIES}
+            elif action == "opencli_collect":
+                result = self._opencli_collect(args, request_id)
             elif action == "xiaohongshu_collect":
                 if self.social is None:
                     result={"status":"needs_configuration","message":"独立小红书采集服务尚未接通，请检查本机工作台配置。"}

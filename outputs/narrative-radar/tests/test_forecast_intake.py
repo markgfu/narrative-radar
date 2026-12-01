@@ -6,7 +6,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from backend.adapters.forecast_news import CN, collect_configured_news, parse_body, validate_source_config
+from backend.adapters.forecast_news import CN, article_identity, collect_configured_news, parse_body, validate_source_config
+from backend.adapters.opencli_sources import collect_platform
+from tests.test_opencli_sources import WX_URL, envelope, markdown_reply
 from backend.adapters.forecast_panel import load_panel, register_panel
 from backend.product.forecast_operations import ForecastCollection, ForecastOperations
 from backend.product.forecast_replay import ForecastReplay
@@ -103,6 +105,57 @@ class ForecastIntakeTests(unittest.TestCase):
             validate_source_config({**config,"article_urls":[link(2).replace("finance.sina.com.cn","127.0.0.1")]})
         with self.assertRaisesRegex(ValueError,"日期错配"):
             parse_body("sina",DAY,link(1),article("2026-11-20T22:00:00-05:00"),datetime(2026,11,22,tzinfo=CN))
+
+    def test_opencli_exact_publication_and_capture_time_gates(self):
+        observed = datetime(2026, 11, 20, 12, tzinfo=CN)
+        statuses = ["2026-11-20T09:00:00+08:00", "2026-11-20", "2026-11-20T13:00:00+08:00",
+                    "2026-11-19T09:00:00+08:00", "2026-11-20T10:00:00+08:00"]
+        def collect(source, queries, private, **kwargs):
+            self.assertEqual(kwargs["explicit_urls"], [WX_URL])
+            self.assertEqual(kwargs["target_day"], DAY)
+            base = {"body": "多晶硅正文", "body_hash": sha256("多晶硅正文".encode()).hexdigest(), "url": WX_URL}
+            records = [{**base, "published_at": stamp, "publication_precision": "exact_datetime",
+                        "captured_at": "2026-11-20T11:00:00+08:00"} for stamp in statuses]
+            records[1]["publication_precision"] = "day"
+            records[-1]["captured_at"] = "2026-11-20T09:00:00+08:00"
+            records.append({**records[0], "captured_at": "2026-11-20T12:01:00+08:00"})
+            return {"records": records, "channel_receipts": [{"status": "ok"}]}
+        config = {"sources": ["weixin_opencli"], "queries": [QUERY], "article_urls": []}
+        self.assertEqual(article_identity(WX_URL), ("weixin_opencli", None))
+        self.assertIsNone(article_identity(WX_URL + "#section"))
+        self.assertIsNone(article_identity(WX_URL + "?token=fixture"))
+        self.assertIsNone(article_identity(link(1) + "?track=1"))
+        docs, reports = collect_configured_news(config, DAY, self.path, history_urls=[WX_URL],
+                                                clock=lambda: observed, opencli_collector=collect)
+        self.assertEqual(len(docs), 1)
+        self.assertFalse(docs[0]["body_complete"])
+        self.assertEqual(reports[0]["status"], "partial")
+        self.assertEqual([r["status"] for r in reports[0]["articles"]], ["pending_review"] + ["unverified"] * 5)
+        self.assertTrue(all(r.get("reason") for r in reports[0]["articles"][1:]))
+
+    def test_wechat_history_url_flows_through_operations_without_freeze_mutation(self):
+        config = self.ops.configure_sources(self.base, TOPIC, ["weixin_opencli"], [QUERY])["snapshot"]
+        self.at = "2026-11-26T12:00:00+08:00"
+        calls = []
+        def runner(command, **kwargs):
+            calls.append(command[2])
+            return markdown_reply(command, published=DAY + " 10:00") if command[2] == "download" else envelope([])
+        def collect_cli(*args, **kwargs):
+            return collect_platform(*args, **{**kwargs, "clock": lambda: datetime.fromisoformat(self.at)}, runner=runner)
+        def configured(config, day, private, *, history_urls):
+            return collect_configured_news(config, day, private, history_urls=history_urls,
+                                           clock=lambda: datetime.fromisoformat(self.at), opencli_collector=collect_cli)
+        with (patch("backend.adapters.opencli_sources.resolve_opencli_command", return_value=["stub"]),
+              patch("backend.product.forecast_operations.collect_configured_news", side_effect=configured)):
+            result = self.ops.collect(config["id"], TOPIC, DAY, "forecast-opencli-history", [WX_URL])
+        self.assertFalse(result["reused"])
+        with self.ops.db() as db:
+            collected, = self.ops._read(db, config["id"], "collection", TOPIC, DAY)
+            self.assertEqual(self.ops._read(db, config["id"], "freeze", TOPIC, DAY), [])
+        self.assertEqual(collected["lane"], "historical")
+        self.assertEqual(collected["candidates"][0]["url"], WX_URL)
+        self.assertFalse(collected["candidates"][0]["complete"])
+        self.assertEqual(calls, ["download", "search"])
 
     def test_archived_search_rank_and_raw_body_are_verified(self):
         record = self.path/"incoming"

@@ -266,6 +266,7 @@ class SectorNewsOnlineJobs:
             self._append(db,{**value,'channel_runtime_identity':identity,'channel_runtime_reaped':event['reaped'],
                 'source_tools_idle':False})
     def _work(self,job_id,scope):
+        from backend.product.news_materials import sync_saved
         runner_started=False;result=None
         try:
             directory=self.private/job_id;directory.mkdir(parents=True,exist_ok=True)
@@ -293,6 +294,7 @@ class SectorNewsOnlineJobs:
                 with _GUARD,self.db()as db:
                     value=self._read(db,job_id);self._append(db,{**value,'channel_collection':summary,'stage':'starting',
                         'message':'补充采集记录已保存，正在生成已核资讯日报。'})
+                sync_saved(self.collector)
             runner=self.runner
             if runner is None:
                 from harness.run_sector_news import run_sector_news
@@ -333,5 +335,4 @@ class SectorNewsOnlineJobs:
                   'message':'日报任务未完成，已有资讯保留；本次没有自动重发搜索或模型请求。'})
         finally:
             with _GUARD:_ACTIVE.discard(self.key(job_id))
-            from backend.product.news_materials import sync_saved
             sync_saved(self.collector)

@@ -8,7 +8,8 @@ import unittest
 from unittest.mock import patch
 
 from backend.adapters.public_discussion import capture, parse, plan, ReadFailure, fetch
-from backend.product.public_sources import PublicSources, saved_documents, connect
+from backend.product.public_sources import PublicSources, saved_documents, connect, load
+from tests.test_opencli_sources import WX_URL, envelope, markdown_reply
 from backend.product.narrative_tracking import NarrativeTracking
 from tests.test_narrative_tracking import Product, Monitor, Onboarding, Research
 
@@ -111,6 +112,14 @@ class AdapterTests(unittest.TestCase):
         self.assertIsNone(d[0]['published_at'])
         self.assertIsNone(d[0]['verified_provider_identity']['account_key'])
 
+    def test_opencli_parameter_validation(self):
+        self.assertEqual(plan('xueqiu_opencli')['parameter'], '')
+        self.assertEqual(plan('xueqiu_opencli', '159995.SZ')['parameter'], 'SZ159995')
+        self.assertEqual(plan('zsxq_opencli', '123: 芯片')['parameter'], '123:芯片')
+        for value in ('', 'x' * 81, '芯片\n', 'https://example.invalid', '--help'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                plan('weixin_opencli', value)
+
     def test_rss_summary_keeps_incomplete_status(self):
         raw = b'<rss version="2.0"><channel><item><guid>1</guid><title>AI</title><description>AI and jobs</description></item></channel></rss>'
         d, _, _ = parse('rsshub', 'listing', raw, AT, 'https://rsshub.app/github/issue/DIYgod/RSSHub')
@@ -120,9 +129,7 @@ class AdapterTests(unittest.TestCase):
 
 class IntegrationTests(unittest.TestCase):
     def setUp(self):
-        base = Path(__file__).resolve().parents[1] / 'work' / 'public-source-tests'
-        base.mkdir(parents=True, exist_ok=True)
-        self.temp = tempfile.TemporaryDirectory(dir=base)
+        self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.tracking = NarrativeTracking(self.root, Product([]), Onboarding(), Monitor(), Research())
         self.watch = self.tracking.create(title='AI就业', proposition='AI改变就业', term_groups=[['AI']], cause='AI', effect='就业', symbols=[], reason='集成测试')['watch']
@@ -137,6 +144,34 @@ class IntegrationTests(unittest.TestCase):
 
     def collect(self, request='request-0000000001'):
         return self.service.collect(self.watch['id'], self.watch['revision'], 'reddit', 'stocks', request)
+
+    def test_opencli_bundle_replays_and_keeps_sticky_refusal(self):
+        def runner(command, **kwargs):
+            if command[2] == 'search':
+                return envelope([{'url': WX_URL}, {'url': WX_URL + 'refused'}])
+            if WX_URL + 'refused' in command:
+                return envelope([{'title': 'Error', 'status': 'failed — verification', 'saved': '-'}])
+            return markdown_reply(command)
+        service = PublicSources(self.tracking, opencli_runner=runner)
+        with patch('backend.adapters.opencli_sources.resolve_opencli_command', return_value=['stub']):
+            result = service.collect(self.watch['id'], 1, 'weixin_opencli', '芯片', 'replay-opencli-0001')
+        run = result['run']
+        self.assertEqual((run['status'], run['document_count'], run['market_count']), ('partial', 1, 0))
+        self.assertEqual(run['failures'][0]['code'], 'access_denied')
+        with patch.object(service, 'opencli_runner', None):
+            self.assertTrue(service.collect(self.watch['id'], 1, 'weixin_opencli', '芯片', 'replay-opencli-0001')['reused'])
+            with self.assertRaisesRegex(ValueError, '暂停状态'):
+                service.collect(self.watch['id'], 1, 'weixin_opencli', '芯片', 'replay-opencli-0002')
+        with closing(connect(service.path)) as db:
+            row = db.execute('SELECT * FROM runs WHERE id=?', (run['id'],)).fetchone()
+            batch = load(db, row)
+            raw = db.execute('SELECT body FROM responses WHERE run_id=?', (run['id'],)).fetchone()[0]
+            docs, markets, bundle = parse('weixin_opencli', 'opencli_bundle', raw, batch['finished_at'], None)
+        self.assertEqual((docs, markets), (batch['documents'], batch['markets']))
+        self.assertEqual((docs[0]['platform'], docs[0]['body']), ('wechat', '芯片行业正文。'))
+        self.assertFalse(docs[0]['body_complete'])
+        self.assertEqual(len(bundle['originals']), 4)
+        self.assertNotIn(str(self.root), str(run))
 
     def test_actual_scan_document_and_provider_identity(self):
         r = self.collect()['run']

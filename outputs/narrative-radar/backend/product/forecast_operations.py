@@ -599,7 +599,7 @@ class ForecastOperations:
                 if not after_freeze or not config:
                     raise ValueError("单条补录链接仅用于已配置来源的历史回补")
                 validate_source_config({**config,"article_urls":urls})
-                if any(article_identity(u)[1]!=day for u in urls):
+                if any((ident := article_identity(u)) is None or (ident[1] is not None and ident[1] != day) for u in urls):
                     raise ValueError("补录链接须属于当前归组日")
             try:
                 if after_freeze and hasattr(self.collector,"collect_after_freeze"):

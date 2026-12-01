@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 from types import SimpleNamespace
 
-from backend.product.sector_news_channels import SectorNewsChannels, pack, VERSION, MAX_RESULT_BYTES
+from backend.adapters.opencli_sources import collect_platform, normalize_symbol, query_text
+from backend.product.sector_news_channels import SectorNewsChannels, pack, VERSION, MAX_RESULT_BYTES, OPENCLI_METHODS
 
 
 def query_selection(queries, maximum, *, chinese_only=False, length=60, social=False):
@@ -176,12 +177,12 @@ def _authority(root, spec, private_dir):
 
 def run(root, method, spec, private_dir):
     root, private_dir = Path(root).resolve(), Path(private_dir).resolve()
-    if method not in {"authority", "xueqiu", "x", "subscriptions"} or not private_dir.is_relative_to(root / ".private-social"):
+    if method not in {"authority", "xueqiu", "x", "subscriptions", *OPENCLI_METHODS} or not private_dir.is_relative_to(root / ".private-social"):
         raise ValueError("Known isolated supplement method/private directory required")
     if not isinstance(spec, dict) or set(spec) != {"symbol", "day", "publication_window_start", "publication_window_end", "frozen", "official_documents"}:
         raise ValueError("Host-created bounded day specification required")
     frozen = SectorNewsChannels.validate(spec["frozen"])
-    if method not in frozen["method_ids"] or not re.fullmatch(r"\d{6}\.(SZ|SH)", str(spec["symbol"])):
+    if method not in frozen["method_ids"] or not re.fullmatch(r"[0-9]{6}\.(SZ|SH)", str(spec["symbol"])):
         raise ValueError("Frozen method and ETF identity required")
     start, end = (datetime.fromisoformat(spec[key]) for key in ("publication_window_start", "publication_window_end"))
     if not start.tzinfo or not end.tzinfo or not 0 < (end - start).total_seconds() <= 86400 or start.date().isoformat() != spec["day"]:
@@ -191,6 +192,25 @@ def run(root, method, spec, private_dir):
         return saved_subscriptions(root, spec)
     if method == "authority":
         return _authority(root, spec, private_dir)
+    if method in OPENCLI_METHODS:
+        compatible = []
+        for row in frozen["queries"]:
+            try:
+                query_text(row["text"])
+            except ValueError:
+                continue
+            compatible.append(row)
+        queries, _ = query_selection(compatible, 2, chinese_only=(method != "twitter_opencli"))
+        chosen = [row["id"] for row in queries]
+        if not queries and method != "xueqiu_opencli":
+            return {"sources": [{"status": "no_compatible_literal_queries", "returned": None}], "model_calls": 0}
+        result = collect_platform(method, [row["text"] for row in queries], private_dir / "opencli-originals",
+                                  symbol=normalize_symbol(spec["symbol"]) if method == "xueqiu_opencli" else None,
+                                  target_day=spec["day"])
+        result["channel_receipts"].append({"source_id": method + ".literal_budget",
+            "status": "bounded_query_selection_not_platform_hot_list", "query_ids": chosen,
+            "unqueried_query_ids": [row["id"] for row in frozen["queries"] if row.get("enabled", True) and row["id"] not in chosen]})
+        return result
     from backend.adapters.etf_social_seed import collect_social
     selected = next(row for row in frozen["methods"] if row["id"] == method)
     if not any(row["enabled"] for row in selected["sources"]):
@@ -210,7 +230,7 @@ def run(root, method, spec, private_dir):
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", required=True, choices=("authority", "xueqiu", "x", "subscriptions"))
+    parser.add_argument("--method", required=True, choices=("authority", "xueqiu", "x", "subscriptions", *OPENCLI_METHODS))
     parser.add_argument("--spec", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()

@@ -16,12 +16,12 @@ class ChannelSettingsTests(unittest.TestCase):
         self.channels=SectorNewsChannels(self.root,registry=self.registry,subscriptions=[],enabled=False)
         self.settings=SectorNewsSettings(self.root,self.profiles,channels=self.channels)
     def tearDown(self):self.tmp.cleanup()
-    def save(self,view=None):
+    def save(self,view=None,method_ids=None):
         view=view or self.settings.view('semiconductor')
         return self.settings.save({'sector_id':view['sector_id'],'profile_hash':view['profile_hash'],
             'expected_revision':view['revision'],'source_list_id':view['source_list_id'],
             'source_list_revision':view['source_list_revision'],'queries':view['queries'],
-            'method_ids':['weibo','xiaohongshu']})
+            'method_ids':method_ids or ['weibo','xiaohongshu']})
     def scope(self):
         return {'sector_id':'semiconductor','day':'2026-10-19','scope_as_of':'2026-10-19T16:00:00+08:00',
             'etf_tickers':['159995.SZ'],'theme_terms':['半导体','芯片'],
@@ -43,6 +43,14 @@ class ChannelSettingsTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.settings.apply(self.scope(),saved['settings_hash'])
         self.assertEqual(saved['frozen_channels'],old)
         self.assertTrue(self.save(changed)['configured'])
+    def test_opencli_choices_persist_without_executing_collection(self):
+        saved=self.save(method_ids=['zhihu_opencli','weixin_opencli','weibo'])
+        self.assertTrue(saved['configured'])
+        scope=self.settings.apply(self.scope(),saved['settings_hash'])
+        validate_frozen_settings(scope)
+        self.assertEqual(scope['collection_settings']['channels']['method_ids'],['weibo','weixin_opencli','zhihu_opencli'])
+        self.assertEqual(self.settings.view('semiconductor')['source_requests'],0)
+
     def test_pre_channel_settings_need_confirmation_and_no_source_or_model_run(self):
         legacy=SectorNewsSettings(self.root,self.profiles)
         view=legacy.view('semiconductor');legacy.save({'sector_id':view['sector_id'],'profile_hash':view['profile_hash'],

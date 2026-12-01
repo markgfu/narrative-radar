@@ -8,7 +8,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from backend.adapters.opencli_sources import collect_platform
 from backend.adapters.public_discussion import capture
+from backend.product.agent_actions import AgentActions
+from tests.test_opencli_sources import AT as OPENCLI_AT, WX_URL, markdown_reply
 from backend.product.forecast_operations import ForecastCollection
 from backend.product.forecast_replay import instant
 from backend.product.public_sources import PublicSources
@@ -31,9 +34,7 @@ def feed(body='AI changes jobs', url='https://example.org/article'):
 
 class NewsMaterialsTests(unittest.TestCase):
     def setUp(self):
-        directory = Path(__file__).resolve().parents[1] / 'work/news-material-tests'
-        directory.mkdir(parents=True, exist_ok=True)
-        self.temp = tempfile.TemporaryDirectory(dir=directory)
+        self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.daily = SectorNewsCollector(self.root, Plans(), executor=lambda *a: self.fail('Unexpected collection'))
         self.tracking = NarrativeTracking(self.root, Product([]), Onboarding(), Monitor(), Research(), clock=lambda: '2026-10-24T12:00:00+08:00')
@@ -123,6 +124,40 @@ class NewsMaterialsTests(unittest.TestCase):
         scope['collection_settings']['source_list']['sources'][0]['enabled'] = True
         scope['day'] = '2026-10-20'
         self.assertEqual(self.hub.daily_context(scope)['documents'], [])
+
+    def test_agent_opencli_shared_body_requires_selection_day_theme_and_original(self):
+        def collect(*args, **kwargs):
+            return collect_platform(*args, **kwargs, runner=lambda command, **kw: markdown_reply(command),
+                                    clock=lambda: OPENCLI_AT)
+        agent = AgentActions(self.root/'agent.sqlite', None, None, opencli_collector=collect, materials=self.hub)
+        self.hub.agent = agent
+        request = 'shared-agent-opencli-001'
+        with patch('backend.adapters.opencli_sources.resolve_opencli_command', return_value=['stub']):
+            result = agent.act(request, '/wx ' + WX_URL, {})
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(self.hub.status()['by_kind'], {'agent': 1})
+        docs = self.hub.documents(cutoff=OPENCLI_AT.isoformat())['documents']
+        self.assertEqual((docs[0]['platform'], docs[0]['origin']['kind']), ('wechat', 'agent'))
+        self.assertFalse(docs[0]['body_complete'])
+        scope = {'day': '2026-11-30', 'theme_terms': ['芯片'], 'collection_settings': {'channels': {'method_ids': []}}}
+        with patch('backend.product.sector_news_settings.allowed_url', return_value=False):
+            self.assertEqual(self.hub.daily_context(scope)['documents'], [])
+            scope['collection_settings']['channels']['method_ids'] = ['weixin_opencli']
+            self.assertEqual(len(self.hub.daily_context(scope)['documents']), 1)
+            self.assertEqual(self.hub.daily_context({**scope, 'theme_terms': ['无关词']})['documents'], [])
+            self.assertEqual(self.hub.daily_context({**scope, 'day': '2026-11-29'})['documents'], [])
+        md, = (self.root/'opencli-originals'/request/'raw').glob('*.md')
+        md.write_bytes(b'changed')
+        refreshed = self.hub.documents(cutoff=OPENCLI_AT.isoformat())
+        self.assertEqual(refreshed['documents'], [])
+        self.assertEqual(refreshed['errors'][0]['code'], 'original_verification_failed')
+
+    def test_agent_sync_reads_legacy_database_without_opencli_table(self):
+        path = self.root/'old-agent.sqlite'
+        with closing(sqlite3.connect(path)) as db, db:
+            db.execute('CREATE TABLE requests(id TEXT PRIMARY KEY)')
+        self.hub.agent = SimpleNamespace(path=path)
+        self.assertEqual(self.hub.sync()['errors'], [])
 
     def test_future_availability_and_unknown_not_backfilled(self):
         self.ingest()

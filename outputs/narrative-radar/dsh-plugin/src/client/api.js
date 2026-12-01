@@ -169,6 +169,33 @@ export const ZH_LABELS = {
   captured_bounded_supplement: '已采受限补充',
   blocked_previous_refusal: '沿用拒访止损',
   manual_browser_pending: '待人工浏览器采集',
+
+  // OpenCLI 7 read-only platforms
+  weixin_opencli: '微信公众号（OpenCLI）',
+  weibo_opencli: '微博（OpenCLI）',
+  xiaohongshu_opencli: '小红书（OpenCLI）',
+  xueqiu_opencli: '雪球（OpenCLI）',
+  twitter_opencli: 'X / Twitter（OpenCLI）',
+  zhihu_opencli: '知乎（OpenCLI）',
+  zsxq_opencli: '知识星球（OpenCLI）',
+
+  // OpenCLI status & error codes
+  ok: '本次读取成功',
+  verified_empty: '本次检索返回空结果',
+  opencli_unavailable: '本机未检测到 OpenCLI',
+  opencli_browser_unavailable: 'OpenCLI 守护进程或浏览器扩展未连接',
+  auth_required: '来源要求登录，本轮已停止',
+  access_denied: '来源拒绝访问或要求验证，本轮已停止',
+  rate_limited: '来源限流，本轮已停止',
+  timeout: 'OpenCLI 调用超时',
+  response_too_large: '响应超过 2MB 上限',
+  schema_error: 'OpenCLI 响应结构与预期不符',
+  opencli_error: 'OpenCLI 读取失败',
+  skipped_after_previous_refusal: '同轮前序请求已停止，本项跳过',
+  available_not_tested: '已有方式，本轮尚未核验',
+  verified_empty_bounded_sample: '本次有界检索返回空样本',
+  not_collected_or_unavailable: '本次未采集或来源不可用',
+  no_daily_discussion_passed_heat_and_date: '今日有界检索未命中达标讨论',
 }
 
 export function zhLabel(code, fallback) {

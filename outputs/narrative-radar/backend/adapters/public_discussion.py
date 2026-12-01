@@ -3,15 +3,19 @@
 Provider text is evidence to review, never a sentiment label. The returned
 response entities are retained privately so normalization can be replayed.
 """
+from base64 import b64decode, b64encode
 from datetime import datetime, timezone
 from hashlib import sha256
 import ipaddress
 import json
+from pathlib import Path
 import re
 import socket
 import time
+from tempfile import TemporaryDirectory
 from urllib.parse import urlencode, urlsplit
 
+from backend.adapters.opencli_sources import OPENCLI_PLATFORMS, collect_platform, platform_parameter, read_original
 from backend.subscriptions.feeds import _PinnedHTTPS, plain, parse_feed
 
 VERSION = 'public-discussion-v1'
@@ -27,6 +31,8 @@ PROVIDERS = {
     'rsshub': {'label': 'RSSHub · GitHub 讨论订阅', 'parameter': '仓库（owner/repo）', 'default': 'DIYgod/RSSHub',
                'note': '公开实例的讨论RSS前10条；摘要不是完整帖子。新闻订阅仍使用已有RSS入口。'},
 }
+PROVIDERS.update({key: {'label': row['label'], 'parameter': row['parameter_label'],
+                        'default': row['default_parameter'], 'note': row['note']} for key, row in OPENCLI_PLATFORMS.items()})
 HOSTS = {'arctic-shift.photon-reddit.com', 'hacker-news.firebaseio.com',
          'www.v2ex.com', 'gamma-api.polymarket.com', 'rsshub.app'}
 MAX_BYTES = 2_000_000
@@ -43,6 +49,11 @@ def digest(raw):
 def plan(provider, parameter=''):
     if provider not in PROVIDERS or not isinstance(parameter, str):
         raise ValueError('未知公开来源')
+    if provider in OPENCLI_PLATFORMS:
+        query, group = platform_parameter(provider, parameter or PROVIDERS[provider]['default'])
+        return {'provider': provider, 'parameter': f'{group}:{query}' if group else query,
+                'url': None, 'adapter_version': VERSION, 'request_budget': 5, 'deadline_seconds': 150,
+                'coverage': 'bounded_latest_prefix_not_complete_panel'}
     parameter = parameter.strip()
     if provider == 'reddit':
         parameter = parameter or PROVIDERS[provider]['default']
@@ -130,6 +141,8 @@ def parse(provider, kind, raw, captured_at, url):
     def invalid_constant(value):
         raise ValueError('non_finite_json')
     data = None if provider == 'rsshub' else json.loads(raw, parse_constant=invalid_constant)
+    if provider in OPENCLI_PLATFORMS:
+        return _parse_opencli(provider, kind, data), markets, data
     def add(pid, title, body, published, author=None, link=None, complete=False, body_kind='provider_text', parent=None, engagement=None):
         if not pid or not isinstance(body, str) or not body.strip() or body in ('[deleted]', '[removed]') or len(body) > 100000:
             return
@@ -199,8 +212,69 @@ def parse(provider, kind, raw, captured_at, url):
     return docs, markets, data
 
 
-def capture(provider, parameter='', reader=fetch):
+def _parse_opencli(provider, kind, data):
+    if (kind != 'opencli_bundle' or not isinstance(data, dict) or data.get('schema') != 'opencli-public-capture-v1'
+            or data.get('provider') != provider or not isinstance(data.get('records'), list)
+            or not isinstance(data.get('cli_receipts'), list) or not isinstance(data.get('originals'), dict)
+            or len(data['records']) > 30 or len(data['cli_receipts']) > 5):
+        raise ValueError('opencli_bundle_schema')
+    originals = {name: digest(b64decode(raw, validate=True)) for name, raw in data['originals'].items()}
+    for receipt in data['cli_receipts']:
+        for file_key, sha_key in (('private_response_file', 'response_sha256'), ('markdown_file', 'markdown_sha256')):
+            if receipt.get(file_key) and originals.get(receipt[file_key]) != receipt[sha_key]:
+                raise ValueError('opencli_bundle_original')
+    docs = []
+    for row in data['records']:
+        if digest(row['body'].encode()) != row['body_hash'] or row['raw_sha256'] not in originals.values():
+            raise ValueError('opencli_bundle_body')
+        if not row['body'].strip():
+            continue
+        docs.append({k: v for k, v in row.items() if k not in {'id', 'private_response_file', 'markdown_file'}} |
+                    {'doc_id': row['id'], 'source_identity': row['id'], 'platform': OPENCLI_PLATFORMS[provider]['platform'],
+                     'author': row['publisher_reported'], 'body_complete': False, 'metric_eligible': False,
+                     'research_denominator_eligible': False, 'raw_kind': kind})
+    return docs
+
+
+def _capture_opencli(spec, directory, runner):
+    started = now()
+    provider = spec['provider']
+    query, group = platform_parameter(provider, spec['parameter'])
+    documents, responses, failures = [], [], []
+    try:
+        value = collect_platform(provider, [query] if query else [], directory, group_id=group, runner=runner)
+        receipts = value['requests']
+        codes = dict.fromkeys(row['status'] for row in value['channel_receipts'] if row['status'] not in {'ok', 'verified_empty'})
+        failures.extend({'code': code, 'http_status': None} for code in codes)
+        originals = {}
+        for receipt in receipts:
+            for file_key, sha_key in (('private_response_file', 'response_sha256'), ('markdown_file', 'markdown_sha256')):
+                if name := receipt.get(file_key):
+                    originals[name] = b64encode(read_original(directory, name, receipt[sha_key])).decode('ascii')
+        raw = json.dumps({'schema': 'opencli-public-capture-v1', 'provider': provider, 'parameter': spec['parameter'],
+                          'records': value['records'], 'cli_receipts': receipts, 'originals': originals},
+                         ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+        if len(raw) > MAX_BYTES:
+            raise ReadFailure('response_too_large')
+        captured = now()
+        documents, _, _ = parse(provider, 'opencli_bundle', raw, captured, None)
+        responses.append({'url': None, 'kind': 'opencli_bundle', 'requested_at': started, 'captured_at': captured,
+                          'http_status': None, 'sha256': digest(raw), 'raw': raw})
+    except (ReadFailure, ValueError, KeyError, TypeError, OSError) as exc:
+        failures.append({'code': exc.code if isinstance(exc, ReadFailure) else 'schema_error', 'http_status': None})
+    return {'plan': spec, 'started_at': started, 'finished_at': now(),
+            'status': 'partial' if failures and documents else 'failed' if failures else 'completed',
+            'responses': responses, 'documents': documents, 'markets': [], 'failures': failures,
+            'model_calls': 0, 'paid_api_calls': 0, 'full_coverage': False}
+
+
+def capture(provider, parameter='', reader=fetch, *, opencli_runner=None, private_dir=None):
     spec = plan(provider, parameter)
+    if provider in OPENCLI_PLATFORMS:
+        if private_dir is not None:
+            return _capture_opencli(spec, Path(private_dir), opencli_runner)
+        with TemporaryDirectory(prefix='opencli-public-') as folder:
+            return _capture_opencli(spec, Path(folder), opencli_runner)
     responses, documents, markets, failures = [], [], [], []
     deadline = time.monotonic() + spec['deadline_seconds']
     def read(url, kind):

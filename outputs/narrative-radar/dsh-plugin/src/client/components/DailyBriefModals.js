@@ -56,7 +56,8 @@ export function createEtfDailyModal(React) {
         const s = cfg?.settings || null
         setSettingsData(s)
         setQueriesDraft(Array.isArray(s?.queries) ? s.queries.map((q) => (typeof q === 'string' ? { query: q, language: 'zh', enabled: true } : { ...q })) : [])
-        setMethodsDraft(Array.isArray(s?.method_ids) ? [...s.method_ids] : [])
+        const rawChannels = Array.isArray(s?.collection_channels?.methods) ? s.collection_channels.methods : []
+        setMethodsDraft(Array.isArray(s?.method_ids) ? [...s.method_ids] : rawChannels.filter((c) => c?.default_selected === true).map((c) => c.id))
         setGenJob(st?.latest_job || null)
       } catch (err) {
         setError(err?.message || '读取 ETF 日报状态与配置失败')
@@ -153,6 +154,8 @@ export function createEtfDailyModal(React) {
     const channels = Array.isArray(settingsData?.collection_channels?.methods)
       ? settingsData.collection_channels.methods
       : (Array.isArray(settingsData?.collection_channels) ? settingsData.collection_channels : [])
+    const legacyChannels = channels.filter((ch) => !String(ch?.id || '').endsWith('_opencli'))
+    const opencliChannels = channels.filter((ch) => String(ch?.id || '').endsWith('_opencli'))
 
     return h('div', { className: 'nr-modal-backdrop', onClick: onClose },
       h('div', { className: 'nr-modal', style: { width: 'min(820px, 100%)' }, onClick: (e) => e.stopPropagation() },
@@ -213,17 +216,24 @@ export function createEtfDailyModal(React) {
                         chanData.error
                           ? h('div', { className: 'nr-quiet' }, chanData.error)
                           : h('div', { className: 'nr-quiet' },
-                              `补充渠道方法：${(chanData.methods || []).map((m) => `${m.label || m.method_id}（${zhLabel(m.status, m.status || '已记录')}）`).join(' · ') || '已读取回执'}`,
+                              `补充渠道方法：${(chanData.methods || []).map((m) => {
+                                const name = m.label || zhLabel(m.method_id || m.id, m.method_id || m.id || '补充渠道')
+                                const statusText = zhLabel(m.status, m.status || '已记录')
+                                const gapText = Array.isArray(m.gaps) && m.gaps.length > 0
+                                  ? `（缺口：${m.gaps.map((g) => (typeof g === 'string' ? g : (g?.message || zhLabel(g?.code, g?.code)))).join('；')}）`
+                                  : ''
+                                return `${name}（${statusText}）${gapText}`
+                              }).join(' · ') || '已读取回执'}`,
                             ),
                       )
                     : null,
                 )
               : h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-                  channels.length > 0
+                  legacyChannels.length > 0
                     ? h('div', { className: 'nr-card', style: { background: 'var(--nr-surface-2)' } },
                         h('strong', { style: { fontSize: '12px' } }, '补充采集渠道（按标的勾选，保存后生效）'),
                         h('div', { className: 'nr-pills' },
-                          ...channels.map((ch) => {
+                          ...legacyChannels.map((ch) => {
                             const checked = methodsDraft.includes(ch.id)
                             return h('label', { key: ch.id, className: `nr-pill${checked ? ' is-active' : ''}`, style: { cursor: 'pointer' } },
                               h('input', {
@@ -232,7 +242,49 @@ export function createEtfDailyModal(React) {
                                 style: { marginRight: '4px' },
                                 onChange: () => setMethodsDraft((prev) => (prev.includes(ch.id) ? prev.filter((x) => x !== ch.id) : [...prev, ch.id])),
                               }),
-                              ch.label || ch.id,
+                              ch.label || zhLabel(ch.id, ch.id),
+                            )
+                          }),
+                        ),
+                      )
+                    : null,
+                  opencliChannels.length > 0
+                    ? h('div', { className: 'nr-card', style: { background: 'var(--nr-surface-2)', borderColor: 'var(--nr-accent-border)' } },
+                        h('div', { className: 'nr-card-head' },
+                          h('strong', { style: { fontSize: '12px' } }, 'OpenCLI 公众号与社交检索'),
+                          h('span', { className: 'nr-badge is-green' }, `共 ${opencliChannels.length} 个只读平台`),
+                        ),
+                        h('div', { className: 'nr-quiet' }, '需本机 OpenCLI 守护进程与 Chrome 扩展在线；仅使用只读命令，遇登录、验证码或限流立即停止且不自动重试。'),
+                        h('div', { className: 'nr-list' },
+                          ...opencliChannels.map((ch) => {
+                            const checked = methodsDraft.includes(ch.id)
+                            const opencliWarnStatuses = [
+                              'opencli_unavailable',
+                              'opencli_browser_unavailable',
+                              'auth_required',
+                              'access_denied',
+                              'rate_limited',
+                              'timeout',
+                              'response_too_large',
+                              'schema_error',
+                              'opencli_error',
+                              'skipped_after_previous_refusal',
+                            ]
+                            return h('label', { key: ch.id, className: `nr-row${checked ? ' is-selected' : ''}`, style: { cursor: 'pointer', padding: '6px 9px' } },
+                              h('div', { className: 'nr-row-top' },
+                                h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600 } },
+                                  h('input', {
+                                    type: 'checkbox',
+                                    checked,
+                                    onChange: () => setMethodsDraft((prev) => (prev.includes(ch.id) ? prev.filter((x) => x !== ch.id) : [...prev, ch.id])),
+                                  }),
+                                  ch.label || zhLabel(ch.id, ch.id),
+                                ),
+                                h('span', { className: `nr-badge ${opencliWarnStatuses.includes(ch.status) ? 'is-amber' : 'is-green'}` },
+                                  zhLabel(ch.status, ch.status || '待核'),
+                                ),
+                              ),
+                              ch.description ? h('span', { className: 'nr-quiet' }, ch.description) : null,
                             )
                           }),
                         ),

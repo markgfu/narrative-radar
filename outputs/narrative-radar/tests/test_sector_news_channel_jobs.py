@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import time
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from backend.product.sector_news_jobs import SectorNewsOnlineJobs
 
@@ -48,6 +48,27 @@ class ChannelJobTests(unittest.TestCase):
         self.assertEqual(jobs.channel_materials(job['job_id']),self.collection)
         again=jobs.start('semiconductor','channel-job-fixture-001')
         self.assertEqual(again['job_id'],job['job_id']); self.assertEqual(self.calls,['channels','runner'])
+    def test_channel_result_is_committed_and_sync_runs_before_runner(self):
+        jobs=self.jobs()
+        channel_id=[]
+        original=jobs.channels.collect.side_effect
+        def collect(scope,frozen,private,callbacks=None):
+            channel_id.append(private.parent.name)
+            return original(scope,frozen,private,callbacks=callbacks)
+        jobs.channels.collect.side_effect=collect
+        def sync(collector):
+            self.assertIs(collector,jobs.collector)
+            self.assertEqual(jobs.channel_materials(channel_id[0]),self.collection)
+            self.calls.append('sync')
+        with patch('backend.product.news_materials.sync_saved',side_effect=sync) as hook:
+            job=jobs.start('semiconductor','channel-job-fixture-sync')
+            self.finish(jobs,job)
+            deadline=time.monotonic()+3
+            while hook.call_count < 2 or len(self.calls) < 4:
+                if time.monotonic() >= deadline:self.fail('Final sync did not complete')
+                time.sleep(.01)
+        self.assertEqual(self.calls,['channels','sync','runner','sync'])
+
     def test_changed_saved_bytes_are_not_displayed(self):
         jobs=self.jobs(); job=jobs.start('semiconductor','channel-job-fixture-002'); self.finish(jobs,job)
         (jobs.private/job['job_id']/'channel-collection.json').write_text('{}',encoding='utf8')

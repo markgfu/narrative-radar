@@ -205,16 +205,37 @@ async function tryWorkspaceAgentAction(question){
  }
  chatDesk.running=false;renderChatMessages();return true;
 }
+function workspaceAgentSafeLink(url,label='查看来源 ↗'){
+ if(typeof url!=='string'||!url.trim())return '';
+ const trimmed=url.trim();
+ if(typeof URL==='function'){
+  try{const parsed=new URL(trimmed);if(!['https:','http:'].includes(parsed.protocol)||parsed.username||parsed.password)return '';return `<a href="${esc(parsed.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`}
+  catch{return ''}
+ }
+ if(!/^https?:\/\/[^\s/@?#]+(?:[:/?#][^\s]*)?$/i.test(trimmed))return '';
+ const authority=trimmed.replace(/^https?:\/\//i,'').split(/[/?#]/)[0];
+ if(authority.includes('@'))return '';
+ return `<a href="${esc(trimmed)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+}
+function workspaceAgentOpencliCollectHtml(result){
+ const statusLabels={completed:'本次检索并保存完成',partial:'部分检索完成（保留缺口）',verified_empty:'本次检索返回空结果',failed:'本次检索未完成，未自动重试',disabled:'工作区未启用 OpenCLI 读取'};
+ const platformLabel=result.platform_label||result.platform||'OpenCLI 检索';
+ const statusText=statusLabels[result.status]||result.status||'状态待核';
+ const items=Array.isArray(result.items)?result.items:[];
+ const gaps=Array.isArray(result.gaps)?result.gaps:[];
+ return `<div class="chat-agent-opencli"><div class="chat-agent-opencli-head"><b>${esc(platformLabel)}</b><span class="chip">${esc(statusText)}</span></div>${result.query?`<p class="small muted">检索参数：${esc(result.query)}</p>`:''}${result.message?`<p class="small">${esc(result.message)}</p>`:''}${items.length?items.map(item=>`<div class="chat-agent-opencli-item"><b>${esc(item.title||'未命名材料')}</b><small>${esc(item.author||'来源待核')} · ${esc(item.published_at||item.published_date||'发布时间未取得')}</small>${item.excerpt?`<blockquote>${esc(item.excerpt)}</blockquote>`:''}<div class="chat-agent-opencli-meta">${workspaceAgentSafeLink(item.url,'查看来源 ↗')}${item.body_hash?'<small>已核对并保存原文哈希</small>':''}</div></div>`).join(''):'<p class="small muted">本轮未保存可展示的正文条目。</p>'}${gaps.length?`<ul class="chat-agent-opencli-gaps">${gaps.map(gap=>`<li>${esc(typeof gap==='string'?gap:gap.message||gap.code||'覆盖缺口')}</li>`).join('')}</ul>`:''}</div>`;
+}
 function workspaceAgentKnowledgeCard(item){if(!item||typeof item.id!=='string')return '';return `<button type="button" class="chat-agent-knowledge-card" data-agent-knowledge-open="${esc(item.id)}"><b>${esc(item.title||item.name||'知识库资料')}</b>${item.preview?`<span>${esc(item.preview)}</span>`:''}<small>${esc(item.source_name||item.kind||'已保存资料')} · 打开保存版本 →</small></button>`}
 function workspaceAgentReceiptHtml(result){
  if(!result||result.handled!==true)return '';
  let html='';
  if(result.action==='sector_news_generate')html+=workspaceAgentSectorJobHtml(result);
  if(result.action==='xiaohongshu_collect')html+=workspaceAgentSocialJobHtml(result);
+ if(result.action==='opencli_collect')html+=workspaceAgentOpencliCollectHtml(result);
  if(result.source){const source=result.source,kind=({podcast:'播客',blog:'博客',newsletter:'Newsletter',wechat:'公众号',other:'其他订阅'})[source.kind]||source.kind;html+=`<div class="chat-agent-source"><b>${esc(source.name||source.title||'订阅信源')}</b><span>${esc(source.status_label||[kind,source.host].filter(Boolean).join(' · ')||'信源操作回执')}</span>${source.url?`<small>${esc(source.url)}</small>`:''}</div>`}
  if(result.note?.id){const note=result.note;html+=`<div class="chat-agent-note"><b>${esc(note.title||'已保存链接线索')}</b>${note.text?`<blockquote>${esc(note.text)}</blockquote>`:''}<small>${esc(['missing','link_only_not_article_body'].includes(note.body_status)?'正文未取得；保留的是链接和你的说明。':note.status_label||'查看保存内容与来源状态。')}</small><button type="button" data-chat-open-note="${esc(note.id)}">查看已记录线索 →</button></div>`}
  html+=workspaceAgentKnowledgeCard(result.item);
- if(Array.isArray(result.items))html+=result.items.map(workspaceAgentKnowledgeCard).join('');
+ if(result.action!=='opencli_collect'&&Array.isArray(result.items))html+=result.items.map(workspaceAgentKnowledgeCard).join('');
  if(result.continuation_id&&Array.isArray(result.choices)){
   const retry=workspaceAgentDesk.choiceRetries.get(result.continuation_id),used=workspaceAgentDesk.usedContinuations.has(result.continuation_id);
   html+=`<div class="chat-agent-choices">${result.choices.filter(choice=>typeof choice.id==='string').map(choice=>`<button type="button" data-agent-choice="${esc(choice.id)}" data-agent-continuation="${esc(result.continuation_id)}" ${chatDesk.running||used||retry&&retry.choiceId!==choice.id?'disabled':''}><b>${esc(choice.name||choice.id)}</b>${choice.description?`<small>${esc(choice.description)}</small>`:''}</button>`).join('')}</div>`;

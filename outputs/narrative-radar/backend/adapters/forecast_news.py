@@ -4,15 +4,17 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 from urllib.request import Request, build_opener
 
+from backend.adapters.opencli_sources import OPENCLI_PLATFORMS, collect_platform, wechat_article_url
 from backend.adapters.xueqiu_source import NoRedirect
 
 CN = timezone(timedelta(hours=8))
 FORECAST_SOURCE_LABELS = {
     "saved": "工作台已存正文", "authority": "四家证券报", "sina": "新浪财经",
     "ths": "同花顺财经", "solarbe": "索比光伏网",
+    **{key: row["label"] for key, row in OPENCLI_PLATFORMS.items() if row["supports_forecast"]},
 }
 _ARTICLES = {
     "sina": ({"finance.sina.com.cn"},
@@ -27,8 +29,19 @@ STAMP = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d")
 def article_identity(url):
     if not isinstance(url, str) or len(url) > 600 or any(ch.isspace() for ch in url):
         return None
-    parsed = urlsplit(url)
-    if parsed.scheme != "https" or parsed.query or parsed.fragment:
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return None
+    if parsed.scheme != "https" or parsed.fragment:
+        return None
+    if wechat_article_url(url):
+        if parsed.path != "/s" and any(
+                re.search(r"cookie|token|auth|password|session|secret|signature|key|ticket|^uin$|^sid$", key, re.I)
+                for key, _ in parse_qsl(parsed.query)):
+            return None
+        return "weixin_opencli", None
+    if parsed.query:
         return None
     for key, (hosts, path) in _ARTICLES.items():
         if parsed.netloc in hosts and (match := path.fullmatch(parsed.path)):
@@ -49,11 +62,15 @@ def validate_source_config(config):
         raise ValueError("请选择已接入的来源并填写检索词")
     if any(len(q) > 40 or any(ord(c) < 32 for c in q) for q in queries):
         raise ValueError("每条检索词最长 40 字")
+    public_urls = []
     for url in urls:
         identity = article_identity(url)
         if not identity or identity[0] not in sources:
-            raise ValueError("候选链接须为所选来源带公开日期的 HTTPS 正文地址")
-    return config
+            raise ValueError("候选链接须为所选来源支持的 HTTPS 正文地址")
+        public_urls.append(wechat_article_url(url) if identity[0] == "weixin_opencli" else url)
+    if len(set(public_urls)) != len(public_urls):
+        raise ValueError("候选链接有重复的文章身份")
+    return config if public_urls == urls else {**config, "article_urls": public_urls}
 
 
 def _fetch(url, directory):
@@ -142,7 +159,62 @@ def _index_pages(source, queries):
         yield "https://finance.sina.com.cn/roll/", queries
 
 
-def collect_configured_news(config, day, private, fetch=_fetch, *, history_urls=(), clock=None):
+def _opencli_timestamp(value):
+    try:
+        return _timestamp(value)
+    except (ValueError, TypeError, AttributeError, OverflowError):
+        raise ValueError("来源时间无法解析为带时区的精确时刻") from None
+
+
+def _opencli_news(source, config, day, directory, history_urls, observed, collector):
+    explicit = list(dict.fromkeys(u for u in (*history_urls, *config["article_urls"]) if article_identity(u) == (source, None)))
+    page = {"source": FORECAST_SOURCE_LABELS[source] + " · 正文", "status": "ok",
+            "returned": 0, "omitted": max(0, len(explicit) - 3), "articles": [], "source_receipts": []}
+    docs = []
+    try:
+        result = collector(source, config["queries"], directory / source, target_day=day,
+                           explicit_urls=explicit[:3], clock=observed)
+    except (OSError, ValueError, TypeError):
+        return docs, {**page, "status": "request_failed"}
+    at = observed()
+    page["source_receipts"] = result.get("channel_receipts", [])
+    for record in result["records"]:
+        item = {"url": record.get("url"), "origin": "OpenCLI 有界读取", "proof": record.get("raw_sha256")}
+        try:
+            precision = record.get("publication_precision")
+            if (not isinstance(precision, str) or precision in {"day", "date", "date_only", "relative", "relative_or_unknown", "unknown"}
+                    or not record.get("published_at")):
+                raise ValueError("未能核实精确的首发时刻")
+            published = _opencli_timestamp(record["published_at"])
+            captured = _opencli_timestamp(record["captured_at"]) if record.get("captured_at") else at
+            if published.date().isoformat() != day:
+                raise ValueError("北京时间首发日期与归组日不同")
+            if not published <= captured <= at:
+                raise ValueError("首发、采集与观察时间顺序无法核实")
+            edited = _opencli_timestamp(record["edited_at"]) if record.get("edited_at") else published
+            if not published <= edited <= captured:
+                raise ValueError("正文版本时间超出已核实的可见范围")
+            body = record.get("body")
+            if (not isinstance(body, str) or not body.strip() or sha256(body.encode()).hexdigest() != record.get("body_hash")
+                    or not record.get("url")):
+                raise ValueError("缺少可校验的正文或来源地址")
+            docs.append({k: v for k, v in record.items() if k not in {"private_response_file", "markdown_file"}} |
+                        {"body_complete": False, "published_at": published.isoformat(), "source_version_at": edited.isoformat(),
+                         "available_at": at.isoformat()})
+            item["status"] = "pending_review"
+        except ValueError as exc:
+            item.update(status="unverified", reason=str(exc))
+        page["articles"].append(item)
+    page["returned"] = len(docs)
+    failures = [r["status"] for r in page["source_receipts"] if r["status"] not in {"ok", "verified_empty"}]
+    if page["omitted"] or any(item["status"] == "unverified" for item in page["articles"]) or failures:
+        page["status"] = failures[0] if failures and not docs else "partial"
+    elif page["source_receipts"] and all(r["status"] == "verified_empty" for r in page["source_receipts"]):
+        page["status"] = "verified_empty"
+    return docs, page
+
+
+def collect_configured_news(config, day, private, fetch=_fetch, *, history_urls=(), clock=None, opencli_collector=None):
     observed = clock or (lambda: datetime.now(CN))
     directory = Path(private) / "configured-news"
     reports, docs = [], []
@@ -207,5 +279,10 @@ def collect_configured_news(config, day, private, fetch=_fetch, *, history_urls=
         if page_report["omitted"] or any(r["status"] == "unverified" for r in page_report["articles"]):
             page_report["status"] = "partial"
         reports.append(page_report)
+    for source in config["sources"]:
+        if source in OPENCLI_PLATFORMS and OPENCLI_PLATFORMS[source]["supports_forecast"]:
+            rows, page = _opencli_news(source, config, day, directory, history_urls, observed, opencli_collector or collect_platform)
+            docs.extend(rows)
+            reports.append(page)
     return docs, reports
 

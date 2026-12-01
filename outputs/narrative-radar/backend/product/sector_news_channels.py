@@ -11,13 +11,18 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from types import SimpleNamespace
 from urllib.parse import urlsplit
+from backend.adapters.opencli_sources import ERROR_CODES, OPENCLI_PLATFORMS, opencli_local_status
 from backend.product.social_heat import social_heat_policy, validate_social_heat_policy, assess_social_heat
 
 VERSION = "sector-news-channels-v1"
 CN = timezone(timedelta(hours=8))
-METHODS = ("authority", "xueqiu", "x", "weibo", "xiaohongshu", "subscriptions")
+LEGACY_METHODS = ("authority", "xueqiu", "x", "weibo", "xiaohongshu", "subscriptions")
+OPENCLI_METHODS = tuple(OPENCLI_PLATFORMS)
+METHODS = LEGACY_METHODS + OPENCLI_METHODS
+HEAT_METHOD_MAP = {"xueqiu": "xueqiu", "x": "x", "xueqiu_opencli": "xueqiu", "twitter_opencli": "x"}
 MAX_RESULT_BYTES = 12_000_000
 MAX_PUBLIC_BYTES = 1_500_000
 LABELS = {"authority": "证券报、官方资料与研报目录", "xueqiu": "雪球讨论", "x": "X 讨论", "weibo": "微博", "xiaohongshu": "小红书", "subscriptions": "我的公众号、RSS 与播客"}
@@ -32,6 +37,9 @@ DESCRIPTIONS = {
 LEGACY_DESCRIPTIONS = dict(DESCRIPTIONS)
 DESCRIPTIONS["xueqiu"] += " 当日讨论须评论≥10、点赞≥20或转发≥10，满足一项；这是用户确认的候选筛选门槛。"
 DESCRIPTIONS["x"] += " 当日讨论须回复≥10、点赞≥100或转发≥20，满足一项；平台分别筛选，不合并为研究指标。"
+
+LABELS.update({key: row["label"] for key, row in OPENCLI_PLATFORMS.items()})
+DESCRIPTIONS.update({key: row["note"] for key, row in OPENCLI_PLATFORMS.items()})
 
 
 class ChannelWorkerNotIdle(RuntimeError):
@@ -82,7 +90,7 @@ def _safe_source(row):
               "adapter": adapter, "enabled": row.get("enabled") is True}
     if adapter == "authority_news" and settings.get("media_name") in {"中国证券报", "上海证券报", "证券时报", "证券日报"}:
         result["settings"] = {"media_name": settings["media_name"]}
-    elif adapter == "social" and settings.get("platform") in METHODS[1:5]:
+    elif adapter == "social" and settings.get("platform") in LEGACY_METHODS[1:5]:
         result["settings"] = {"platform": settings["platform"]}
     elif adapter in {"profile", "research_report", "official_documents"}:
         result["settings"] = {}
@@ -126,14 +134,18 @@ class SectorNewsChannels:
             gaps.append("已保存订阅暂不可读，未推断为没有文章。")
         eligible.sort(key=lambda row: row["source_id"])
         methods = []
+        opencli_available = self.enabled and opencli_local_status().get("available")
         for identity in METHODS:
             matching = [row for row in sources if (identity == "authority" and row["adapter"] in {"authority_news", "research_report", "official_documents"})
-                        or (identity in METHODS[1:5] and row["adapter"] == "social" and row["settings"].get("platform") == identity)]
+                        or (identity in LEGACY_METHODS[1:5] and row["adapter"] == "social" and row["settings"].get("platform") == identity)]
             active = [row for row in matching if row["enabled"]]
             browser = identity in {"weibo", "xiaohongshu"}
             selected = bool(eligible) if identity == "subscriptions" else bool(active)
             status = "needs_browser_collection" if browser else "saved_sources_available" if identity == "subscriptions" and eligible else "no_eligible_subscriptions" if identity == "subscriptions" else "available_not_tested" if active else "disabled_in_collection_list"
-            methods.append({"id": identity, "label": LABELS[identity], "method": {"authority": "etf_authoritative_and_akshare_candidates", "x": "twscrape", "subscriptions": "verified_saved_rss_versions"}.get(identity, "browser_manual_date_review" if browser else "xueqiu_existing_session"),
+            if identity in OPENCLI_METHODS:
+                status = "available_not_tested" if opencli_available else "opencli_unavailable"
+                selected = identity == "weixin_opencli" and bool(opencli_available)
+            methods.append({"id": identity, "label": LABELS[identity], "method": "opencli" if identity in OPENCLI_METHODS else {"authority": "etf_authoritative_and_akshare_candidates", "x": "twscrape", "subscriptions": "verified_saved_rss_versions"}.get(identity, "browser_manual_date_review" if browser else "xueqiu_existing_session"),
                             "status": status, "automatic": not browser, "default_selected": selected,
                             "description": DESCRIPTIONS[identity], "sources": matching,
                             "subscription_source_ids": [row["source_id"] for row in eligible] if identity == "subscriptions" else [],
@@ -153,7 +165,13 @@ class SectorNewsChannels:
         if not isinstance(method_ids, list) or len(method_ids) > len(METHODS) or any(not isinstance(item, str) or item not in METHODS for item in method_ids) or len(set(method_ids)) != len(method_ids):
             raise ValueError("请选择已支持的补充采集方式")
         plan = self.plan()
-        result = {"schema_version": VERSION, "plan_hash": plan["plan_hash"],
+        plan_hash = plan["plan_hash"]
+        if not any(identity in OPENCLI_METHODS for identity in method_ids):
+            # Existing saved settings were hashed with the original six-method plan.
+            legacy_plan = {key: value for key, value in plan.items() if key != "plan_hash"}
+            legacy_plan["methods"] = plan["methods"][:len(LEGACY_METHODS)]
+            plan_hash = digest(legacy_plan)
+        result = {"schema_version": VERSION, "plan_hash": plan_hash,
                   "registry_revision": plan["registry_revision"], "registry_hash": plan["registry_hash"],
                   "method_ids": [item for item in METHODS if item in method_ids],
                   "methods": [row for row in plan["methods"] if row["id"] in method_ids],
@@ -179,20 +197,22 @@ class SectorNewsChannels:
         ids = frozen.get("method_ids")
         if not isinstance(ids, list) or any(not isinstance(item, str) or item not in METHODS for item in ids) or ids != [item for item in METHODS if item in ids] or len(ids) != len(set(ids)):
             raise ValueError("补充采集方式身份不一致")
-        if not isinstance(frozen.get("methods"), list) or [row.get("id") for row in frozen["methods"] if isinstance(row, dict)] != ids:
+        if (not isinstance(frozen.get("methods"), list) or not all(isinstance(row, dict) for row in frozen["methods"])
+                or [row.get("id") for row in frozen["methods"]] != ids):
             raise ValueError("冻结采集方式行不一致")
         if _query_rows(frozen.get("queries")) != frozen["queries"]:
             raise ValueError("冻结检索词发生改变")
         for row in frozen["methods"]:
             if (set(row) != {"id", "label", "method", "status", "automatic", "default_selected", "description", "sources", "subscription_source_ids", "coverage_complete", "fresh_feed_requests", "configuration_checked"}
-                    or row.get("label") != LABELS[row["id"]] or row.get("description") != (DESCRIPTIONS if has_heat_policy else LEGACY_DESCRIPTIONS)[row["id"]]
+                    or row.get("label") != LABELS.get(row["id"]) or row.get("description") != (DESCRIPTIONS if has_heat_policy else LEGACY_DESCRIPTIONS).get(row["id"])
+                    or (row["id"] in OPENCLI_METHODS and (not has_heat_policy or row.get("method") != "opencli"))
                     or type(row.get("automatic")) is not bool or row.get("automatic") is (row["id"] in {"weibo", "xiaohongshu"})
                     or not isinstance(row.get("sources"), list) or len(row["sources"]) > 64
                     or any(_safe_source(source) != source for source in row["sources"])):
                 raise ValueError("冻结采集方法含不支持字段")
             if (len({source["id"] for source in row["sources"]}) != len(row["sources"])
                     or any(not ((row["id"] == "authority" and source["adapter"] in {"authority_news", "research_report", "official_documents"})
-                               or (row["id"] in METHODS[1:5] and source["adapter"] == "social" and source["settings"].get("platform") == row["id"])) for source in row["sources"])):
+                               or (row["id"] in LEGACY_METHODS[1:5] and source["adapter"] == "social" and source["settings"].get("platform") == row["id"])) for source in row["sources"])):
                 raise ValueError("冻结来源与采集方法不匹配")
         subs = frozen.get("subscription_sources")
         if not isinstance(subs, list) or len(subs) > 64:
@@ -267,12 +287,12 @@ class SectorNewsChannels:
                 candidate_count += len(safe_materials)
                 if candidate_count > 150:
                     raise ValueError("补充候选超出总量上限")
-                if identity in {"x", "xueqiu"} and heat_policy is not None:
+                if identity in HEAT_METHOD_MAP and heat_policy is not None:
                     safe_materials, exclusions, heat_counts = self._filter_social(identity, safe_materials, heat_policy)
                     safe_methods["heat_counts"] = heat_counts
                     safe_methods["returned"] = len(safe_materials) if safe_methods["returned"] is not None else None
                     heat_exclusions.extend(exclusions)
-                    if heat_counts["candidate_count"] and not safe_materials:
+                    if heat_counts["candidate_count"] and not safe_materials and safe_methods["status"] not in ERROR_CODES[2:]:
                         safe_methods["status"] = "no_daily_discussion_passed_heat_and_date"
                 else:
                     for material in safe_materials:
@@ -333,7 +353,7 @@ class SectorNewsChannels:
         counts = {"candidate_count": len(rows), "selected": 0, "below_threshold": 0,
                   "counts_missing": 0, "publication_not_in_day": 0}
         for row in rows:
-            assessment = assess_social_heat(identity, row.get("engagement"), policy)
+            assessment = assess_social_heat(HEAT_METHOD_MAP[identity], row.get("engagement"), policy)
             # Counters are a capture-time snapshot, never their publication-time
             # value. _normalize preserves the adapter's native observation clock.
             row.update(assessment, heat_captured_at=row.pop("_heat_captured_at", None))
@@ -363,12 +383,18 @@ class SectorNewsChannels:
         if heat_policy is not None:
             validate_social_heat_policy(heat_policy)
         rows = value.get("materials")
-        if not isinstance(rows, list) or len(rows) > 60 or not isinstance(value.get("methods"), list) or len(value["methods"]) > 6:
+        if not isinstance(rows, list) or len(rows) > 60 or not isinstance(value.get("methods"), list) or len(value["methods"]) > len(METHODS):
             raise ValueError("补充材料公开条目上限")
         allowed_material = {"source_name", "source_kind", "title", "url", "body", "body_hash", "body_complete", "published_at", "published_date", "edited_at", "captured_at", "available_at", "publication_basis", "engagement", "search_excerpt", "body_fetch_status", "subscription_source_id", "publisher_reported", "original_publisher", "id", "method_id", "publication_status", "text_verification", "original_response_hash_verified", "exact_original_text_verified", "media_processing_status", "research_denominator_eligible", "narrative_accepted", "ETF_exposure_verified", "model_calls", "duplicate_of"}
         for row in rows:
             heat_fields = {"heat_status", "heat_thresholds", "heat_captured_at"}
-            if (not isinstance(row, dict) or set(row) not in (allowed_material, allowed_material | heat_fields) or row.get("method_id") not in METHODS
+            fields = allowed_material
+            if isinstance(row, dict) and row.get("method_id") in OPENCLI_METHODS:
+                fields = allowed_material | {"raw_sha256", "publication_precision", "published_at_reported"}
+                if (row.get("body_complete") is not False or (row.get("raw_sha256") is not None
+                        and not re.fullmatch(r"[a-f0-9]{64}", str(row["raw_sha256"])))):
+                    raise ValueError("OpenCLI 补充材料的正文口径或原件标识不一致")
+            if (not isinstance(row, dict) or set(row) not in (fields, fields | heat_fields) or row.get("method_id") not in METHODS
                     or not isinstance(row.get("body"), str) or len(row["body"]) > 60_000
                     or sha256(row["body"].encode("utf8")).hexdigest() != row.get("body_hash")
                     or row.get("research_denominator_eligible") is not False or row.get("model_calls") != 0):
@@ -377,21 +403,21 @@ class SectorNewsChannels:
                 from backend.product.etf_onboarding import safe_url
                 if safe_url(row["url"]) != row["url"]:
                     raise ValueError("补充材料来源链接不安全")
-            if row["method_id"] in {"x", "xueqiu"} and heat_policy is not None:
-                assessment = assess_social_heat(row["method_id"], row.get("engagement"), heat_policy)
+            if row["method_id"] in HEAT_METHOD_MAP and heat_policy is not None:
+                assessment = assess_social_heat(HEAT_METHOD_MAP[row["method_id"]], row.get("engagement"), heat_policy)
                 if (row.get("publication_status") != "published_in_day" or assessment["heat_status"] != "passed"
                         or any(row.get(key) != val for key, val in assessment.items())
-                        or set(row) != allowed_material | heat_fields
+                        or set(row) != fields | heat_fields
                         or row.get("heat_captured_at") is not None and not _stamp(row["heat_captured_at"])):
                     raise ValueError("公开社交材料未满足当日热度门槛")
-            elif set(row) != allowed_material:
+            elif set(row) != fields:
                 raise ValueError("未应用热度规则的材料不能声称已筛选")
         exclusions = value.get("heat_exclusions", [])
         allowed_exclusion = {"id", "method_id", "source_name", "title", "url", "engagement", "captured_at", "body_hash", "publication_status", "published_at", "published_date", "edited_at", "body_complete", "heat_status", "heat_thresholds", "heat_captured_at", "reason"}
         if not isinstance(exclusions, list) or len(exclusions) > 150 or (heat_policy is None and exclusions):
             raise ValueError("社交排除回执字段不一致")
         for row in exclusions:
-            if (not isinstance(row, dict) or set(row) != allowed_exclusion or row.get("method_id") not in {"x", "xueqiu"}
+            if (not isinstance(row, dict) or set(row) != allowed_exclusion or row.get("method_id") not in HEAT_METHOD_MAP
                     or not re.fullmatch(r"daily-material-[a-f0-9]{24}", str(row.get("id")))
                     or not re.fullmatch(r"[a-f0-9]{64}", str(row.get("body_hash")))
                     or not isinstance(row.get("title"), str) or len(row["title"]) > 500
@@ -404,7 +430,7 @@ class SectorNewsChannels:
             if (not isinstance(engagement, dict) or set(engagement) != {"comments", "likes", "reposts", "views"}
                     or any(val is not None and (type(val) is not int or val < 0) for val in engagement.values())):
                 raise ValueError("社交排除计数不合法")
-            assessment = assess_social_heat(row["method_id"], engagement, heat_policy)
+            assessment = assess_social_heat(HEAT_METHOD_MAP[row["method_id"]], engagement, heat_policy)
             reason = ("publication_not_in_day" if row["publication_status"] != "published_in_day" else
                       "heat_counts_missing" if assessment["heat_status"] == "counts_missing" else
                       "below_heat_threshold" if assessment["heat_status"] == "below_threshold" else None)
@@ -418,7 +444,7 @@ class SectorNewsChannels:
                 raise ValueError("补充材料方法回执字段不一致")
             if "heat_counts" in row:
                 counts = row["heat_counts"]
-                if (row["id"] not in {"x", "xueqiu"} or heat_policy is None or not isinstance(counts, dict)
+                if (row["id"] not in HEAT_METHOD_MAP or heat_policy is None or not isinstance(counts, dict)
                         or set(counts) != {"candidate_count", "selected", "below_threshold", "counts_missing", "publication_not_in_day"}
                         or any(type(val) is not int or val < 0 for val in counts.values())
                         or counts["candidate_count"] != sum(counts[k] for k in counts if k != "candidate_count")):
@@ -445,6 +471,8 @@ class SectorNewsChannels:
             published, captured, available = (_stamp(raw.get(k)) for k in ("published_at", "captured_at", "available_at"))
             future = bool(published and (not captured or published > captured))
             publication_verified = identity in {"x", "xueqiu", "subscriptions"} or raw.get("publication_basis") == "search_full_second_plus_page_minute_agreement_AsiaShanghai"
+            if identity in OPENCLI_METHODS:
+                publication_verified = bool(published and raw.get("publication_basis") == "opencli_exact_datetime")
             status = "publication_pending" if not published or future or not publication_verified else "published_in_day" if start <= published < end else "outside_day"
             safe = {key: raw.get(key) for key in ("source_name", "source_kind", "title", "url", "body", "body_hash", "body_complete", "published_at", "published_date", "edited_at", "captured_at", "available_at", "publication_basis", "engagement", "search_excerpt", "body_fetch_status", "subscription_source_id", "publisher_reported", "original_publisher")}
             matching_response = raw.get("raw_sha256") in {proof["sha256"] for proof in proofs}
@@ -454,7 +482,9 @@ class SectorNewsChannels:
                         original_response_hash_verified=matching_response, exact_original_text_verified=identity == "subscriptions" and matching_response,
                         media_processing_status="excluded_images_and_audio", research_denominator_eligible=False,
                         narrative_accepted=False, ETF_exposure_verified=False, model_calls=0)
-            if identity in {"x", "xueqiu"}:
+            if identity in OPENCLI_METHODS:
+                safe.update({key: raw.get(key) for key in ("raw_sha256", "publication_precision", "published_at_reported")})
+            if identity in HEAT_METHOD_MAP:
                 safe["_heat_captured_at"] = raw.get("heat_observed_at") or raw.get("captured_at")
             # RSS has already been recovered from the saved XML by the worker;
             # its payload/body/hash will be rechecked there, never by a raw SHA alone.
@@ -472,17 +502,19 @@ class SectorNewsChannels:
         status = "captured_bounded_supplement" if output else "verified_empty_bounded_sample" if known else "not_collected_or_unavailable"
         if source_receipts and all(row.get("status") in {"not_selected", "no_eligible_subscriptions", "blocked_profile_unavailable", "no_compatible_literal_queries"} for row in source_receipts):
             status = source_receipts[0]["status"]
+        if identity in OPENCLI_METHODS and not any(row["body"] for row in output):
+            status = next((row["status"] for row in source_receipts if row.get("status") in ERROR_CODES[2:]), status)
         return {"status": status, "returned": len(output) if known else None,
                 "attempted": sum(row["attempted"] for row in summaries if type(row.get("attempted")) is int) if any(type(row.get("attempted")) is int for row in summaries) else None,
                 "source_receipts": source_receipts, "coverage_complete": False}, output
 
     def _execute(self, identity, spec, private_dir, callbacks=None):
-        if identity not in {"authority", "xueqiu", "x", "subscriptions"}:
+        if identity not in {"authority", "xueqiu", "x", "subscriptions", *OPENCLI_METHODS}:
             raise ValueError("后台采集方式不支持")
         private_dir = Path(private_dir).resolve()
         if not private_dir.is_relative_to(self.root / ".private-social"):
             raise ValueError("采集工作目录必须在私有区")
-        interpreter = self.root / (".venv-x" if identity == "x" else ".venv-data") / "Scripts/python.exe"
+        interpreter = Path(sys.executable) if identity in OPENCLI_METHODS else self.root / (".venv-x" if identity == "x" else ".venv-data") / "Scripts/python.exe"
         if not interpreter.is_file():
             raise FileNotFoundError("isolated_runtime_unavailable")
         private_dir.mkdir(parents=True, exist_ok=True)
@@ -503,7 +535,7 @@ class SectorNewsChannels:
             try:
                 if callable(callbacks):
                     callbacks({"type": "channel_runtime", "method_id": identity, "identity": runtime_identity, "reaped": False})
-                code = proc.wait(timeout={"authority": 300, "xueqiu": 180, "x": 150, "subscriptions": 60}[identity])
+                code = proc.wait(timeout={"authority": 300, "xueqiu": 180, "x": 150, "subscriptions": 60}.get(identity, 180))
             except BaseException as exc:
                 if proc.poll() is None:
                     if os.name == "nt":

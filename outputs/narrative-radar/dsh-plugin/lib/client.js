@@ -179,6 +179,33 @@ const ZH_LABELS = {
   captured_bounded_supplement: '已采受限补充',
   blocked_previous_refusal: '沿用拒访止损',
   manual_browser_pending: '待人工浏览器采集',
+
+  // OpenCLI 7 read-only platforms
+  weixin_opencli: '微信公众号（OpenCLI）',
+  weibo_opencli: '微博（OpenCLI）',
+  xiaohongshu_opencli: '小红书（OpenCLI）',
+  xueqiu_opencli: '雪球（OpenCLI）',
+  twitter_opencli: 'X / Twitter（OpenCLI）',
+  zhihu_opencli: '知乎（OpenCLI）',
+  zsxq_opencli: '知识星球（OpenCLI）',
+
+  // OpenCLI status & error codes
+  ok: '本次读取成功',
+  verified_empty: '本次检索返回空结果',
+  opencli_unavailable: '本机未检测到 OpenCLI',
+  opencli_browser_unavailable: 'OpenCLI 守护进程或浏览器扩展未连接',
+  auth_required: '来源要求登录，本轮已停止',
+  access_denied: '来源拒绝访问或要求验证，本轮已停止',
+  rate_limited: '来源限流，本轮已停止',
+  timeout: 'OpenCLI 调用超时',
+  response_too_large: '响应超过 2MB 上限',
+  schema_error: 'OpenCLI 响应结构与预期不符',
+  opencli_error: 'OpenCLI 读取失败',
+  skipped_after_previous_refusal: '同轮前序请求已停止，本项跳过',
+  available_not_tested: '已有方式，本轮尚未核验',
+  verified_empty_bounded_sample: '本次有界检索返回空样本',
+  not_collected_or_unavailable: '本次未采集或来源不可用',
+  no_daily_discussion_passed_heat_and_date: '今日有界检索未命中达标讨论',
 }
 
 function zhLabel(code, fallback) {
@@ -1825,7 +1852,8 @@ function createEtfDailyModal(React) {
         const s = cfg?.settings || null
         setSettingsData(s)
         setQueriesDraft(Array.isArray(s?.queries) ? s.queries.map((q) => (typeof q === 'string' ? { query: q, language: 'zh', enabled: true } : { ...q })) : [])
-        setMethodsDraft(Array.isArray(s?.method_ids) ? [...s.method_ids] : [])
+        const rawChannels = Array.isArray(s?.collection_channels?.methods) ? s.collection_channels.methods : []
+        setMethodsDraft(Array.isArray(s?.method_ids) ? [...s.method_ids] : rawChannels.filter((c) => c?.default_selected === true).map((c) => c.id))
         setGenJob(st?.latest_job || null)
       } catch (err) {
         setError(err?.message || '读取 ETF 日报状态与配置失败')
@@ -1922,6 +1950,8 @@ function createEtfDailyModal(React) {
     const channels = Array.isArray(settingsData?.collection_channels?.methods)
       ? settingsData.collection_channels.methods
       : (Array.isArray(settingsData?.collection_channels) ? settingsData.collection_channels : [])
+    const legacyChannels = channels.filter((ch) => !String(ch?.id || '').endsWith('_opencli'))
+    const opencliChannels = channels.filter((ch) => String(ch?.id || '').endsWith('_opencli'))
 
     return h('div', { className: 'nr-modal-backdrop', onClick: onClose },
       h('div', { className: 'nr-modal', style: { width: 'min(820px, 100%)' }, onClick: (e) => e.stopPropagation() },
@@ -1982,17 +2012,24 @@ function createEtfDailyModal(React) {
                         chanData.error
                           ? h('div', { className: 'nr-quiet' }, chanData.error)
                           : h('div', { className: 'nr-quiet' },
-                              `补充渠道方法：${(chanData.methods || []).map((m) => `${m.label || m.method_id}（${zhLabel(m.status, m.status || '已记录')}）`).join(' · ') || '已读取回执'}`,
+                              `补充渠道方法：${(chanData.methods || []).map((m) => {
+                                const name = m.label || zhLabel(m.method_id || m.id, m.method_id || m.id || '补充渠道')
+                                const statusText = zhLabel(m.status, m.status || '已记录')
+                                const gapText = Array.isArray(m.gaps) && m.gaps.length > 0
+                                  ? `（缺口：${m.gaps.map((g) => (typeof g === 'string' ? g : (g?.message || zhLabel(g?.code, g?.code)))).join('；')}）`
+                                  : ''
+                                return `${name}（${statusText}）${gapText}`
+                              }).join(' · ') || '已读取回执'}`,
                             ),
                       )
                     : null,
                 )
               : h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-                  channels.length > 0
+                  legacyChannels.length > 0
                     ? h('div', { className: 'nr-card', style: { background: 'var(--nr-surface-2)' } },
                         h('strong', { style: { fontSize: '12px' } }, '补充采集渠道（按标的勾选，保存后生效）'),
                         h('div', { className: 'nr-pills' },
-                          ...channels.map((ch) => {
+                          ...legacyChannels.map((ch) => {
                             const checked = methodsDraft.includes(ch.id)
                             return h('label', { key: ch.id, className: `nr-pill${checked ? ' is-active' : ''}`, style: { cursor: 'pointer' } },
                               h('input', {
@@ -2001,7 +2038,49 @@ function createEtfDailyModal(React) {
                                 style: { marginRight: '4px' },
                                 onChange: () => setMethodsDraft((prev) => (prev.includes(ch.id) ? prev.filter((x) => x !== ch.id) : [...prev, ch.id])),
                               }),
-                              ch.label || ch.id,
+                              ch.label || zhLabel(ch.id, ch.id),
+                            )
+                          }),
+                        ),
+                      )
+                    : null,
+                  opencliChannels.length > 0
+                    ? h('div', { className: 'nr-card', style: { background: 'var(--nr-surface-2)', borderColor: 'var(--nr-accent-border)' } },
+                        h('div', { className: 'nr-card-head' },
+                          h('strong', { style: { fontSize: '12px' } }, 'OpenCLI 公众号与社交检索'),
+                          h('span', { className: 'nr-badge is-green' }, `共 ${opencliChannels.length} 个只读平台`),
+                        ),
+                        h('div', { className: 'nr-quiet' }, '需本机 OpenCLI 守护进程与 Chrome 扩展在线；仅使用只读命令，遇登录、验证码或限流立即停止且不自动重试。'),
+                        h('div', { className: 'nr-list' },
+                          ...opencliChannels.map((ch) => {
+                            const checked = methodsDraft.includes(ch.id)
+                            const opencliWarnStatuses = [
+                              'opencli_unavailable',
+                              'opencli_browser_unavailable',
+                              'auth_required',
+                              'access_denied',
+                              'rate_limited',
+                              'timeout',
+                              'response_too_large',
+                              'schema_error',
+                              'opencli_error',
+                              'skipped_after_previous_refusal',
+                            ]
+                            return h('label', { key: ch.id, className: `nr-row${checked ? ' is-selected' : ''}`, style: { cursor: 'pointer', padding: '6px 9px' } },
+                              h('div', { className: 'nr-row-top' },
+                                h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600 } },
+                                  h('input', {
+                                    type: 'checkbox',
+                                    checked,
+                                    onChange: () => setMethodsDraft((prev) => (prev.includes(ch.id) ? prev.filter((x) => x !== ch.id) : [...prev, ch.id])),
+                                  }),
+                                  ch.label || zhLabel(ch.id, ch.id),
+                                ),
+                                h('span', { className: `nr-badge ${opencliWarnStatuses.includes(ch.status) ? 'is-amber' : 'is-green'}` },
+                                  zhLabel(ch.status, ch.status || '待核'),
+                                ),
+                              ),
+                              ch.description ? h('span', { className: 'nr-quiet' }, ch.description) : null,
                             )
                           }),
                         ),
@@ -5051,7 +5130,7 @@ function KnowledgeView(React, props) {
 // --- src/client/views/SettingsView.js ---
 function SettingsView(React, props) {
   const h = React.createElement
-  const { useState } = React
+  const { useState, useEffect } = React
   const {
     hostStatus,
     subscriptions,
@@ -5059,11 +5138,39 @@ function SettingsView(React, props) {
     sectorSettings,
     trackingList,
     knowledgeState,
+    opencliStatus,
     onRefreshAll,
   } = props
 
   const [restarting, setRestarting] = useState(false)
   const [restartMsg, setRestartMsg] = useState('')
+  const [localOpencliStatus, setLocalOpencliStatus] = useState(null)
+  const [doctorBusy, setDoctorBusy] = useState(false)
+  const [doctorResult, setDoctorResult] = useState(null)
+  const [doctorError, setDoctorError] = useState('')
+
+  useEffect(() => {
+    if (opencliStatus) return
+    let cancelled = false
+    apiGet('/api/opencli/status', { timeoutMs: 10000 })
+      .then((res) => { if (!cancelled) setLocalOpencliStatus(res) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [opencliStatus])
+
+  async function handleCheckOpencliDoctor() {
+    if (doctorBusy) return
+    setDoctorBusy(true)
+    setDoctorError('')
+    try {
+      const res = await apiPost('/api/opencli/doctor', {}, { timeoutMs: 20000 })
+      setDoctorResult(res)
+    } catch (err) {
+      setDoctorError(err?.message || '检查 OpenCLI 浏览器连接失败')
+    } finally {
+      setDoctorBusy(false)
+    }
+  }
 
   async function handleRestartBackend() {
     if (restarting) return
@@ -5088,6 +5195,15 @@ function SettingsView(React, props) {
   const enabledNewsSources = allSources.filter((s) => s.enabled)
   const queries = Array.isArray(activeSettings.queries) ? activeSettings.queries : []
   const trackingItems = Array.isArray(trackingList?.items) ? trackingList.items : []
+  const effectiveOpencli = opencliStatus || localOpencliStatus
+  const opencliPlatforms = Array.isArray(effectiveOpencli?.platforms) ? effectiveOpencli.platforms : []
+  const boolText = (val) => (val === true ? '已就绪' : val === false ? '未连接' : '未取得')
+  const commandModeLabels = {
+    node_entry: '本地 Node 入口',
+    binary: '本地可执行文件',
+    unavailable: '未检测到可执行文件',
+  }
+  const commandModeText = commandModeLabels[effectiveOpencli?.command_mode] || (effectiveOpencli?.command_mode ? zhLabel(effectiveOpencli.command_mode, '未核') : '未核')
 
   return h('div', { className: 'nr-grid-2' },
     // Host managed backend status card
@@ -5178,6 +5294,45 @@ function SettingsView(React, props) {
       ),
       h('div', { className: 'nr-quiet' }, '提示：两端工作台（DeepSeek Harness 插件与独立浏览器工作台）实时共享同一份本地私有数据库与权限规则。'),
     ),
+
+    // OpenCLI read-only local status & explicit browser diagnostics
+    h('section', { className: 'nr-card' },
+      h('div', { className: 'nr-card-head' },
+        h('h2', { className: 'nr-card-title' }, 'OpenCLI 本机浏览器检索'),
+        h('span', { className: `nr-badge ${effectiveOpencli?.available ? 'is-green' : 'is-amber'}` },
+          effectiveOpencli ? (effectiveOpencli.available ? '本机可用' : '未检测到 OpenCLI') : '待读取',
+        ),
+      ),
+      h('div', { className: 'nr-quiet' },
+        `打开设置页仅检查本地命令（入口：${commandModeText} · 外部请求 ${effectiveOpencli?.external_requests ?? 0} 次 · ${effectiveOpencli?.browser_checked === false ? '未启动浏览器' : (effectiveOpencli?.browser_checked === true ? '已检查' : '待核')}），不自动触发外网请求。`,
+      ),
+      opencliPlatforms.length > 0
+        ? h('div', { className: 'nr-pills' },
+            ...opencliPlatforms.map((p) =>
+              h('span', { key: p.id, className: `nr-badge ${p.available ? 'is-green' : ''}` },
+                `${p.label || zhLabel(p.id, p.id)} · ${p.available ? '可用' : '不可用'}`,
+              ),
+            ),
+          )
+        : null,
+      h('div', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
+        h('button', {
+          type: 'button',
+          className: 'nr-btn is-primary',
+          disabled: doctorBusy,
+          onClick: () => void handleCheckOpencliDoctor(),
+        }, doctorBusy ? '正在检查浏览器连接…' : '检查 OpenCLI 浏览器连接'),
+      ),
+      doctorError ? h('div', { className: 'nr-up' }, doctorError) : null,
+      doctorResult
+        ? h('div', { className: 'nr-list', style: { fontSize: '12px', borderTop: '1px solid var(--nr-border)', paddingTop: '8px' } },
+            h('div', null, `诊断状态：${zhLabel(doctorResult.status, doctorResult.status)}${doctorResult.error_code ? `（${doctorResult.error_code}）` : ''}`),
+            doctorResult.message ? h('div', { className: 'nr-quiet' }, doctorResult.message) : null,
+            h('div', { className: 'nr-quiet' }, `CLI 版本：${doctorResult.cli_version || '未取得'} · 守护进程：${boolText(doctorResult.daemon_running)} · Chrome 扩展：${boolText(doctorResult.extension_connected)} · 连通性：${boolText(doctorResult.connectivity_ok)}`),
+            h('div', { className: 'nr-quiet' }, `检查时间：${fmtTime(doctorResult.checked_at)}`),
+          )
+        : null,
+    ),
   )
 }
 
@@ -5220,6 +5375,7 @@ function createWorkbenchComponent(React) {
     const [forecastLatest, setForecastLatest] = useState(null)
     const [knowledgeList, setKnowledgeList] = useState(null)
     const [knowledgeState, setKnowledgeState] = useState(null)
+    const [opencliStatus, setOpencliStatus] = useState(undefined)
 
     const [activeWatchId, setActiveWatchId] = useState('')
     const [activeEtfSymbol, setActiveEtfSymbol] = useState('')
@@ -5312,6 +5468,7 @@ function createWorkbenchComponent(React) {
         apiGet('/api/knowledge/state', { timeoutMs: 35000 }),
         apiGet('/api/notes/list', { timeoutMs: 35000 }),
         apiGet('/api/sector-news/settings?sector_id=semiconductor', { timeoutMs: 35000 }),
+        apiGet('/api/opencli/status', { timeoutMs: 10000 }),
       ])
 
       const setters = [
@@ -5326,6 +5483,7 @@ function createWorkbenchComponent(React) {
         setKnowledgeState,
         setNotesList,
         setSectorSettings,
+        setOpencliStatus,
       ]
       let anySuccess = false
       const errors = []
@@ -5561,6 +5719,7 @@ function createWorkbenchComponent(React) {
                           sectorSettings,
                           trackingList,
                           knowledgeState,
+                          opencliStatus,
                           onRefreshAll: () => void loadAll(),
                         }),
         ),

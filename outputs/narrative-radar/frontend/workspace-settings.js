@@ -7,7 +7,7 @@ const workspaceSettingsSections=[
  {id:'tracking',label:'叙事观察',description:'修订已保存的个人观察命题、匹配词和关联 ETF。'},
  {id:'knowledge',label:'知识库权限',description:'调整收藏的标签、助手引用权限和归档状态。'}
 ];
-const workspaceSettings={subscriptionId:'',watches:null,knowledgeItems:null,knowledgeItem:null,knowledgeRevision:null,knowledgeArchived:false,serial:0,loading:false,error:''};
+const workspaceSettings={subscriptionId:'',watches:null,knowledgeItems:null,knowledgeItem:null,knowledgeRevision:null,knowledgeArchived:false,serial:0,loading:false,error:'',opencliStatus:null,opencliStatusLoading:false,opencliStatusError:'',opencliDoctor:null,opencliDoctorLoading:false,opencliDoctorError:'',opencliSerial:0,opencliDoctorSerial:0};
 
 function workspaceSettingsRoute(){
  const [,section,encodedId]=location.hash.slice(1).split('/');
@@ -39,6 +39,70 @@ function updateSettingsNews(){
  const html=renderSettingsNews();
  if(host.innerHTML!==html)host.innerHTML=html;
 }
+function settingsOpencliStatusLabel(code){
+ return ({
+  ok:'连接正常',
+  verified_empty:'本次检索返回空结果',
+  opencli_unavailable:'本机未检测到 OpenCLI',
+  opencli_browser_unavailable:'OpenCLI 守护进程或浏览器扩展未连接',
+  auth_required:'来源要求登录，本轮已停止',
+  access_denied:'来源拒绝访问或要求验证，本轮已停止',
+  rate_limited:'来源限流，本轮已停止',
+  timeout:'OpenCLI 调用超时',
+  response_too_large:'响应超过 2MB 上限',
+  schema_error:'OpenCLI 响应结构与预期不符',
+  opencli_error:'OpenCLI 读取失败',
+  skipped_after_previous_refusal:'同轮前序请求已停止，本项跳过'
+ })[code]||String(code||'状态待核');
+}
+function settingsOpencliBoolLabel(value){
+ return value===true?'已就绪':value===false?'未连接':'未取得';
+}
+function renderSettingsOpencli(){
+ const desk=workspaceSettings,status=desk.opencliStatus,doc=desk.opencliDoctor;
+ const modeMap={node_entry:'Node 直连入口（零 cmd.exe 壳层）',binary:'本机可执行文件',unavailable:'未检测到可执行文件'};
+ const platforms=Array.isArray(status?.platforms)?status.platforms:[];
+ const stateChip=desk.opencliStatusLoading?'正在读取本机状态…':status?status.available?'本机可用':'未检测到 OpenCLI':'待读取本机状态';
+ return `<div class="settings-block-heading"><h3>OpenCLI 本机浏览器检索</h3><span class="chip ${status?.available?'':'warm'}">${esc(stateChip)}</span></div><p class="muted">打开设置页仅检查本机 OpenCLI 可用状态（零子进程、零浏览器启动、零外部请求）。仅支持 7 个只读平台；遇登录、验证码或限流立即停止且不自动重试。</p>${desk.opencliStatusError?`<p class="notice warm" role="alert">${esc(desk.opencliStatusError)}</p>`:''}${status?`<dl class="sector-news-meta"><dt>执行入口</dt><dd>${esc(modeMap[status.command_mode]||status.command_mode||'待核')}</dd><dt>浏览器检查</dt><dd>${status.browser_checked===false?'未启动浏览器（需显式点击下方诊断按钮）':'已检查'}</dd><dt>外部请求数</dt><dd>${esc(String(status.external_requests??0))}</dd></dl><ul class="settings-opencli-platforms">${platforms.map(p=>`<li class="settings-opencli-chip${p.available?' is-available':''}"><b>${esc(p.label||p.id)}</b><span>${p.available?'本机入口可用':'不可用'}</span>${p.note?`<small>${esc(p.note)}</small>`:''}</li>`).join('')}</ul>`:''}<div class="actions"><button type="button" data-settings-opencli-doctor ${desk.opencliDoctorLoading?'disabled':''}>${desk.opencliDoctorLoading?'正在检查浏览器连接…':'检查 OpenCLI 浏览器连接'}</button></div>${desk.opencliDoctorError?`<p class="notice warm" role="alert">${esc(desk.opencliDoctorError)}</p>`:''}${doc?`<div class="settings-opencli-result" role="status"><b>最近浏览器连接诊断 · ${esc(settingsOpencliStatusLabel(doc.status))}${doc.error_code?`（${esc(doc.error_code)}）`:''}</b><p>${esc(doc.message||settingsOpencliStatusLabel(doc.status))}</p><dl class="sector-news-meta"><dt>CLI 版本</dt><dd>${esc(doc.cli_version||'未取得')}</dd><dt>守护进程</dt><dd>${esc(settingsOpencliBoolLabel(doc.daemon_running))}</dd><dt>Chrome 扩展</dt><dd>${esc(settingsOpencliBoolLabel(doc.extension_connected))}</dd><dt>连通性</dt><dd>${esc(settingsOpencliBoolLabel(doc.connectivity_ok))}</dd><dt>检查时间</dt><dd>${esc(doc.checked_at||'未取得')}</dd></dl></div>`:''}`;
+}
+function updateSettingsOpencli(){
+ const host=$('settings-opencli-section');
+ if(!host)return;
+ const html=renderSettingsOpencli();
+ if(host.innerHTML!==html)host.innerHTML=html;
+}
+async function loadWorkspaceOpencliStatus(){
+ const desk=workspaceSettings,hash=location.hash,serial=++desk.opencliSerial;
+ const current=()=>page==='settings'&&workspaceSettingsRoute().section.id==='news'&&location.hash===hash&&desk.opencliSerial===serial;
+ desk.opencliStatusLoading=true;desk.opencliStatusError='';updateSettingsOpencli();
+ try{
+  const result=await api('/api/opencli/status');
+  if(!current())return;
+  desk.opencliStatus=result;
+ }catch(error){
+  if(current())desk.opencliStatusError=error.message||'本机 OpenCLI 状态暂不可读。';
+ }finally{
+  if(desk.opencliSerial===serial)desk.opencliStatusLoading=false;
+  if(current())updateSettingsOpencli();
+ }
+}
+async function runWorkspaceOpencliDoctor(){
+ const desk=workspaceSettings;
+ if(desk.opencliDoctorLoading)return;
+ const hash=location.hash,serial=++desk.opencliDoctorSerial;
+ const current=()=>page==='settings'&&workspaceSettingsRoute().section.id==='news'&&location.hash===hash&&desk.opencliDoctorSerial===serial;
+ desk.opencliDoctorLoading=true;desk.opencliDoctorError='';updateSettingsOpencli();
+ try{
+  const result=await api('/api/opencli/doctor',{});
+  if(!current())return;
+  desk.opencliDoctor=result;
+ }catch(error){
+  if(current())desk.opencliDoctorError=error.message||'OpenCLI 浏览器连接检查失败。';
+ }finally{
+  if(desk.opencliDoctorSerial===serial)desk.opencliDoctorLoading=false;
+  if(current())updateSettingsOpencli();
+ }
+}
 function renderSettingsTracking(id){
  const watches=workspaceSettings.watches;
  if(!watches)return '<p class="muted" role="status">正在读取个人观察…</p>';
@@ -63,7 +127,7 @@ function renderWorkspaceSettings(){
  const content={
   subscriptions:()=>`<div id="settings-subscription-options">${renderSettingsSubscriptions()}</div><section class="settings-block">${subscriptionFeedForm()}</section>`,
   etf:renderSettingsETF,
-  news:()=>`<div id="settings-news-options">${renderSettingsNews()}</div><section class="settings-block"><div class="settings-block-heading"><h3>研究采集清单</h3><a href="#collection-list">打开清单 →</a></div><p class="muted">维护研究用的固定来源、标签与清单版本。</p></section>`,
+  news:()=>`<div id="settings-news-options">${renderSettingsNews()}</div><section class="settings-block" id="settings-opencli-section">${renderSettingsOpencli()}</section><section class="settings-block"><div class="settings-block-heading"><h3>研究采集清单</h3><a href="#collection-list">打开清单 →</a></div><p class="muted">维护研究用的固定来源、标签与清单版本。</p></section>`,
   tracking:()=>renderSettingsTracking(id),
   knowledge:renderSettingsKnowledge
  };
@@ -84,8 +148,10 @@ async function loadWorkspaceSettings({keepForm=false}={}){
    renderETFStrip();
   }
   if(section.id==='news'){
+   const opencliPromise=loadWorkspaceOpencliStatus();
    if(!sectorNewsDesk.catalogue||sectorNewsDesk.catalogueNeedsRefresh)await sectorNewsCatalogue();
    if(current()&&sectorNewsDesk.sectorId)await sectorNewsOnlineReadConfiguration();
+   await opencliPromise;
   }
   if(section.id==='tracking'){
    const result=await api('/api/tracking/list');
@@ -136,6 +202,7 @@ document.addEventListener('click',guarded(async e=>{
  if(target.closest('[data-settings-close-dialog]')){$('dialog')?.close();return}
  if(page!=='settings')return;
  if(target.closest('[data-settings-retry]')){await loadWorkspaceSettings();return}
+ if(target.closest('[data-settings-opencli-doctor]')){await runWorkspaceOpencliDoctor();return}
  if(target.closest('[data-settings-news-edit]')){await sectorNewsSetupOpen(sectorNewsDesk.sectorId,{step:1,settingsOnly:true});return}
  const edit=target.closest('[data-settings-tracking-edit]');
  if(edit){

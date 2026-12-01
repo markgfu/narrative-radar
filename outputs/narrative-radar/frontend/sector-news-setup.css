@@ -44,6 +44,9 @@
 .news-setup-method>input{margin:4px 0 0}
 .news-setup-method>span{display:grid;gap:5px;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
 .news-setup-method small{color:#708176;font-size:12px}
+.news-setup-method-group{margin:14px 0;padding:12px 14px;background:#f1f6ef;border:1px solid #dce7d7;border-radius:9px;min-width:0}
+.news-setup-group-title{margin:0 0 6px;font-size:13px;font-weight:600;color:#176e57;overflow-wrap:anywhere}
+.news-setup-method-group .news-setup-hint{margin:4px 0 10px}
 .news-channel-library{max-width:900px;color:var(--ink,#183d35)}
 .news-channel-library *{box-sizing:border-box;min-width:0}
 .news-channel-library p{font-size:14px;line-height:1.8;overflow-wrap:anywhere}

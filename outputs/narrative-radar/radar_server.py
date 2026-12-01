@@ -36,6 +36,7 @@ from backend.product.etf_onboarding import ETFOnboarding
 from backend.product.narrative_tracking import NarrativeTracking
 from backend.product.narrative_comparison import NarrativeComparison
 from backend.product.public_sources import PublicSources
+from backend.adapters.opencli_sources import opencli_doctor, opencli_local_status
 from backend.product.news_materials import NewsMaterials
 from backend.product.narrative_notes import NarrativeNotes
 from backend.product.note_jobs import NoteJobs
@@ -121,7 +122,8 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
     knowledge=KnowledgeBase(root,source_resolver(view,headlines,tracking),notes,
         path=None if seed_private is None else seed_private/'knowledge/library.sqlite')
     agent_actions=AgentActions(root/'.private-social/agent-actions/actions.sqlite' if seed_private is None else seed_private/'agent-actions.sqlite',
-        AgentSources(subscriptions,wechat_import,werss,notes),AgentKnowledge(knowledge,notes))
+        AgentSources(subscriptions,wechat_import,werss,notes),AgentKnowledge(knowledge,notes),
+        opencli_enabled=(paths is None if social_enabled is None else bool(social_enabled)))
     social_jobs=SocialCollectionJobs(root,path=None if seed_private is None else seed_private/'social-collection/jobs.sqlite',
         executor=social_executor,enabled=(paths is None if social_enabled is None else social_enabled))
     agent_actions.social=social_jobs
@@ -152,6 +154,8 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
         path=None if seed_private is None else seed_private/'sector-news-settings.sqlite')
     news_materials=NewsMaterials(root/'.private-social/news-materials/materials.sqlite' if seed_private is None else seed_private/'news-materials.sqlite',
         daily=sector_news,public=public_sources,subscriptions=subscriptions,registry=registry,settings=news_settings)
+    agent_actions.materials=news_materials
+    news_materials.agent=agent_actions
     columns=SectorNewsColumns(sector_brief.path.with_name('columns.sqlite'),news_materials,news_profiles,sector_brief,
         settings=news_settings)
     original_knowledge_resolver=knowledge.resolver
@@ -306,6 +310,7 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                     listing=notes.list();receipts=note_jobs.latest_many([item['id'] for item in listing['items']])
                     self.send({**listing,'items':[{**item,'latest_job':receipts[item['id']]} for item in listing['items']]})
                 elif self.path=='/api/knowledge/state':self.send(knowledge.state())
+                elif self.path=='/api/opencli/status':self.send(opencli_local_status())
                 elif self.path=='/api/agent/capabilities':self.send(agent_actions.capabilities())
                 elif self.path=='/api/knowledge/list':self.send(knowledge.listing())
                 elif self.path=='/api/study/list':self.send(studies.listing())
@@ -381,6 +386,7 @@ def create_radar(root=ROOT,port=0,paths=None,subscription_path=None,etf_provider
                             finally:server.research_lock.release()
                         threading.Thread(target=work_study_note,daemon=True).start()
                         result={'job_id':jid,'status':'running'}
+                elif self.path=='/api/opencli/doctor' and not a:result=opencli_doctor()
                 elif self.path=='/api/agent/act' and set(a) in ({'request_id','message','context'},{'request_id','message','context','choice'}):result=agent_actions.act(**a)
                 elif self.path=='/api/agent/news-preflight' and set(a) in ({'request_id','message','context'},{'request_id','message','context','choice'}):result=agent_actions.news_preflight(**a)
                 elif self.path=='/api/social/collection/job' and set(a)=={'job_id'}:result={'job':social_jobs.get(a['job_id'])}
